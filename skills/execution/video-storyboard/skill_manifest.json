@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "video-storyboard",
+  "skillGroup": "execution",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "切出视频脚本 spec：shotList + narrative，供视频生成工具消费。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "scenario",
+  "executionStage": "both",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"}
+  ],
+  "outputs": [
+    {"alias": "brief", "relativePath": "execution/video-storyboard_brief.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBrief"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_video_storyboard_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_video_storyboard_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": true, "source": "opportunity-action-plan"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBrief", "multiplicity": "single", "describes": "video-storyboard scenario-scoped brief"}
+  ],
+  "preconditions": [
+    "execution_blueprint.json present and validated",
+    "scenario.shotList 与 scenario.contentVariants 至少有一个 narrative 提示"
+  ],
+  "postconditions": [
+    "execution/video-storyboard_brief.json exists",
+    "stats.ready + stats.blocked + stats.skipped == stats.total"
+  ],
+  "fallbackPolicy": [
+    "scenario 缺 shotList → item.status=blocked 并写 blockedReasons",
+    "缺 narrative 提示但有 shotList → item.status=ready 但 brief.warnings 标 narrative_missing"
+  ],
+  "guardrails": [
+    "本 skill 不调用视频/语音生成模型；只产 spec 与 shotList",
+    "不引用品类字面量；keyTerms 由 blueprint 透传"
+  ],
+  "tags": ["content-os", "execution", "video"],
+  "relatedSkills": ["opportunity-action-plan", "opportunity-execution-blueprint", "opportunity-expression"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "execution", "video-storyboard"], "activationHints": ["after action-plan handoff"]},
+    "openclaw": {"toolName": "video-storyboard", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

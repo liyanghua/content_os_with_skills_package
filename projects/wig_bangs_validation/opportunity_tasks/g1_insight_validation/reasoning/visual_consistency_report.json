@@ -1,0 +1,85 @@
+{
+  "taskId": "g1_insight_validation",
+  "generatedFrom": "visual-demand-probe",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
+  },
+  "summary": {
+    "totalPromises": 4,
+    "totalHypotheses": 3,
+    "visualConsistencyEntries": 3
+  },
+  "consistencyReport": [
+    {
+      "reportId": "vcr_001",
+      "dimension": "自然/无感效果",
+      "contentSignal": "1条内容标题含'自然'，多条教程展示自然过渡效果",
+      "shelfSignal": "4款头部商品名称含'自然'，sellingPoint主打自然感",
+      "consistency": "high",
+      "gapNote": "内容创作者和商家共同将'自然感'作为核心视觉承诺，但用户到手反馈(评论区ds_002)显示实际效果与承诺有落差"
+    },
+    {
+      "reportId": "vcr_002",
+      "dimension": "轻薄工艺",
+      "contentSignal": "内容端对轻薄工艺的直接展示较少，主要通过试戴效果间接呈现",
+      "shelfSignal": "月销#1'薄到透明'为核心卖点，多款商品强调轻薄",
+      "consistency": "medium",
+      "gapNote": "供给端强烈承诺轻薄，但内容端缺少专门展示工艺细节的证据"
+    },
+    {
+      "reportId": "vcr_003",
+      "dimension": "高颅顶/蓬松",
+      "contentSignal": "1条内容提及蓬松/增高颅顶",
+      "shelfSignal": "8款商品标题含高颅顶/蓬松/增发量",
+      "consistency": "high",
+      "gapNote": "内容和货架双端一致，蓬松增发量是品类的基础视觉承诺"
+    }
+  ],
+  "contentShelfConsistency": [
+    {
+      "theme": "自然/无感",
+      "contentEvidenceCount": 1,
+      "shelfEvidenceCount": 4,
+      "consistency": "high",
+      "note": "内容端和货架端对该主题有一致呈现"
+    },
+    {
+      "theme": "轻薄/透明",
+      "contentEvidenceCount": 0,
+      "shelfEvidenceCount": 4,
+      "consistency": "medium",
+      "note": "内容端提及较少但货架集中"
+    },
+    {
+      "theme": "高颅顶/蓬松",
+      "contentEvidenceCount": 1,
+      "shelfEvidenceCount": 8,
+      "consistency": "high",
+      "note": "内容端和货架端对该主题有一致呈现"
+    },
+    {
+      "theme": "遮白发",
+      "contentEvidenceCount": 0,
+      "shelfEvidenceCount": 8,
+      "consistency": "medium",
+      "note": "内容端提及较少但货架集中"
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 90,
+    "checks": {
+      "evidenceRefsValid": true,
+      "visualEvidenceValid": true,
+      "visualDemandSeparationPass": true,
+      "businessMeaningPass": true,
+      "proofGapsExplicit": true,
+      "strategyConsumed": true,
+      "noOpportunityScore": true
+    },
+    "issues": []
+  }
+}

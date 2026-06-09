@@ -1,0 +1,150 @@
+{
+  "taskId": "shelf_wig_category_202604",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-05-29T00:00:00+08:00",
+  "tenantProfile": {
+    "tenantId": "008385",
+    "userId": "1992156223758704642",
+    "enterpriseName": "string"
+  },
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片",
+    "parentCategory": "美发护发/假发",
+    "keywordSeeds": ["头顶", "白发", "自然", "轻薄", "真发"],
+    "industryKeywordFallbackCategories": [
+      {
+        "categoryId": "50023325",
+        "categoryName": "其它假发",
+        "reason": "刘海片近 7 天关键词为空，用上级/相邻假发类目补充搜索趋势代理。"
+      }
+    ],
+    "ownBrandNames": ["沐妍"],
+    "ownShopIds": ["369140217"]
+  },
+  "dateRange": {
+    "businessDate": "2026-04-01",
+    "monthStartDate": "2026-04-01",
+    "monthEndDate": "2026-04-01",
+    "weekStartDate": "2026-05-04",
+    "weekEndDate": "2026-05-04",
+    "ownMetricsStartDate": "2026-05-10",
+    "ownMetricsEndDate": "2026-05-13"
+  },
+  "toolCalls": [
+    {
+      "toolName": "sky_tree.market.monthly_top_goods",
+      "enabled": true,
+      "params": {
+        "cid": "50023285",
+        "start_date": "2026-04-01",
+        "end_date": "2026-04-01",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "outputPath": "shelf/raw/monthly_top_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.monthly_speed_goods",
+      "enabled": true,
+      "params": {
+        "cid": "50023285",
+        "start_date": "2026-04-01",
+        "end_date": "2026-04-01",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "outputPath": "shelf/raw/monthly_speed_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.weekly_top_goods",
+      "enabled": true,
+      "params": {
+        "cid": "50023285",
+        "start_date": "2026-05-04",
+        "end_date": "2026-05-04",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "outputPath": "shelf/raw/weekly_top_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.weekly_speed_goods",
+      "enabled": true,
+      "params": {
+        "cid": "50023285",
+        "start_date": "2026-05-04",
+        "end_date": "2026-05-04",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "outputPath": "shelf/raw/weekly_speed_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.price_band_summary",
+      "enabled": true,
+      "params": {
+        "cid": "50023285",
+        "business_date": "2026-04-01",
+        "is_top300": null,
+        "keywords": ""
+      },
+      "outputPath": "shelf/raw/price_band_summary.json"
+    },
+    {
+      "toolName": "sky_tree.market.industry_keywords_7d",
+      "enabled": true,
+      "params": {
+        "category_id": "50023285",
+        "start_date": "2026-05-16",
+        "end_date": "2026-05-16",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "outputPath": "shelf/raw/industry_keywords_7d.json"
+    },
+    {
+      "toolName": "sky_tree.market.price_band_goods",
+      "enabled": true,
+      "params": {
+        "cid": "50023285",
+        "business_date": "2026-04-01",
+        "min_price": "__FROM_PRICE_BAND_SUMMARY__",
+        "max_price": "__FROM_PRICE_BAND_SUMMARY__",
+        "keywords": "__KEYWORD_ITERATION__",
+        "is_top300": null,
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/price_band_goods_*.json",
+      "note": "Depends on price_band_summary results. One call per (price_band × keyword) combination."
+    },
+    {
+      "toolName": "sky_tree.self.goods_list",
+      "enabled": true,
+      "params": {
+        "shop_id": "369140217",
+        "cid": "50023285"
+      },
+      "outputPath": "shelf/raw/own_goods.json",
+      "note": "Runner fills required self-api fields c_id, user_id_list, dates, sortColumn, pageNum, and pageSize."
+    },
+    {
+      "toolName": "sky_tree.self.goods_metrics_nd",
+      "enabled": true,
+      "params": {
+        "start_date": "2026-05-10",
+        "end_date": "2026-05-13",
+        "goods_id_list": "__FROM_OWN_GOODS_LIST__"
+      },
+      "outputPath": "shelf/raw/own_goods_metrics_nd.json",
+      "note": "Depends on own_goods results for goods_id_list."
+    }
+  ],
+  "guardrails": {
+    "noFinalInsight": true,
+    "noOpportunityCard": true,
+    "noScore": true,
+    "preserveRawResponses": true
+  }
+}

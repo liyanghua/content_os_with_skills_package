@@ -1,0 +1,12 @@
+{
+  "projectId": "",
+  "taskId": "",
+  "categoryId": "",
+  "sceneId": null,
+  "businessQuestion": "",
+  "enterpriseContextRef": null,
+  "categoryProfileRef": "",
+  "strategyProfileRef": null,
+  "status": "task_created",
+  "artifactRoot": "projects/{project_id}/opportunity_tasks/{task_id}"
+}

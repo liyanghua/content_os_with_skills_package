@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "business-brief-translation",
+  "description": "Business-facing labels for business_brief. Default HTML/MD must not surface raw engineering fields.",
+  "translations": {
+    "scoreBand": {
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "rejected": "不通过"
+    },
+    "status": {
+      "ready": "可立即启动",
+      "ready_with_gaps": "可先启动（需同步补证）",
+      "sync_proof": "可先启动（需同步补证）",
+      "proof_first": "需先补证据",
+      "可先启动（需同步补证）": "可先启动（需同步补证）",
+      "需先补证据": "需先补证据",
+      "blocked": "暂不可启动 / 等待补料",
+      "skipped": "暂不启动"
+    },
+    "qualityStatus": {
+      "supported": "强",
+      "partial": "中",
+      "missing": "弱"
+    },
+    "qualityStatusDetail": {
+      "supported": "强（证据充分）",
+      "partial": "中（证据部分）",
+      "missing": "弱（证据不足）"
+    },
+    "executionSkill": {
+      "main-image-spec": "主图槽位",
+      "detail-page-builder": "详情页槽位",
+      "video-storyboard": "短视频脚本",
+      "content-script": "种草内容脚本",
+      "title-optimizer": "标题",
+      "title-generator": "标题",
+      "link-fission-planner": "链接裂变",
+      "link-fission": "链接裂变",
+      "link-fission-spec": "链接裂变",
+      "new-product-validation": "开新品",
+      "new-product-onboarder": "开新品",
+      "new-product-spec": "开新品"
+    },
+    "gapType": {
+      "gap_visual_proof_missing": "缺视觉证据",
+      "visual_proof_missing": "缺视觉证据",
+      "gap_demand_signal_weak": "缺需求信号",
+      "demand_signal_weak": "缺需求信号",
+      "gap_competitor_unverified": "缺对手对照",
+      "competitor_unverified": "缺对手对照",
+      "gap_own_capability_unclear": "缺我方能力佐证",
+      "own_capability_unclear": "缺我方能力佐证",
+      "gap_trend_unstable": "缺趋势稳定性",
+      "trend_unstable": "缺趋势稳定性"
+    },
+    "side": {
+      "shelfSide": "货架侧",
+      "contentSide": "内容侧"
+    },
+    "dimension": {
+      "demand": "需求强度",
+      "trend": "趋势确定性",
+      "visual": "视觉吸引",
+      "shelf": "货架承接",
+      "metric": "我方适配"
+    }
+  },
+  "businessPhrases": {
+    "title": "商机洞察业务简报",
+    "oneLineConclusions": "一句话结论",
+    "marketTrendBrief": "市场趋势",
+    "readyTodos": "可立即行动",
+    "blockedTodos": "等待补料",
+    "materialTodos": "待补充材料",
+    "ratingBasis": "机会等级评级依据",
+    "score": "数字分",
+    "sourceHidden": "详细来源保留在 JSON 中"
+  }
+}

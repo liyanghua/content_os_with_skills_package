@@ -1,0 +1,190 @@
+{
+  "taskId": "shelf_wig_category_202604",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-05-29T00:00:00+08:00",
+  "source": {
+    "provider": "sky_tree_market_insight",
+    "baseUrl": "https://ds-proxy.zw-ai.com",
+    "tenantId": "008385",
+    "userId": "1992156223758704642"
+  },
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片"
+  },
+  "toolExecutions": [
+    {
+      "toolName": "sky_tree.market.monthly_top_goods",
+      "endpoint": "/ind-api/data/ads_ind_trade_category_goods_m",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-04-01",
+        "end_date": "2026-04-01",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/monthly_top_goods.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.monthly_speed_goods",
+      "endpoint": "/ind-api/data/ads_ind_sycm_speed_category_goods_m",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-04-01",
+        "end_date": "2026-04-01",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/monthly_speed_goods.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.weekly_top_goods",
+      "endpoint": "/ind-api/data/ads_ind_trade_category_goods_w",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-05-04",
+        "end_date": "2026-05-04",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "week:2026-05-04",
+      "rawResponsePath": "shelf/raw/weekly_top_goods.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.weekly_speed_goods",
+      "endpoint": "/ind-api/data/ads_ind_category_speed_goods_w",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-05-04",
+        "end_date": "2026-05-04",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "week:2026-05-04",
+      "rawResponsePath": "shelf/raw/weekly_speed_goods.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.price_band_summary",
+      "endpoint": "/ind-api/data/ads_price_range_rank_m",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "business_date": "2026-04-01",
+        "is_top300": null,
+        "keywords": ""
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/price_band_summary.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.industry_keywords_7d",
+      "endpoint": "/ind-api/data/ads_industry_keywords_7d",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "category_id": "50023285",
+        "start_date": "2026-05-16",
+        "end_date": "2026-05-16",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "7d:2026-05-16",
+      "rawResponsePath": "shelf/raw/industry_keywords_7d.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.price_band_goods",
+      "endpoint": "/ind-api/data/ads_goods_price_range_rank_m_cust_price",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "business_date": "2026-04-01",
+        "keywords": "头顶|白发|自然|轻薄|真发",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/price_band_goods_*.json",
+      "recordCount": 0,
+      "fileBreakdown": [],
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.self.goods_list",
+      "endpoint": "/self-api/data/goods/get_goods",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "pageNum": 1,
+        "pageSize": 100,
+        "user_id_list": "1992156223758704642",
+        "start_date": "2026-05-13",
+        "end_date": "2026-05-13",
+        "sortColumn": "real_amount",
+        "c_id": "50023285"
+      },
+      "period": "current",
+      "rawResponsePath": "shelf/raw/own_goods.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.self.goods_metrics_nd",
+      "endpoint": "/self-api/data/goods/ads_fact_item_summary_nd",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "start_date": "2026-05-10",
+        "end_date": "2026-05-13",
+        "goods_id_list": "__FROM_OWN_GOODS_LIST__"
+      },
+      "period": "nd:2026-05-10_to_2026-05-13",
+      "rawResponsePath": "shelf/raw/own_goods_metrics_nd.json",
+      "recordCount": 0,
+      "status": "pending",
+      "warnings": []
+    }
+  ],
+  "overallStatus": "pending",
+  "gapsSummary": "No raw shelf API response has been recorded yet."
+}

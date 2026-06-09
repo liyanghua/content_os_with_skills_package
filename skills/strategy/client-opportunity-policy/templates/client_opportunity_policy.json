@@ -1,0 +1,33 @@
+{
+  "policyId": "",
+  "enterpriseId": "",
+  "enterpriseName": "",
+  "version": "0.1.0",
+  "sourceDocs": [],
+  "policyRules": [
+    {
+      "ruleId": "",
+      "ruleType": "productDecision",
+      "trigger": "",
+      "recommendedActionType": "modify_existing_product",
+      "sourceRefs": [],
+      "sourceExcerpt": ""
+    }
+  ],
+  "clientGuardrails": [],
+  "requiredConclusions": [],
+  "inferenceTasks": [],
+  "linkSplitMethod": {
+    "methodName": "",
+    "dimensions": [],
+    "splitPaths": [],
+    "guardrails": []
+  },
+  "visualDemandRules": [],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 0,
+    "issues": [],
+    "warnings": []
+  }
+}

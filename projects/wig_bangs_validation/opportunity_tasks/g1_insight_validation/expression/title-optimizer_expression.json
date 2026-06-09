@@ -1,0 +1,628 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "title-optimizer",
+  "skillScope": "scenario",
+  "executionStage": "both",
+  "createdAt": "2026-06-07T14:31:08.975610+00:00",
+  "sourceRefs": {
+    "briefRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/execution/title-optimizer_brief.json",
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "actionPlanRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json",
+    "demandSignalsRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+    "visualHypothesesRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+    "shelfFitRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+    "candidateCardRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+    "resolvedPackRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+    "templatesRef": "/Users/yichen/Desktop/OntologyBrain/content_os/skills/core/opportunity-expression/templates/prompt_templates.json"
+  },
+  "stats": {
+    "ready": 4,
+    "blocked": 0,
+    "skipped": 0,
+    "total": 4,
+    "ptrTotal": 8,
+    "ptrResolved": 8,
+    "ptrFieldUnresolved": 0,
+    "ptrRefUnknown": 0,
+    "ptrEmpty": 0
+  },
+  "opportunitySlices": [
+    {
+      "opportunityId": "opportunity_001",
+      "stats": {
+        "ready": 2,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 2
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__title-optimizer",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioId": "opportunity_001_shelf_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "stage": "both",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "headlinePtr": {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "sublinePtr": {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "objectionHookPtr": null,
+            "keyTerms": [
+              "遮白发",
+              "裸感",
+              "无边"
+            ],
+            "renderEnums": {
+              "languageRegister": "register_pro_zh_cn",
+              "hookPatterns": [
+                "hook_stat_shock",
+                "hook_question_trap"
+              ],
+              "mustAvoidPhrases": [
+                "claim_misleading_compare",
+                "claim_medical_promise",
+                "claim_permanent_effect"
+              ]
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_pro_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+            "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: [\"遮白发\", \"裸感\", \"无边\"]\n- hookPatterns: [\"hook_stat_shock\", \"hook_question_trap\"]\n- mustAvoidPhrases: [\"claim_misleading_compare\", \"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_001_content_side__title-optimizer",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioId": "opportunity_001_content_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side",
+          "stage": "both",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "headlinePtr": {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "sublinePtr": {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "objectionHookPtr": null,
+            "keyTerms": [
+              "遮白发",
+              "裸感",
+              "无边"
+            ],
+            "renderEnums": {
+              "languageRegister": "register_casual_zh_cn",
+              "hookPatterns": [
+                "hook_pain_resonance",
+                "hook_before_after"
+              ],
+              "mustAvoidPhrases": [
+                "claim_medical_promise",
+                "claim_permanent_effect"
+              ]
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_casual_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+            "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: [\"遮白发\", \"裸感\", \"无边\"]\n- hookPatterns: [\"hook_pain_resonance\", \"hook_before_after\"]\n- mustAvoidPhrases: [\"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_002__opportunity_002_content_side__title-optimizer",
+          "opportunityId": "opportunity_002",
+          "blueprintId": "blueprint_opportunity_002",
+          "scenarioId": "opportunity_002_content_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side",
+          "stage": "both",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "headlinePtr": {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "sublinePtr": {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "objectionHookPtr": null,
+            "keyTerms": [],
+            "renderEnums": {
+              "languageRegister": "register_casual_zh_cn",
+              "hookPatterns": [
+                "hook_pain_resonance",
+                "hook_before_after"
+              ],
+              "mustAvoidPhrases": [
+                "claim_medical_promise",
+                "claim_permanent_effect"
+              ]
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_casual_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+            "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: []\n- hookPatterns: [\"hook_pain_resonance\", \"hook_before_after\"]\n- mustAvoidPhrases: [\"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_003__opportunity_003_content_side__title-optimizer",
+          "opportunityId": "opportunity_003",
+          "blueprintId": "blueprint_opportunity_003",
+          "scenarioId": "opportunity_003_content_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side",
+          "stage": "both",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "headlinePtr": {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "sublinePtr": {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            "objectionHookPtr": null,
+            "keyTerms": [],
+            "renderEnums": {
+              "languageRegister": "register_casual_zh_cn",
+              "hookPatterns": [
+                "hook_pain_resonance",
+                "hook_before_after"
+              ],
+              "mustAvoidPhrases": [
+                "claim_medical_promise",
+                "claim_permanent_effect"
+              ]
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_casual_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+            "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: []\n- hookPatterns: [\"hook_pain_resonance\", \"hook_before_after\"]\n- mustAvoidPhrases: [\"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__title-optimizer",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioId": "opportunity_001_shelf_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+      "stage": "both",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "headlinePtr": {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "sublinePtr": {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "objectionHookPtr": null,
+        "keyTerms": [
+          "遮白发",
+          "裸感",
+          "无边"
+        ],
+        "renderEnums": {
+          "languageRegister": "register_pro_zh_cn",
+          "hookPatterns": [
+            "hook_stat_shock",
+            "hook_question_trap"
+          ],
+          "mustAvoidPhrases": [
+            "claim_misleading_compare",
+            "claim_medical_promise",
+            "claim_permanent_effect"
+          ]
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_pro_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+        "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: [\"遮白发\", \"裸感\", \"无边\"]\n- hookPatterns: [\"hook_stat_shock\", \"hook_question_trap\"]\n- mustAvoidPhrases: [\"claim_misleading_compare\", \"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_001__opportunity_001_content_side__title-optimizer",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioId": "opportunity_001_content_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side",
+      "stage": "both",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "headlinePtr": {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "sublinePtr": {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "objectionHookPtr": null,
+        "keyTerms": [
+          "遮白发",
+          "裸感",
+          "无边"
+        ],
+        "renderEnums": {
+          "languageRegister": "register_casual_zh_cn",
+          "hookPatterns": [
+            "hook_pain_resonance",
+            "hook_before_after"
+          ],
+          "mustAvoidPhrases": [
+            "claim_medical_promise",
+            "claim_permanent_effect"
+          ]
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_casual_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+        "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: [\"遮白发\", \"裸感\", \"无边\"]\n- hookPatterns: [\"hook_pain_resonance\", \"hook_before_after\"]\n- mustAvoidPhrases: [\"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_002__opportunity_002_content_side__title-optimizer",
+      "opportunityId": "opportunity_002",
+      "blueprintId": "blueprint_opportunity_002",
+      "scenarioId": "opportunity_002_content_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side",
+      "stage": "both",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "headlinePtr": {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "sublinePtr": {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "objectionHookPtr": null,
+        "keyTerms": [],
+        "renderEnums": {
+          "languageRegister": "register_casual_zh_cn",
+          "hookPatterns": [
+            "hook_pain_resonance",
+            "hook_before_after"
+          ],
+          "mustAvoidPhrases": [
+            "claim_medical_promise",
+            "claim_permanent_effect"
+          ]
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_casual_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+        "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: []\n- hookPatterns: [\"hook_pain_resonance\", \"hook_before_after\"]\n- mustAvoidPhrases: [\"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_003__opportunity_003_content_side__title-optimizer",
+      "opportunityId": "opportunity_003",
+      "blueprintId": "blueprint_opportunity_003",
+      "scenarioId": "opportunity_003_content_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side",
+      "stage": "both",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "headlinePtr": {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "sublinePtr": {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        "objectionHookPtr": null,
+        "keyTerms": [],
+        "renderEnums": {
+          "languageRegister": "register_casual_zh_cn",
+          "hookPatterns": [
+            "hook_pain_resonance",
+            "hook_before_after"
+          ],
+          "mustAvoidPhrases": [
+            "claim_medical_promise",
+            "claim_permanent_effect"
+          ]
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic title-copy assistant. Output one product title and one subline per scenario, in the language register named 'register_casual_zh_cn'. Hard constraints: must include every keyTerm verbatim once, must avoid every phrase in mustAvoidPhrases, must not invent any claim that is not present in the resolved demand or visual proof slots. Output JSON only with keys: headline, subline, objectionAddressed, keyTermsCovered.",
+        "user": "Resolved slots:\n- desiredOutcome (headline source): 找到适合自己发色和脸型的刘海片，能顺利下单购买\n- painOrJob (subline source): 想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口\n- keyTerms: []\n- hookPatterns: [\"hook_pain_resonance\", \"hook_before_after\"]\n- mustAvoidPhrases: [\"claim_medical_promise\", \"claim_permanent_effect\"]\n\nWrite the title and subline now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    }
+  ]
+}

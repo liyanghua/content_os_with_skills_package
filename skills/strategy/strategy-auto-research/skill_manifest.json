@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "strategy-auto-research",
+  "skillGroup": "strategy",
+  "stage": "L3.strategy_overlay",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "冻结同一数据集，比较多套评分与 gate 参数集，学习品类级最优商机判断参数。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "frozenDataset", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "冻结的数据集快照"},
+    {"alias": "evidencePack", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "evidence pack"},
+    {"alias": "opportunityCards", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "候选 opportunity cards"},
+    {"alias": "candidateParameterSets", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "待比较的多套参数集"},
+    {"alias": "evalCriteria", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "评估标准"},
+    {"alias": "categoryProfile", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "repo-scoped", "description": "品类四套 taxonomy"}
+  ],
+  "outputs": [
+    {"alias": "autoResearchRuns", "relativePath": "strategy/auto_research_runs.json", "format": "json"},
+    {"alias": "parameterComparisonReport", "relativePath": "strategy/parameter_comparison_report.json", "format": "json"},
+    {"alias": "categoryBestPack", "relativePath": "strategy/category_best_parameter_pack.json", "format": "json", "schemaRef": "shared/schemas.md#CategoryBestParameterPack"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "opportunity-card"},
+    {"contract": "CategoryProfile", "optional": false, "source": "onboarding"}
+  ],
+  "produces": [
+    {"contract": "CategoryBestParameterPack", "multiplicity": "single", "describes": "品类级最优参数包，conform parameter-pack-management 协议"}
+  ],
+  "preconditions": [
+    "数据集已冻结",
+    "评估标准明确"
+  ],
+  "postconditions": [
+    "category_best_parameter_pack.json 符合 packType=categoryBest 结构",
+    "parameter_comparison_report 给出各参数集相对评分"
+  ],
+  "fallbackPolicy": [
+    "数据集未冻结或评估标准不清时拒绝运行，不产出"
+  ],
+  "guardrails": [
+    "不创建企业私有策略，只学品类默认",
+    "对照实验必须基于同一冻结数据集"
+  ],
+  "tags": ["content-os", "strategy", "strategy-learning", "auto-research"],
+  "relatedSkills": ["opportunity-score-gate", "parameter-pack-management"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "strategy", "auto-research"], "activationHints": ["dataset frozen", "tune category defaults"]},
+    "openclaw": {"toolName": "strategy-auto-research", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

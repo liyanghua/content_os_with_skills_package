@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-execution-blueprint",
+  "skillGroup": "reasoning",
+  "stage": "L5.execution_blueprint",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把已评分的 opportunity card 翻译成下游 execution 七剑客可直接消费的 pointer-only 蓝图。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "scoreGate", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped", "description": "artifactRoot/opportunity/score_gate_result.json discovered under artifactRoot"},
+    {"alias": "candidateCards", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "insight/candidate_opportunity_cards.json"},
+    {"alias": "demandSignals", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "reasoning/demand_signals.json"},
+    {"alias": "visualHypotheses", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "reasoning/visual_hypotheses.json"},
+    {"alias": "shelfFit", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "reasoning/shelf_fit_report.json"},
+    {"alias": "resolvedPack", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "strategy/resolved_parameter_pack.json"},
+    {"alias": "opportunityId", "argName": "--opportunity-id", "required": false, "type": "string", "pathScope": "run-scoped", "description": "incremental run for a single opportunity"}
+  ],
+  "outputs": [
+    {"alias": "blueprint", "relativePath": "blueprints/execution_blueprint.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBlueprint"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_execution_blueprint.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_execution_blueprint.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ScoreGateResult", "optional": false, "source": "opportunity-score-gate"},
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "opportunity-card"},
+    {"contract": "DemandSignals", "optional": false, "source": "demand-analysis"},
+    {"contract": "VisualHypotheses", "optional": false, "source": "visual-demand-probe"},
+    {"contract": "ShelfFitReport", "optional": false, "source": "shelf-fit-analysis"},
+    {"contract": "ResolvedParameterPack", "optional": false, "source": "parameter-pack-management"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBlueprint", "multiplicity": "single", "describes": "pointer-only handoff for execution layer"}
+  ],
+  "preconditions": [
+    "score_gate_result.rankedOpportunityCards 至少包含 1 个 scoreBand high/medium 项",
+    "candidate_opportunity_cards 中能够通过 opportunityId 反查到对应 evidenceChain"
+  ],
+  "postconditions": [
+    "blueprints/execution_blueprint.json 写入成功",
+    "qualityEval.overallPass=true 当且仅当 issues 为空",
+    "所有 pointer 的 signalId 都能在上游对应产物里解析"
+  ],
+  "fallbackPolicy": [
+    "shelf 信号缺失时只降低 sideRouting.shelfSide 不阻塞 contentSide 输出",
+    "visual policy 三层全空时仍生成 shotList 但记 materialGaps.visual_expression_policy_missing"
+  ],
+  "guardrails": [
+    "脚本本体不写品类语言；任何文案放在 expression 层模板",
+    "不重新计算 score/gate；只读 score_gate_result 已写值",
+    "不消费 enterprise-specific evidence 原文，只走 resolvedParameterPack 已 traced 字段"
+  ],
+  "tags": ["content-os", "reasoning", "blueprint", "execution-handoff"],
+  "relatedSkills": ["opportunity-score-gate", "opportunity-action-plan", "parameter-pack-management"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "reasoning", "blueprint"], "activationHints": ["score-gate finished", "before action-plan handoff"]},
+    "openclaw": {"toolName": "opportunity-execution-blueprint", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

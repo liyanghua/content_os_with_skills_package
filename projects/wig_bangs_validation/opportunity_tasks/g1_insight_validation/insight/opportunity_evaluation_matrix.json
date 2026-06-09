@@ -1,0 +1,782 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-evaluation-matrix",
+  "createdAt": "2026-06-07T14:21:26.892510+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "insightReportRef": "insight/insight_report.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "evaluationProfile": {
+    "dimensionVersion": "0.1.0",
+    "genericTrackAvailable": true,
+    "clientOverlayAvailable": true
+  },
+  "opportunityEvaluations": [
+    {
+      "opportunityId": "opportunity_001",
+      "baseDimensionFacts": {
+        "demandStrength": {
+          "level": "strong",
+          "numericHint": 0.88,
+          "businessReason": "存在明确用户痛点和购买意图证据。",
+          "supportingFactRefs": [
+            "ds_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "trendStrength": {
+          "level": "strong",
+          "numericHint": 0.76,
+          "businessReason": "趋势与增长事实指向该机会方向。",
+          "supportingFactRefs": [
+            "ts_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00310",
+            "ev_00311",
+            "ev_00312",
+            "ev_00313",
+            "ev_00314",
+            "ev_00315",
+            "ev_00316",
+            "ev_00317",
+            "ev_00318",
+            "ev_00319"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "contentPotential": {
+          "level": "strong",
+          "numericHint": 0.88,
+          "businessReason": "内容互动指标可支持低成本内容验证。",
+          "supportingFactRefs": [
+            "metric_matrix.contentEngagement"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00001",
+            "ev_00067",
+            "ev_00133",
+            "ev_00155",
+            "ev_00161",
+            "ev_00227",
+            "ev_00111",
+            "ev_00158",
+            "ev_00205"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "visualConsistency": {
+          "level": "medium",
+          "numericHint": 0.71,
+          "businessReason": "视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。",
+          "supportingFactRefs": [
+            "vp_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00001",
+            "ev_00067",
+            "ev_00133",
+            "ev_00155",
+            "ev_00161",
+            "ev_00227",
+            "ev_00111",
+            "ev_00158",
+            "ev_00205"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "shelfFit": {
+          "level": "strong",
+          "numericHint": 0.76,
+          "businessReason": "货架事实显示该方向存在商品化承接。",
+          "supportingFactRefs": [
+            "sf_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00271",
+            "ev_00272",
+            "ev_00273",
+            "ev_00274",
+            "ev_00275",
+            "ev_00281",
+            "ev_00282",
+            "ev_00283",
+            "ev_00284",
+            "ev_00285",
+            "ev_00286",
+            "ev_00276",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "competitionGap": {
+          "level": "medium",
+          "numericHint": 0.64,
+          "businessReason": "真实竞品与差异化信息需要纳入后续验证。",
+          "supportingFactRefs": [
+            "sf_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00271",
+            "ev_00272",
+            "ev_00273",
+            "ev_00274",
+            "ev_00275",
+            "ev_00281",
+            "ev_00282",
+            "ev_00283",
+            "ev_00284",
+            "ev_00285",
+            "ev_00286",
+            "ev_00276",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ],
+          "gaps": [
+            "需要继续确认差异化角度和同质化风险。"
+          ],
+          "qualityStatus": "supported"
+        },
+        "dataQuality": {
+          "level": "medium",
+          "numericHint": 0.68,
+          "businessReason": "综合报告质量与指标矩阵质量决定该机会是否适合进入评分。",
+          "supportingFactRefs": [
+            "insight_report.qualityEval",
+            "metric_matrix.qualityEval"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+          ],
+          "qualityStatus": "supported"
+        },
+        "executionFeasibility": {
+          "level": "strong",
+          "numericHint": 0.75,
+          "businessReason": "候选机会已有初步验证路径，可进入 score-gate 排序。",
+          "supportingFactRefs": [
+            "actionPath:modify_existing_product",
+            "actionPath:content_validation",
+            "actionPath:shelf_repair",
+            "actionPath:new_product_validation",
+            "actionPath:link_fission_test"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        }
+      },
+      "clientOverlayDimensionFacts": {
+        "clientPolicyFit": {
+          "level": "medium",
+          "numericHint": 0.66,
+          "businessReason": "已发现客户策略规则，可用于客户适配排序和后续动作方案。",
+          "supportingFactRefs": [
+            "rule_modify_existing_product",
+            "rule_new_product_validation",
+            "rule_link_fission",
+            "rule_visual_content_validation"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "ownProductFit": {
+          "level": "medium",
+          "numericHint": 0.68,
+          "businessReason": "已发现自有商品和经营指标，可进入企业适配判断。",
+          "supportingFactRefs": [
+            "metric_matrix.ownProductPerformance"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "仍需确认具体 SKU、主图、评价与价格带承接。"
+          ],
+          "qualityStatus": "supported"
+        },
+        "enterpriseCapabilityFit": {
+          "level": "unknown",
+          "numericHint": 0.5,
+          "businessReason": "本轮未读取企业能力画像，执行能力仅能按验证假设处理。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ],
+          "qualityStatus": "unknown"
+        },
+        "constraintRisk": {
+          "level": "medium",
+          "numericHint": 0.5,
+          "businessReason": "未发现明确强约束，但正式执行前仍需复核合规、供应链和素材约束。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少企业约束画像。"
+          ],
+          "qualityStatus": "unknown"
+        }
+      },
+      "candidateTriggeredGateFacts": [
+        {
+          "gate": "promiseProofGap",
+          "triggerCandidate": true,
+          "businessReason": "主图、评价、需求或货架证明仍存在缺口。",
+          "sourceFactRefs": [
+            "riskAndGapSummary"
+          ]
+        }
+      ],
+      "evaluationBoundary": "维度事实用于评分输入，不代表最终排序或立项决策。"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "baseDimensionFacts": {
+        "demandStrength": {
+          "level": "strong",
+          "numericHint": 0.88,
+          "businessReason": "存在明确用户痛点和购买意图证据。",
+          "supportingFactRefs": [
+            "ds_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "trendStrength": {
+          "level": "strong",
+          "numericHint": 0.76,
+          "businessReason": "趋势与增长事实指向该机会方向。",
+          "supportingFactRefs": [
+            "ts_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00310",
+            "ev_00311",
+            "ev_00312",
+            "ev_00313",
+            "ev_00314",
+            "ev_00315",
+            "ev_00316",
+            "ev_00317",
+            "ev_00318",
+            "ev_00319"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "contentPotential": {
+          "level": "strong",
+          "numericHint": 0.88,
+          "businessReason": "内容互动指标可支持低成本内容验证。",
+          "supportingFactRefs": [
+            "metric_matrix.contentEngagement"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "visualConsistency": {
+          "level": "weak",
+          "numericHint": 0.47,
+          "businessReason": "视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少该机会的视觉承诺或证明素材证据。"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "shelfFit": {
+          "level": "weak",
+          "numericHint": 0.48,
+          "businessReason": "货架承接证据不足。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少该机会的货架承接、竞品或自有商品证据。"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "competitionGap": {
+          "level": "weak",
+          "numericHint": 0.45,
+          "businessReason": "真实竞品与差异化信息需要纳入后续验证。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少真实竞品对比证据。"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "dataQuality": {
+          "level": "medium",
+          "numericHint": 0.68,
+          "businessReason": "综合报告质量与指标矩阵质量决定该机会是否适合进入评分。",
+          "supportingFactRefs": [
+            "insight_report.qualityEval",
+            "metric_matrix.qualityEval"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+          ],
+          "qualityStatus": "supported"
+        },
+        "executionFeasibility": {
+          "level": "strong",
+          "numericHint": 0.75,
+          "businessReason": "候选机会已有初步验证路径，可进入 score-gate 排序。",
+          "supportingFactRefs": [
+            "actionPath:modify_existing_product",
+            "actionPath:content_validation",
+            "actionPath:shelf_repair",
+            "actionPath:new_product_validation",
+            "actionPath:link_fission_test"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        }
+      },
+      "clientOverlayDimensionFacts": {
+        "clientPolicyFit": {
+          "level": "medium",
+          "numericHint": 0.66,
+          "businessReason": "已发现客户策略规则，可用于客户适配排序和后续动作方案。",
+          "supportingFactRefs": [
+            "rule_modify_existing_product",
+            "rule_new_product_validation",
+            "rule_link_fission",
+            "rule_visual_content_validation"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "ownProductFit": {
+          "level": "medium",
+          "numericHint": 0.68,
+          "businessReason": "已发现自有商品和经营指标，可进入企业适配判断。",
+          "supportingFactRefs": [
+            "metric_matrix.ownProductPerformance"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "仍需确认具体 SKU、主图、评价与价格带承接。"
+          ],
+          "qualityStatus": "supported"
+        },
+        "enterpriseCapabilityFit": {
+          "level": "unknown",
+          "numericHint": 0.5,
+          "businessReason": "本轮未读取企业能力画像，执行能力仅能按验证假设处理。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ],
+          "qualityStatus": "unknown"
+        },
+        "constraintRisk": {
+          "level": "medium",
+          "numericHint": 0.5,
+          "businessReason": "未发现明确强约束，但正式执行前仍需复核合规、供应链和素材约束。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少企业约束画像。"
+          ],
+          "qualityStatus": "unknown"
+        }
+      },
+      "candidateTriggeredGateFacts": [
+        {
+          "gate": "promiseProofGap",
+          "triggerCandidate": true,
+          "businessReason": "主图、评价、需求或货架证明仍存在缺口。",
+          "sourceFactRefs": [
+            "riskAndGapSummary"
+          ]
+        }
+      ],
+      "evaluationBoundary": "维度事实用于评分输入，不代表最终排序或立项决策。"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "baseDimensionFacts": {
+        "demandStrength": {
+          "level": "strong",
+          "numericHint": 0.88,
+          "businessReason": "存在明确用户痛点和购买意图证据。",
+          "supportingFactRefs": [
+            "ds_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "trendStrength": {
+          "level": "weak",
+          "numericHint": 0.5,
+          "businessReason": "趋势证据不足。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少该机会的趋势或增长证据。"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "contentPotential": {
+          "level": "strong",
+          "numericHint": 0.88,
+          "businessReason": "内容互动指标可支持低成本内容验证。",
+          "supportingFactRefs": [
+            "metric_matrix.contentEngagement"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00001",
+            "ev_00067",
+            "ev_00133",
+            "ev_00155",
+            "ev_00161",
+            "ev_00227",
+            "ev_00111",
+            "ev_00158",
+            "ev_00205"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "visualConsistency": {
+          "level": "medium",
+          "numericHint": 0.71,
+          "businessReason": "视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。",
+          "supportingFactRefs": [
+            "vp_001"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00001",
+            "ev_00067",
+            "ev_00133",
+            "ev_00155",
+            "ev_00161",
+            "ev_00227",
+            "ev_00111",
+            "ev_00158",
+            "ev_00205"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "shelfFit": {
+          "level": "weak",
+          "numericHint": 0.48,
+          "businessReason": "货架承接证据不足。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少该机会的货架承接、竞品或自有商品证据。"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "competitionGap": {
+          "level": "weak",
+          "numericHint": 0.45,
+          "businessReason": "真实竞品与差异化信息需要纳入后续验证。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少真实竞品对比证据。"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "dataQuality": {
+          "level": "medium",
+          "numericHint": 0.68,
+          "businessReason": "综合报告质量与指标矩阵质量决定该机会是否适合进入评分。",
+          "supportingFactRefs": [
+            "insight_report.qualityEval",
+            "metric_matrix.qualityEval"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+          ],
+          "qualityStatus": "supported"
+        },
+        "executionFeasibility": {
+          "level": "strong",
+          "numericHint": 0.75,
+          "businessReason": "候选机会已有初步验证路径，可进入 score-gate 排序。",
+          "supportingFactRefs": [
+            "actionPath:modify_existing_product",
+            "actionPath:content_validation",
+            "actionPath:shelf_repair",
+            "actionPath:new_product_validation",
+            "actionPath:link_fission_test"
+          ],
+          "supportingEvidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "gaps": [],
+          "qualityStatus": "supported"
+        }
+      },
+      "clientOverlayDimensionFacts": {
+        "clientPolicyFit": {
+          "level": "medium",
+          "numericHint": 0.66,
+          "businessReason": "已发现客户策略规则，可用于客户适配排序和后续动作方案。",
+          "supportingFactRefs": [
+            "rule_modify_existing_product",
+            "rule_new_product_validation",
+            "rule_link_fission",
+            "rule_visual_content_validation"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "ownProductFit": {
+          "level": "medium",
+          "numericHint": 0.68,
+          "businessReason": "已发现自有商品和经营指标，可进入企业适配判断。",
+          "supportingFactRefs": [
+            "metric_matrix.ownProductPerformance"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "仍需确认具体 SKU、主图、评价与价格带承接。"
+          ],
+          "qualityStatus": "supported"
+        },
+        "enterpriseCapabilityFit": {
+          "level": "unknown",
+          "numericHint": 0.5,
+          "businessReason": "本轮未读取企业能力画像，执行能力仅能按验证假设处理。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ],
+          "qualityStatus": "unknown"
+        },
+        "constraintRisk": {
+          "level": "medium",
+          "numericHint": 0.5,
+          "businessReason": "未发现明确强约束，但正式执行前仍需复核合规、供应链和素材约束。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少企业约束画像。"
+          ],
+          "qualityStatus": "unknown"
+        }
+      },
+      "candidateTriggeredGateFacts": [
+        {
+          "gate": "promiseProofGap",
+          "triggerCandidate": true,
+          "businessReason": "主图、评价、需求或货架证明仍存在缺口。",
+          "sourceFactRefs": [
+            "riskAndGapSummary"
+          ]
+        }
+      ],
+      "evaluationBoundary": "维度事实用于评分输入，不代表最终排序或立项决策。"
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": []
+  }
+}

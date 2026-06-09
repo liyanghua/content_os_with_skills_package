@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "demand-analysis",
+  "skillGroup": "reasoning",
+  "stage": "L2.reasoning",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "从评论 / 问答 / 搜索 / 成交 / 客服 / 复购等证据中分离出 verified 用户需求与可证伪假设。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "demandSignals", "relativePath": "reasoning/demand_signals.json", "format": "json", "schemaRef": "shared/schemas.md#DemandSignals"}
+  ],
+  "scripts": [
+    {"name": "validate", "entry": "scripts/validate_demand_analysis.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "CategoryProfile", "optional": false, "source": "categories/<id>/category_profile.json"}
+  ],
+  "produces": [
+    {"contract": "DemandSignals", "multiplicity": "single"}
+  ],
+  "preconditions": ["evidence_pack 已就位", "category_profile.demandTaxonomy 可读"],
+  "postconditions": ["demand_signals.json 写入成功"],
+  "fallbackPolicy": ["taxonomy 缺失时降级为 evidence-only 摘要，并标记 stats.taxonomyMissing=true"],
+  "guardrails": ["不臆断；每条信号必须 cite evidence_pack.evidenceBlocks[].id"],
+  "tags": ["content-os", "reasoning", "demand"],
+  "relatedSkills": ["evidence-pack", "insight-report", "visual-demand-probe"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "reasoning", "demand"], "activationHints": ["after evidence-pack"]},
+    "openclaw": {"toolName": "demand-analysis", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

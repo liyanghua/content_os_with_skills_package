@@ -1,0 +1,67 @@
+{
+  "taskId": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
+  },
+  "strategyRef": {
+    "resolvedPackId": "",
+    "categoryProfileRef": ""
+  },
+  "preflight": {
+    "status": "pending|passed|failed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 0,
+    "trendStrengthCount": 0,
+    "latentTrendEvidenceCount": 0,
+    "contentHotspotEvidenceCount": 0,
+    "classificationRiskCount": 0
+  },
+  "appliedDimensionWeights": {},
+  "appliedFactWeights": {},
+  "activeGates": [],
+  "trendSignals": [
+    {
+      "signalId": "",
+      "trendName": "",
+      "trendType": "contentHotspot|styleTrend|craftTrend|visualTrend|priceBandTrend|competitorPattern|lifecycleSignal|saturationSignal",
+      "businessMeaning": "",
+      "trendDirection": "emerging|growing|stable|saturated|declining|unknown",
+      "description": "",
+      "lifecycle": "emerging|growing|mature|declining|unknown",
+      "strength": "low|medium|high|unknown",
+      "supportingEvidenceIds": [],
+      "counterEvidenceIds": [],
+      "lifecycleEvidenceIds": [],
+      "saturationEvidenceIds": [],
+      "missingEvidence": [],
+      "appliedRules": [],
+      "sourceEvidenceTypes": [],
+      "classificationRisk": [],
+      "whyThisIsTrend": "",
+      "whyThisIsNotDemand": "",
+      "confidence": "low|medium|high"
+    }
+  ],
+  "trendLifecycleReport": [],
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "checks": {
+      "evidenceRefsValid": false,
+      "trendEvidenceValid": false,
+      "lifecycleExplicit": false,
+      "trendDemandSeparationPass": false,
+      "businessMeaningPass": false,
+      "gapsExplicit": false,
+      "strategyConsumed": false,
+      "noOpportunityScore": false
+    },
+    "issues": []
+  }
+}

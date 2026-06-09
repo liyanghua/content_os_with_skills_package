@@ -1,0 +1,20 @@
+{
+  "packId": "children-desk-mat-default-0.1.0",
+  "categoryId": "children-desk-mat",
+  "version": "0.1.0",
+  "weights": {
+    "demandStrength": 0.19,
+    "trendStrength": 0.08,
+    "contentPotential": 0.1,
+    "shelfFit": 0.14,
+    "ownProductFit": 0.12,
+    "competitionGap": 0.08,
+    "visualConsistency": 0.06,
+    "dataQuality": 0.1,
+    "executionFeasibility": 0.13
+  },
+  "thresholds": {"initiate": 0.75, "evaluate": 0.55, "observe": 0.35},
+  "gateRules": ["noDemandEvidence", "complianceRisk", "promiseProofGap"],
+  "applicableScenes": ["opportunity_discovery", "product_diagnosis", "content_strategy"],
+  "knownFailureModes": ["护眼或安全承诺缺少证明", "视觉整洁不等于购买需求", "尺寸和材质字段无法承接内容卖点"]
+}

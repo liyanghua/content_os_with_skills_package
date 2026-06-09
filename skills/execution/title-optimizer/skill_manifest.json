@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "title-optimizer",
+  "skillGroup": "execution",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把 execution_blueprint 的 firstScreen / proofAssets 切成 title-optimizer 可消费的 brief，承担标题优化的 spec 派发。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "scenario",
+  "executionStage": "both",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"}
+  ],
+  "outputs": [
+    {"alias": "brief", "relativePath": "execution/title-optimizer_brief.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBrief"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_title_optimizer_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_title_optimizer_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": true, "source": "opportunity-action-plan"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBrief", "multiplicity": "single", "describes": "title-optimizer scenario-scoped brief"}
+  ],
+  "preconditions": [
+    "execution_blueprint.json present and validated",
+    "opportunity_action_plan.json present and validated 时优先消费 sliceKey=firstScreen"
+  ],
+  "postconditions": [
+    "execution/title-optimizer_brief.json exists",
+    "stats.ready + stats.blocked + stats.skipped == stats.total"
+  ],
+  "fallbackPolicy": [
+    "blueprint scenario 缺 firstScreen.proofAssetPtr → 该 item.status=blocked 并写 blockedReasons"
+  ],
+  "guardrails": [
+    "本 skill 不写标题文案、不调 LLM；只做 blueprint → brief 的结构化切片",
+    "不引用品类字面量；所有内容字段由 blueprint 切片得到"
+  ],
+  "tags": ["content-os", "execution", "title"],
+  "relatedSkills": ["opportunity-action-plan", "opportunity-execution-blueprint", "opportunity-expression"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "execution", "title-optimizer"], "activationHints": ["after action-plan handoff"]},
+    "openclaw": {"toolName": "title-optimizer", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "2.0",
+  "taskId": "",
+  "collector": "mediacrawler",
+  "collectorVersion": "",
+  "sources": [
+    {
+      "datasetId": "xhs_content_primary",
+      "platform": "xhs",
+      "jobType": "keyword_search",
+      "keywords": [],
+      "outputRoot": "${MEDIACRAWLER_ROOT}/data/xhs/jsonl",
+      "contentFiles": [
+        {
+          "fileName": "search_contents_YYYY-MM-DD.jsonl",
+          "format": "jsonl",
+          "recordCount": null,
+          "status": "pending_upload",
+          "idKey": "note_id",
+          "capturedAt": null
+        }
+      ],
+      "commentFiles": [
+        {
+          "fileName": "search_comments_YYYY-MM-DD.jsonl",
+          "format": "jsonl",
+          "recordCount": null,
+          "status": "pending_upload",
+          "joinKey": "note_id",
+          "capturedAt": null
+        }
+      ],
+      "loader": "mediacrawler_loader",
+      "contentIdKey": "note_id",
+      "commentJoinKey": "note_id",
+      "status": "pending_upload"
+    },
+    {
+      "datasetId": "dy_content_primary",
+      "platform": "dy",
+      "jobType": "keyword_search",
+      "keywords": [],
+      "outputRoot": "${MEDIACRAWLER_ROOT}/data/douyin/jsonl",
+      "contentFiles": [
+        {
+          "fileName": "search_contents_YYYY-MM-DD.jsonl",
+          "format": "jsonl",
+          "recordCount": null,
+          "status": "pending_upload",
+          "idKey": "aweme_id",
+          "capturedAt": null
+        }
+      ],
+      "commentFiles": [
+        {
+          "fileName": "search_comments_YYYY-MM-DD.jsonl",
+          "format": "jsonl",
+          "recordCount": null,
+          "status": "pending_upload",
+          "joinKey": "aweme_id",
+          "capturedAt": null
+        }
+      ],
+      "loader": "mediacrawler_loader",
+      "contentIdKey": "aweme_id",
+      "commentJoinKey": "aweme_id",
+      "status": "pending_upload"
+    }
+  ],
+  "overallStatus": "pending_upload",
+  "dataGaps": []
+}

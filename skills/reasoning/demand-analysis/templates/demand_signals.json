@@ -1,0 +1,61 @@
+{
+  "taskId": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
+  },
+  "strategyRef": {
+    "resolvedPackId": "",
+    "categoryProfileRef": "",
+    "enterpriseStrategyRef": null
+  },
+  "preflight": {
+    "status": "pending|passed|failed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 0,
+    "demandStrengthCount": 0,
+    "commentEvidenceCount": 0,
+    "nonDemandEvidenceCount": 0,
+    "classificationRiskCount": 0
+  },
+  "appliedFactWeights": {},
+  "activeGates": [],
+  "demandSignals": [
+    {
+      "signalId": "",
+      "customer": "",
+      "scenario": "",
+      "painOrJob": "",
+      "desiredOutcome": "",
+      "objections": [],
+      "strength": "hypothesis|weak|medium|strong|unknown",
+      "supportingEvidenceIds": [],
+      "counterEvidenceIds": [],
+      "missingEvidence": [],
+      "appliedRules": [],
+      "sourceEvidenceTypes": [],
+      "classificationRisk": [],
+      "whyThisIsDemand": "",
+      "confidence": "low|medium|high"
+    }
+  ],
+  "demandGapReport": [],
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "checks": {
+      "evidenceRefsValid": false,
+      "demandIsolationPass": false,
+      "businessSpecificityPass": false,
+      "gapsExplicit": false,
+      "strategyConsumed": false,
+      "noOpportunityScore": false
+    },
+    "issues": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "taskId": "",
+  "toolAdapter": "mediacrawler",
+  "gaps": [
+    {
+      "gapType": "missing_login_state",
+      "severity": "blocking",
+      "platform": "xhs",
+      "detail": "",
+      "impact": "Cannot collect platform data until login state is available.",
+      "affectedOutputs": ["search_contents_*.jsonl", "search_comments_*.jsonl"],
+      "recommendation": "导入登录态或使用 qrcode 登录后重试",
+      "humanReviewRequired": true
+    }
+  ],
+  "resolvedGaps": [],
+  "noGaps": [],
+  "canAdvanceToEvidencePack": false
+}

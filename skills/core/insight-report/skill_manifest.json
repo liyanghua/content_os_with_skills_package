@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "insight-report",
+  "skillGroup": "core",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把四个推理产物合成 InsightReport / 卡片牌组 / 候选 opportunity card / opportunity 评估矩阵；不打最终分。",
+  "owner": "content-os",
+  "version": "0.2.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "insightReport", "relativePath": "insight/insight_report.json", "format": "json", "schemaRef": "shared/schemas.md#InsightReport"},
+    {"alias": "candidateCards", "relativePath": "insight/candidate_opportunity_cards.json", "format": "json", "schemaRef": "shared/schemas.md#CandidateOpportunityCards"},
+    {"alias": "evalMatrix", "relativePath": "insight/opportunity_evaluation_matrix.json", "format": "json"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_insight_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60},
+    {"name": "validate", "entry": "scripts/validate_insight_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "DemandSignals", "optional": true, "source": "demand-analysis"},
+    {"contract": "TrendSignals", "optional": true, "source": "trend-insight"},
+    {"contract": "VisualHypotheses", "optional": true, "source": "visual-demand-probe"},
+    {"contract": "ShelfFitReport", "optional": true, "source": "shelf-fit-analysis"},
+    {"contract": "ResolvedParameterPack", "optional": true, "source": "parameter-pack-management"}
+  ],
+  "produces": [
+    {"contract": "InsightReport", "multiplicity": "single"},
+    {"contract": "CandidateOpportunityCards", "multiplicity": "single"},
+    {"contract": "OpportunityEvaluationMatrix", "multiplicity": "single"}
+  ],
+  "preconditions": ["evidence_pack 已就位", "至少一份推理产物存在"],
+  "postconditions": ["insight_report / candidate_opportunity_cards 同时写入成功"],
+  "fallbackPolicy": ["缺某推理产物 → 对应章节降级为 placeholder + materialGaps[] 记录"],
+  "guardrails": ["不出最终分 / 排序 / 优先级 / gate 决策；这些归 score-gate"],
+  "tags": ["content-os", "insight", "report"],
+  "relatedSkills": ["evidence-pack", "demand-analysis", "trend-insight", "visual-demand-probe", "shelf-fit-analysis", "report-taste-adapter", "opportunity-translation", "opportunity-card"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "insight"], "activationHints": ["after reasoning"]},
+    "openclaw": {"toolName": "insight-report", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

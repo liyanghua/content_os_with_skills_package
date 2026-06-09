@@ -1,0 +1,49 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 100,
+    "totalNum": 1,
+    "result": [
+      {
+        "num_total": "22",
+        "category_name": "刘海片",
+        "keywords": "八字\n高\n自然",
+        "pay_buyers": "10 ~ 50",
+        "business_date": "2026-04-01",
+        "previous_uv_value": null,
+        "is_top_300": "1",
+        "conver_rate_previous_pay": null,
+        "last_month_rank": "33",
+        "sales_revenue": "46394.00",
+        "by_order": "1",
+        "shop_url": "http://shop478987203.taobao.com",
+        "rank": "13",
+        "sales_ratio": "0.0022",
+        "visual_analysis": "通过高颜值的“氛围感美女”模特展示佩戴后的自然蓬松效果，配合左下角产品底部结构的实拍及促销UI，平衡感性向往与理性信任。",
+        "sycm_rank": "13",
+        "goods_name": "透气假发片增发量MONO网女大面积蓬松自然高颅顶全真发头顶补发片",
+        "goods_url": "https://detail.tmall.com/item.htm?id=1032433486309&mi_id=9jqGZ6Yn76hjKiIakSF8LzQA4WHf0gc3smlZHcisSmHlUDjRyIDKRqZ4aIgjDSgXlATbIBTEUe1Nsz0U-tnTkQ",
+        "sycm_last_rank": "33",
+        "shop_region": "",
+        "goods_id": "1032433486309",
+        "brand_name": "真我（美妆）",
+        "previous_customer_unit_price": null,
+        "unit_price": "2108.82",
+        "shop_name": "真我旗舰店",
+        "sales_revenue_month_month": "2.1318",
+        "data_source": "sycm",
+        "visitors": "2500 ~ 5000",
+        "max_price": "99999",
+        "min_price": "1140",
+        "sales_revenue_yearonyear": "",
+        "first_sale_date": "2026-03",
+        "selling_point": "MONO网轻薄透气、全真发自然无痕、大面积补发增发量，解决头顶稀疏或高颅顶审美需求。",
+        "ai_goods_keywords": "\n\n补发片\n\n \n头顶补发片\n\n \n头顶假发片\n\n",
+        "goods_img": "https://img.alicdn.com/bao/uploaded/i4/2211835144348/O1CN01IvCDSg1hzREbLwCWs_!!2211835144348.jpg",
+        "cid": "50023285"
+      }
+    ]
+  }
+}

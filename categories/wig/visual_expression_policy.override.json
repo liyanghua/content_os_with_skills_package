@@ -1,0 +1,31 @@
+{
+  "version": "0.1.0",
+  "categoryId": "wig",
+  "shelfSide": {
+    "heroImage": {
+      "whiteBackground": true,
+      "productOccupancyMin": 0.55,
+      "headlineCharLimit": 8,
+      "mustShow": ["shot_close_up", "shot_material_macro", "shot_proof_review"]
+    },
+    "video": {
+      "maxSeconds": 30,
+      "mustShow": ["shot_before_after", "shot_close_up", "shot_real_use_scene"]
+    },
+    "detailPage": {
+      "modules": ["detail_block_selling_proof", "detail_block_material_struct", "detail_block_objection_q", "detail_block_review_proof"]
+    }
+  },
+  "contentSide": {
+    "videoStoryboard": {
+      "maxSeconds": 30,
+      "hookFrameSeconds": 3,
+      "painPointFrameSeconds": [0, 3],
+      "mustShow": ["frame_pain_point_open", "frame_promise_proof", "frame_solution_demo"]
+    },
+    "script": {
+      "hookPattern": "hook_pain_resonance",
+      "mustAvoid": ["claim_medical_promise", "claim_permanent_effect"]
+    }
+  }
+}

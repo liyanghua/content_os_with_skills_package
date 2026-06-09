@@ -1,0 +1,159 @@
+{
+  "policyId": "sky_tree_client_opportunity_policy_v1",
+  "enterpriseId": "sky_tree",
+  "enterpriseName": "天空树",
+  "version": "0.1.0",
+  "createdAt": "2026-06-01T10:02:16.557054+00:00",
+  "sourceDocs": [
+    "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+    "content-os/docs/clients_policy/oppotunity_focus.md",
+    "content-os/docs/clients_policy/hot_products.md",
+    "content-os/docs/clients_policy/visual_design/天空树人群定位和产品开发.md"
+  ],
+  "policyRules": [
+    {
+      "ruleId": "rule_modify_existing_product",
+      "ruleType": "productDecision",
+      "trigger": "有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+      "recommendedActionType": "modify_existing_product",
+      "sourceRefs": [
+        "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+        "content-os/docs/clients_policy/oppotunity_focus.md"
+      ],
+      "sourceExcerpt": "或者改品方向 * 确定接下来要重点开发的**新品方向**（比如 “针对夏天的轻薄无边款”） * 制定现有款的**优化策略**（比如给现有假发升级 “清爽不闷热” 解决闷热痛点），调整**价格带 / 卖点**（高客单上涨成营业额，上新做 “300+ 元递针款”） * 参考裂变策略（竞品打法）： * 一品百链接的产品线扩充方法（ 也可以理解为竞品对标打法) * 一、核心方法：100个链接拆解路径（7种） * 同款产品 + 不同模特"
+    },
+    {
+      "ruleId": "rule_new_product_validation",
+      "ruleType": "productDecision",
+      "trigger": "发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+      "recommendedActionType": "new_product_validation",
+      "sourceRefs": [
+        "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+        "content-os/docs/clients_policy/oppotunity_focus.md"
+      ],
+      "sourceExcerpt": "音 热门假发发型、爆款关键词、用户种草点 # 开品或者改品方向 * 确定接下来要重点开发的**新品方向**（比如 “针对夏天的轻薄无边款”） * 制定现有款的**优化策略**（比如给现有假发升级 “清爽不闷热” 解决闷热痛点），调整**价格带 / 卖点**（高客单上涨成营业额，上新做 “300+ 元递针款”） * 参考裂变策略（竞品打法）： * 一品百链接的产品线扩充方法（ 也可以理解为竞品对标打法) * 一、核心方法：100个链接拆…"
+    },
+    {
+      "ruleId": "rule_link_fission",
+      "ruleType": "linkFission",
+      "trigger": "高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+      "recommendedActionType": "link_fission_test",
+      "sourceRefs": [
+        "content-os/docs/clients_policy/hot_products.md"
+      ],
+      "sourceExcerpt": "# 一品百链接的产品线扩充方法 也可以理解为竞品对标打法。 ## 一、核心方法：100 个链接拆解路径（7 种） - 同款产品 + 不同模特 - 同款产品 + 不同角度 - 同款产品 + 不同主图 - 同款产品 + 不同价位 - 同款产品 + 不同人群 - 同款产品 + 不同卖点 - 同款产品 + 不同场景 ## 二、产品线扩充五维方法（以文胸为例） - **词**：覆盖多少关键词，如超薄文胸、小胸显大等。 - **价**：覆盖多"
+    },
+    {
+      "ruleId": "rule_visual_content_validation",
+      "ruleType": "contentValidation",
+      "trigger": "视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。",
+      "recommendedActionType": "content_validation",
+      "sourceRefs": [
+        "content-os/docs/clients_policy/visual_design/天空树人群定位和产品开发.md"
+      ],
+      "sourceExcerpt": "es/pGBa2Lm8aGReX5eksEoBKEnyVgN7R35y)人群的需求和购买心智来策划视觉表达 可以把假发购买理由分成 8 大类： [《人群拆解方法及新品开发》](https://alidocs.dingtalk.com/i/nodes/pGBa2Lm8aGReX5eksEoBKEnyVgN7R35y)是方法论，下面是假发案例。 ## 一、颜值修饰：为了“脸更小、头更饱满、比例更好” 这是非常核心的购买理由，不一定是脱发。…"
+    }
+  ],
+  "clientGuardrails": [
+    "不得仅凭视觉热度开品，视觉只能证明视觉承诺或表达方式。",
+    "缺少竞品销量或搜索转化时，不生成确定性市场结论。",
+    "没有自有商品数据时，不输出具体自有商品优化动作。",
+    "新品动作第一步是验证，不是正式立项或量产。",
+    "竞品打法只能作为对标和差异化参考，不能把自有品牌误写成竞品。"
+  ],
+  "requiredConclusions": [
+    "增长赛道",
+    "用户痛点 / 爽点",
+    "竞品爆款共性",
+    "风格 / 工艺趋势"
+  ],
+  "inferenceTasks": [
+    "新品方向",
+    "现有款优化策略",
+    "价格带 / 卖点调整",
+    "链接裂变组合",
+    "视觉到需求验证"
+  ],
+  "linkSplitMethod": {
+    "methodName": "一品百链接裂变",
+    "dimensions": [
+      {
+        "key": "keyword",
+        "label": "词",
+        "description": "搜索关键词和标题表达"
+      },
+      {
+        "key": "price",
+        "label": "价",
+        "description": "价格带、套餐或价位人群"
+      },
+      {
+        "key": "image",
+        "label": "图",
+        "description": "封面、主图角度、细节和视觉信任"
+      },
+      {
+        "key": "audience",
+        "label": "人",
+        "description": "目标人群和使用者身份"
+      },
+      {
+        "key": "scene",
+        "label": "场",
+        "description": "使用场景和内容场景"
+      },
+      {
+        "key": "selling_point",
+        "label": "性",
+        "description": "功能、工艺、效果和卖点"
+      }
+    ],
+    "splitPaths": [
+      "不同模特",
+      "不同角度",
+      "不同主图",
+      "不同价位",
+      "不同人群",
+      "不同卖点",
+      "不同场景"
+    ],
+    "guardrails": [
+      "同款产品 + 不同主图",
+      "**图**：不同角度主图，如灯光、细节、性能、材质、文案。",
+      "真实货号必须分开。",
+      "主图、详情要错开，避免重复。",
+      "上架时间要错峰，建议隔几天。",
+      "搜索标题要不同，细分产品至少 2 个关键词不同。",
+      "SKU 命名要不同，至少有 1-2 个差异化命名。"
+    ],
+    "sourceExcerpt": "# 一品百链接的产品线扩充方法 也可以理解为竞品对标打法。 ## 一、核心方法：100 个链接拆解路径（7 种） - 同款产品 + 不同模特 - 同款产品 + 不同角度 - 同款产品 + 不同主图 - 同款产品 + 不同价位 - 同款产品 + 不同人群 - 同款产品 + 不同卖点 - 同款产品 + 不同场景 ## 二、产品线扩充五维方法（以文胸为例） - **词**：覆盖多少关键词，如超薄文胸、小胸显大等。 - **价**：覆盖多少价格段，如 49 / 69 / 79 / 99 等。 - **图**：不同角度主图，如灯光、细节、性能、材质、文案。 - **人**：不同目标人群，如大码、少女、孕产等。 - **场**：不同使用场景，如太空、户外、海洋、草原等。 - **性**：不同性能卖点，如抑菌、软支撑、0 致敏、收副乳。 > 理论上，一个产品可拆出 50+ 个链接。 ## 三、链接拆分维度（5 类） - 按型号规格拆分 - 按功能功效拆分 - 按套餐组合拆分 - 按场景人群拆分 - 按价位人群拆分 ## 四、拆分注意事项 - 真实货号必须分开。 - 主图、详情要错开，"
+  },
+  "visualDemandRules": [
+    {
+      "label": "高颅顶 / 显脸小",
+      "sourceExcerpt": "| | 修饰发际线 | 发际线不够好看、拍照显脸大 | 刘海片、发际线发片 | | 改善头包脸比例 | 想要“头包脸”“高颅顶”效果 | 高颅顶假发片、蓬松卷发 | 一句话： **她买的不是假发，是“更好的头脸比例”。** --- ## 二、风格变换：为了低成本换造型 很多女性不是因为缺头发，而是因为不想真的剪、烫、染。[《低风险换发型解决方案》](htt…"
+    },
+    {
+      "label": "油头急救 / 懒人出门",
+      "sourceExcerpt": "--- | | 早八上班 / 上学 | 没时间洗头吹头 | “3分钟出门” | | 头发油了 | 不想临时洗头 | “油头急救” | | 临时约会 | 来不及做造型 | “一戴就有发型” | | 出差旅行 | 不想带卷发棒 | “免打理发型” | | 宝妈带娃 | 没时间收拾自己 | “快速恢复精致感” | 一句话： **假发是女性的“发型效率工具”。**…"
+    },
+    {
+      "label": "主播达人/拍照出片 / 氛围感",
+      "sourceExcerpt": "天甜美，明天御姐 | 不同风格整顶假发 | 一句话： **假发是低风险的风格试错工具。** --- ## 三、拍照出片：为了镜头里的自己更好看 现在很多购买假发的人，是被“拍照、视频、社交内容”驱动。[《拍照出片发型解决方案》](https://alidocs.dingtalk.com/i/nodes/MyQA2dXW7eBom6obc5vNDQEgJzl…"
+    },
+    {
+      "label": "不剪发换刘海",
+      "sourceExcerpt": "| 想奖励自己 | “买个新造型开心一下” | 精致女生小道具 | | 想换心情 | “剪头发太冲动，假发更安全” | 不剪发也能换风格 | | 想获得被夸 | “今天造型好好看” | 见人被夸发型 | 一句话： **她买的是一次“低成本变身体验”。** --- ## 八、头发保护：为了不伤真发 这类不是脱发，而是“护发型消费”。[《不伤真发的造型替代方案…"
+    },
+    {
+      "label": "不烫不染换发色",
+      "sourceExcerpt": "| | 颜值修饰人群 | 显脸小、显头包脸 | 高颅顶、修饰脸型 | | 风格尝鲜人群 | 想换发型但怕后悔 | 不剪不烫不染 | | 拍照出片人群 | 镜头里更好看 | 上镜、氛围感、出片 | | 懒人效率人群 | 快速出门 | 3分钟变美 | | 场景妆造人群 | 婚礼、聚会、约会 | 一戴完成造型 | | 职业出镜人群 | 形象稳定 | 自然、服帖、…"
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": []
+  }
+}

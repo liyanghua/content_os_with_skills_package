@@ -1,0 +1,84 @@
+{
+  "taskId": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
+  },
+  "strategyRef": {
+    "resolvedPackId": "",
+    "categoryProfileRef": "",
+    "enterpriseStrategyRef": null
+  },
+  "preflight": {
+    "status": "unknown",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 0,
+    "visualConsistencyCount": 0,
+    "visualEvidenceCount": 0,
+    "visualMediaAssetCount": 0,
+    "classificationRiskCount": 0
+  },
+  "appliedDimensionWeights": {},
+  "appliedFactWeights": {},
+  "activeGates": [],
+  "visualPromises": [
+    {
+      "promiseId": "",
+      "promise": "",
+      "businessMeaning": "",
+      "visualElements": [],
+      "proofPattern": "",
+      "supportingEvidenceIds": [],
+      "counterEvidenceIds": [],
+      "proofGapIds": [],
+      "visualEvidenceAssets": [
+        {
+          "assetId": "",
+          "assetType": "cover|main_image|image|video_first_frame|thumbnail|poster",
+          "url": "",
+          "sourceEvidenceId": "",
+          "displayRole": "primary|supporting",
+          "caption": "",
+          "traceStatus": "found|missing"
+        }
+      ],
+      "missingEvidence": [],
+      "appliedRules": [],
+      "sourceEvidenceTypes": [],
+      "classificationRisk": [],
+      "whyThisIsVisualPromise": "",
+      "whyThisIsNotDemand": "",
+      "confidence": "low|medium|high"
+    }
+  ],
+  "visualDemandHypotheses": [
+    {
+      "hypothesisId": "",
+      "hypothesis": "",
+      "relatedPromiseIds": [],
+      "requiredDemandEvidence": [],
+      "status": "unverified|partially_supported|validated_by_demand_evidence"
+    }
+  ],
+  "contentShelfVisualConsistency": [],
+  "visualConsistencyReport": [],
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "checks": {
+      "evidenceRefsValid": false,
+      "visualEvidenceValid": false,
+      "visualDemandSeparationPass": false,
+      "businessMeaningPass": false,
+      "proofGapsExplicit": false,
+      "strategyConsumed": false,
+      "noOpportunityScore": false
+    },
+    "issues": []
+  }
+}

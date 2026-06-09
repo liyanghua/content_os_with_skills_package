@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "enterprise-data-fusion",
+  "skillGroup": "strategy",
+  "stage": "L3.strategy_overlay",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把企业自有产品、价格带、品牌政策、供应链、内容能力、风险偏好与历史实验转成策略可用的企业证据。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "ownProductCatalog", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "tenant-scoped", "description": "企业自有产品目录"},
+    {"alias": "priceBandProfile", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "价格带画像"},
+    {"alias": "brandPolicy", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "品牌政策"},
+    {"alias": "supplyChainCapability", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "供应链能力"},
+    {"alias": "historicalExperiment", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "历史实验记录"},
+    {"alias": "contentCapability", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "内容能力"},
+    {"alias": "riskPreference", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "风险偏好"}
+  ],
+  "outputs": [
+    {"alias": "enterpriseEvidencePack", "relativePath": "strategy/enterprise_evidence_pack.json", "format": "json"},
+    {"alias": "enterpriseCapabilityProfile", "relativePath": "strategy/enterprise_capability_profile.json", "format": "json"},
+    {"alias": "enterpriseConstraintProfile", "relativePath": "strategy/enterprise_constraint_profile.json", "format": "json"}
+  ],
+  "scripts": [],
+  "consumes": [],
+  "produces": [
+    {"contract": "EnterpriseEvidencePack", "multiplicity": "single", "describes": "企业证据包"},
+    {"contract": "EnterpriseCapabilityProfile", "multiplicity": "single", "describes": "企业能力画像"},
+    {"contract": "EnterpriseConstraintProfile", "multiplicity": "single", "describes": "企业约束画像"}
+  ],
+  "preconditions": [
+    "企业自有产品已映射到 evidence id 或 ref"
+  ],
+  "postconditions": [
+    "能力与约束分离记录",
+    "历史实验含 outcome",
+    "输出可喂给 enterprise-strategy-calibration"
+  ],
+  "fallbackPolicy": [
+    "缺历史实验时仅产能力/约束画像，不臆测产品契合度"
+  ],
+  "guardrails": [
+    "企业私有数据放产物或配置，不写进 skill prompt",
+    "能力与约束必须分离",
+    "不定义品类级默认"
+  ],
+  "tags": ["content-os", "strategy", "enterprise", "data-fusion"],
+  "relatedSkills": ["enterprise-strategy-calibration", "opportunity-score-gate"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "strategy", "enterprise"], "activationHints": ["enterprise data available", "before calibration"]},
+    "openclaw": {"toolName": "enterprise-data-fusion", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "tenant"}
+  }
+}

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{report_title}}</title>
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --panel: #ffffff;
+      --panel-soft: #fbfbfa;
+      --text: #171717;
+      --muted: #6f6d68;
+      --line: rgba(23, 23, 23, 0.09);
+      --strong: #111111;
+      --blue-bg: #e8f2fb;
+      --blue-text: #1f5f8f;
+      --green-bg: #edf3ec;
+      --green-text: #346538;
+      --yellow-bg: #fbf3db;
+      --yellow-text: #7a5700;
+      --red-bg: #fdebec;
+      --red-text: #8f2f2d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "SF Pro Display", "Geist Sans", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: start;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(30px, 4vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 650;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      min-width: 240px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 280px;
+      gap: 20px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .sticky { position: sticky; top: 20px; }
+
+    .toc a {
+      display: block;
+      padding: 8px 0;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .toc a:last-child { border-bottom: 0; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      letter-spacing: -0.015em;
+    }
+
+    .stack { display: grid; gap: 20px; }
+
+    .judgement {
+      padding: 24px;
+      background: var(--strong);
+      color: white;
+      border-radius: 16px;
+    }
+
+    .judgement p {
+      margin: 0;
+      max-width: 860px;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 18px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .card p { margin: 0; color: var(--muted); }
+
+    .ref {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-family: "SF Mono", "Geist Mono", monospace;
+      font-size: 12px;
+    }
+
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .matrix th,
+    .matrix td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .matrix th { color: var(--muted); font-weight: 500; }
+
+    .risk { background: var(--red-bg); color: var(--red-text); }
+    .watch { background: var(--yellow-bg); color: var(--yellow-text); }
+    .ok { background: var(--green-bg); color: var(--green-text); }
+
+    .side-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .side-list li {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-soft);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 18px 4px 0;
+    }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      .cards { grid-template-columns: 1fr; }
+      .topbar { grid-template-columns: 1fr; }
+      .shell { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Insight Report Artifact</p>
+        <h1>{{report_title}}</h1>
+      </div>
+      <aside class="meta">
+        <span class="badge">{{evidence_state}}</span>
+        <span>任务：{{task_name}}</span>
+        <span>类目：{{category_name}}</span>
+        <span>生成时间：{{generated_at}}</span>
+      </aside>
+    </section>
+
+    <section class="layout">
+      <nav class="panel sticky toc" aria-label="目录">
+        <a href="#judgement">一句话判断</a>
+        <a href="#coverage">证据范围</a>
+        <a href="#findings">关键发现</a>
+        <a href="#matrix">证据强度</a>
+        <a href="#gaps">缺口风险</a>
+        <a href="#next">下一步</a>
+      </nav>
+
+      <div class="stack">
+        <section id="judgement" class="judgement">
+          <p>{{one_sentence_judgement}}</p>
+        </section>
+
+        <section id="coverage" class="panel">
+          <h2>{{coverage_title}}</h2>
+          <table class="matrix">
+            <thead>
+              <tr><th>证据层</th><th>覆盖情况</th><th>关键引用</th><th>边界</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>需求</td><td>{{demand_coverage}}</td><td>{{demand_refs}}</td><td>{{demand_boundary}}</td></tr>
+              <tr><td>趋势</td><td>{{trend_coverage}}</td><td>{{trend_refs}}</td><td>{{trend_boundary}}</td></tr>
+              <tr><td>视觉</td><td>{{visual_coverage}}</td><td>{{visual_refs}}</td><td>{{visual_boundary}}</td></tr>
+              <tr><td>货架</td><td>{{shelf_coverage}}</td><td>{{shelf_refs}}</td><td>{{shelf_boundary}}</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="findings" class="panel">
+          <h2>{{findings_title}}</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>{{finding_1_title}}</h3>
+              <p>{{finding_1_body}}</p>
+              <span class="ref">{{finding_1_refs}}</span>
+            </article>
+            <article class="card">
+              <h3>{{finding_2_title}}</h3>
+              <p>{{finding_2_body}}</p>
+              <span class="ref">{{finding_2_refs}}</span>
+            </article>
+            <article class="card">
+              <h3>{{finding_3_title}}</h3>
+              <p>{{finding_3_body}}</p>
+              <span class="ref">{{finding_3_refs}}</span>
+            </article>
+            <article class="card">
+              <h3>{{finding_4_title}}</h3>
+              <p>{{finding_4_body}}</p>
+              <span class="ref">{{finding_4_refs}}</span>
+            </article>
+          </div>
+        </section>
+
+        <section id="matrix" class="panel">
+          <h2>{{matrix_title}}</h2>
+          <table class="matrix">
+            <thead>
+              <tr><th>判断</th><th>强度</th><th>引用</th><th>仍缺什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>{{matrix_judgement_1}}</td><td>{{matrix_strength_1}}</td><td>{{matrix_refs_1}}</td><td>{{matrix_gap_1}}</td></tr>
+              <tr><td>{{matrix_judgement_2}}</td><td>{{matrix_strength_2}}</td><td>{{matrix_refs_2}}</td><td>{{matrix_gap_2}}</td></tr>
+              <tr><td>{{matrix_judgement_3}}</td><td>{{matrix_strength_3}}</td><td>{{matrix_refs_3}}</td><td>{{matrix_gap_3}}</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <aside class="stack sticky">
+        <section id="gaps" class="panel">
+          <h2>缺口和风险</h2>
+          <ul class="side-list">
+            <li><span class="badge risk">Risk</span><br />{{gap_1}}</li>
+            <li><span class="badge watch">Watch</span><br />{{gap_2}}</li>
+            <li><span class="badge ok">Known</span><br />{{known_boundary}}</li>
+          </ul>
+        </section>
+        <section id="next" class="panel">
+          <h2>下一步 gate</h2>
+          <p>{{next_gate}}</p>
+          <p class="eyebrow">{{next_gate_reason}}</p>
+        </section>
+      </aside>
+    </section>
+
+    <footer>
+      Source refs: {{source_refs}}
+    </footer>
+  </main>
+</body>
+</html>

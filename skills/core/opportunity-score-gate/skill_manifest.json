@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-score-gate",
+  "skillGroup": "core",
+  "stage": "L4.score_gate",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "用 resolved 维度权重对 opportunity 卡片打分，并按通用 / 客户 gate 给出门槛判定。",
+  "owner": "content-os",
+  "version": "0.2.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "scoreGate", "relativePath": "opportunity/score_gate_result.json", "format": "json", "schemaRef": "shared/schemas.md#ScoreGateResult"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_score_gate_result.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_score_gate_result.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "insight-report"},
+    {"contract": "ResolvedParameterPack", "optional": false, "source": "parameter-pack-management"},
+    {"contract": "ClientOpportunityPolicy", "optional": true, "source": "client-opportunity-policy"}
+  ],
+  "produces": [
+    {"contract": "ScoreGateResult", "multiplicity": "single"}
+  ],
+  "preconditions": ["candidate_opportunity_cards 与 resolved_parameter_pack 同时存在"],
+  "postconditions": ["score_gate_result.rankedOpportunityCards 至少含 1 项；overallPass=true 当且仅当 issues=[]"],
+  "fallbackPolicy": ["client gate 缺失时仅应用 generic gate；标记 stats.clientGateApplied=false"],
+  "guardrails": ["validator 哨兵保留 \"竞品天空树\"；禁止 score / gate 改写卡片正文"],
+  "tags": ["content-os", "scoring", "gate"],
+  "relatedSkills": ["opportunity-card", "parameter-pack-management", "client-opportunity-policy", "opportunity-execution-blueprint"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "scoring", "gate"], "activationHints": ["after opportunity-card"]},
+    "openclaw": {"toolName": "opportunity-score-gate", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

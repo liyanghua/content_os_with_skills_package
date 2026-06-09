@@ -1,0 +1,103 @@
+{
+  "taskId": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json",
+    "demandSignalsRef": "reasoning/demand_signals.json",
+    "trendSignalsRef": "reasoning/trend_signals.json",
+    "visualHypothesesRef": "reasoning/visual_hypotheses.json"
+  },
+  "strategyRef": {
+    "resolvedPackId": "",
+    "categoryProfileRef": "",
+    "enterpriseStrategyRef": null
+  },
+  "preflight": {
+    "status": "unknown",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 0,
+    "shelfFitCount": 0,
+    "productEvidenceCount": 0,
+    "shelfEvidenceCount": 0,
+    "competitorEvidenceCount": 0,
+    "classificationRiskCount": 0
+  },
+  "appliedDimensionWeights": {},
+  "appliedFactWeights": {},
+  "activeGates": [],
+  "ownershipResolution": {
+    "identitySource": "resolved_parameter_pack.enterpriseIdentity",
+    "ownBrandNames": [],
+    "ownShopNames": [],
+    "ownShopIds": [],
+    "ownMarketEvidenceIds": [],
+    "ownEnterpriseEvidenceIds": [],
+    "competitorEvidenceIds": [],
+    "excludedOwnEvidenceIds": [],
+    "ownershipWarnings": []
+  },
+  "shelfFitSignals": [
+    {
+      "signalId": "",
+      "opportunityDirectionRef": "",
+      "businessMeaning": "",
+      "competitorShelfFit": "unknown|weak|medium|strong",
+      "ownShelfFit": "unknown|weak|medium|strong",
+      "priceBandFit": "unknown|weak|medium|strong",
+      "skuFit": "unknown|weak|medium|strong",
+      "mainImageProof": "unknown|weak|medium|strong",
+      "reviewProof": "unknown|weak|medium|strong",
+      "linkStructureFit": "unknown|weak|medium|strong",
+      "supportingEvidenceIds": [],
+      "counterEvidenceIds": [],
+      "enterpriseGap": [],
+      "shelfGaps": [],
+      "recommendedFixes": [],
+      "appliedRules": [],
+      "sourceEvidenceTypes": [],
+      "classificationRisk": [],
+      "ownMarketPerformance": {
+        "hasOwnMarketProof": false,
+        "supportingOwnMarketEvidenceIds": [],
+        "businessMeaning": ""
+      },
+      "competitorComparison": {
+        "trueCompetitorEvidenceIds": [],
+        "competitorBrands": [],
+        "competitorAlreadyCovers": false,
+        "differentiationRequired": false
+      },
+      "competitiveDifferentiation": {
+        "competitorAlreadyCovers": false,
+        "competitorProofLevel": "unknown|weak|medium|strong",
+        "competitorWeaknesses": [],
+        "parityRisk": "unknown|low|medium|high",
+        "differentiationAngles": [],
+        "ownDifferentiationReadiness": "unknown|weak|medium|strong",
+        "requiredShelfChanges": [],
+        "supportingCompetitorEvidenceIds": []
+      }
+    }
+  ],
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "checks": {
+      "evidenceRefsValid": false,
+      "shelfEvidenceValid": false,
+      "competitorOwnSeparationPass": false,
+      "competitiveDifferentiationPass": false,
+      "enterpriseUnknownHandled": false,
+      "businessMeaningPass": false,
+      "shelfGapsActionable": false,
+      "strategyConsumed": false,
+      "noOpportunityScore": false
+    },
+    "issues": []
+  }
+}

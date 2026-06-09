@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "industry-opportunity-brain",
+  "skillGroup": "orchestrator",
+  "stage": "L7.orchestrator",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "Hermes 入口 skill：从业务问题到证据驱动的商机决策链路，按 stage 路由 onboarding / 采集 / 证据 / 推理 / 评分 / blueprint / handoff / 七剑客 / 复盘 / 记忆。",
+  "owner": "content-os",
+  "version": "0.3.0",
+  "inputs": [
+    {"alias": "businessQuestion", "argName": "(llm-context)", "required": true, "type": "string", "pathScope": "run-scoped", "description": "用户业务问题"},
+    {"alias": "tenantManifest", "argName": "(llm-context)", "required": false, "type": "path", "pathScope": "tenant-scoped", "description": "tenants/<id>/tenant_manifest.json，存在则进入企业链路"},
+    {"alias": "categoryProfile", "argName": "(llm-context)", "required": false, "type": "path", "pathScope": "repo-scoped", "description": "categories/<id>/category_profile.json，存在则按品类路由"},
+    {"alias": "artifactRoot", "argName": "(llm-context)", "required": true, "type": "path", "pathScope": "run-scoped", "description": "本次分析产物根"}
+  ],
+  "outputs": [
+    {"alias": "orchestrationTrace", "relativePath": "orchestration/run_trace.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityDiscoveryTask"}
+  ],
+  "scripts": [],
+  "consumes": [],
+  "produces": [
+    {"contract": "OpportunityDiscoveryTask", "multiplicity": "single", "describes": "整条链路的 stage 路由与产物索引"}
+  ],
+  "preconditions": [
+    "运行时存在合法 artifactRoot",
+    "至少给出 businessQuestion 或 tenantManifest"
+  ],
+  "postconditions": [
+    "每个被激活的 stage 在 trace 中有产物 ref",
+    "未激活 stage 在 trace 中标记 skipReason"
+  ],
+  "fallbackPolicy": [
+    "缺 tenantManifest 时跳过 client-overlay 与 enterprise-calibration",
+    "缺 categoryProfile 时所有品类维度回退 industry default"
+  ],
+  "guardrails": [
+    "不替代下游 skill；只决定阶段、补缺、路由",
+    "不在编排器里写品类语言或企业字面量",
+    "evidence 不达 gate 阈值时禁止跳到 execution"
+  ],
+  "tags": ["content-os", "industry-brain", "orchestration"],
+  "relatedSkills": [
+    "data-collection", "collection-visualization", "content-category-aggregation", "shelf-market-intelligence",
+    "evidence-pack", "demand-analysis", "trend-insight", "visual-demand-probe", "shelf-fit-analysis",
+    "insight-report", "opportunity-card", "opportunity-score-gate",
+    "opportunity-execution-blueprint", "opportunity-action-plan",
+    "title-optimizer", "main-image-spec", "detail-page-builder", "video-storyboard", "content-script", "link-fission-planner", "new-product-validation",
+    "client-opportunity-policy", "parameter-pack-management", "strategy-auto-research", "enterprise-data-fusion", "enterprise-strategy-calibration",
+    "opportunity-sandbox-generation", "project-review-sandbox", "sandbox-event-stream",
+    "industry-memory", "experiment-feedback", "training-dataset-builder"
+  ],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "industry-brain", "orchestration"], "activationHints": ["entry skill", "stage routing"]},
+    "openclaw": {"toolName": "industry-opportunity-brain", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

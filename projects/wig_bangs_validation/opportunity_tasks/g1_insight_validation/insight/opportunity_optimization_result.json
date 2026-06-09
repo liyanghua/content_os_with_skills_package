@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-vector-optimizer",
+  "createdAt": "2026-06-09T02:49:19.301260+00:00",
+  "inputRefs": {
+    "opportunityVectorMatrixRef": "insight/opportunity_vector_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "validatedOpportunities": [
+    {
+      "opportunityId": "opportunity_001",
+      "opportunityVectorId": "ov_001",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.4978,
+      "reason": "证据链完整，作为本轮正式机会进入业务简报。",
+      "scoreTrace": {
+        "demand": 0.88,
+        "trend": 0.76,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.64,
+        "ownDifferentiationUpside": 0.19999999999999996,
+        "actionFeasibility": 0.75,
+        "reverseEvidencePenalty": 0.75
+      },
+      "reverseEvidence": [
+        "自有已覆盖：高颅顶、遮白发、裸感、无边",
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "递针手织"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "空气刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "hand_tied_ventilation_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "air_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "duplicateVariantIds": [
+        "opportunity_002",
+        "opportunity_003"
+      ]
+    }
+  ],
+  "candidateOpportunities": [],
+  "duplicateVariants": [
+    {
+      "opportunityId": "opportunity_002",
+      "opportunityVectorId": "ov_002",
+      "title": "自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证",
+      "businessReadiness": "duplicate_variant",
+      "mergedIntoOpportunityId": "opportunity_001",
+      "similarityScore": 1.0,
+      "reason": "与正式机会在需求、痛点、证据链或可执行动作上高度重叠，已合并为变体。",
+      "missingProofTasks": [
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        }
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺视觉证明",
+        "缺货架承接证据",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "递针手织"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "空气刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "hand_tied_ventilation_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "air_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "overlapLanes": [
+        "人群：发量焦虑/防脱人群",
+        "人群：遮白发人群",
+        "工艺：轻薄无边",
+        "工艺：递针手织",
+        "风格：自然无感",
+        "风格：空气刘海",
+        "场景：抖音评论区购买入口",
+        "发性/问题：发缝/头顶问题",
+        "发性/问题：脱发/发量少"
+      ],
+      "missingIndependentLanes": [
+        "人群缺独立差异证据",
+        "工艺缺独立差异证据",
+        "风格缺独立差异证据",
+        "场景缺独立差异证据",
+        "发性/问题缺独立差异证据"
+      ]
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "opportunityVectorId": "ov_003",
+      "title": "自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景",
+      "businessReadiness": "duplicate_variant",
+      "mergedIntoOpportunityId": "opportunity_001",
+      "similarityScore": 1.0,
+      "reason": "与正式机会在需求、痛点、证据链或可执行动作上高度重叠，已合并为变体。",
+      "missingProofTasks": [
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        },
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        },
+        {
+          "title": "补货架承接证据",
+          "what": "补竞品/自有商品标题、主图、价格带、销量和评价承接对照。",
+          "verify": "确认该主题是否已有成交承接。",
+          "unlocks": "标题首屏、详情页和链接分流测试。"
+        }
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺趋势信号",
+        "缺货架承接证据",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "递针手织"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "空气刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "hand_tied_ventilation_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "air_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "overlapLanes": [
+        "人群：发量焦虑/防脱人群",
+        "人群：遮白发人群",
+        "工艺：轻薄无边",
+        "工艺：递针手织",
+        "风格：自然无感",
+        "风格：空气刘海",
+        "场景：抖音评论区购买入口",
+        "发性/问题：发缝/头顶问题",
+        "发性/问题：脱发/发量少"
+      ],
+      "missingIndependentLanes": [
+        "人群缺独立差异证据",
+        "工艺缺独立差异证据",
+        "风格缺独立差异证据",
+        "场景缺独立差异证据",
+        "发性/问题缺独立差异证据"
+      ]
+    }
+  ],
+  "rejectedOpportunities": [],
+  "metrics": {
+    "opportunityCount": 3,
+    "laneCandidateCount": 3,
+    "validatedOpportunityCount": 1,
+    "candidateOpportunityCount": 0,
+    "duplicateVariantCount": 2,
+    "rejectedOpportunityCount": 0,
+    "visibleOpportunityCount": 1,
+    "duplicateOpportunityRate": 0.6667,
+    "duplicateByLaneOverlapRate": 0.6667,
+    "ownCoverageFalseOpportunityCount": 1,
+    "proxyOnlyCandidateCount": 0,
+    "validatedLaneCoverageRate": 0.3333
+  },
+  "quality": {
+    "overallPass": true,
+    "issues": [],
+    "warnings": [
+      "重复机会已降级为变体"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "new-product-validation",
+  "skillGroup": "execution",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把 blueprint 的 newProductHypothesis 翻译成 opportunity 维度的新品验证矩阵 brief。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "opportunity",
+  "executionStage": "both",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"},
+    {"alias": "scoreGate", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity/score_gate_result.json"}
+  ],
+  "outputs": [
+    {"alias": "brief", "relativePath": "execution/new-product-validation_brief.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBrief"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_new_product_validation_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_new_product_validation_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": true, "source": "opportunity-action-plan"},
+    {"contract": "ScoreGateResult", "optional": false, "source": "opportunity-score-gate"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBrief", "multiplicity": "single", "describes": "new-product-validation opportunity-scoped brief"}
+  ],
+  "preconditions": [
+    "execution_blueprint.json present and validated",
+    "blueprint.newProductHypothesis 与 score_gate_result.scoreBand 至少其一存在"
+  ],
+  "postconditions": [
+    "execution/new-product-validation_brief.json exists",
+    "stats.ready + stats.blocked + stats.skipped == stats.total"
+  ],
+  "fallbackPolicy": [
+    "blueprint 缺 newProductHypothesis 且 scoreBand=low → item.status=skipped",
+    "blueprint 缺 newProductHypothesis 但 scoreBand>=medium → item.status=blocked 并写 blockedReasons"
+  ],
+  "guardrails": [
+    "本 skill 不打分、不调 LLM；只产验证矩阵 spec",
+    "不引用品类字面量；hypothesis 字段由 blueprint 透传"
+  ],
+  "tags": ["content-os", "execution", "new-product"],
+  "relatedSkills": ["opportunity-action-plan", "opportunity-execution-blueprint", "opportunity-score-gate"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "execution", "new-product-validation"], "activationHints": ["after action-plan handoff", "opportunity-scope"]},
+    "openclaw": {"toolName": "new-product-validation", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

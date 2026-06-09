@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-action-plan",
+  "skillGroup": "core",
+  "stage": "L5.handoff",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把 execution_blueprint.json 翻译成 execution 七剑客可调度的 executionHandoffs[] 派发表 + 决策摘要 md/html。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "inputs": [
+    {"alias": "scoreGate", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity/score_gate_result.json"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "resolvedPack", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "strategy/resolved_parameter_pack.json"},
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "opportunityId", "argName": "--opportunity-id", "required": false, "type": "string", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "handoffJson", "relativePath": "opportunity/opportunity_action_plan.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityActionPlan"},
+    {"alias": "handoffMd", "relativePath": "opportunity/opportunity_action_plan.md", "format": "markdown"},
+    {"alias": "handoffHtml", "relativePath": "opportunity/opportunity_action_plan.html", "format": "html"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_opportunity_action_plan.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_opportunity_action_plan.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ScoreGateResult", "optional": false, "source": "opportunity-score-gate"},
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "ResolvedParameterPack", "optional": false, "source": "parameter-pack-management"}
+  ],
+  "produces": [
+    {"contract": "OpportunityActionPlan", "multiplicity": "single", "describes": "execution handoff bundle (json + md + html)"}
+  ],
+  "preconditions": [
+    "blueprints/execution_blueprint.json 已写入且 qualityEval.overallPass=true",
+    "score_gate_result.rankedOpportunityCards 至少 1 个高/中分项"
+  ],
+  "postconditions": [
+    "opportunity_action_plan.json 写入成功，executionHandoffs[] 不为空",
+    "md / html 同时存在且非空",
+    "qualityEval.overallPass=true 当且仅当 issues 为空"
+  ],
+  "fallbackPolicy": [
+    "blueprint 中某 scenario 缺关键字段 → 对应 executionHandoff.status=blocked 并写 blockedReasons",
+    "gateDecision=reject 的 opportunity → executionHandoffs 全部 status=skipped"
+  ],
+  "guardrails": [
+    "本 skill 不写文案、不打分、不重排，只做 pointer 派发",
+    "不引用 evidence_pack / metric_matrix / candidate_cards 原文，只通过 blueprint.sourceTrace 间接引用",
+    "decision summary 不翻译 render-map key，不出品类语言"
+  ],
+  "tags": ["content-os", "action-plan", "execution-handoff"],
+  "relatedSkills": ["opportunity-score-gate", "opportunity-execution-blueprint", "parameter-pack-management"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "action-plan"], "activationHints": ["after execution-blueprint", "before execution skills"]},
+    "openclaw": {"toolName": "opportunity-action-plan", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

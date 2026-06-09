@@ -1,0 +1,25 @@
+{
+  "taskId": "category_50023285_douyin_liuhai_jiafa_20260530",
+  "skillName": "content-category-aggregation",
+  "createdAt": "2026-05-30T07:35:30.485328+00:00",
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片"
+  },
+  "sourceSummary": {
+    "contentCount": 14,
+    "commentCount": 242,
+    "candidateCount": 270
+  },
+  "coverage": "medium",
+  "traceability": "high",
+  "knownGaps": [
+    {
+      "gapType": "max_notes_deviation",
+      "severity": "info",
+      "description": "请求约20条视频，实际获得14条。CRAWLER_MAX_NOTES_COUNT=5 控制搜索页数为5，单页返回14条后即停止。属CDP模式正常行为。",
+      "blocking": false
+    }
+  ],
+  "warnings": []
+}

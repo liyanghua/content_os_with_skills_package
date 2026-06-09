@@ -1,0 +1,19 @@
+{
+  "taskId": "",
+  "skillName": "evidence-pack",
+  "createdAt": null,
+  "categoryProfile": {
+    "categoryId": "",
+    "categoryName": ""
+  },
+  "sourceSummary": {
+    "contentCandidateCount": 0,
+    "shelfCandidateCount": 0,
+    "evidenceBlockCount": 0
+  },
+  "coverage": "medium",
+  "traceability": "medium",
+  "byType": {},
+  "knownGaps": [],
+  "warnings": []
+}

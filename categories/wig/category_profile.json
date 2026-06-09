@@ -1,0 +1,276 @@
+{
+  "categoryId": "wig",
+  "categoryName": "假发",
+  "aliases": {
+    "categoryIds": ["50023285"],
+    "categoryNames": ["刘海片", "刘海假发", "刘海假发片"]
+  },
+  "industryId": "commerce_default",
+  "contentQueries": ["假发", "刘海假发片", "高颅顶假发", "无痕接发"],
+  "demandTaxonomy": {
+    "painTypes": [
+      "发量少",
+      "发缝不自然",
+      "夏天闷热",
+      "假发卡头夹手",
+      "颜色不匹配",
+      "白发遮盖不彻底",
+      "佩戴不稳"
+    ],
+    "demandTypes": [
+      "自然补发",
+      "高颅顶显发量",
+      "显脸小",
+      "不剪发换刘海",
+      "懒人快速出门",
+      "拍照出片",
+      "不烫不染换发色",
+      "护发替代"
+    ]
+  },
+  "trendTaxonomy": {
+    "trendDimensions": [
+      "高颅顶",
+      "妈生感",
+      "斜刘海",
+      "法式刘海",
+      "羊毛卷",
+      "鲻鱼头",
+      "自然发缝",
+      "轻薄网底",
+      "通勤假发",
+      "局部补发"
+    ]
+  },
+  "visualPromiseTaxonomy": {
+    "visualPromiseTypes": [
+      "高颅顶",
+      "显脸小",
+      "发缝自然",
+      "蓬松",
+      "轻薄",
+      "佩戴隐形"
+    ],
+    "proofContentPatterns": [
+      "前后对比",
+      "近距离发缝展示",
+      "佩戴教程",
+      "风吹/拨开发丝证明",
+      "真人多角度试戴",
+      "买家秀"
+    ]
+  },
+  "shelfFitTaxonomy": {
+    "shelfFields": ["发型", "网底", "发色", "长度", "价格带", "主图证明", "评价证明"],
+    "skuFitFields": ["网底类型", "发色编码", "长度档位", "刘海形态"]
+  },
+  "opportunityThemeTaxonomy": {
+    "seedThemes": [
+      {
+        "themeKey": "high_scalp_white_hair",
+        "label": "高颅顶遮白发",
+        "terms": ["高颅顶", "遮白发", "遮发缝", "裸感", "无边"]
+      },
+      {
+        "themeKey": "oil_rescue",
+        "label": "油头急救",
+        "terms": ["油头", "急救", "早八", "快速出门", "三分钟"]
+      },
+      {
+        "themeKey": "no_cut_style",
+        "label": "不剪发换刘海",
+        "terms": ["不剪发", "换刘海", "换造型", "风格尝鲜"]
+      },
+      {
+        "themeKey": "photo_aura",
+        "label": "拍照出片 / 氛围感",
+        "terms": ["拍照出片", "氛围感", "上镜", "写真"]
+      },
+      {
+        "themeKey": "no_perm_no_dye",
+        "label": "不烫不染换发色",
+        "terms": ["不烫", "不染", "换发色", "彩色假发"]
+      }
+    ],
+    "themeAnchors": [
+      {
+        "themeKey": "high_scalp_white_hair",
+        "label": "高颅顶遮白发",
+        "terms": ["高颅顶", "遮白发", "遮发缝", "裸感", "无边"]
+      },
+      {
+        "themeKey": "oil_rescue",
+        "label": "油头急救",
+        "terms": ["油头", "急救", "早八", "快速出门", "三分钟"]
+      },
+      {
+        "themeKey": "no_cut_style",
+        "label": "不剪发换刘海",
+        "terms": ["不剪发", "换刘海", "换造型", "风格尝鲜"]
+      },
+      {
+        "themeKey": "photo_aura",
+        "label": "拍照出片 / 氛围感",
+        "terms": ["拍照出片", "氛围感", "上镜", "写真"]
+      },
+      {
+        "themeKey": "no_perm_no_dye",
+        "label": "不烫不染换发色",
+        "terms": ["不烫", "不染", "换发色", "彩色假发"]
+      }
+    ],
+    "genericStopTerms": ["假发", "刘海", "补发", "自然"],
+    "mergeSignals": ["共享证据链", "同一商品方向"],
+    "splitSignals": ["独立使用场景", "独立购买理由"],
+    "defaultThemeFallback": "merge_to_primary",
+    "emergentThemePolicy": {
+      "enabled": true,
+      "source": "insight_threads",
+      "minEvidenceRefs": 1,
+      "minLinkedStageCount": 2,
+      "maxThemes": 5
+    }
+  },
+  "riskGates": [
+    "visualOnlyClaim",
+    "promiseProofGap",
+    "noDemandEvidence",
+    "noShelfFit",
+    "colorMismatchRisk",
+    "wearingTraceRisk",
+    "stabilityRisk"
+  ],
+  "knownFailureModes": [
+    "视觉承诺强但评论需求弱",
+    "发缝自然无法被主图证明",
+    "内容热但自有商品网底不匹配",
+    "颜色样张与买家秀差异大"
+  ],
+  "demandVocab": {
+    "customers": [
+      "有购买意愿的潜在用户",
+      "已购用户",
+      "发色特殊用户",
+      "新手用户",
+      "寻求推荐用户",
+      "手残党",
+      "_other"
+    ],
+    "scenarios": [
+      "浏览内容后询价",
+      "使用后发现问题",
+      "选购时无匹配",
+      "收货后不会用",
+      "决策前求推荐",
+      "_other"
+    ],
+    "painOrJobs": [
+      "找不到购买入口",
+      "假感明显太厚",
+      "颜色不匹配",
+      "佩戴方法不清",
+      "不知道选哪个",
+      "发量少遮盖",
+      "闷热不透气",
+      "卡头不稳",
+      "_other"
+    ]
+  },
+  "trendVocab": {
+    "themes": [
+      "high_scalp_white_hair",
+      "oil_rescue",
+      "no_cut_style",
+      "photo_aura",
+      "no_perm_no_dye",
+      "_other"
+    ],
+    "priceBands": [
+      "entry",
+      "mid",
+      "premium",
+      "luxury",
+      "_other"
+    ],
+    "styleAttrs": [
+      "轻薄透明",
+      "妈生感",
+      "自然过渡",
+      "高颅顶",
+      "显脸小",
+      "蓬松",
+      "裸感无边",
+      "_other"
+    ],
+    "lifecycleEnum": [
+      "emerging",
+      "growing",
+      "mature",
+      "saturated",
+      "declining"
+    ]
+  },
+  "visualVocab": {
+    "scenes": [
+      "刘海片",
+      "补发片",
+      "高颅顶",
+      "发缝遮盖",
+      "全头套",
+      "_other"
+    ],
+    "audiences": [
+      "general",
+      "有购买意愿的潜在用户",
+      "已购用户",
+      "发色特殊用户",
+      "新手用户",
+      "_other"
+    ],
+    "promiseTypes": [
+      "高颅顶",
+      "显脸小",
+      "发缝自然",
+      "蓬松",
+      "轻薄",
+      "佩戴隐形",
+      "_other"
+    ],
+    "materialTypes": [
+      "真人发",
+      "化纤",
+      "轻薄网底",
+      "无痕网底",
+      "_other"
+    ]
+  },
+  "shelfVocab": {
+    "productScopes": [
+      "刘海片",
+      "补发片",
+      "高颅顶假发",
+      "全头套",
+      "发块",
+      "_other"
+    ],
+    "gapTypes": [
+      "无主图",
+      "无评价",
+      "无价格带",
+      "SKU不全",
+      "发色缺失",
+      "_other"
+    ],
+    "coverageLevels": [
+      "uncovered",
+      "partial",
+      "fully_covered"
+    ],
+    "priceBandKeys": [
+      "entry",
+      "mid",
+      "premium",
+      "luxury"
+    ]
+  }
+}

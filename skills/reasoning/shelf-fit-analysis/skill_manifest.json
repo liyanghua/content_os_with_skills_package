@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "shelf-fit-analysis",
+  "skillGroup": "reasoning",
+  "stage": "L2.reasoning",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "判断 demand / trend / visual 方向能否被产品、SKU 结构、主图、价格带、评价、链接、竞品差异化承接。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "shelfFit", "relativePath": "reasoning/shelf_fit_report.json", "format": "json", "schemaRef": "shared/schemas.md#ShelfFitReport"}
+  ],
+  "scripts": [
+    {"name": "validate", "entry": "scripts/validate_shelf_fit_analysis.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "ShelfMarketSnapshot", "optional": true, "source": "shelf-market-intelligence"},
+    {"contract": "CategoryProfile", "optional": false, "source": "categories/<id>/category_profile.json"}
+  ],
+  "produces": [
+    {"contract": "ShelfFitReport", "multiplicity": "single"}
+  ],
+  "preconditions": ["evidence_pack 含 shelf 段或 shelf_market_snapshot 已就位"],
+  "postconditions": ["shelf_fit_report.json 写入成功"],
+  "fallbackPolicy": ["完全无 shelf 数据 → fit 等级降为 unknown 并标记 stats.shelfMissing=true，不阻塞 insight"],
+  "guardrails": ["fit 判断必须 cite evidence; 不在脚本里写企业 / 品类字面量"],
+  "tags": ["content-os", "reasoning", "shelf"],
+  "relatedSkills": ["evidence-pack", "shelf-market-intelligence", "analysis-card-visualization", "insight-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "reasoning", "shelf"], "activationHints": ["after evidence-pack"]},
+    "openclaw": {"toolName": "shelf-fit-analysis", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

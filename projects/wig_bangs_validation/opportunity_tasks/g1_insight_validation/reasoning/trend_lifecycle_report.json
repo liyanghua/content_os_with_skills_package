@@ -1,0 +1,64 @@
+{
+  "taskId": "g1_insight_validation",
+  "generatedFrom": "trend-insight",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
+  },
+  "summary": {
+    "totalSignals": 5,
+    "highStrength": 1,
+    "mediumStrength": 4
+  },
+  "lifecycleEntries": [
+    {
+      "lifecycleId": "lc_001",
+      "signalId": "ts_001",
+      "stage": "growing",
+      "evidence": "Monthly speed MoM > 30%: top=91.8%",
+      "confidence": "high",
+      "implication": "品类处于增长扩张期，适合新进入"
+    },
+    {
+      "lifecycleId": "lc_002",
+      "signalId": "ts_002",
+      "stage": "mature",
+      "evidence": "Keyword structure well-established: 遮白发+自然感 dominating",
+      "confidence": "medium",
+      "implication": "核心需求结构已成熟，增长来自细分升级"
+    },
+    {
+      "lifecycleId": "lc_003",
+      "signalId": "ts_003",
+      "stage": "emerging",
+      "evidence": "Magic-tape products in speed + top-10",
+      "confidence": "medium",
+      "implication": "新工艺萌芽期，先发品牌可能建立壁垒"
+    },
+    {
+      "lifecycleId": "lc_004",
+      "signalId": "ts_005",
+      "stage": "emerging",
+      "evidence": "7 new brands in weekly top-10",
+      "confidence": "medium",
+      "implication": "竞争从集中走向分散"
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 90,
+    "checks": {
+      "evidenceRefsValid": true,
+      "trendEvidenceValid": true,
+      "lifecycleExplicit": true,
+      "trendDemandSeparationPass": true,
+      "businessMeaningPass": true,
+      "gapsExplicit": true,
+      "strategyConsumed": true,
+      "noOpportunityScore": true
+    },
+    "issues": []
+  }
+}

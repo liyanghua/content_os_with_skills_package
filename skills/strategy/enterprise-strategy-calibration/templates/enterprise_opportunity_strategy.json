@@ -1,0 +1,13 @@
+{
+  "strategyId": "",
+  "enterpriseId": "",
+  "baseCategoryPackId": "",
+  "businessGoal": "",
+  "weightOverrides": {},
+  "thresholdOverrides": {},
+  "gateOverrides": [],
+  "executionPreference": {},
+  "fastValidationPolicy": {},
+  "updatedFromExperimentRefs": [],
+  "calibrationReasons": []
+}

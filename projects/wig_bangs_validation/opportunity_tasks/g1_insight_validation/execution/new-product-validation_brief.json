@@ -1,0 +1,484 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "new-product-validation",
+  "skillScope": "opportunity",
+  "executionStage": "both",
+  "createdAt": "2026-06-07T14:25:06.307593+00:00",
+  "sourceRefs": {
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "actionPlanRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json"
+  },
+  "stats": {
+    "ready": 1,
+    "blocked": 2,
+    "skipped": 0,
+    "total": 3
+  },
+  "decisionContextRoot": {
+    "opportunity_001": {
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/0",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_001/sourceTrace/fiveDimensionTrace"
+    },
+    "opportunity_002": {
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/1",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_002/sourceTrace/fiveDimensionTrace"
+    },
+    "opportunity_003": {
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/2",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_003/sourceTrace/fiveDimensionTrace"
+    }
+  },
+  "opportunitySlices": [
+    {
+      "opportunityId": "opportunity_001",
+      "decisionContext": {
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/0",
+        "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_001/sourceTrace/fiveDimensionTrace"
+      },
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_001__opportunity_level__new-product-validation",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001",
+          "status": "ready",
+          "priorityHint": "P1",
+          "blockedReasons": [],
+          "stage": "both",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend",
+              "visual"
+            ]
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "decisionContextRef": "execution/new-product-validation_brief.json#decisionContextRoot/opportunity_001",
+          "slice": {
+            "newProductHypothesis": {
+              "hypothesisId": "hyp_opportunity_001",
+              "directionPtr": {
+                "sourceField": "candidate_opportunity_cards.oneLineOpportunity",
+                "sourceRef": "opportunity_001"
+              },
+              "demandBasisPtr": {
+                "sourceField": "demand_signals.desiredOutcome",
+                "sourceRef": "ds_001"
+              },
+              "shelfGapPtr": {
+                "sourceField": "shelf_fit_report.competitorPattern",
+                "sourceRef": "sf_001"
+              },
+              "validationNeeds": []
+            },
+            "recommendedPath": "modify_existing_product"
+          },
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+          "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/detailPageSlotPlan",
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "decisionContext": {
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/1",
+        "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_002/sourceTrace/fiveDimensionTrace"
+      },
+      "stats": {
+        "ready": 0,
+        "blocked": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_002__opportunity_level__new-product-validation",
+          "opportunityId": "opportunity_002",
+          "blueprintId": "blueprint_opportunity_002",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002",
+          "status": "blocked",
+          "priorityHint": "P1",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks new-product-validation"
+          ],
+          "stage": "both",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend",
+              "visual"
+            ]
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+              "gapType": "shelf_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "decisionContextRef": "execution/new-product-validation_brief.json#decisionContextRoot/opportunity_002",
+          "slice": {},
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+          "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/detailPageSlotPlan",
+          "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "decisionContext": {
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/2",
+        "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_003/sourceTrace/fiveDimensionTrace"
+      },
+      "stats": {
+        "ready": 0,
+        "blocked": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+          "opportunityId": "opportunity_003",
+          "blueprintId": "blueprint_opportunity_003",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003",
+          "status": "blocked",
+          "priorityHint": "P1",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks new-product-validation"
+          ],
+          "stage": "both",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend",
+              "visual"
+            ]
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+              "gapType": "shelf_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            },
+            {
+              "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+              "gapType": "trend_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "trend_signals.trendSignals",
+              "severity": "medium",
+              "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "decisionContextRef": "execution/new-product-validation_brief.json#decisionContextRoot/opportunity_003",
+          "slice": {},
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+          "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/detailPageSlotPlan",
+          "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "handoffId": "opportunity_001__opportunity_level__new-product-validation",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001",
+      "status": "ready",
+      "priorityHint": "P1",
+      "blockedReasons": [],
+      "stage": "both",
+      "traceCoverage": {
+        "requiredDimensions": [
+          "demand",
+          "shelf",
+          "metric"
+        ],
+        "contextDimensions": [
+          "trend",
+          "visual"
+        ]
+      },
+      "materialGapRefs": [
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_001",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+        },
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_002",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+        },
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_003",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+        }
+      ],
+      "decisionContextRef": "execution/new-product-validation_brief.json#decisionContextRoot/opportunity_001",
+      "slice": {
+        "newProductHypothesis": {
+          "hypothesisId": "hyp_opportunity_001",
+          "directionPtr": {
+            "sourceField": "candidate_opportunity_cards.oneLineOpportunity",
+            "sourceRef": "opportunity_001"
+          },
+          "demandBasisPtr": {
+            "sourceField": "demand_signals.desiredOutcome",
+            "sourceRef": "ds_001"
+          },
+          "shelfGapPtr": {
+            "sourceField": "shelf_fit_report.competitorPattern",
+            "sourceRef": "sf_001"
+          },
+          "validationNeeds": []
+        },
+        "recommendedPath": "modify_existing_product"
+      },
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+      "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/detailPageSlotPlan",
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_002__opportunity_level__new-product-validation",
+      "opportunityId": "opportunity_002",
+      "blueprintId": "blueprint_opportunity_002",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002",
+      "status": "blocked",
+      "priorityHint": "P1",
+      "blockedReasons": [
+        "high-severity gap shelf_signal_unresolved blocks new-product-validation"
+      ],
+      "stage": "both",
+      "traceCoverage": {
+        "requiredDimensions": [
+          "demand",
+          "shelf",
+          "metric"
+        ],
+        "contextDimensions": [
+          "trend",
+          "visual"
+        ]
+      },
+      "materialGapRefs": [
+        {
+          "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+          "gapType": "shelf_signal_unresolved",
+          "sourceRef": null,
+          "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+          "severity": "high",
+          "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_001",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_002",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_003",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+        }
+      ],
+      "decisionContextRef": "execution/new-product-validation_brief.json#decisionContextRoot/opportunity_002",
+      "slice": {},
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+      "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/detailPageSlotPlan",
+      "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+      "opportunityId": "opportunity_003",
+      "blueprintId": "blueprint_opportunity_003",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003",
+      "status": "blocked",
+      "priorityHint": "P1",
+      "blockedReasons": [
+        "high-severity gap shelf_signal_unresolved blocks new-product-validation"
+      ],
+      "stage": "both",
+      "traceCoverage": {
+        "requiredDimensions": [
+          "demand",
+          "shelf",
+          "metric"
+        ],
+        "contextDimensions": [
+          "trend",
+          "visual"
+        ]
+      },
+      "materialGapRefs": [
+        {
+          "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+          "gapType": "shelf_signal_unresolved",
+          "sourceRef": null,
+          "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+          "severity": "high",
+          "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+        },
+        {
+          "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+          "gapType": "trend_signal_unresolved",
+          "sourceRef": null,
+          "missingFieldPath": "trend_signals.trendSignals",
+          "severity": "medium",
+          "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_001",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_002",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "sourceRef": "dg_003",
+          "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+          "severity": "medium",
+          "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+        }
+      ],
+      "decisionContextRef": "execution/new-product-validation_brief.json#decisionContextRoot/opportunity_003",
+      "slice": {},
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+      "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/detailPageSlotPlan",
+      "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    }
+  ]
+}

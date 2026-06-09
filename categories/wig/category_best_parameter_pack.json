@@ -1,0 +1,49 @@
+{
+  "packId": "category_wig_pack_v1",
+  "packType": "categoryBest",
+  "categoryId": "wig",
+  "categoryName": "假发",
+  "baseIndustryPackRef": "industry_default_v1",
+  "version": "0.1.0",
+  "dimensionOverrides": {
+    "visualConsistency": "+0.04",
+    "shelfFit": "+0.04",
+    "contentPotential": "cap_if_no_demand"
+  },
+  "factOverrides": {
+    "beforeAfterProof": "+0.25",
+    "realPersonTryOn": "+0.25",
+    "closeUpDetailProof": "+0.20",
+    "colorMatchEvidence": "+0.20",
+    "firmnessEvidence": "+0.15",
+    "contentEngagement": "cap_0.4_without_comment_support"
+  },
+  "thresholdOverrides": {},
+  "categoryGates": [
+    "promiseProofGap",
+    "colorMismatchRisk",
+    "wearingTraceRisk",
+    "stabilityRisk"
+  ],
+  "themeClusteringPolicy": {
+    "minEvidenceRefsPerTheme": 1,
+    "strongPatternPriority": [
+      "full_chain_thread",
+      "demand_shelf_fit",
+      "trend_shelf_commercialization"
+    ],
+    "splitPreference": ["scene", "product_form"],
+    "fallbackMode": "merge_to_primary"
+  },
+  "evidencePreference": {
+    "prefer": ["reviewProof", "realPersonTryOn", "beforeAfterProof"],
+    "doNotOverweight": ["contentEngagement", "visualPromise"]
+  },
+  "applicableScenes": ["opportunity_discovery", "content_strategy", "new_product_incubation"],
+  "knownFailureModes": [
+    "视觉承诺强但评论需求弱",
+    "发缝自然无法被主图证明",
+    "内容热但自有商品网底不匹配"
+  ],
+  "learnedFromRuns": []
+}

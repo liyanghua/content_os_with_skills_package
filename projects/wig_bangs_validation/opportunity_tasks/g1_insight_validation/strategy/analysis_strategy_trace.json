@@ -1,0 +1,731 @@
+{
+  "taskId": "g1_insight_validation",
+  "resolvedPackId": "resolved_50023285_enterprise_unknown",
+  "strategyRefs": {
+    "baseIndustryPackRef": "industry_default_v1",
+    "categoryPackRef": "category_50023285_pack_v1",
+    "enterpriseStrategyRef": null,
+    "enterpriseProfileRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/enterprise_profile.json",
+    "clientOpportunityPolicyRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/client_opportunity_policy.json",
+    "categoryVisualPolicyRef": "categories/wig/visual_expression_policy.override.json"
+  },
+  "fallbackFlags": {
+    "categoryStrategyFallback": false,
+    "enterpriseStrategyMissing": true,
+    "enterpriseProfileMissing": false,
+    "clientPolicyMissing": false,
+    "evidenceMappingFallback": false,
+    "opportunityThemeTaxonomyFallback": false,
+    "visualExpressionPolicyMissing": false,
+    "scenarioPolicyMissing": false
+  },
+  "appliedOverrides": [
+    {
+      "source": "industryDefault",
+      "target": "dimensionWeights",
+      "field": "*",
+      "before": null,
+      "after": {
+        "demandStrength": 0.18,
+        "trendStrength": 0.12,
+        "contentPotential": 0.12,
+        "shelfFit": 0.12,
+        "ownProductFit": 0.12,
+        "competitionGap": 0.1,
+        "visualConsistency": 0.08,
+        "dataQuality": 0.08,
+        "executionFeasibility": 0.08,
+        "riskGate": 0
+      },
+      "reason": "loaded base industry pack industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "factWeights",
+      "field": "*",
+      "before": null,
+      "after": {
+        "explicitPain": 1.0,
+        "purchaseIntent": 1.0,
+        "commentRepetition": 0.8,
+        "contentEngagement": 0.4,
+        "visualPromise": 0.35,
+        "transactionEvidence": 0.9,
+        "reviewProof": 0.7,
+        "ownProductCoverage": 0.8,
+        "priceBandCapability": 0.7,
+        "proofAssetCapability": 0.7
+      },
+      "reason": "loaded base industry pack industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "activeGates",
+      "field": "*",
+      "before": null,
+      "after": [
+        "noDemandEvidence",
+        "weakDataQuality",
+        "visualOnlyClaim",
+        "noShelfFit",
+        "noEnterpriseFit",
+        "complianceRisk",
+        "promiseProofGap"
+      ],
+      "reason": "loaded base industry pack industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "categoryProfile",
+      "target": "opportunityThemeTaxonomy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "themeAnchors": [
+          {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "terms": [
+              "高颅顶",
+              "遮白发",
+              "遮发缝",
+              "裸感",
+              "无边"
+            ]
+          },
+          {
+            "themeKey": "oil_rescue",
+            "label": "油头急救",
+            "terms": [
+              "油头",
+              "急救",
+              "早八",
+              "快速出门",
+              "三分钟"
+            ]
+          },
+          {
+            "themeKey": "no_cut_style",
+            "label": "不剪发换刘海",
+            "terms": [
+              "不剪发",
+              "换刘海",
+              "换造型",
+              "风格尝鲜"
+            ]
+          }
+        ],
+        "genericStopTerms": [
+          "刘海",
+          "假发",
+          "补发",
+          "自然"
+        ],
+        "mergeSignals": [
+          "共享证据链",
+          "同一商品方向"
+        ],
+        "splitSignals": [
+          "独立使用场景",
+          "独立购买理由"
+        ],
+        "defaultThemeFallback": "merge_to_primary"
+      },
+      "reason": "loaded category opportunity theme taxonomy",
+      "evidenceRefs": []
+    },
+    {
+      "source": "categoryBest",
+      "target": "themeClusteringPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "minEvidenceRefsPerTheme": 1,
+        "strongPatternPriority": [
+          "full_chain_thread",
+          "demand_shelf_fit",
+          "trend_shelf_commercialization"
+        ],
+        "splitPreference": [
+          "scene",
+          "product_form"
+        ],
+        "fallbackMode": "merge_to_primary"
+      },
+      "reason": "loaded category theme clustering policy",
+      "evidenceRefs": []
+    },
+    {
+      "source": "enterpriseStrategy",
+      "target": "dimensionWeights",
+      "field": "*",
+      "before": {
+        "demandStrength": 0.18,
+        "trendStrength": 0.12,
+        "contentPotential": 0.12,
+        "shelfFit": 0.12,
+        "ownProductFit": 0.12,
+        "competitionGap": 0.1,
+        "visualConsistency": 0.08,
+        "dataQuality": 0.08,
+        "executionFeasibility": 0.08,
+        "riskGate": 0
+      },
+      "after": {
+        "demandStrength": 0.18,
+        "trendStrength": 0.12,
+        "contentPotential": 0.12,
+        "shelfFit": 0.12,
+        "ownProductFit": 0.12,
+        "competitionGap": 0.1,
+        "visualConsistency": 0.08,
+        "dataQuality": 0.08,
+        "executionFeasibility": 0.08,
+        "riskGate": 0
+      },
+      "reason": "missing enterprise strategy; mark enterprise unknown",
+      "evidenceRefs": []
+    },
+    {
+      "source": "enterpriseProfile",
+      "target": "enterpriseIdentity",
+      "field": "*",
+      "before": null,
+      "after": {
+        "ownBrandNames": [
+          "天空树"
+        ],
+        "ownBrandAliases": [
+          "Sky Tree"
+        ],
+        "ownShopNames": [
+          "天空树旗舰店",
+          "沐妍假发旗舰店"
+        ],
+        "ownShopIds": [
+          "369140217"
+        ],
+        "matchPolicy": "exact_or_alias"
+      },
+      "reason": "loaded enterprise identity from projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/enterprise_profile.json",
+      "evidenceRefs": []
+    },
+    {
+      "source": "clientOpportunityPolicy",
+      "target": "clientOverlayStatus",
+      "field": "*",
+      "before": null,
+      "after": {
+        "policyAvailable": true,
+        "enterpriseDataAvailable": true,
+        "clientOverlayAvailable": true
+      },
+      "reason": "loaded optional client opportunity policy from projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/client_opportunity_policy.json",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "visualExpressionPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "layerLoaded": "industry"
+      },
+      "reason": "industry visualExpressionPolicy loaded from industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "categoryBest",
+      "target": "visualExpressionPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "layerLoaded": "category",
+        "ref": "categories/wig/visual_expression_policy.override.json"
+      },
+      "reason": "category visualExpressionPolicy override applied",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.whiteBackground",
+      "before": null,
+      "after": true,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.productOccupancyMin",
+      "before": null,
+      "after": 0.5,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.headlineCharLimit",
+      "before": null,
+      "after": 8,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.mustShow",
+      "before": null,
+      "after": [
+        "shot_white_background",
+        "shot_close_up"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.mustAvoid",
+      "before": null,
+      "after": [
+        "claim_misleading_compare"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.skuVariants.minSkuCount",
+      "before": null,
+      "after": 3,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.skuVariants.differentiationDimensions",
+      "before": null,
+      "after": [
+        "dim_keyword",
+        "dim_price",
+        "dim_image",
+        "dim_audience",
+        "dim_scene",
+        "dim_selling_point"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.maxSeconds",
+      "before": null,
+      "after": 30,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.mustShow",
+      "before": null,
+      "after": [
+        "shot_real_use_scene",
+        "shot_close_up"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.captionPolicy",
+      "before": null,
+      "after": "caption_platform_compliant",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.detailPage.modules",
+      "before": null,
+      "after": [
+        "detail_block_selling_proof",
+        "detail_block_material_struct",
+        "detail_block_objection_q",
+        "detail_block_review_proof"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.detailPage.blockOrderPolicy",
+      "before": null,
+      "after": "fixed",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.compliance.regulatedClaims",
+      "before": null,
+      "after": [
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.compliance.forbiddenPhrasesRef",
+      "before": null,
+      "after": "shared/visual_expression_render_map.json#claim",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.maxSeconds",
+      "before": null,
+      "after": 30,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.hookFrameSeconds",
+      "before": null,
+      "after": 3,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.painPointFrameSeconds",
+      "before": null,
+      "after": [
+        0,
+        3
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.mustShow",
+      "before": null,
+      "after": [
+        "frame_pain_point_open",
+        "frame_promise_proof"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.mustAvoid",
+      "before": null,
+      "after": [
+        "claim_medical_promise"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.script.hookPattern",
+      "before": null,
+      "after": "hook_pain_resonance",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.script.languageRegister",
+      "before": null,
+      "after": "register_casual_zh_cn",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.script.mustAvoid",
+      "before": null,
+      "after": [
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.audienceFraming.anchorVoices",
+      "before": null,
+      "after": [
+        "voice_self_talk",
+        "voice_peer_talk"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.audienceFraming.scenePresets",
+      "before": null,
+      "after": [
+        "scene_morning_rush",
+        "scene_office_focus"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "version",
+      "before": null,
+      "after": "0.1.0",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "categoryId",
+      "before": null,
+      "after": "wig",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.productOccupancyMin",
+      "before": 0.5,
+      "after": 0.55,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.mustShow",
+      "before": [
+        "shot_white_background",
+        "shot_close_up"
+      ],
+      "after": [
+        "shot_close_up",
+        "shot_material_macro",
+        "shot_proof_review"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.mustShow",
+      "before": [
+        "shot_real_use_scene",
+        "shot_close_up"
+      ],
+      "after": [
+        "shot_before_after",
+        "shot_close_up",
+        "shot_real_use_scene"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.mustShow",
+      "before": [
+        "frame_pain_point_open",
+        "frame_promise_proof"
+      ],
+      "after": [
+        "frame_pain_point_open",
+        "frame_promise_proof",
+        "frame_solution_demo"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "scenarioPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "layerLoaded": "industry"
+      },
+      "reason": "industry scenarioPolicy loaded from industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "shelf_side.languageRegister",
+      "before": null,
+      "after": "register_pro_zh_cn",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "shelf_side.hookPatterns",
+      "before": null,
+      "after": [
+        "hook_stat_shock",
+        "hook_question_trap"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "shelf_side.mustAvoidPhrases",
+      "before": null,
+      "after": [
+        "claim_misleading_compare",
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "content_side.languageRegister",
+      "before": null,
+      "after": "register_casual_zh_cn",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "content_side.hookPatterns",
+      "before": null,
+      "after": [
+        "hook_pain_resonance",
+        "hook_before_after"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "content_side.mustAvoidPhrases",
+      "before": null,
+      "after": [
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    }
+  ],
+  "activeGates": [
+    "noDemandEvidence",
+    "weakDataQuality",
+    "visualOnlyClaim",
+    "noShelfFit",
+    "noEnterpriseFit",
+    "complianceRisk",
+    "promiseProofGap"
+  ],
+  "missingStrategyInputs": [
+    "EnterpriseOpportunityStrategy"
+  ],
+  "policyTrace": {
+    "visualExpressionPolicy": {
+      "shelfSide.heroImage.whiteBackground": "category",
+      "shelfSide.heroImage.productOccupancyMin": "category",
+      "shelfSide.heroImage.headlineCharLimit": "category",
+      "shelfSide.heroImage.mustShow": "category",
+      "shelfSide.heroImage.mustAvoid": "industry",
+      "shelfSide.skuVariants.minSkuCount": "industry",
+      "shelfSide.skuVariants.differentiationDimensions": "industry",
+      "shelfSide.video.maxSeconds": "category",
+      "shelfSide.video.mustShow": "category",
+      "shelfSide.video.captionPolicy": "industry",
+      "shelfSide.detailPage.modules": "category",
+      "shelfSide.detailPage.blockOrderPolicy": "industry",
+      "shelfSide.compliance.regulatedClaims": "industry",
+      "shelfSide.compliance.forbiddenPhrasesRef": "industry",
+      "contentSide.videoStoryboard.maxSeconds": "category",
+      "contentSide.videoStoryboard.hookFrameSeconds": "category",
+      "contentSide.videoStoryboard.painPointFrameSeconds": "category",
+      "contentSide.videoStoryboard.mustShow": "category",
+      "contentSide.videoStoryboard.mustAvoid": "industry",
+      "contentSide.script.hookPattern": "category",
+      "contentSide.script.languageRegister": "industry",
+      "contentSide.script.mustAvoid": "category",
+      "contentSide.audienceFraming.anchorVoices": "industry",
+      "contentSide.audienceFraming.scenePresets": "industry",
+      "version": "category",
+      "categoryId": "category"
+    },
+    "visualExpressionPolicyLayerPresence": {
+      "industry": true,
+      "category": true,
+      "tenant": false
+    },
+    "scenarioPolicy": {
+      "shelf_side.languageRegister": "industry",
+      "shelf_side.hookPatterns": "industry",
+      "shelf_side.mustAvoidPhrases": "industry",
+      "content_side.languageRegister": "industry",
+      "content_side.hookPatterns": "industry",
+      "content_side.mustAvoidPhrases": "industry"
+    },
+    "scenarioPolicyLayerPresence": {
+      "industry": true,
+      "tenant": false
+    }
+  },
+  "reasoningConsumers": [
+    "demand-analysis",
+    "trend-insight",
+    "visual-demand-probe",
+    "shelf-fit-analysis"
+  ],
+  "downstreamConsumers": [
+    "insight-report",
+    "opportunity-score-gate",
+    "opportunity-execution-blueprint"
+  ]
+}

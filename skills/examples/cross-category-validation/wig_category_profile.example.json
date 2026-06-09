@@ -1,0 +1,11 @@
+{
+  "categoryId": "wig",
+  "categoryName": "假发",
+  "demandTypes": ["发量少", "显脸小", "发缝自然", "轻薄透气", "佩戴稳定"],
+  "trendDimensions": ["高颅顶", "自然发缝", "轻薄网底", "通勤假发", "局部补发"],
+  "visualPromiseTypes": ["高颅顶", "显脸小", "发缝自然", "蓬松", "轻薄"],
+  "proofContentPatterns": ["前后对比", "近距离发缝展示", "佩戴教程", "风吹/拨开发丝证明"],
+  "shelfFields": ["发型", "网底", "发色", "长度", "价格带", "主图证明", "评价证明"],
+  "riskGates": ["visualOnlyClaim", "promiseProofGap", "noDemandEvidence", "noShelfFit"],
+  "defaultParameterPackRef": "wig_parameter_pack.example.json"
+}

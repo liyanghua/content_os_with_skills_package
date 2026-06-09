@@ -1,0 +1,15 @@
+{
+  "enterpriseId": "alpha_home",
+  "enterpriseName": "Alpha Home",
+  "version": "0.1.0",
+  "enterpriseIdentity": {
+    "ownBrandNames": ["Alpha Home"],
+    "ownBrandAliases": ["AlphaHome"],
+    "ownShopNames": ["Alpha Home Store"],
+    "ownShopIds": ["alpha-home-store"],
+    "matchPolicy": "exact_or_alias"
+  },
+  "ownedDataRefs": {
+    "ownGoodsRef": "shelf/raw/alpha_home_goods.json"
+  }
+}

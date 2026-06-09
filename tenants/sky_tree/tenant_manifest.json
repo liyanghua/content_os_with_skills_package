@@ -1,0 +1,89 @@
+{
+  "tenantId": "sky_tree",
+  "tenantName": "天空树",
+  "version": "0.1.0",
+  "rawDocs": [
+    {
+      "alias": "primary_logic",
+      "path": "raw_docs/天空树洞察助手逻辑.md",
+      "description": "客户主策略文档：赛道划分、必要结论、开品/改品方向、链接裂变指引"
+    },
+    {
+      "alias": "opportunity_focus",
+      "path": "raw_docs/oppotunity_focus.md",
+      "description": "类目方向与核心商机关注点（要求结论 + 推理任务）"
+    },
+    {
+      "alias": "link_fission_method",
+      "path": "raw_docs/hot_products.md",
+      "description": "一品百链方法论：7 拆解路径 + 词价图人场性 6 维"
+    },
+    {
+      "alias": "visual_design",
+      "path": "raw_docs/visual_design/天空树人群定位和产品开发.md",
+      "description": "视觉到需求：8 类购买理由与对应人群 / 视觉表达"
+    }
+  ],
+  "policyRuleBindings": [
+    {
+      "ruleId": "rule_modify_existing_product",
+      "ruleType": "productDecision",
+      "recommendedActionType": "modify_existing_product",
+      "trigger": "有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+      "extractFrom": ["primary_logic", "opportunity_focus"],
+      "matchKeywords": ["现有款", "优化策略", "价格带"]
+    },
+    {
+      "ruleId": "rule_new_product_validation",
+      "ruleType": "productDecision",
+      "recommendedActionType": "new_product_validation",
+      "trigger": "发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+      "extractFrom": ["primary_logic", "opportunity_focus"],
+      "matchKeywords": ["新品方向", "差异化上新", "增长赛道"]
+    },
+    {
+      "ruleId": "rule_link_fission",
+      "ruleType": "linkFission",
+      "recommendedActionType": "link_fission_test",
+      "trigger": "高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+      "extractFrom": ["link_fission_method"],
+      "matchKeywords": ["一品百链", "词", "价", "图", "人", "场", "性"],
+      "dimensionDictRef": "policy_rule_dictionary.json#/linkFission/dimensions"
+    },
+    {
+      "ruleId": "rule_visual_content_validation",
+      "ruleType": "contentValidation",
+      "recommendedActionType": "content_validation",
+      "trigger": "视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。",
+      "extractFrom": ["visual_design"],
+      "matchKeywords": ["购买理由", "视觉表达", "低成本、低风险、即时生效"]
+    }
+  ],
+  "visualTaxonomyBindings": [
+    { "label": "高颅顶 / 显脸小", "extractFrom": "visual_design", "matchKeyword": "高颅顶" },
+    { "label": "油头急救 / 懒人出门", "extractFrom": "visual_design", "matchKeyword": "油头急救" },
+    { "label": "主播达人/拍照出片 / 氛围感", "extractFrom": "visual_design", "matchKeyword": "拍照出片" },
+    { "label": "不剪发换刘海", "extractFrom": "visual_design", "matchKeyword": "不剪发" },
+    { "label": "不烫不染换发色", "extractFrom": "visual_design", "matchKeyword": "不烫不染" }
+  ],
+  "guardrailsExtra": [
+    "竞品打法只能作为对标和差异化参考，不能把自有品牌误写成竞品。"
+  ],
+  "requiredConclusions": [
+    "增长赛道",
+    "用户痛点 / 爽点",
+    "竞品爆款共性",
+    "风格 / 工艺趋势"
+  ],
+  "inferenceTasks": [
+    "新品方向",
+    "现有款优化策略",
+    "价格带 / 卖点调整",
+    "链接裂变组合",
+    "视觉到需求验证"
+  ],
+  "categoryRefs": ["wig"],
+  "visualExpressionOverrideRef": "overrides/visual_expression_override.json",
+  "gateOverridesRef": "overrides/gate_overrides.json",
+  "enterpriseProfileRef": "overrides/enterprise_profile.json"
+}

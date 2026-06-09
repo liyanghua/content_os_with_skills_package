@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>综合洞察卡片 · g1_insight_validation</title>
+  <style>
+    :root { --bg:#f6f3ef; --panel:#fffdf9; --ink:#20201d; --muted:#6f6b63; --line:rgba(40,36,30,.14); --accent:#b23a48; --blue:#2f5f78; --green:#23745b; --amber:#a45c1f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    main { width:min(1180px, calc(100% - 28px)); margin:0 auto; padding:24px 0 56px; }
+    .hero { border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:18px; margin-bottom:18px; }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:800; }
+    h1 { margin:8px 0; font-size:30px; line-height:1.15; letter-spacing:0; }
+    .hero p { color:var(--muted); line-height:1.65; margin:0; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+    .stat { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; }
+    .stat strong { display:block; font-size:18px; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; margin-top:18px; }
+    .insight-card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; box-shadow:0 18px 42px rgba(60,45,35,.10); }
+    .insight-card.wide { grid-column:1 / -1; }
+    .insight-card.needs_review { border-color:rgba(164,92,31,.45); }
+    .media-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .media-grid figure { margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
+    .media-grid img { width:100%; height:164px; object-fit:cover; display:block; }
+    .media-grid figcaption { padding:7px 8px; color:var(--muted); font-size:12px; line-height:1.35; }
+    .card-top { display:flex; justify-content:flex-end; gap:8px; color:var(--muted); font-size:12px; margin-bottom:8px; }
+    .card-top b { color:var(--green); }
+    .needs_review .card-top b { color:var(--amber); }
+    .card-title { margin:10px 0 10px; font-size:30px; line-height:1.15; overflow-wrap:anywhere; }
+    .subheadline { color:var(--muted); line-height:1.55; margin:0 0 8px; }
+    section { margin-top:10px; }
+    label { display:block; color:var(--accent); font-size:12px; font-weight:800; margin-bottom:5px; }
+    ul { margin:0; padding-left:18px; line-height:1.5; font-size:13px; }
+    .empty { color:var(--muted); font-size:12px; }
+    .next { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; }
+    .next p { margin:0; color:var(--blue); font-weight:800; }
+    .fact-chain { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .fact { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; }
+    .fact-title { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .fact b { color:var(--blue); }
+    .hint { color:var(--accent); background:rgba(178,58,72,.08); border:1px solid rgba(178,58,72,.18); border-radius:999px; padding:4px 7px; font-size:12px; font-weight:800; }
+    .mini-label { margin-top:8px; color:var(--muted); }
+    .fact p { margin:6px 0; color:var(--muted); line-height:1.45; font-size:13px; }
+    .fact dl { display:grid; grid-template-columns:82px minmax(0,1fr); gap:6px 8px; margin:8px 0 0; font-size:13px; line-height:1.45; }
+    .fact dt { color:var(--muted); font-weight:700; }
+    .fact dd { margin:0; overflow-wrap:anywhere; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .chips span { background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 8px; color:var(--blue); font-size:12px; font-weight:700; }
+    .metric-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .metric-panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; }
+    .metric-panel h4 { margin:0 0 10px; color:var(--blue); font-size:18px; }
+    .metric-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .metric-kpi { border:1px solid var(--line); border-radius:8px; padding:9px; background:#fffdf9; }
+    .metric-kpi strong { display:block; font-size:18px; color:var(--ink); }
+    .metric-kpi span { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+    .metric-subtitle { color:var(--accent); font-size:12px; font-weight:800; margin:10px 0 6px; }
+    .metric-list { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+    .metric-list li { border:1px solid var(--line); border-radius:8px; padding:8px; background:#fffdf9; }
+    .metric-list b { display:block; color:var(--ink); font-size:13px; line-height:1.35; }
+    .metric-list span { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
+    .metric-warning { margin-top:12px; border:1px solid rgba(164,92,31,.35); background:rgba(164,92,31,.07); border-radius:8px; padding:10px; }
+    .metric-warning b { color:var(--amber); font-size:13px; }
+    .metric-period { margin:8px 0 0; color:var(--muted); font-size:12px; }
+    .viewpoints { display:grid; grid-template-columns:1fr; gap:12px; }
+    .viewpoint { display:grid; grid-template-columns:minmax(220px,.42fr) minmax(0,1fr); gap:16px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .viewpoint b { color:var(--blue); }
+    .viewpoint p { margin:6px 0; color:var(--muted); line-height:1.45; font-size:13px; }
+    .viewpoint-support { border-left:1px solid var(--line); padding-left:14px; }
+    .viewpoint-support span { display:block; color:var(--accent); font-size:12px; font-weight:800; margin-bottom:5px; }
+    .reference-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .reference-group { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; }
+    .reference-group h4 { margin:0 0 8px; color:var(--blue); font-size:16px; }
+    .references { margin:0; padding-left:20px; display:grid; grid-template-columns:1fr; gap:8px; }
+    .references li { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; }
+    .references b { color:var(--blue); }
+    .references p { margin:6px 0; line-height:1.5; }
+    .references small { display:block; color:var(--muted); line-height:1.45; }
+    details { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:12px; }
+    summary { cursor:pointer; color:var(--blue); font-weight:700; }
+    @media (max-width:820px) { main { width:min(100% - 18px, 480px); padding-top:12px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .cards { grid-template-columns:1fr; } .insight-card.wide { grid-column:auto; } .media-grid { grid-template-columns:1fr; } .fact-chain { grid-template-columns:1fr; } .metric-grid { grid-template-columns:1fr; } .viewpoint { grid-template-columns:1fr; } .viewpoint-support { border-left:0; border-top:1px solid var(--line); padding:10px 0 0; } .reference-groups { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Insight Report</div>
+      <h1>综合洞察卡片</h1>
+      <p>目标方向具备跨阶段共振</p>
+      <div class="stats">
+        <div class="stat"><strong>通过</strong><span>质量状态</span></div>
+        <div class="stat"><strong>6</strong><span>洞察线程</span></div>
+        <div class="stat"><strong>7</strong><span>活跃边界</span></div>
+      </div>
+    </section>
+    <section class="cards" aria-label="核心洞察卡片">
+      
+      <article class="insight-card verified wide">
+        <h3 class="card-title">关键洞察和核心观点</h3>
+        <div class="card-top"><b>已验证</b></div>
+        <div class="media-grid">
+            <figure>
+              <img src="https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813c001/okSLDfjSAEZCQSiXGApgFCTdIf9sAAsWBAVATq?lk3s=138a59ce&amp;x-expires=2095480800&amp;x-signature=snG%2FqoGnUewfNS29ZsKd6MWZdjI%3D&amp;from=327834062&amp;s=PackSourceEnum_SEARCH&amp;se=false&amp;sc=cover&amp;biz_tag=pcweb_cover&amp;l=2026053014284500CF6A6C1A9BEF6283E2" alt="你们要的漫画刘海片修理教程来咯" loading="lazy" />
+              <figcaption>你们要的漫画刘海片修理教程来咯</figcaption>
+            </figure>
+            
+            <figure>
+              <img src="https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813c001/oMJRAkDAAITAFDeQDEfE7nNAA5H39fBcAEBdmE?lk3s=138a59ce&amp;x-expires=2095480800&amp;x-signature=Kj6zSnCq0uFo9oJa4lR6cIhFYdk%3D&amp;from=327834062&amp;s=PackSourceEnum_SEARCH&amp;se=false&amp;sc=cover&amp;biz_tag=pcweb_cover&amp;l=2026053014284500CF6A6C1A9BEF6283E2" alt="20000人点赞的保姆级刘海教程
+#刘海教程 #假发片 #假发 #醒发教程 #假发分享" loading="lazy" />
+              <figcaption>20000人点赞的保姆级刘海教程
+#刘海教程 #假发片 #假发 #醒发教程 #假发分享</figcaption>
+            </figure>
+            
+            <figure>
+              <img src="https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813/oklH2nA8DGQIDpoxCAQA1dyefRfAGLIGAHIIe0?lk3s=138a59ce&amp;x-expires=2095480800&amp;x-signature=HTBSJzUEwuB9FiNR57YgQk%2FfmQ0%3D&amp;from=327834062&amp;s=PackSourceEnum_SEARCH&amp;se=false&amp;sc=cover&amp;biz_tag=pcweb_cover&amp;l=2026053014284500CF6A6C1A9BEF6283E2" alt="假刘海打理教程！ #无广 #假发 #教程" loading="lazy" />
+              <figcaption>假刘海打理教程！ #无广 #假发 #教程</figcaption>
+            </figure>
+            </div>
+        <p class="subheadline">需求、趋势、视觉承诺和货架承接指向同一方向，但进入机会转译前仍要保留企业承接和差异化边界。</p>
+        <section><label>关键证据</label><ul><li>目标方向具备跨阶段共振</li></ul></section>
+        <section><label>观点明细</label><div class="viewpoints">
+            <div class="viewpoint">
+              <div class="viewpoint-main">
+                <b>目标方向具备跨阶段共振</b>
+                <p>需求、趋势、视觉承诺和货架承接指向同一方向，但进入机会转译前仍要保留企业承接和差异化边界。</p>
+              </div>
+              <div class="viewpoint-support">
+                <span>关键证据</span>
+                <ul><li>用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。</li><li>月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。</li><li>自有品牌市场承接已出现</li></ul>
+              </div>
+            </div>
+            </div></section>
+        
+        
+        
+        
+        
+        
+      </article>
+    
+
+      <article class="insight-card verified wide">
+        <h3 class="card-title">关键指标概览</h3>
+        <div class="card-top"><b>已验证</b></div>
+        
+        <p class="subheadline">用内容互动、真实竞品和自有商品经营指标校准当前洞察。</p>
+        
+      <section class="metric-grid">
+        <div class="metric-panel">
+          <h4>内容互动指标</h4>
+          <div class="metric-kpis"><div class="metric-kpi"><strong>14</strong><span>内容样本</span></div><div class="metric-kpi"><strong>64.5万</strong><span>点赞</span></div><div class="metric-kpi"><strong>19.6万</strong><span>收藏</span></div><div class="metric-kpi"><strong>9,416</strong><span>评论</span></div><div class="metric-kpi"><strong>12.5万</strong><span>分享</span></div><div class="metric-kpi"><strong>97.5万</strong><span>互动总量</span></div></div>
+          <label class="mini-label">互动 TOP 内容</label>
+          <ul class="metric-list">
+            <li>
+              <b>假刘海我喜欢你！
+#发型分享 #柯颜假发</b>
+              <span>互动 25.9万</span>
+            </li>
+            
+            <li>
+              <b>你们要的漫画刘海片修理教程来咯</b>
+              <span>互动 12.8万</span>
+            </li>
+            
+            <li>
+              <b>告别扁塌头补发片才是第一步#拯救发际线#发根蓬松#高颅顶假发片#增加发量</b>
+              <span>互动 12.2万</span>
+            </li>
+            </ul>
+        </div>
+        <div class="metric-panel">
+          <h4>市场与真实竞品指标</h4>
+          <div class="metric-subtitle">自有市场表现</div>
+          <ul class="metric-list">
+            <li>
+              <b>【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片</b>
+              <span>天空树 · 销售额 ¥184.2万</span>
+            </li>
+            
+            <li>
+              <b>刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片</b>
+              <span>天空树 · 销售额 ¥24.3万</span>
+            </li>
+            
+            <li>
+              <b>天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海</b>
+              <span>天空树 · 销售额 ¥17.4万</span>
+            </li>
+            </ul>
+          <div class="metric-subtitle">真实竞品表现</div>
+          <ul class="metric-list">
+            <li>
+              <b>八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片</b>
+              <span>君知否 · 销售额 ¥93.0万</span>
+            </li>
+            
+            <li>
+              <b>假刘海真发发片轻薄胎毛刘海自然前额头顶补发假发片发际线假发贴</b>
+              <span>乐甜 · 销售额 ¥35.7万</span>
+            </li>
+            
+            <li>
+              <b>刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片</b>
+              <span>悦町（饰品） · 销售额 ¥32.5万</span>
+            </li>
+            </ul>
+          <div class="metric-subtitle">增长 TOP</div>
+          <ul class="metric-list">
+            <li>
+              <b>刘海假发女片头顶补发蓬松高颅顶真发遮白发自然前额空气八字刘海</b>
+              <span>柯颜（钮扣拉链） · 环比 9.29%</span>
+            </li>
+            
+            <li>
+              <b>胎毛八字刘海假发女片头顶补发增发量蓬松高颅顶全手织发丝加长款</b>
+              <span>HHfashion · 环比 2.39%</span>
+            </li>
+            
+            <li>
+              <b>透气假发片增发量MONO网女大面积蓬松自然高颅顶全真发头顶补发片</b>
+              <span>真我（美妆） · 环比 2.13%</span>
+            </li>
+            </ul>
+        </div>
+        <div class="metric-panel">
+          <h4>自有商品指标</h4>
+          <div class="metric-kpis"><div class="metric-kpi"><strong>46</strong><span>自有商品</span></div><div class="metric-kpi"><strong>812</strong><span>访客</span></div><div class="metric-kpi"><strong>110</strong><span>搜索访客</span></div><div class="metric-kpi"><strong>¥380.43</strong><span>成交金额</span></div><div class="metric-kpi"><strong>10</strong><span>成交买家</span></div><div class="metric-kpi"><strong>1.23%</strong><span>成交转化率</span></div><div class="metric-kpi"><strong>¥947.67</strong><span>退款金额</span></div><div class="metric-kpi"><strong>¥0.47</strong><span>UV 价值</span></div></div>
+          <p class="metric-period">2026-05-10 至 2026-05-13</p>
+          <p class="metric-period">成交趋势：增长 · 访客趋势：下降</p>
+          <label class="mini-label">自有商品成交 TOP</label>
+          <ul class="metric-list">
+            <li>
+              <b>免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发</b>
+              <span>成交 ¥167</span>
+            </li>
+            
+            <li>
+              <b>假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海</b>
+              <span>成交 ¥151.45</span>
+            </li>
+            
+            <li>
+              <b>刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海</b>
+              <span>成交 ¥149</span>
+            </li>
+            </ul>
+        </div>
+      </section>
+      <div class="metric-warning"><b>数据质量提示</b><ul><li>发现 449 条品牌与店铺归属冲突，已从强聚合中排除。</li><li>发现 7 条自有商品指标日期异常，已从趋势聚合中排除。</li></ul></div>
+    
+        
+        
+        
+        
+        
+        
+        
+      </article>
+    
+
+      <article class="insight-card verified wide">
+        <h3 class="card-title">四类证据支持</h3>
+        <div class="card-top"><b>已验证</b></div>
+        <div class="media-grid">
+            <figure>
+              <img src="https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813c001/okSLDfjSAEZCQSiXGApgFCTdIf9sAAsWBAVATq?lk3s=138a59ce&amp;x-expires=2095480800&amp;x-signature=snG%2FqoGnUewfNS29ZsKd6MWZdjI%3D&amp;from=327834062&amp;s=PackSourceEnum_SEARCH&amp;se=false&amp;sc=cover&amp;biz_tag=pcweb_cover&amp;l=2026053014284500CF6A6C1A9BEF6283E2" alt="你们要的漫画刘海片修理教程来咯" loading="lazy" />
+              <figcaption>你们要的漫画刘海片修理教程来咯</figcaption>
+            </figure>
+            
+            <figure>
+              <img src="https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813c001/oMJRAkDAAITAFDeQDEfE7nNAA5H39fBcAEBdmE?lk3s=138a59ce&amp;x-expires=2095480800&amp;x-signature=Kj6zSnCq0uFo9oJa4lR6cIhFYdk%3D&amp;from=327834062&amp;s=PackSourceEnum_SEARCH&amp;se=false&amp;sc=cover&amp;biz_tag=pcweb_cover&amp;l=2026053014284500CF6A6C1A9BEF6283E2" alt="20000人点赞的保姆级刘海教程
+#刘海教程 #假发片 #假发 #醒发教程 #假发分享" loading="lazy" />
+              <figcaption>20000人点赞的保姆级刘海教程
+#刘海教程 #假发片 #假发 #醒发教程 #假发分享</figcaption>
+            </figure>
+            
+            <figure>
+              <img src="https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813/oklH2nA8DGQIDpoxCAQA1dyefRfAGLIGAHIIe0?lk3s=138a59ce&amp;x-expires=2095480800&amp;x-signature=HTBSJzUEwuB9FiNR57YgQk%2FfmQ0%3D&amp;from=327834062&amp;s=PackSourceEnum_SEARCH&amp;se=false&amp;sc=cover&amp;biz_tag=pcweb_cover&amp;l=2026053014284500CF6A6C1A9BEF6283E2" alt="假刘海打理教程！ #无广 #假发 #教程" loading="lazy" />
+              <figcaption>假刘海打理教程！ #无广 #假发 #教程</figcaption>
+            </figure>
+            </div>
+        <p class="subheadline">需求、趋势、视觉和货架共同构成事实链，交叉验证后形成当前洞察。</p>
+        <section><label>关键证据</label><ul><li>先确认真实需求证据，避免把趋势、视觉或货架热度升级成需求。</li><li>再检查趋势增长与需求表达是否指向同一场景或任务。</li><li>用视觉承诺验证前台表达是否能承载该需求，但仍保留视觉假设边界。</li><li>最后用货架与竞品/自有市场证据检查商业化承接和差异化缺口。</li></ul></section>
+        
+        <section><label>四源事实链</label><details open class="fact-details"><summary>四源事实链</summary><div class="fact-chain">
+            <div class="fact">
+              <div class="fact-title"><b>需求</b><span class="hint">显式购买意愿</span></div>
+              <p>用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。</p>
+              <label class="mini-label">关键事实</label>
+              <dl><dt>用户人群</dt><dd>女性用户，有刘海假发购买意愿，活跃于抖音内容评论区</dd><dt>典型场景</dt><dd>在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买</dd><dt>痛点/任务</dt><dd>想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口</dd><dt>期待结果</dt><dd>找到适合自己发色和脸型的刘海片，能顺利下单购买</dd><dt>需求判断</dt><dd>用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。</dd><dt>反证据</dt><dd>ev_00307、ev_00308、ev_00309</dd><dt>未代表信号</dt><dd>本卡仅代表 ds_001; 另有 4 个未代表的需求信号(strong: ds_002; medium: ds_003、ds_004、ds_005), 多卡拆分待 P2 处理</dd></dl>
+            </div>
+            
+            <div class="fact">
+              <div class="fact-title"><b>趋势</b><span class="hint">月环比增长</span></div>
+              <p>月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。</p>
+              <label class="mini-label">关键事实</label>
+              <dl><dt>趋势名称</dt><dd>刘海假发片月环比高速增长</dd><dt>变化方向</dt><dd>growing</dd><dt>生命周期</dt><dd>growing</dd><dt>扩散依据</dt><dd>月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。</dd><dt>边界</dt><dd>增速信号反映品类规模变化，不直接说明用户需求是什么。需结合demand-analysis的痛点信号。</dd></dl>
+            </div>
+            
+            <div class="fact">
+              <div class="fact-title"><b>视觉</b><span class="hint">自然无感视觉承诺</span></div>
+              <p>9条内容展示佩戴后自然效果，标题含&#x27;自然&#x27;&#x27;教程&#x27;&#x27;打理&#x27;等关键词，构成一致的视觉承诺：刘海片佩戴后可以达到看不出假发的自然感。</p>
+              <label class="mini-label">关键事实</label>
+              <dl><dt>视觉承诺</dt><dd>佩戴后达到自然无感的视觉效果</dd><dt>证明方式</dt><dd>before-after try-on demonstration</dd><dt>可见元素</dt><dd>真人试戴前后对比、保姆级刘海教程、打理/修理教程展示自然过渡效果</dd><dt>视觉判断</dt><dd>9条内容展示佩戴后自然效果，标题含&#x27;自然&#x27;&#x27;教程&#x27;&#x27;打理&#x27;等关键词，构成一致的视觉承诺：刘海片佩戴后可以达到看不出假发的自然感。</dd><dt>需求边界</dt><dd>视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。</dd></dl>
+            </div>
+            
+            <div class="fact">
+              <div class="fact-title"><b>货架</b><span class="hint">真实竞品差异化缺口</span></div>
+              <p>用户核心需求是&#x27;薄到透明、自然无感&#x27;的刘海片。自有品牌天空树(#1)已用&#x27;裸感无边&#x27;验证该方向，月销¥184万；真实竞品君知否(#2)以&#x27;轻薄空气&#x27;跟进。品类头部竞争已围绕轻薄自然展开。</p>
+              <label class="mini-label">关键事实</label>
+              <dl><dt>承接方向</dt><dd>demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003</dd><dt>自有市场表现</dt><dd>自有品牌已在市场榜单验证该方向。</dd><dt>真实竞品</dt><dd>君知否、乐甜、CHIC CHANGE/千姬、悦町（饰品）</dd><dt>差异化</dt><dd>35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一、可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点、用&#x27;免发网+超薄&#x27;组合卖点区别于竞品的&#x27;薄到透明&#x27;单一维度</dd><dt>同质化风险</dt><dd>high</dd><dt>企业缺口</dt><dd>自有商品标题均含&#x27;免发网/蓬松/遮白发&#x27;但未突出&#x27;薄到透明&#x27;极致轻薄差异化卖点、缺少针对轻薄感的主图视觉证据(超薄网底对比图等)、15款自有产品均为老品，无新品迭代响应轻薄趋势</dd><dt>货架缺口</dt><dd>自有产品卖点未对齐竞品&#x27;薄到透明&#x27;的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验</dd></dl>
+            </div>
+            </div></details></section>
+        <section><label>交叉验证</label><div class="chips"><span>需求 × 趋势</span><span>需求 × 视觉</span><span>需求 × 货架</span><span>趋势 × 货架</span><span>视觉 × 货架</span><span>完整链路</span></div></section>
+        
+        
+        
+        
+      </article>
+    
+
+      <article class="insight-card verified wide">
+        <h3 class="card-title">关键事实引用</h3>
+        <div class="card-top"><b>已验证</b></div>
+        
+        <p class="subheadline">从需求、趋势、视觉、货架四类来源中各挑选最多 5 条关键事实。</p>
+        <section><label>关键证据</label><div class="empty">暂无</div></section>
+        
+        
+        
+        <section><label>关键事实引用</label><div class="reference-groups">
+                <div class="reference-group">
+                  <h4>需求事实</h4>
+                  <ol class="references">
+                <li>
+                  <p>夹板有链接吗？</p>
+                  <small>引用原因: 用于确认真实用户需求和购买意图</small>
+                </li>
+                
+                <li>
+                  <p>为什么我点进去链接只有摩卡色和自然色呀？想要浅棕色[流泪][流泪]</p>
+                  <small>引用原因: 用于确认真实用户需求和购买意图</small>
+                </li>
+                
+                <li>
+                  <p>买了丑的钥匙很厚像是别人修剪过的根本没有主播那么长那么轻薄带上像村姑[钱]</p>
+                  <small>引用原因: 用于确认真实用户需求和购买意图</small>
+                </li>
+                
+                <li>
+                  <p>浅棕色的链接怎么没有</p>
+                  <small>引用原因: 用于确认真实用户需求和购买意图</small>
+                </li>
+                
+                <li>
+                  <p>我想要直板夹链接 宝</p>
+                  <small>引用原因: 用于确认真实用户需求和购买意图</small>
+                </li>
+                </ol>
+                </div>
+                
+                <div class="reference-group">
+                  <h4>趋势事实</h4>
+                  <ol class="references">
+                <li>
+                  <p>刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片</p>
+                  <small>引用原因: 用于确认增长方向和扩散速度</small>
+                </li>
+                
+                <li>
+                  <p>【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发</p>
+                  <small>引用原因: 用于确认增长方向和扩散速度</small>
+                </li>
+                
+                <li>
+                  <p>刘海假发女片头顶补发真发增发量遮白发高颅顶自然前额无痕补发片</p>
+                  <small>引用原因: 用于确认增长方向和扩散速度</small>
+                </li>
+                
+                <li>
+                  <p>刘海假发女片头顶补发蓬松高颅顶真发遮白发自然前额空气八字刘海</p>
+                  <small>引用原因: 用于确认增长方向和扩散速度</small>
+                </li>
+                
+                <li>
+                  <p>大面积遮白发假发女片头顶增发量蓬松高颅顶全真发前额无痕补发片</p>
+                  <small>引用原因: 用于确认增长方向和扩散速度</small>
+                </li>
+                </ol>
+                </div>
+                
+                <div class="reference-group">
+                  <h4>视觉事实</h4>
+                  <ol class="references">
+                <li>
+                  <p>你们要的漫画刘海片修理教程来咯</p>
+                  <small>引用原因: 用于确认视觉承诺和展示方式</small>
+                </li>
+                
+                <li>
+                  <p>20000人点赞的保姆级刘海教程 #刘海教程 #假发片 #假发 #醒发教程 #假发分享</p>
+                  <small>引用原因: 用于确认视觉承诺和展示方式</small>
+                </li>
+                
+                <li>
+                  <p>假刘海打理教程！ #无广 #假发 #教程</p>
+                  <small>引用原因: 用于确认视觉承诺和展示方式</small>
+                </li>
+                
+                <li>
+                  <p>原来我离出片只差一个假刘海片！ #发型教程 #假刘海 #刘海片 #假发分享 #真人发丝假发</p>
+                  <small>引用原因: 用于确认视觉承诺和展示方式</small>
+                </li>
+                
+                <li>
+                  <p>细软塌焚决交出！（妈妈级别的教程） #假发片#最自然的假发片#细软塌焚决#打理教程</p>
+                  <small>引用原因: 用于确认视觉承诺和展示方式</small>
+                </li>
+                </ol>
+                </div>
+                
+                <div class="reference-group">
+                  <h4>货架事实</h4>
+                  <ol class="references">
+                <li>
+                  <p>【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片</p>
+                  <small>引用原因: 用于确认货架承接、竞品和差异化</small>
+                </li>
+                
+                <li>
+                  <p>八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片</p>
+                  <small>引用原因: 用于确认货架承接、竞品和差异化</small>
+                </li>
+                
+                <li>
+                  <p>无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴</p>
+                  <small>引用原因: 用于确认货架承接、竞品和差异化</small>
+                </li>
+                
+                <li>
+                  <p>假刘海真发发片轻薄胎毛刘海自然前额头顶补发假发片发际线假发贴</p>
+                  <small>引用原因: 用于确认货架承接、竞品和差异化</small>
+                </li>
+                
+                <li>
+                  <p>刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片</p>
+                  <small>引用原因: 用于确认货架承接、竞品和差异化</small>
+                </li>
+                </ol>
+                </div>
+                </div></section>
+        
+        
+        
+      </article>
+    
+
+      <article class="insight-card needs_review wide">
+        <h3 class="card-title">风险与缺口</h3>
+        <div class="card-top"><b>需复核</b></div>
+        
+        <p class="subheadline">进入机会转译前需要保留的边界</p>
+        <section><label>已经成立</label><div class="empty">暂无</div></section>
+        
+        
+        
+        
+        <section><label>仍是假设</label><ul><li>视觉承诺不能升级为真实需求</li><li>趋势增长不能替代购买意图</li><li>自有市场表现不能替代真实竞品差异化判断</li></ul></section>
+        <section><label>还缺什么</label><ul><li>缺少电商详情页Q&amp;A购买决策数据</li><li>缺少复购率和用户评论数据</li><li>缺少YoY同比数据，无法区分季节性增长和趋势性增长</li><li>部分speedType=3商品MoM数据缺失</li><li>评论中用户反馈&#x27;到手与博主效果差距大&#x27;(ds_002 counter)</li><li>缺少真实用户独立试戴反馈，现有内容均为创作者自拍</li><li>自有商品标题均含&#x27;免发网/蓬松/遮白发&#x27;但未突出&#x27;薄到透明&#x27;极致轻薄差异化卖点</li><li>缺少针对轻薄感的主图视觉证据(超薄网底对比图等)</li></ul></section>
+        <section><label>需要关注的业务风险</label><ul><li>真实需求证据不足</li><li>数据质量偏弱</li><li>视觉内容尚不能代表真实需求</li><li>货架承接证据不足</li><li>自有商品承接能力尚未确认</li><li>合规风险需要复核</li><li>卖点承诺缺少证明素材</li><li>企业机会策略仍需补充</li><li>趋势信号不能替代真实需求证据</li><li>视觉内容不能升级为 verified demand</li><li>自有承接需复核</li><li>自有市场表现不能替代真实竞品差异化判断</li></ul></section>
+      </article>
+    
+    </section>
+  </main>
+</body>
+</html>

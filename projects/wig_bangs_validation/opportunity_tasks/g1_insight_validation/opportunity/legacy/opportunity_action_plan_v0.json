@@ -1,0 +1,1376 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-action-plan",
+  "createdAt": "2026-06-02T03:57:52.845722+00:00",
+  "inputRefs": {
+    "scoreGateResultRef": "opportunity/score_gate_result.json",
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "selectedOpportunityIds": [
+    "opportunity_001"
+  ],
+  "scoreGateBoundary": {
+    "doesNotChangeScoreGateDecision": true,
+    "sourceScoreGateRef": "opportunity/score_gate_result.json",
+    "boundary": "执行方案不改变评分、排序、gate 或最终商业决策边界。"
+  },
+  "actionPlans": [
+    {
+      "opportunityId": "opportunity_001",
+      "title": "高颅顶遮白发方向具备跨阶段共振",
+      "scoreBand": "medium",
+      "recommendationLabel": "补证明后验证",
+      "triggeredGates": [
+        "promiseProofGap"
+      ],
+      "primaryActionPath": "modify_existing_product",
+      "actions": [
+        {
+          "actionId": "opportunity_001_own_product",
+          "actionType": "ownProductOptimizationAction",
+          "sourceOpportunityId": "opportunity_001",
+          "sourceDimensionFacts": [
+            "ownProductFit",
+            "shelfFit",
+            "executionFeasibility"
+          ],
+          "sourceMetricRefs": [
+            "metrics/metric_matrix.json"
+          ],
+          "sourceEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077"
+          ],
+          "clientPolicyRefs": [
+            "rule_modify_existing_product",
+            "rule_new_product_validation",
+            "rule_link_fission",
+            "rule_visual_content_validation"
+          ],
+          "linkedOwnProductRefs": [
+            {
+              "realAmount": 167.0,
+              "visitors": 11,
+              "realBuyers": 1,
+              "sourceRefs": [],
+              "goodsId": "858945669535",
+              "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发"
+            },
+            {
+              "realAmount": 151.45,
+              "visitors": 91,
+              "realBuyers": 2,
+              "sourceRefs": [],
+              "goodsId": "1044643027951",
+              "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海"
+            },
+            {
+              "realAmount": 149.0,
+              "visitors": 23,
+              "realBuyers": 1,
+              "sourceRefs": [],
+              "goodsId": "947014795074",
+              "goodsName": "刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海"
+            }
+          ],
+          "businessRationale": "现有商品怎么改：用已有商品承接候选机会，先优化卖点、主图、详情和评价证明。",
+          "executionSteps": [
+            "围绕“高颅顶遮白发方向具备跨阶段共振”重写首屏卖点，突出用户能感知的具体结果。",
+            "补充主图或短视频封面的前后对比、近景细节和真实使用场景。",
+            "把详情页拆成卖点证明、材质/结构说明、顾虑回答和评价证明四块。",
+            "观察点击率、搜索访客、加购率、成交转化和退款率变化。"
+          ],
+          "validationMetric": "点击率、搜索访客、加购率、成交转化率、退款率",
+          "validationWindow": "7-14天",
+          "executionBrief": {
+            "briefRole": "own_product_optimization",
+            "qualityStatus": "supported",
+            "copyPolish": {
+              "mode": "deterministic_fallback",
+              "copyPolishFallback": true
+            },
+            "missingInfo": [],
+            "targetUserAndScene": {
+              "targetUser": "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+              "useScenes": [
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "通勤出门",
+                "近距离社交",
+                "拍照出片"
+              ],
+              "painPoints": [
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "头顶扁塌",
+                "发缝白发暴露",
+                "担心厚重和假发感"
+              ],
+              "desiredOutcomes": [
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "自然高颅顶",
+                "遮白发发缝",
+                "近看不突兀"
+              ]
+            },
+            "sellingPointBrief": {
+              "coreSellingPoint": "围绕高颅顶、遮白发、轻薄自然建立验证表达。",
+              "supportingSellingPoints": [
+                "高颅顶视觉",
+                "遮白发发缝",
+                "裸感无边",
+                "轻薄透气",
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边"
+              ],
+              "mustNotClaim": [
+                "不要写成真实需求已完全验证",
+                "不要承诺所有发色/脸型都无痕",
+                "不要承诺绝对不闷、不掉、零色差"
+              ]
+            },
+            "heroCopyDrafts": {
+              "headlineDrafts": [
+                "遮白发也能有高颅顶，但要证明轻薄不假发感",
+                "免发网承接头顶补发，首屏补上裸感无边证明"
+              ],
+              "subheadDrafts": [
+                "把免发网/法式刘海等现有承接点，升级为轻薄网底、发缝遮盖和边缘自然的可见证明。"
+              ],
+              "sellingBullets": [
+                "现有商品承接",
+                "轻薄网底补强",
+                "裸感无边证明",
+                "发缝自然近景"
+              ]
+            },
+            "heroVisualBrief": {
+              "shootingTheme": "按具体商品证明已有卖点是否能承接高颅顶遮白发机会。",
+              "beforeShot": "头顶扁塌、发缝白发暴露、发量稀疏视角，标注对应商品要解决的问题。",
+              "afterShot": "佩戴该商品后的头顶高度、发缝遮盖、边缘衔接和发色过渡。",
+              "closeUpDetails": [
+                "轻薄网底",
+                "裸感无边边缘",
+                "发缝遮盖",
+                "免发网固定方式",
+                "发色过渡"
+              ],
+              "realUseScenes": [
+                "通勤出门近看",
+                "低头露发缝",
+                "侧脸边缘近景",
+                "室内外光线切换"
+              ]
+            },
+            "shortVideoBrief": {
+              "hook": "",
+              "shotSequence": [],
+              "proofActions": [],
+              "commentPrompt": ""
+            },
+            "detailPageModules": [
+              {
+                "moduleName": "商品卖点承接",
+                "contentBlocks": [
+                  "逐个商品说明已承接哪些卖点、缺什么证明",
+                  "把免发网/法式刘海/轻薄等标题词对应到图片证据"
+                ],
+                "proofNeeded": [
+                  "商品级前后对比",
+                  "商品级近景"
+                ]
+              },
+              {
+                "moduleName": "轻薄自然补证",
+                "contentBlocks": [
+                  "补网底厚薄、边缘贴合、发丝密度和发色过渡",
+                  "解释轻薄和自然适配边界"
+                ],
+                "proofNeeded": [
+                  "网底近景",
+                  "边缘近景"
+                ]
+              },
+              {
+                "moduleName": "顾虑回答",
+                "contentBlocks": [
+                  "回答会不会假、闷不闷、掉不掉、色差和遮白发自然度"
+                ],
+                "proofNeeded": [
+                  "问大家",
+                  "客服问题"
+                ]
+              },
+              {
+                "moduleName": "商品评价证明",
+                "contentBlocks": [
+                  "按商品收集自然、轻薄、遮白发、高颅顶关键词评价"
+                ],
+                "proofNeeded": [
+                  "买家秀",
+                  "关键词评价"
+                ]
+              }
+            ],
+            "reviewAndQaProofPlan": [
+              "按商品收集评价，不混用不同链接的买家秀。",
+              "问大家补齐色差、闷热、固定、遮白发自然度问题。"
+            ],
+            "validationPlan": {
+              "metrics": [
+                "点击率",
+                "搜索访客",
+                "加购率",
+                "成交转化率",
+                "退款率"
+              ],
+              "window": "7-14天",
+              "successCriteria": [
+                "对应商品点击率提升",
+                "搜索访客或咨询提升",
+                "目标卖点评价关键词增加",
+                "退款率不升高"
+              ],
+              "failureSignals": [
+                "用户仍反馈厚重或假",
+                "点击提升但咨询/成交不跟随",
+                "商品级评价无法支撑首屏承诺"
+              ]
+            },
+            "claimBoundaries": [
+              "视觉承诺不能升级为真实需求",
+              "趋势增长不能替代购买意图",
+              "自有市场表现不能替代真实竞品差异化判断",
+              "视觉效果只能作为视觉承诺，不能单独证明真实需求。",
+              "趋势增长不能替代用户购买意图。",
+              "本方案是验证 brief，不是最终上线文案。"
+            ],
+            "traceRefs": {
+              "sourceFacts": [
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边",
+                "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "佩戴后达到自然无感的视觉效果",
+                "before-after try-on demonstration"
+              ],
+              "sourceOpportunityId": "opportunity_001",
+              "sourceInsightThreadIds": [
+                "thread_006",
+                "thread_003",
+                "thread_004",
+                "thread_001",
+                "thread_002",
+                "thread_005"
+              ],
+              "sourceMetricRefs": [
+                "metrics/metric_matrix.json"
+              ],
+              "sourceEvidenceRefs": [
+                "ev_00008",
+                "ev_00009",
+                "ev_00011",
+                "ev_00016",
+                "ev_00017",
+                "ev_00034",
+                "ev_00035",
+                "ev_00036",
+                "ev_00038",
+                "ev_00043",
+                "ev_00051",
+                "ev_00077"
+              ],
+              "clientPolicyRefs": [
+                "rule_modify_existing_product",
+                "rule_new_product_validation",
+                "rule_link_fission",
+                "rule_visual_content_validation"
+              ],
+              "sourceDimensionFacts": [
+                "demandStrength",
+                "trendStrength",
+                "contentPotential",
+                "visualConsistency",
+                "shelfFit",
+                "competitionGap",
+                "dataQuality",
+                "executionFeasibility",
+                "clientPolicyFit",
+                "ownProductFit",
+                "enterpriseCapabilityFit",
+                "constraintRisk"
+              ]
+            },
+            "ownProductOptimizationBrief": {
+              "linkedOwnProductDiagnosis": [
+                {
+                  "goodsId": "858945669535",
+                  "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+                  "currentPerformance": {
+                    "realAmount": 167.0,
+                    "visitors": 11,
+                    "realBuyers": 1
+                  },
+                  "existingSellingPoints": [
+                    "免发网",
+                    "高颅顶",
+                    "遮白发",
+                    "长直发",
+                    "前额修饰"
+                  ],
+                  "missingOrWeakSellingPoints": [
+                    "轻薄网底",
+                    "自然近景",
+                    "裸感无边"
+                  ],
+                  "suggestedHeroCopy": [
+                    "免发网 + 高颅顶 + 遮白发，补强轻薄网底和裸感无边证明",
+                    "把高颅顶、遮白发、发缝自然近景放进首屏可见位置"
+                  ],
+                  "suggestedVisualProof": [
+                    "同角度拍头顶扁塌/白发缝前后对比",
+                    "近景拍网底厚薄、边缘贴合、发色过渡",
+                    "用低头、侧脸、近距离社交场景验证自然度"
+                  ],
+                  "suggestedDetailProof": [
+                    "首屏先证明适合解决什么头顶问题",
+                    "详情页补轻薄网底、固定结构和发色适配说明",
+                    "评价区沉淀自然、轻薄、遮白发、高颅顶关键词"
+                  ]
+                },
+                {
+                  "goodsId": "1044643027951",
+                  "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+                  "currentPerformance": {
+                    "realAmount": 151.45,
+                    "visitors": 91,
+                    "realBuyers": 2
+                  },
+                  "existingSellingPoints": [
+                    "法式刘海",
+                    "轻薄",
+                    "高颅顶",
+                    "遮白发",
+                    "前额修饰"
+                  ],
+                  "missingOrWeakSellingPoints": [
+                    "裸感无边",
+                    "自然近景"
+                  ],
+                  "suggestedHeroCopy": [
+                    "法式刘海 + 轻薄 + 高颅顶，补强轻薄网底和裸感无边证明",
+                    "把高颅顶、遮白发、发缝自然近景放进首屏可见位置"
+                  ],
+                  "suggestedVisualProof": [
+                    "同角度拍头顶扁塌/白发缝前后对比",
+                    "近景拍网底厚薄、边缘贴合、发色过渡",
+                    "用低头、侧脸、近距离社交场景验证自然度"
+                  ],
+                  "suggestedDetailProof": [
+                    "首屏先证明适合解决什么头顶问题",
+                    "详情页补轻薄网底、固定结构和发色适配说明",
+                    "评价区沉淀自然、轻薄、遮白发、高颅顶关键词"
+                  ]
+                },
+                {
+                  "goodsId": "947014795074",
+                  "goodsName": "刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海",
+                  "currentPerformance": {
+                    "realAmount": 149.0,
+                    "visitors": 23,
+                    "realBuyers": 1
+                  },
+                  "existingSellingPoints": [
+                    "自然",
+                    "高颅顶",
+                    "前额修饰"
+                  ],
+                  "missingOrWeakSellingPoints": [
+                    "遮白发",
+                    "轻薄网底",
+                    "裸感无边"
+                  ],
+                  "suggestedHeroCopy": [
+                    "自然 + 高颅顶 + 前额修饰，补强轻薄网底和裸感无边证明",
+                    "把高颅顶、遮白发、发缝自然近景放进首屏可见位置"
+                  ],
+                  "suggestedVisualProof": [
+                    "同角度拍头顶扁塌/白发缝前后对比",
+                    "近景拍网底厚薄、边缘贴合、发色过渡",
+                    "用低头、侧脸、近距离社交场景验证自然度"
+                  ],
+                  "suggestedDetailProof": [
+                    "首屏先证明适合解决什么头顶问题",
+                    "详情页补轻薄网底、固定结构和发色适配说明",
+                    "评价区沉淀自然、轻薄、遮白发、高颅顶关键词"
+                  ]
+                }
+              ]
+            }
+          },
+          "riskAndGap": [
+            "需要继续确认差异化角度和同质化风险。",
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。",
+            "仍需确认具体 SKU、主图、评价与价格带承接。",
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ]
+        },
+        {
+          "actionId": "opportunity_001_content",
+          "actionType": "contentMarketingValidationAction",
+          "sourceOpportunityId": "opportunity_001",
+          "sourceDimensionFacts": [
+            "contentPotential",
+            "visualConsistency",
+            "demandStrength"
+          ],
+          "sourceMetricRefs": [
+            "metrics/metric_matrix.json"
+          ],
+          "sourceEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077"
+          ],
+          "clientPolicyRefs": [],
+          "linkedOwnProductRefs": [],
+          "businessRationale": "内容怎么测：用内容实验验证用户语言和卖点表达。",
+          "executionSteps": [
+            "做 3 条内容脚本，分别测试前后对比、近景证明和真实场景表达。",
+            "评论区引导用户反馈最在意的顾虑和购买理由。",
+            "区分内容热度和真实购买意图，只把咨询、点击和购买意图作为需求验证。"
+          ],
+          "validationMetric": "评论购买意图、咨询量、测试链接点击率、收藏转咨询比例",
+          "validationWindow": "7-14天",
+          "executionBrief": {
+            "briefRole": "content_validation",
+            "qualityStatus": "supported",
+            "copyPolish": {
+              "mode": "deterministic_fallback",
+              "copyPolishFallback": true
+            },
+            "missingInfo": [],
+            "targetUserAndScene": {
+              "targetUser": "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+              "useScenes": [
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "通勤出门",
+                "近距离社交",
+                "拍照出片"
+              ],
+              "painPoints": [
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "头顶扁塌",
+                "发缝白发暴露",
+                "担心厚重和假发感"
+              ],
+              "desiredOutcomes": [
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "自然高颅顶",
+                "遮白发发缝",
+                "近看不突兀"
+              ]
+            },
+            "sellingPointBrief": {
+              "coreSellingPoint": "围绕高颅顶、遮白发、轻薄自然建立验证表达。",
+              "supportingSellingPoints": [
+                "高颅顶视觉",
+                "遮白发发缝",
+                "裸感无边",
+                "轻薄透气",
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边"
+              ],
+              "mustNotClaim": [
+                "不要写成真实需求已完全验证",
+                "不要承诺所有发色/脸型都无痕",
+                "不要承诺绝对不闷、不掉、零色差"
+              ]
+            },
+            "heroCopyDrafts": {
+              "headlineDrafts": [
+                "近看也自然的高颅顶遮白发测试"
+              ],
+              "subheadDrafts": [
+                "先用内容验证用户更在意遮白发、显头顶高还是轻薄不假。"
+              ],
+              "sellingBullets": [
+                "前后对比",
+                "近景证明",
+                "真实场景",
+                "评论反馈"
+              ]
+            },
+            "heroVisualBrief": {
+              "shootingTheme": "内容封面先抓用户问题，不承担商品详情证明。",
+              "beforeShot": "3秒展示发缝白发、头顶扁塌或刘海不自然的真实困扰。",
+              "afterShot": "展示佩戴后视觉变化，并提醒评论区反馈最担心的问题。",
+              "closeUpDetails": [
+                "发缝近景",
+                "边缘自然度",
+                "光线变化下的发色",
+                "动态低头"
+              ],
+              "realUseScenes": [
+                "早八出门",
+                "通勤电梯近距离",
+                "拍照前整理",
+                "临时约会出门"
+              ]
+            },
+            "shortVideoBrief": {
+              "hook": "遮白发、高颅顶、轻薄自然，你最先看哪一点？",
+              "shotSequence": [
+                "痛点开场",
+                "佩戴前后同角度",
+                "近景扫发缝和边缘",
+                "场景走动或低头",
+                "评论区投票顾虑"
+              ],
+              "proofActions": [
+                "同光线对比",
+                "放大近景",
+                "展示动态场景"
+              ],
+              "commentPrompt": "评论区让用户选择最担心：假发感、色差、闷热、固定不稳、遮不住白发。"
+            },
+            "detailPageModules": [],
+            "reviewAndQaProofPlan": [],
+            "validationPlan": {
+              "metrics": [
+                "评论购买意图",
+                "咨询量",
+                "测试链接点击率",
+                "收藏转咨询比例"
+              ],
+              "window": "7-14天",
+              "successCriteria": [
+                "评论出现购买意图或问链接",
+                "咨询和测试链接点击提升",
+                "用户复述目标卖点关键词"
+              ],
+              "failureSignals": [
+                "只有点赞收藏但没有咨询/问链接",
+                "评论集中质疑假发感或色差",
+                "用户只讨论教程不讨论购买"
+              ]
+            },
+            "claimBoundaries": [
+              "视觉承诺不能升级为真实需求",
+              "趋势增长不能替代购买意图",
+              "自有市场表现不能替代真实竞品差异化判断",
+              "视觉效果只能作为视觉承诺，不能单独证明真实需求。",
+              "趋势增长不能替代用户购买意图。",
+              "本方案是验证 brief，不是最终上线文案。"
+            ],
+            "traceRefs": {
+              "sourceFacts": [
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边",
+                "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "佩戴后达到自然无感的视觉效果",
+                "before-after try-on demonstration"
+              ],
+              "sourceOpportunityId": "opportunity_001",
+              "sourceInsightThreadIds": [
+                "thread_006",
+                "thread_003",
+                "thread_004",
+                "thread_001",
+                "thread_002",
+                "thread_005"
+              ],
+              "sourceMetricRefs": [
+                "metrics/metric_matrix.json"
+              ],
+              "sourceEvidenceRefs": [
+                "ev_00008",
+                "ev_00009",
+                "ev_00011",
+                "ev_00016",
+                "ev_00017",
+                "ev_00034",
+                "ev_00035",
+                "ev_00036",
+                "ev_00038",
+                "ev_00043",
+                "ev_00051",
+                "ev_00077"
+              ],
+              "clientPolicyRefs": [
+                "rule_modify_existing_product",
+                "rule_new_product_validation",
+                "rule_link_fission",
+                "rule_visual_content_validation"
+              ],
+              "sourceDimensionFacts": [
+                "demandStrength",
+                "trendStrength",
+                "contentPotential",
+                "visualConsistency",
+                "shelfFit",
+                "competitionGap",
+                "dataQuality",
+                "executionFeasibility",
+                "clientPolicyFit",
+                "ownProductFit",
+                "enterpriseCapabilityFit",
+                "constraintRisk"
+              ]
+            },
+            "contentValidationBrief": {
+              "scriptDirections": [
+                {
+                  "angle": "前后对比",
+                  "hook": "头顶扁塌和白发缝能不能一片修饰？",
+                  "validationQuestion": "用户是否表达购买或问链接"
+                },
+                {
+                  "angle": "近景证明",
+                  "hook": "近距离看边缘和发缝会不会假？",
+                  "validationQuestion": "用户最担心哪类自然度问题"
+                },
+                {
+                  "angle": "真实场景",
+                  "hook": "通勤低头、风吹、近距离社交还能自然吗？",
+                  "validationQuestion": "用户是否要求具体款式和价格"
+                }
+              ],
+              "contentVariables": [
+                "开场痛点",
+                "主视觉角度",
+                "近景部位",
+                "场景",
+                "评论问题"
+              ],
+              "commentPrompt": "评论区让用户选择最担心：假发感、色差、闷热、固定不稳、遮不住白发。"
+            }
+          },
+          "riskAndGap": [
+            "需要继续确认差异化角度和同质化风险。",
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。",
+            "仍需确认具体 SKU、主图、评价与价格带承接。",
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ]
+        },
+        {
+          "actionId": "opportunity_001_shelf",
+          "actionType": "shelfRepairAction",
+          "sourceOpportunityId": "opportunity_001",
+          "sourceDimensionFacts": [
+            "shelfFit",
+            "competitionGap",
+            "visualConsistency"
+          ],
+          "sourceMetricRefs": [
+            "metrics/metric_matrix.json"
+          ],
+          "sourceEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077"
+          ],
+          "clientPolicyRefs": [],
+          "linkedOwnProductRefs": [],
+          "businessRationale": "货架证明怎么补：把视觉承诺变成可审核的主图、详情和评价证明。",
+          "executionSteps": [
+            "主图增加近景细节、前后对比和真实使用场景。",
+            "详情页补充证明模块，说明卖点如何被验证。",
+            "沉淀评价、问大家和买家秀证据，按核心顾虑分组呈现。"
+          ],
+          "validationMetric": "主图点击率、详情停留、咨询率、评价关键词命中率",
+          "validationWindow": "7-14天",
+          "executionBrief": {
+            "briefRole": "shelf_repair",
+            "qualityStatus": "supported",
+            "copyPolish": {
+              "mode": "deterministic_fallback",
+              "copyPolishFallback": true
+            },
+            "missingInfo": [],
+            "targetUserAndScene": {
+              "targetUser": "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+              "useScenes": [
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "通勤出门",
+                "近距离社交",
+                "拍照出片"
+              ],
+              "painPoints": [
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "头顶扁塌",
+                "发缝白发暴露",
+                "担心厚重和假发感"
+              ],
+              "desiredOutcomes": [
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "自然高颅顶",
+                "遮白发发缝",
+                "近看不突兀"
+              ]
+            },
+            "sellingPointBrief": {
+              "coreSellingPoint": "围绕高颅顶、遮白发、轻薄自然建立验证表达。",
+              "supportingSellingPoints": [
+                "高颅顶视觉",
+                "遮白发发缝",
+                "裸感无边",
+                "轻薄透气",
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边"
+              ],
+              "mustNotClaim": [
+                "不要写成真实需求已完全验证",
+                "不要承诺所有发色/脸型都无痕",
+                "不要承诺绝对不闷、不掉、零色差"
+              ]
+            },
+            "heroCopyDrafts": {
+              "headlineDrafts": [
+                "首屏先证明轻薄、遮白发和高颅顶"
+              ],
+              "subheadDrafts": [
+                "把视觉承诺拆成主图、详情、评价和问大家四类证明。"
+              ],
+              "sellingBullets": [
+                "主图证明",
+                "详情证明",
+                "评价证明",
+                "问大家补证"
+              ]
+            },
+            "heroVisualBrief": {
+              "shootingTheme": "商品链接首屏证明承诺，不做纯内容吸引。",
+              "beforeShot": "商品主图明确展示头顶扁塌、白发缝和发量稀疏问题。",
+              "afterShot": "同角度展示商品佩戴后的头顶高度、遮白发和边缘贴合。",
+              "closeUpDetails": [
+                "网底厚薄",
+                "透气孔",
+                "边缘贴合",
+                "夹子位置",
+                "发色过渡"
+              ],
+              "realUseScenes": [
+                "详情页近景",
+                "买家秀近距离",
+                "低头侧面",
+                "室内外光线"
+              ]
+            },
+            "shortVideoBrief": {
+              "hook": "",
+              "shotSequence": [],
+              "proofActions": [],
+              "commentPrompt": ""
+            },
+            "detailPageModules": [
+              {
+                "moduleName": "主图证明",
+                "contentBlocks": [
+                  "首图放同角度前后对比",
+                  "第二图放发缝和边缘近景",
+                  "第三图放真实场景"
+                ],
+                "proofNeeded": [
+                  "前后对比图",
+                  "近景图",
+                  "场景图"
+                ]
+              },
+              {
+                "moduleName": "详情证明",
+                "contentBlocks": [
+                  "解释网底、发丝密度、固定结构和发色适配",
+                  "把轻薄自然拆成可见部位"
+                ],
+                "proofNeeded": [
+                  "结构图",
+                  "材质近景"
+                ]
+              },
+              {
+                "moduleName": "顾虑回答",
+                "contentBlocks": [
+                  "回答假、闷、掉、色差、遮白发边界",
+                  "说明不适合场景"
+                ],
+                "proofNeeded": [
+                  "问大家",
+                  "客服问题"
+                ]
+              },
+              {
+                "moduleName": "评价证明",
+                "contentBlocks": [
+                  "沉淀自然、轻薄、遮白发、高颅顶关键词评价",
+                  "保留反例说明适配条件"
+                ],
+                "proofNeeded": [
+                  "买家秀",
+                  "关键词评价"
+                ]
+              }
+            ],
+            "reviewAndQaProofPlan": [
+              "问大家补齐会不会假、闷不闷、掉不掉、能不能遮白发。",
+              "评价区按自然、轻薄、遮白发、高颅顶、色差分组展示。",
+              "买家秀优先收发缝近景、侧面边缘和低头场景。"
+            ],
+            "validationPlan": {
+              "metrics": [
+                "主图点击率",
+                "详情停留",
+                "咨询率",
+                "评价关键词命中率"
+              ],
+              "window": "7-14天",
+              "successCriteria": [
+                "主图点击率提升",
+                "详情停留和咨询提升",
+                "问大家问题减少重复疑虑",
+                "评价关键词命中提升"
+              ],
+              "failureSignals": [
+                "用户继续追问基础证明",
+                "详情停留不提升",
+                "到手效果差评增加"
+              ]
+            },
+            "claimBoundaries": [
+              "视觉承诺不能升级为真实需求",
+              "趋势增长不能替代购买意图",
+              "自有市场表现不能替代真实竞品差异化判断",
+              "视觉效果只能作为视觉承诺，不能单独证明真实需求。",
+              "趋势增长不能替代用户购买意图。",
+              "本方案是验证 brief，不是最终上线文案。"
+            ],
+            "traceRefs": {
+              "sourceFacts": [
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边",
+                "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "佩戴后达到自然无感的视觉效果",
+                "before-after try-on demonstration"
+              ],
+              "sourceOpportunityId": "opportunity_001",
+              "sourceInsightThreadIds": [
+                "thread_006",
+                "thread_003",
+                "thread_004",
+                "thread_001",
+                "thread_002",
+                "thread_005"
+              ],
+              "sourceMetricRefs": [
+                "metrics/metric_matrix.json"
+              ],
+              "sourceEvidenceRefs": [
+                "ev_00008",
+                "ev_00009",
+                "ev_00011",
+                "ev_00016",
+                "ev_00017",
+                "ev_00034",
+                "ev_00035",
+                "ev_00036",
+                "ev_00038",
+                "ev_00043",
+                "ev_00051",
+                "ev_00077"
+              ],
+              "clientPolicyRefs": [
+                "rule_modify_existing_product",
+                "rule_new_product_validation",
+                "rule_link_fission",
+                "rule_visual_content_validation"
+              ],
+              "sourceDimensionFacts": [
+                "demandStrength",
+                "trendStrength",
+                "contentPotential",
+                "visualConsistency",
+                "shelfFit",
+                "competitionGap",
+                "dataQuality",
+                "executionFeasibility",
+                "clientPolicyFit",
+                "ownProductFit",
+                "enterpriseCapabilityFit",
+                "constraintRisk"
+              ]
+            },
+            "shelfRepairBrief": {
+              "mainImageProofPlan": [
+                "首图同角度前后对比",
+                "第二图发缝/边缘近景",
+                "第三图轻薄网底结构"
+              ],
+              "detailPageProofPlan": [
+                {
+                  "moduleName": "主图证明",
+                  "contentBlocks": [
+                    "首图放同角度前后对比",
+                    "第二图放发缝和边缘近景",
+                    "第三图放真实场景"
+                  ],
+                  "proofNeeded": [
+                    "前后对比图",
+                    "近景图",
+                    "场景图"
+                  ]
+                },
+                {
+                  "moduleName": "详情证明",
+                  "contentBlocks": [
+                    "解释网底、发丝密度、固定结构和发色适配",
+                    "把轻薄自然拆成可见部位"
+                  ],
+                  "proofNeeded": [
+                    "结构图",
+                    "材质近景"
+                  ]
+                },
+                {
+                  "moduleName": "顾虑回答",
+                  "contentBlocks": [
+                    "回答假、闷、掉、色差、遮白发边界",
+                    "说明不适合场景"
+                  ],
+                  "proofNeeded": [
+                    "问大家",
+                    "客服问题"
+                  ]
+                },
+                {
+                  "moduleName": "评价证明",
+                  "contentBlocks": [
+                    "沉淀自然、轻薄、遮白发、高颅顶关键词评价",
+                    "保留反例说明适配条件"
+                  ],
+                  "proofNeeded": [
+                    "买家秀",
+                    "关键词评价"
+                  ]
+                }
+              ],
+              "reviewAndQaProofPlan": [
+                "问大家补齐会不会假、闷不闷、掉不掉、能不能遮白发。",
+                "评价区按自然、轻薄、遮白发、高颅顶、色差分组展示。",
+                "买家秀优先收发缝近景、侧面边缘和低头场景。"
+              ],
+              "keywordCarryPlan": [
+                "标题保留高颅顶/遮白发",
+                "首屏新增轻薄网底/裸感无边",
+                "评价沉淀自然无感关键词"
+              ]
+            }
+          },
+          "riskAndGap": [
+            "需要继续确认差异化角度和同质化风险。",
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。",
+            "仍需确认具体 SKU、主图、评价与价格带承接。",
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ]
+        },
+        {
+          "actionId": "opportunity_001_link_fission",
+          "actionType": "linkFissionTestAction",
+          "sourceOpportunityId": "opportunity_001",
+          "sourceDimensionFacts": [
+            "clientPolicyFit",
+            "executionFeasibility"
+          ],
+          "sourceMetricRefs": [
+            "metrics/metric_matrix.json"
+          ],
+          "sourceEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077"
+          ],
+          "clientPolicyRefs": [
+            "rule_modify_existing_product",
+            "rule_new_product_validation",
+            "rule_link_fission",
+            "rule_visual_content_validation"
+          ],
+          "linkedOwnProductRefs": [],
+          "businessRationale": "链接裂变怎么做：按词、价、图、人、场、卖点拆测试链接。",
+          "executionSteps": [
+            "将同一机会拆成 2-3 个测试链接，分别承接不同关键词或场景。",
+            "每个链接只改变一个核心变量，避免无法解释实验结果。",
+            "用点击、咨询、收藏转化和成交验证哪种表达更有效。"
+          ],
+          "validationMetric": "链接点击率、咨询率、收藏转化、成交转化",
+          "validationWindow": "7-14天",
+          "executionBrief": {
+            "briefRole": "link_fission",
+            "qualityStatus": "supported",
+            "copyPolish": {
+              "mode": "deterministic_fallback",
+              "copyPolishFallback": true
+            },
+            "missingInfo": [],
+            "targetUserAndScene": {
+              "targetUser": "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+              "useScenes": [
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "通勤出门",
+                "近距离社交",
+                "拍照出片"
+              ],
+              "painPoints": [
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "头顶扁塌",
+                "发缝白发暴露",
+                "担心厚重和假发感"
+              ],
+              "desiredOutcomes": [
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "自然高颅顶",
+                "遮白发发缝",
+                "近看不突兀"
+              ]
+            },
+            "sellingPointBrief": {
+              "coreSellingPoint": "围绕高颅顶、遮白发、轻薄自然建立验证表达。",
+              "supportingSellingPoints": [
+                "高颅顶视觉",
+                "遮白发发缝",
+                "裸感无边",
+                "轻薄透气",
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边"
+              ],
+              "mustNotClaim": [
+                "不要写成真实需求已完全验证",
+                "不要承诺所有发色/脸型都无痕",
+                "不要承诺绝对不闷、不掉、零色差"
+              ]
+            },
+            "heroCopyDrafts": {
+              "headlineDrafts": [
+                "同一机会按词、价、图、人、场、性拆测试链接"
+              ],
+              "subheadDrafts": [
+                "每条链接只突出一个核心变量，避免主图、标题和详情重复。"
+              ],
+              "sellingBullets": [
+                "词",
+                "价",
+                "图",
+                "人",
+                "场",
+                "性"
+              ]
+            },
+            "heroVisualBrief": {
+              "shootingTheme": "",
+              "beforeShot": "",
+              "afterShot": "",
+              "closeUpDetails": [],
+              "realUseScenes": []
+            },
+            "shortVideoBrief": {
+              "hook": "",
+              "shotSequence": [],
+              "proofActions": [],
+              "commentPrompt": ""
+            },
+            "detailPageModules": [],
+            "reviewAndQaProofPlan": [],
+            "validationPlan": {
+              "metrics": [
+                "链接点击率",
+                "咨询率",
+                "收藏转化",
+                "成交转化"
+              ],
+              "window": "7-14天",
+              "successCriteria": [
+                "不同链接点击/咨询差异可解释",
+                "至少一个链接出现更高收藏转咨询",
+                "高表现链接的关键词和主图变量清晰"
+              ],
+              "failureSignals": [
+                "链接之间标题或主图过于相似",
+                "无法判断哪个变量有效",
+                "同质化链接互相抢流量"
+              ]
+            },
+            "claimBoundaries": [
+              "视觉承诺不能升级为真实需求",
+              "趋势增长不能替代购买意图",
+              "自有市场表现不能替代真实竞品差异化判断",
+              "视觉效果只能作为视觉承诺，不能单独证明真实需求。",
+              "趋势增长不能替代用户购买意图。",
+              "本方案是验证 brief，不是最终上线文案。"
+            ],
+            "traceRefs": {
+              "sourceFacts": [
+                "高颅顶",
+                "遮白发",
+                "裸感",
+                "无边",
+                "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+                "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "佩戴后达到自然无感的视觉效果",
+                "before-after try-on demonstration"
+              ],
+              "sourceOpportunityId": "opportunity_001",
+              "sourceInsightThreadIds": [
+                "thread_006",
+                "thread_003",
+                "thread_004",
+                "thread_001",
+                "thread_002",
+                "thread_005"
+              ],
+              "sourceMetricRefs": [
+                "metrics/metric_matrix.json"
+              ],
+              "sourceEvidenceRefs": [
+                "ev_00008",
+                "ev_00009",
+                "ev_00011",
+                "ev_00016",
+                "ev_00017",
+                "ev_00034",
+                "ev_00035",
+                "ev_00036",
+                "ev_00038",
+                "ev_00043",
+                "ev_00051",
+                "ev_00077"
+              ],
+              "clientPolicyRefs": [
+                "rule_modify_existing_product",
+                "rule_new_product_validation",
+                "rule_link_fission",
+                "rule_visual_content_validation"
+              ],
+              "sourceDimensionFacts": [
+                "demandStrength",
+                "trendStrength",
+                "contentPotential",
+                "visualConsistency",
+                "shelfFit",
+                "competitionGap",
+                "dataQuality",
+                "executionFeasibility",
+                "clientPolicyFit",
+                "ownProductFit",
+                "enterpriseCapabilityFit",
+                "constraintRisk"
+              ]
+            },
+            "linkFissionBrief": {
+              "methodName": "一品百链接裂变",
+              "dimensions": [
+                {
+                  "key": "keyword",
+                  "label": "词",
+                  "description": "搜索关键词和标题表达"
+                },
+                {
+                  "key": "price",
+                  "label": "价",
+                  "description": "价格带、套餐或价位人群"
+                },
+                {
+                  "key": "image",
+                  "label": "图",
+                  "description": "封面、主图角度、细节和视觉信任"
+                },
+                {
+                  "key": "audience",
+                  "label": "人",
+                  "description": "目标人群和使用者身份"
+                },
+                {
+                  "key": "scene",
+                  "label": "场",
+                  "description": "使用场景和内容场景"
+                },
+                {
+                  "key": "selling_point",
+                  "label": "性",
+                  "description": "功能、工艺、效果和卖点"
+                }
+              ],
+              "splitPaths": [
+                "不同模特",
+                "不同角度",
+                "不同主图",
+                "不同价位",
+                "不同人群",
+                "不同卖点",
+                "不同场景"
+              ],
+              "linkVariants": [
+                {
+                  "linkTheme": "高颅顶遮白发款",
+                  "titleKeywords": [
+                    "高颅顶",
+                    "遮白发",
+                    "头顶补发"
+                  ],
+                  "targetAudience": "发缝白发明显、头顶扁塌用户",
+                  "mainImageDifference": "头顶俯拍前后对比，突出发缝遮盖和头顶高度",
+                  "sellingPointDifference": "高颅顶视觉 + 遮白发发缝",
+                  "priceOrSkuNaming": "SKU 命名加入高颅顶/遮白发，和轻薄款区分"
+                },
+                {
+                  "linkTheme": "裸感无边轻薄款",
+                  "titleKeywords": [
+                    "裸感无边",
+                    "轻薄",
+                    "自然"
+                  ],
+                  "targetAudience": "担心假发感、厚重和近看突兀的用户",
+                  "mainImageDifference": "网底和边缘近景作为主视觉，弱化大场景摆拍",
+                  "sellingPointDifference": "轻薄网底 + 边缘贴合 + 近看自然",
+                  "priceOrSkuNaming": "SKU 命名加入轻薄/裸感无边，和遮白发款区分"
+                },
+                {
+                  "linkTheme": "法式刘海自然款",
+                  "titleKeywords": [
+                    "法式刘海",
+                    "自然前额",
+                    "修饰脸型"
+                  ],
+                  "targetAudience": "想低风险换刘海、拍照修饰脸型的用户",
+                  "mainImageDifference": "正面脸型和刘海氛围感，不以白发缝为第一视觉",
+                  "sellingPointDifference": "自然前额 + 修饰脸型 + 拍照出片",
+                  "priceOrSkuNaming": "SKU 命名加入法式刘海/自然前额，和头顶补发款区分"
+                }
+              ],
+              "guardrails": [
+                "同款产品 + 不同主图",
+                "**图**：不同角度主图，如灯光、细节、性能、材质、文案。",
+                "真实货号必须分开。",
+                "主图、详情要错开，避免重复。",
+                "上架时间要错峰，建议隔几天。",
+                "搜索标题要不同，细分产品至少 2 个关键词不同。",
+                "SKU 命名要不同，至少有 1-2 个差异化命名。"
+              ]
+            }
+          },
+          "riskAndGap": [
+            "需要继续确认差异化角度和同质化风险。",
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。",
+            "仍需确认具体 SKU、主图、评价与价格带承接。",
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ]
+        }
+      ],
+      "doNotDoYet": [
+        "不建议跳过 score-gate 直接进入业务推进或大规模资源投入。",
+        "不建议把视觉热度直接当成真实需求证明。"
+      ],
+      "traceRefs": {
+        "sourceOpportunityId": "opportunity_001",
+        "sourceDimensionFacts": [
+          "competitionGap",
+          "contentPotential",
+          "dataQuality",
+          "demandStrength",
+          "executionFeasibility",
+          "shelfFit",
+          "trendStrength",
+          "visualConsistency"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077"
+        ]
+      }
+    }
+  ],
+  "doNotDoYet": [],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "trend-insight",
+  "skillGroup": "reasoning",
+  "stage": "L2.reasoning",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "从内容热点、竞品风格、工艺、价格带、生命周期证据中提取类目趋势信号。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "trendSignals", "relativePath": "reasoning/trend_signals.json", "format": "json", "schemaRef": "shared/schemas.md#TrendSignals"}
+  ],
+  "scripts": [
+    {"name": "validate", "entry": "scripts/validate_trend_insight.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "CategoryProfile", "optional": false, "source": "categories/<id>/category_profile.json"}
+  ],
+  "produces": [
+    {"contract": "TrendSignals", "multiplicity": "single"}
+  ],
+  "preconditions": ["evidence_pack 已就位", "category_profile.trendTaxonomy 可读"],
+  "postconditions": ["trend_signals.json 写入成功"],
+  "fallbackPolicy": ["生命周期不足时仅出 directional 标签并标记 stats.lifecycleConfidence=low"],
+  "guardrails": ["不臆断；每条 trend 必须 cite evidence; 不直接打分"],
+  "tags": ["content-os", "reasoning", "trend"],
+  "relatedSkills": ["evidence-pack", "insight-report", "opportunity-score-gate"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "reasoning", "trend"], "activationHints": ["after evidence-pack"]},
+    "openclaw": {"toolName": "trend-insight", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

@@ -1,0 +1,844 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "detail-page-builder",
+  "skillScope": "scenario",
+  "executionStage": "shelf",
+  "createdAt": "2026-06-07T14:31:08.990649+00:00",
+  "sourceRefs": {
+    "briefRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/execution/detail-page-builder_brief.json",
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "actionPlanRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json",
+    "demandSignalsRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+    "visualHypothesesRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+    "shelfFitRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+    "candidateCardRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+    "resolvedPackRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+    "templatesRef": "/Users/yichen/Desktop/OntologyBrain/content_os/skills/core/opportunity-expression/templates/prompt_templates.json"
+  },
+  "stats": {
+    "ready": 1,
+    "blocked": 0,
+    "skipped": 0,
+    "total": 1,
+    "ptrTotal": 5,
+    "ptrResolved": 3,
+    "ptrFieldUnresolved": 2,
+    "ptrRefUnknown": 0,
+    "ptrEmpty": 0
+  },
+  "opportunitySlices": [
+    {
+      "opportunityId": "opportunity_001",
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioId": "opportunity_001_shelf_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "stage": "shelf",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "detailPageBlocks": [
+              {
+                "blockOrder": 1,
+                "blockType": "selling_proof",
+                "moduleKey": "detail_block_selling_proof",
+                "contentPtr": {
+                  "sourceField": "demand_signals.desiredOutcome + visual_hypotheses.visualElements",
+                  "sourceRefs": [
+                    "ds_001",
+                    "vp_001"
+                  ],
+                  "compositePtrs": [
+                    {
+                      "sourceField": "demand_signals.desiredOutcome",
+                      "sourceRef": "ds_001"
+                    },
+                    {
+                      "sourceField": "visual_hypotheses.visualElements",
+                      "sourceRef": "vp_001"
+                    }
+                  ],
+                  "value": [
+                    "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                    [
+                      "真人试戴前后对比",
+                      "保姆级刘海教程",
+                      "打理/修理教程展示自然过渡效果"
+                    ]
+                  ],
+                  "resolveStatus": "ok",
+                  "resolvedSegments": [
+                    {
+                      "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                      "resolveStatus": "ok",
+                      "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                      "resolvedKey": "ds_001"
+                    },
+                    {
+                      "value": [
+                        "真人试戴前后对比",
+                        "保姆级刘海教程",
+                        "打理/修理教程展示自然过渡效果"
+                      ],
+                      "resolveStatus": "ok",
+                      "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                      "resolvedKey": "vp_001"
+                    }
+                  ]
+                },
+                "requiredAssets": [
+                  "shot_before_after",
+                  "shot_close_up"
+                ]
+              },
+              {
+                "blockOrder": 2,
+                "blockType": "material_structure",
+                "moduleKey": "detail_block_material_struct",
+                "contentPtr": {
+                  "sourceField": "candidate_opportunity_cards.evidenceChain.shelf.keyFacts",
+                  "sourceRefs": [
+                    "opportunity_001"
+                  ],
+                  "value": [
+                    "demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003",
+                    "自有品牌市场承接已出现",
+                    "真实竞品：君知否、乐甜、CHIC CHANGE/千姬、悦町（饰品）",
+                    "差异化：35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一、可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点、用'免发网+超薄'组合卖点区别于竞品的'薄到透明'单一维度",
+                    "自有品牌已在市场榜单验证该方向。"
+                  ],
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+                  "resolvedKey": "opportunity_001"
+                },
+                "requiredAssets": [
+                  "shot_material_macro",
+                  "shot_packaging_unbox"
+                ]
+              },
+              {
+                "blockOrder": 3,
+                "blockType": "objection_answer",
+                "moduleKey": "detail_block_objection_q",
+                "contentPtr": {
+                  "sourceField": "demand_signals.topFear + visual_hypotheses.missingEvidence",
+                  "sourceRefs": [
+                    "ds_001",
+                    "vp_001"
+                  ],
+                  "compositePtrs": [
+                    {
+                      "sourceField": "demand_signals.topFear",
+                      "sourceRef": "ds_001"
+                    },
+                    {
+                      "sourceField": "visual_hypotheses.missingEvidence",
+                      "sourceRef": "vp_001"
+                    }
+                  ],
+                  "value": [
+                    null,
+                    [
+                      "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+                      "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+                    ]
+                  ],
+                  "resolveStatus": "field_unresolved",
+                  "resolvedSegments": [
+                    {
+                      "value": null,
+                      "resolveStatus": "field_unresolved",
+                      "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                      "resolvedKey": "ds_001"
+                    },
+                    {
+                      "value": [
+                        "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+                        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+                      ],
+                      "resolveStatus": "ok",
+                      "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                      "resolvedKey": "vp_001"
+                    }
+                  ]
+                },
+                "requiredAssets": [
+                  "shot_proof_review",
+                  "shot_failure_alternative"
+                ]
+              },
+              {
+                "blockOrder": 4,
+                "blockType": "review_proof",
+                "moduleKey": "detail_block_review_proof",
+                "contentPtr": {
+                  "sourceField": "candidate_opportunity_cards.evidenceChain.demand.summary",
+                  "sourceRefs": [
+                    "opportunity_001"
+                  ],
+                  "value": "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。",
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+                  "resolvedKey": "opportunity_001"
+                },
+                "requiredAssets": [
+                  "shot_proof_review"
+                ]
+              }
+            ],
+            "shelfRepair": {
+              "repairNeeded": true,
+              "directives": [
+                {
+                  "directiveType": "sku_differentiation",
+                  "priorityPtr": {
+                    "sourceField": "shelf_fit_report.competitorPattern",
+                    "sourceRef": "sf_001",
+                    "value": null,
+                    "resolveStatus": "field_unresolved",
+                    "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+                    "resolvedKey": "sf_001"
+                  }
+                },
+                {
+                  "directiveType": "price_band_hold"
+                }
+              ]
+            },
+            "detailPageSlotPlan": {
+              "slotCount": 8,
+              "slots": [
+                {
+                  "slotIndex": 1,
+                  "blockType": "selling_proof",
+                  "contentRef": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+                  "evidenceRefs": [
+                    "ev_00001"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 2,
+                  "blockType": "before_after",
+                  "contentRef": "before-after try-on demonstration",
+                  "evidenceRefs": [
+                    "ev_00067"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 3,
+                  "blockType": "material_structure",
+                  "contentRef": "结构与材料解析",
+                  "evidenceRefs": [
+                    "ev_00133"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 4,
+                  "blockType": "scene_use",
+                  "contentRef": "真实使用场景",
+                  "evidenceRefs": [
+                    "ev_00155"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 5,
+                  "blockType": "size_compatibility",
+                  "contentRef": "尺寸 / 适配性展示",
+                  "evidenceRefs": [
+                    "ev_00161"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 6,
+                  "blockType": "objection_answer",
+                  "contentRef": "高频疑问的明确解释",
+                  "evidenceRefs": [
+                    "ev_00227"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 7,
+                  "blockType": "review_proof",
+                  "contentRef": "真实评价数据汇总",
+                  "evidenceRefs": [
+                    "ev_00111"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 8,
+                  "blockType": "ops_promise",
+                  "contentRef": "服务 / 物流 / 售后承诺",
+                  "evidenceRefs": [
+                    "ev_00158"
+                  ],
+                  "gapRefs": []
+                }
+              ],
+              "templateSource": "industry_default.detailPageSlots.template"
+            },
+            "targetItemSelection": {
+              "themeKey": "theme_001",
+              "themeAnchorTerms": [
+                "遮白发",
+                "裸感",
+                "无边"
+              ],
+              "selfTopK": [
+                {
+                  "goodsId": "886079113731",
+                  "goodsName": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+                  "brandName": "天空树",
+                  "monthlyGmv": 1841891.0,
+                  "unitPrice": 199.38,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "1033187011110",
+                  "goodsName": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+                  "brandName": "天空树",
+                  "monthlyGmv": 243472.0,
+                  "unitPrice": 174.41,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "739107419554",
+                  "goodsName": "天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海",
+                  "brandName": "天空树",
+                  "monthlyGmv": 173851.0,
+                  "unitPrice": 66.13,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                }
+              ],
+              "competitorBenchmarks": [
+                {
+                  "goodsId": "734691003235",
+                  "goodsName": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+                  "brandName": "君知否",
+                  "monthlyGmv": 930146.0,
+                  "unitPrice": 71.48,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "1005961990846",
+                  "goodsName": "刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片",
+                  "brandName": "悦町（饰品）",
+                  "monthlyGmv": 324881.0,
+                  "unitPrice": 166.95,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "1009388372430",
+                  "goodsName": "悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片",
+                  "brandName": "悦町（饰品）",
+                  "monthlyGmv": 311343.0,
+                  "unitPrice": 73.29,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                }
+              ],
+              "selectionRule": "themeAnchor match preferred, then monthlyGmv desc",
+              "evidenceRefs": [
+                "metrics/metric_matrix.json#marketCompetition.ownMarketPerformance.topRevenueGoods",
+                "metrics/metric_matrix.json#marketCompetition.trueCompetitors.topRevenueGoods"
+              ]
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic detail-page module assistant. For each slot in detailPageSlotPlan emit one rendered module spec keyed by slotIndex. Hard constraints: slotIndex 1..M must be preserved; every requiredAsset key must be referenced in the spec; copy must cite only resolved slot values, no invented benefits; blocked slots output gapId instead of evidenceCitation; shelfRepair directives, if any, become a closing ops checklist. Output JSON only with keys: slots[], shelfRepairChecklist[].",
+            "user": "Resolved slots:\n- detailPageSlotPlan.slots: [{\"blockType\": \"selling_proof\", \"contentRef\": \"自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证\", \"evidenceRefs\": [\"ev_00001\"], \"gapRefs\": [], \"slotIndex\": 1}, {\"blockType\": \"before_after\", \"contentRef\": \"before-after try-on demonstration\", \"evidenceRefs\": [\"ev_00067\"], \"gapRefs\": [], \"slotIndex\": 2}, {\"blockType\": \"material_structure\", \"contentRef\": \"结构与材料解析\", \"evidenceRefs\": [\"ev_00133\"], \"gapRefs\": [], \"slotIndex\": 3}, {\"blockType\": \"scene_use\", \"contentRef\": \"真实使用场景\", \"evidenceRefs\": [\"ev_00155\"], \"gapRefs\": [], \"slotIndex\": 4}, {\"blockType\": \"size_compatibility\", \"contentRef\": \"尺寸 / 适配性展示\", \"evidenceRefs\": [\"ev_00161\"], \"gapRefs\": [], \"slotIndex\": 5}, {\"blockType\": \"objection_answer\", \"contentRef\": \"高频疑问的明确解释\", \"evidenceRefs\": [\"ev_00227\"], \"gapRefs\": [], \"slotIndex\": 6}, {\"blockType\": \"review_proof\", \"contentRef\": \"真实评价数据汇总\", \"evidenceRefs\": [\"ev_00111\"], \"gapRefs\": [], \"slotIndex\": 7}, {\"blockType\": \"ops_promise\", \"contentRef\": \"服务 / 物流 / 售后承诺\", \"evidenceRefs\": [\"ev_00158\"], \"gapRefs\": [], \"slotIndex\": 8}]\n- detailPageBlocks (each block.contentPtr is resolved): [{\"blockOrder\": 1, \"blockType\": \"selling_proof\", \"contentPtr\": {\"compositePtrs\": [{\"sourceField\": \"demand_signals.desiredOutcome\", \"sourceRef\": \"ds_001\"}, {\"sourceField\": \"visual_hypotheses.visualElements\", \"sourceRef\": \"vp_001\"}], \"resolveStatus\": \"ok\", \"resolvedSegments\": [{\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"value\": \"找到适合自己发色和脸型的刘海片，能顺利下单购买\"}, {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"value\": [\"真人试戴前后对比\", \"保姆级刘海教程\", \"打理/修理教程展示自然过渡效果\"]}], \"sourceField\": \"demand_signals.desiredOutcome + visual_hypotheses.visualElements\", \"sourceRefs\": [\"ds_001\", \"vp_001\"], \"value\": [\"找到适合自己发色和脸型的刘海片，能顺利下单购买\", [\"真人试戴前后对比\", \"保姆级刘海教程\", \"打理/修理教程展示自然过渡效果\"]]}, \"moduleKey\": \"detail_block_selling_proof\", \"requiredAssets\": [\"shot_before_after\", \"shot_close_up\"]}, {\"blockOrder\": 2, \"blockType\": \"material_structure\", \"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json\", \"resolvedKey\": \"opportunity_001\", \"sourceField\": \"candidate_opportunity_cards.evidenceChain.shelf.keyFacts\", \"sourceRefs\": [\"opportunity_001\"], \"value\": [\"demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003\", \"自有品牌市场承接已出现\", \"真实竞品：君知否、乐甜、CHIC CHANGE/千姬、悦町（饰品）\", \"差异化：35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一、可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点、用'免发网+超薄'组合卖点区别于竞品的'薄到透明'单一维度\", \"自有品牌已在市场榜单验证该方向。\"]}, \"moduleKey\": \"detail_block_material_struct\", \"requiredAssets\": [\"shot_material_macro\", \"shot_packaging_unbox\"]}, {\"blockOrder\": 3, \"blockType\": \"objection_answer\", \"contentPtr\": {\"compositePtrs\": [{\"sourceField\": \"demand_signals.topFear\", \"sourceRef\": \"ds_001\"}, {\"sourceField\": \"visual_hypotheses.missingEvidence\", \"sourceRef\": \"vp_001\"}], \"resolveStatus\": \"field_unresolved\", \"resolvedSegments\": [{\"resolveStatus\": \"field_unresolved\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"value\": null}, {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"value\": [\"评论中用户反馈'到手与博主效果差距大'(ds_002 counter)\", \"缺少真实用户独立试戴反馈，现有内容均为创作者自拍\"]}], \"sourceField\": \"demand_signals.topFear + visual_hypotheses.missingEvidence\", \"sourceRefs\": [\"ds_001\", \"vp_001\"], \"value\": [null, [\"评论中用户反馈'到手与博主效果差距大'(ds_002 counter)\", \"缺少真实用户独立试戴反馈，现有内容均为创作者自拍\"]]}, \"moduleKey\": \"detail_block_objection_q\", \"requiredAssets\": [\"shot_proof_review\", \"shot_failure_alternative\"]}, {\"blockOrder\": 4, \"blockType\": \"review_proof\", \"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json\", \"resolvedKey\": \"opportunity_001\", \"sourceField\": \"candidate_opportunity_cards.evidenceChain.demand.summary\", \"sourceRefs\": [\"opportunity_001\"], \"value\": \"用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。\"}, \"moduleKey\": \"detail_block_review_proof\", \"requiredAssets\": [\"shot_proof_review\"]}]\n\nProduce the per-slot module spec now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "demand_signals.desiredOutcome + visual_hypotheses.visualElements",
+              "sourceRef": null,
+              "sourceRefs": [
+                "ds_001",
+                "vp_001"
+              ],
+              "resolveStatus": "ok",
+              "resolvedFrom": null,
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "candidate_opportunity_cards.evidenceChain.shelf.keyFacts",
+              "sourceRef": null,
+              "sourceRefs": [
+                "opportunity_001"
+              ],
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+              "resolvedKey": "opportunity_001"
+            },
+            {
+              "sourceField": "demand_signals.topFear + visual_hypotheses.missingEvidence",
+              "sourceRef": null,
+              "sourceRefs": [
+                "ds_001",
+                "vp_001"
+              ],
+              "resolveStatus": "field_unresolved",
+              "resolvedFrom": null,
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "candidate_opportunity_cards.evidenceChain.demand.summary",
+              "sourceRef": null,
+              "sourceRefs": [
+                "opportunity_001"
+              ],
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+              "resolvedKey": "opportunity_001"
+            },
+            {
+              "sourceField": "shelf_fit_report.competitorPattern",
+              "sourceRef": "sf_001",
+              "sourceRefs": null,
+              "resolveStatus": "field_unresolved",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+              "resolvedKey": "sf_001"
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/detailPageSlotPlan",
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "stats": {
+        "ready": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "items": []
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "stats": {
+        "ready": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioId": "opportunity_001_shelf_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+      "stage": "shelf",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "detailPageBlocks": [
+          {
+            "blockOrder": 1,
+            "blockType": "selling_proof",
+            "moduleKey": "detail_block_selling_proof",
+            "contentPtr": {
+              "sourceField": "demand_signals.desiredOutcome + visual_hypotheses.visualElements",
+              "sourceRefs": [
+                "ds_001",
+                "vp_001"
+              ],
+              "compositePtrs": [
+                {
+                  "sourceField": "demand_signals.desiredOutcome",
+                  "sourceRef": "ds_001"
+                },
+                {
+                  "sourceField": "visual_hypotheses.visualElements",
+                  "sourceRef": "vp_001"
+                }
+              ],
+              "value": [
+                "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                [
+                  "真人试戴前后对比",
+                  "保姆级刘海教程",
+                  "打理/修理教程展示自然过渡效果"
+                ]
+              ],
+              "resolveStatus": "ok",
+              "resolvedSegments": [
+                {
+                  "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                  "resolvedKey": "ds_001"
+                },
+                {
+                  "value": [
+                    "真人试戴前后对比",
+                    "保姆级刘海教程",
+                    "打理/修理教程展示自然过渡效果"
+                  ],
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                  "resolvedKey": "vp_001"
+                }
+              ]
+            },
+            "requiredAssets": [
+              "shot_before_after",
+              "shot_close_up"
+            ]
+          },
+          {
+            "blockOrder": 2,
+            "blockType": "material_structure",
+            "moduleKey": "detail_block_material_struct",
+            "contentPtr": {
+              "sourceField": "candidate_opportunity_cards.evidenceChain.shelf.keyFacts",
+              "sourceRefs": [
+                "opportunity_001"
+              ],
+              "value": [
+                "demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003",
+                "自有品牌市场承接已出现",
+                "真实竞品：君知否、乐甜、CHIC CHANGE/千姬、悦町（饰品）",
+                "差异化：35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一、可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点、用'免发网+超薄'组合卖点区别于竞品的'薄到透明'单一维度",
+                "自有品牌已在市场榜单验证该方向。"
+              ],
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+              "resolvedKey": "opportunity_001"
+            },
+            "requiredAssets": [
+              "shot_material_macro",
+              "shot_packaging_unbox"
+            ]
+          },
+          {
+            "blockOrder": 3,
+            "blockType": "objection_answer",
+            "moduleKey": "detail_block_objection_q",
+            "contentPtr": {
+              "sourceField": "demand_signals.topFear + visual_hypotheses.missingEvidence",
+              "sourceRefs": [
+                "ds_001",
+                "vp_001"
+              ],
+              "compositePtrs": [
+                {
+                  "sourceField": "demand_signals.topFear",
+                  "sourceRef": "ds_001"
+                },
+                {
+                  "sourceField": "visual_hypotheses.missingEvidence",
+                  "sourceRef": "vp_001"
+                }
+              ],
+              "value": [
+                null,
+                [
+                  "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+                  "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+                ]
+              ],
+              "resolveStatus": "field_unresolved",
+              "resolvedSegments": [
+                {
+                  "value": null,
+                  "resolveStatus": "field_unresolved",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                  "resolvedKey": "ds_001"
+                },
+                {
+                  "value": [
+                    "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+                    "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+                  ],
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                  "resolvedKey": "vp_001"
+                }
+              ]
+            },
+            "requiredAssets": [
+              "shot_proof_review",
+              "shot_failure_alternative"
+            ]
+          },
+          {
+            "blockOrder": 4,
+            "blockType": "review_proof",
+            "moduleKey": "detail_block_review_proof",
+            "contentPtr": {
+              "sourceField": "candidate_opportunity_cards.evidenceChain.demand.summary",
+              "sourceRefs": [
+                "opportunity_001"
+              ],
+              "value": "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+              "resolvedKey": "opportunity_001"
+            },
+            "requiredAssets": [
+              "shot_proof_review"
+            ]
+          }
+        ],
+        "shelfRepair": {
+          "repairNeeded": true,
+          "directives": [
+            {
+              "directiveType": "sku_differentiation",
+              "priorityPtr": {
+                "sourceField": "shelf_fit_report.competitorPattern",
+                "sourceRef": "sf_001",
+                "value": null,
+                "resolveStatus": "field_unresolved",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+                "resolvedKey": "sf_001"
+              }
+            },
+            {
+              "directiveType": "price_band_hold"
+            }
+          ]
+        },
+        "detailPageSlotPlan": {
+          "slotCount": 8,
+          "slots": [
+            {
+              "slotIndex": 1,
+              "blockType": "selling_proof",
+              "contentRef": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+              "evidenceRefs": [
+                "ev_00001"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 2,
+              "blockType": "before_after",
+              "contentRef": "before-after try-on demonstration",
+              "evidenceRefs": [
+                "ev_00067"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 3,
+              "blockType": "material_structure",
+              "contentRef": "结构与材料解析",
+              "evidenceRefs": [
+                "ev_00133"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 4,
+              "blockType": "scene_use",
+              "contentRef": "真实使用场景",
+              "evidenceRefs": [
+                "ev_00155"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 5,
+              "blockType": "size_compatibility",
+              "contentRef": "尺寸 / 适配性展示",
+              "evidenceRefs": [
+                "ev_00161"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 6,
+              "blockType": "objection_answer",
+              "contentRef": "高频疑问的明确解释",
+              "evidenceRefs": [
+                "ev_00227"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 7,
+              "blockType": "review_proof",
+              "contentRef": "真实评价数据汇总",
+              "evidenceRefs": [
+                "ev_00111"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 8,
+              "blockType": "ops_promise",
+              "contentRef": "服务 / 物流 / 售后承诺",
+              "evidenceRefs": [
+                "ev_00158"
+              ],
+              "gapRefs": []
+            }
+          ],
+          "templateSource": "industry_default.detailPageSlots.template"
+        },
+        "targetItemSelection": {
+          "themeKey": "theme_001",
+          "themeAnchorTerms": [
+            "遮白发",
+            "裸感",
+            "无边"
+          ],
+          "selfTopK": [
+            {
+              "goodsId": "886079113731",
+              "goodsName": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+              "brandName": "天空树",
+              "monthlyGmv": 1841891.0,
+              "unitPrice": 199.38,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "1033187011110",
+              "goodsName": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+              "brandName": "天空树",
+              "monthlyGmv": 243472.0,
+              "unitPrice": 174.41,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "739107419554",
+              "goodsName": "天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海",
+              "brandName": "天空树",
+              "monthlyGmv": 173851.0,
+              "unitPrice": 66.13,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            }
+          ],
+          "competitorBenchmarks": [
+            {
+              "goodsId": "734691003235",
+              "goodsName": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+              "brandName": "君知否",
+              "monthlyGmv": 930146.0,
+              "unitPrice": 71.48,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "1005961990846",
+              "goodsName": "刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片",
+              "brandName": "悦町（饰品）",
+              "monthlyGmv": 324881.0,
+              "unitPrice": 166.95,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "1009388372430",
+              "goodsName": "悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片",
+              "brandName": "悦町（饰品）",
+              "monthlyGmv": 311343.0,
+              "unitPrice": 73.29,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            }
+          ],
+          "selectionRule": "themeAnchor match preferred, then monthlyGmv desc",
+          "evidenceRefs": [
+            "metrics/metric_matrix.json#marketCompetition.ownMarketPerformance.topRevenueGoods",
+            "metrics/metric_matrix.json#marketCompetition.trueCompetitors.topRevenueGoods"
+          ]
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic detail-page module assistant. For each slot in detailPageSlotPlan emit one rendered module spec keyed by slotIndex. Hard constraints: slotIndex 1..M must be preserved; every requiredAsset key must be referenced in the spec; copy must cite only resolved slot values, no invented benefits; blocked slots output gapId instead of evidenceCitation; shelfRepair directives, if any, become a closing ops checklist. Output JSON only with keys: slots[], shelfRepairChecklist[].",
+        "user": "Resolved slots:\n- detailPageSlotPlan.slots: [{\"blockType\": \"selling_proof\", \"contentRef\": \"自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证\", \"evidenceRefs\": [\"ev_00001\"], \"gapRefs\": [], \"slotIndex\": 1}, {\"blockType\": \"before_after\", \"contentRef\": \"before-after try-on demonstration\", \"evidenceRefs\": [\"ev_00067\"], \"gapRefs\": [], \"slotIndex\": 2}, {\"blockType\": \"material_structure\", \"contentRef\": \"结构与材料解析\", \"evidenceRefs\": [\"ev_00133\"], \"gapRefs\": [], \"slotIndex\": 3}, {\"blockType\": \"scene_use\", \"contentRef\": \"真实使用场景\", \"evidenceRefs\": [\"ev_00155\"], \"gapRefs\": [], \"slotIndex\": 4}, {\"blockType\": \"size_compatibility\", \"contentRef\": \"尺寸 / 适配性展示\", \"evidenceRefs\": [\"ev_00161\"], \"gapRefs\": [], \"slotIndex\": 5}, {\"blockType\": \"objection_answer\", \"contentRef\": \"高频疑问的明确解释\", \"evidenceRefs\": [\"ev_00227\"], \"gapRefs\": [], \"slotIndex\": 6}, {\"blockType\": \"review_proof\", \"contentRef\": \"真实评价数据汇总\", \"evidenceRefs\": [\"ev_00111\"], \"gapRefs\": [], \"slotIndex\": 7}, {\"blockType\": \"ops_promise\", \"contentRef\": \"服务 / 物流 / 售后承诺\", \"evidenceRefs\": [\"ev_00158\"], \"gapRefs\": [], \"slotIndex\": 8}]\n- detailPageBlocks (each block.contentPtr is resolved): [{\"blockOrder\": 1, \"blockType\": \"selling_proof\", \"contentPtr\": {\"compositePtrs\": [{\"sourceField\": \"demand_signals.desiredOutcome\", \"sourceRef\": \"ds_001\"}, {\"sourceField\": \"visual_hypotheses.visualElements\", \"sourceRef\": \"vp_001\"}], \"resolveStatus\": \"ok\", \"resolvedSegments\": [{\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"value\": \"找到适合自己发色和脸型的刘海片，能顺利下单购买\"}, {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"value\": [\"真人试戴前后对比\", \"保姆级刘海教程\", \"打理/修理教程展示自然过渡效果\"]}], \"sourceField\": \"demand_signals.desiredOutcome + visual_hypotheses.visualElements\", \"sourceRefs\": [\"ds_001\", \"vp_001\"], \"value\": [\"找到适合自己发色和脸型的刘海片，能顺利下单购买\", [\"真人试戴前后对比\", \"保姆级刘海教程\", \"打理/修理教程展示自然过渡效果\"]]}, \"moduleKey\": \"detail_block_selling_proof\", \"requiredAssets\": [\"shot_before_after\", \"shot_close_up\"]}, {\"blockOrder\": 2, \"blockType\": \"material_structure\", \"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json\", \"resolvedKey\": \"opportunity_001\", \"sourceField\": \"candidate_opportunity_cards.evidenceChain.shelf.keyFacts\", \"sourceRefs\": [\"opportunity_001\"], \"value\": [\"demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003\", \"自有品牌市场承接已出现\", \"真实竞品：君知否、乐甜、CHIC CHANGE/千姬、悦町（饰品）\", \"差异化：35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一、可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点、用'免发网+超薄'组合卖点区别于竞品的'薄到透明'单一维度\", \"自有品牌已在市场榜单验证该方向。\"]}, \"moduleKey\": \"detail_block_material_struct\", \"requiredAssets\": [\"shot_material_macro\", \"shot_packaging_unbox\"]}, {\"blockOrder\": 3, \"blockType\": \"objection_answer\", \"contentPtr\": {\"compositePtrs\": [{\"sourceField\": \"demand_signals.topFear\", \"sourceRef\": \"ds_001\"}, {\"sourceField\": \"visual_hypotheses.missingEvidence\", \"sourceRef\": \"vp_001\"}], \"resolveStatus\": \"field_unresolved\", \"resolvedSegments\": [{\"resolveStatus\": \"field_unresolved\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"value\": null}, {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"value\": [\"评论中用户反馈'到手与博主效果差距大'(ds_002 counter)\", \"缺少真实用户独立试戴反馈，现有内容均为创作者自拍\"]}], \"sourceField\": \"demand_signals.topFear + visual_hypotheses.missingEvidence\", \"sourceRefs\": [\"ds_001\", \"vp_001\"], \"value\": [null, [\"评论中用户反馈'到手与博主效果差距大'(ds_002 counter)\", \"缺少真实用户独立试戴反馈，现有内容均为创作者自拍\"]]}, \"moduleKey\": \"detail_block_objection_q\", \"requiredAssets\": [\"shot_proof_review\", \"shot_failure_alternative\"]}, {\"blockOrder\": 4, \"blockType\": \"review_proof\", \"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json\", \"resolvedKey\": \"opportunity_001\", \"sourceField\": \"candidate_opportunity_cards.evidenceChain.demand.summary\", \"sourceRefs\": [\"opportunity_001\"], \"value\": \"用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。\"}, \"moduleKey\": \"detail_block_review_proof\", \"requiredAssets\": [\"shot_proof_review\"]}]\n\nProduce the per-slot module spec now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "demand_signals.desiredOutcome + visual_hypotheses.visualElements",
+          "sourceRef": null,
+          "sourceRefs": [
+            "ds_001",
+            "vp_001"
+          ],
+          "resolveStatus": "ok",
+          "resolvedFrom": null,
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "candidate_opportunity_cards.evidenceChain.shelf.keyFacts",
+          "sourceRef": null,
+          "sourceRefs": [
+            "opportunity_001"
+          ],
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+          "resolvedKey": "opportunity_001"
+        },
+        {
+          "sourceField": "demand_signals.topFear + visual_hypotheses.missingEvidence",
+          "sourceRef": null,
+          "sourceRefs": [
+            "ds_001",
+            "vp_001"
+          ],
+          "resolveStatus": "field_unresolved",
+          "resolvedFrom": null,
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "candidate_opportunity_cards.evidenceChain.demand.summary",
+          "sourceRef": null,
+          "sourceRefs": [
+            "opportunity_001"
+          ],
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+          "resolvedKey": "opportunity_001"
+        },
+        {
+          "sourceField": "shelf_fit_report.competitorPattern",
+          "sourceRef": "sf_001",
+          "sourceRefs": null,
+          "resolveStatus": "field_unresolved",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+          "resolvedKey": "sf_001"
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/detailPageSlotPlan",
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    }
+  ]
+}

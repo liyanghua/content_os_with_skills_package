@@ -1,0 +1,1008 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "analysis-card-visualization",
+  "createdAt": "2026-06-01T02:05:36.265463+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "reasoningRef": "reasoning/shelf_fit_report.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "preflight": {
+    "status": "passed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "analysisType": "shelf",
+  "styleProfile": {
+    "style": "xiaohongshu",
+    "cardRatio": "4:5",
+    "renderingMode": "html",
+    "locale": "zh-CN"
+  },
+  "displayLabels": {
+    "pageTitle": "需求洞察卡片",
+    "pageSubtitle": "把已验证需求信号转成业务可读的卡片，保留证据追溯，不生成机会评分。",
+    "coreFinding": "核心发现",
+    "who": "用户是谁",
+    "typicalScene": "典型场景",
+    "realPain": "真实痛点",
+    "desiredOutcome": "期待结果",
+    "purchaseObjections": "购买顾虑",
+    "voiceOfCustomer": "用户原声",
+    "missingEvidence": "待补证据",
+    "businessReadout": "业务解读",
+    "evidenceReadout": "证据说明",
+    "auditTrail": "证据追溯",
+    "verified": "已验证",
+    "needsReview": "需复核",
+    "unverified": "待验证",
+    "noObjections": "暂无明确顾虑",
+    "noMissingEvidence": "暂无额外待补证据",
+    "noVoice": "暂无可回溯原声，需复核证据链。",
+    "auditSummary": "审计信息",
+    "cardCount": "卡片数",
+    "traceCoverage": "证据回溯",
+    "qualityStatus": "质量状态",
+    "traceDetails": "查看证据追溯",
+    "sourceSignal": "来源信号",
+    "supportingEvidence": "支持证据",
+    "guardrail": "边界提醒",
+    "trendPageTitle": "趋势洞察卡片",
+    "trendPageSubtitle": "把已验证趋势信号转成业务可读的卡片，保留证据追溯，不生成机会评分。",
+    "coreTrend": "核心趋势",
+    "businessMeaning": "业务含义",
+    "trendDirection": "变化方向",
+    "lifecycle": "生命周期",
+    "diffusionReason": "扩散依据",
+    "trendEvidence": "趋势证据片段",
+    "counterOrSaturation": "饱和/反证",
+    "noCounterEvidence": "暂无明确饱和或反证",
+    "noTrendEvidence": "暂无可回溯趋势证据片段，需复核证据链。",
+    "trendDirection.growing": "持续增长",
+    "trendDirection.emerging": "开始显现",
+    "trendDirection.stable": "相对稳定",
+    "trendDirection.declining": "增长放缓",
+    "lifecycle.emerging": "萌芽期",
+    "lifecycle.growing": "增长期",
+    "lifecycle.mature": "成熟期",
+    "lifecycle.declining": "衰退期",
+    "trendEvidenceSource.monthly_speed_goods": "月度增长商品",
+    "trendEvidenceSource.weekly_speed_goods": "周度增长商品",
+    "trendEvidenceSource.keyword_price_demand_proxy": "关键词货架代理信号",
+    "trendEvidenceSource.shelfEvidence": "货架变化证据",
+    "trendEvidenceSource.productEvidence": "商品变化证据",
+    "visualPageTitle": "视觉洞察卡片",
+    "visualPageSubtitle": "把已验证视觉假设转成业务可读的卡片，保留证据追溯，不生成需求结论。",
+    "visualPromise": "视觉承诺",
+    "whatSeen": "看见了什么",
+    "proofPattern": "证明方式",
+    "visualHypothesis": "视觉假设",
+    "whyNotDemand": "为什么还不是需求",
+    "requiredDemandEvidence": "需要补的需求证据",
+    "visualEvidence": "视觉证据片段",
+    "visualEvidenceImages": "视觉证据图",
+    "coverImage": "视频封面",
+    "mainImage": "商品主图",
+    "videoFirstFrame": "视频首帧",
+    "supportingImage": "辅助视觉证据",
+    "imageUnavailable": "图片暂不可访问，证据 URL 已保留",
+    "proofGap": "证明缺口",
+    "noVisualEvidence": "暂无可回溯视觉证据片段，需复核证据链。",
+    "proofPattern.before_after": "前后对比",
+    "proofPattern.close_up": "近景细节",
+    "proofPattern.real_person_try_on": "真人试戴",
+    "visualEvidenceSource.platform_content": "内容视觉证据",
+    "visualEvidenceSource.contentEvidence": "内容视觉证据",
+    "visualEvidenceSource.productEvidence": "商品视觉证据",
+    "shelfPageTitle": "货架适配卡片",
+    "shelfPageSubtitle": "把已验证货架承接和竞争差异化信号转成业务可读卡片，不生成机会评分。",
+    "shelfFitJudgment": "货架承接判断",
+    "opportunityDirection": "承接方向",
+    "ownMarketPerformance": "自有市场表现",
+    "trueCompetitorComparison": "真实竞品对比",
+    "competitorAlreadyDoes": "竞品已做什么",
+    "ownShelfFit": "我们能否承接",
+    "differentiationOpportunity": "差异化机会",
+    "parityRisk": "同质化风险",
+    "priceBandSkuImageReviewLink": "价格带/SKU/主图/评价/链接",
+    "competitorWeaknesses": "竞品弱点",
+    "requiredShelfChanges": "需要补的货架能力",
+    "shelfEvidence": "货架证据片段",
+    "enterpriseGap": "企业缺口",
+    "recommendedFixes": "修复建议",
+    "noShelfEvidence": "暂无可回溯货架证据片段，需复核证据链。",
+    "fitLevel.unknown": "未知",
+    "fitLevel.weak": "弱",
+    "fitLevel.medium": "中等",
+    "fitLevel.strong": "强",
+    "riskLevel.unknown": "未知",
+    "riskLevel.low": "低",
+    "riskLevel.medium": "中",
+    "riskLevel.high": "高",
+    "shelfEvidenceSource.monthly_speed_goods": "月度增长商品",
+    "shelfEvidenceSource.weekly_speed_goods": "周度增长商品",
+    "shelfEvidenceSource.shelfEvidence": "货架证据",
+    "shelfEvidenceSource.productEvidence": "商品证据"
+  },
+  "cards": [
+    {
+      "cardId": "shelf_card_001",
+      "analysisType": "shelf",
+      "sourceSignalId": "sf_001",
+      "headline": "demand:ds_001+ds_002, trend…",
+      "subheadline": "用户核心需求是'薄到透明、自然无感'的刘海片。自有品牌天空树(#1)已用'裸感无边'验证该方向，月销¥184万；真实竞…",
+      "displayCopy": {
+        "headline": "demand:ds_001+ds_002, trend…",
+        "summary": "用户核心需求是'薄到透明、自然无感'的刘海片。自有品牌天空树(#1)已用'裸感无边'验证该方向，月销¥184万；真实竞…",
+        "insightExplanation": "用户核心需求是'薄到透明、自然无感'的刘海片。自有品牌天空树(#1)已用'裸感无边'验证该方向，月销¥184万；真实竞品君知否(#2)以'轻薄空气'跟进。品类头部竞争已围绕轻薄自然展开。",
+        "evidenceExplanation": "该货架判断来自已回溯的商品、SKU、价格带、主图、评价或链接证据。"
+      },
+      "shelfDisplay": {
+        "opportunityDirectionRef": "demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003",
+        "businessMeaning": "用户核心需求是'薄到透明、自然无感'的刘海片。自有品牌天空树(#1)已用'裸感无边'验证该方向，月销¥184万；真实竞品君知否(#2)以'轻薄空气'跟进。品类头部竞争已围绕轻薄自然展开。",
+        "competitorShelfFit": "strong",
+        "ownShelfFit": "medium",
+        "priceBandFit": "strong",
+        "skuFit": "medium",
+        "mainImageProof": "medium",
+        "reviewProof": "unknown",
+        "linkStructureFit": "medium",
+        "ownMarketPerformance": {
+          "hasOwnMarketProof": true,
+          "supportingOwnMarketEvidenceIds": [
+            "ev_00271",
+            "ev_00273",
+            "ev_00275",
+            "ev_00279"
+          ],
+          "businessMeaning": "自有品牌已在市场榜单验证该方向。"
+        },
+        "competitorComparison": {
+          "trueCompetitorEvidenceIds": [
+            "ev_00272",
+            "ev_00274",
+            "ev_00276",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ],
+          "competitorBrands": [
+            "君知否",
+            "乐甜",
+            "CHIC CHANGE/千姬",
+            "悦町（饰品）"
+          ],
+          "competitorAlreadyCovers": true,
+          "differentiationRequired": true
+        },
+        "competitiveDifferentiation": {
+          "competitorAlreadyCovers": true,
+          "competitorProofLevel": "strong",
+          "competitorWeaknesses": [
+            "君知否虽主打轻薄但价格仅¥71，品质感可能不足",
+            "竞品轻薄卖点集中在文案，缺少可量化的工艺参数(网底厚度mm)"
+          ],
+          "parityRisk": "high",
+          "differentiationAngles": [
+            "35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一",
+            "可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点",
+            "用'免发网+超薄'组合卖点区别于竞品的'薄到透明'单一维度"
+          ],
+          "ownDifferentiationReadiness": "weak",
+          "requiredShelfChanges": [
+            "更新至少3款S级老品的标题/主图，突出超薄/免发网差异化",
+            "新增1-2款35-90元价格带的超薄轻薄SKU",
+            "拍摄网底厚度对比主图(竞品 vs 自有)"
+          ],
+          "supportingCompetitorEvidenceIds": [
+            "ev_00272",
+            "ev_00274",
+            "ev_00276",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ]
+        }
+      },
+      "signalStrength": "strong",
+      "confidence": "medium",
+      "qualityStatus": "verified",
+      "supportingEvidenceIds": [
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "counterEvidenceIds": [],
+      "evidenceBadges": [
+        {
+          "evidenceId": "ev_00271",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00272",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00273",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00274",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00275",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00281",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00282",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00283",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00284",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00285",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00286",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00276",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00277",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00278",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00280",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        }
+      ],
+      "shelfEvidence": [
+        {
+          "evidenceId": "ev_00271",
+          "snippet": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片｜主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00272",
+          "snippet": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片｜韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00273",
+          "snippet": "无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴｜主打‘免发卡’、‘一贴即戴’的便捷性，直击补发产品佩戴繁琐的痛点；强调‘全真发’材质，满足用户对自然真实感的需求。",
+          "sourceLabel": "monthly_top_goods"
+        }
+      ],
+      "enterpriseGap": [
+        "自有商品标题均含'免发网/蓬松/遮白发'但未突出'薄到透明'极致轻薄差异化卖点",
+        "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+        "15款自有产品均为老品，无新品迭代响应轻薄趋势"
+      ],
+      "shelfGaps": [
+        "自有产品卖点未对齐竞品'薄到透明'的核心承诺",
+        "缺少主图层面的轻薄工艺可视化展示",
+        "无用户评价数据验证自有产品自然感体验"
+      ],
+      "recommendedFixes": [
+        "更新产品标题/卖点，突出'超薄/裸感/无感'关键词",
+        "拍摄主图对比：传统网底 vs 超薄网底厚度特写",
+        "在SKU描述中标注网底厚度和透气等级",
+        "收集或激励买家秀/评价中'自然感'相关好评"
+      ],
+      "guardrailWarnings": [],
+      "sourceArtifactRefs": {
+        "reasoningRef": "reasoning/shelf_fit_report.json",
+        "evidencePackRef": "evidence/evidence_pack.json"
+      }
+    },
+    {
+      "cardId": "shelf_card_002",
+      "analysisType": "shelf",
+      "sourceSignalId": "sf_002",
+      "headline": "demand:ds_004, trend:ts_003…",
+      "subheadline": "免发卡/魔术贴是新工艺趋势。自有品牌天空树'无需发卡'(rank3)和长条发缝贴(rank9,MoM+31.7%)已率…",
+      "displayCopy": {
+        "headline": "demand:ds_004, trend:ts_003…",
+        "summary": "免发卡/魔术贴是新工艺趋势。自有品牌天空树'无需发卡'(rank3)和长条发缝贴(rank9,MoM+31.7%)已率…",
+        "insightExplanation": "免发卡/魔术贴是新工艺趋势。自有品牌天空树'无需发卡'(rank3)和长条发缝贴(rank9,MoM+31.7%)已率先进入；真实竞品在刘海片魔术贴方向覆盖尚未饱和。",
+        "evidenceExplanation": "该货架判断来自已回溯的商品、SKU、价格带、主图、评价或链接证据。"
+      },
+      "shelfDisplay": {
+        "opportunityDirectionRef": "demand:ds_004, trend:ts_003, visual:vp_003",
+        "businessMeaning": "免发卡/魔术贴是新工艺趋势。自有品牌天空树'无需发卡'(rank3)和长条发缝贴(rank9,MoM+31.7%)已率先进入；真实竞品在刘海片魔术贴方向覆盖尚未饱和。",
+        "competitorShelfFit": "unknown",
+        "ownShelfFit": "medium",
+        "priceBandFit": "medium",
+        "skuFit": "weak",
+        "mainImageProof": "weak",
+        "reviewProof": "unknown",
+        "linkStructureFit": "medium",
+        "ownMarketPerformance": {
+          "hasOwnMarketProof": true,
+          "supportingOwnMarketEvidenceIds": [
+            "ev_00273",
+            "ev_00279"
+          ],
+          "businessMeaning": "自有品牌已在市场榜单验证该方向。"
+        },
+        "competitorComparison": {
+          "trueCompetitorEvidenceIds": [],
+          "competitorBrands": [],
+          "competitorAlreadyCovers": false,
+          "differentiationRequired": false
+        },
+        "competitiveDifferentiation": {
+          "competitorAlreadyCovers": false,
+          "competitorProofLevel": "unknown",
+          "competitorWeaknesses": [
+            "竞品免发卡设计仅用于发缝贴，未拓展到刘海片品类",
+            "竞品缺少魔术贴佩戴教程类内容(内容空白)"
+          ],
+          "parityRisk": "medium",
+          "differentiationAngles": [
+            "将魔术贴工艺从发缝贴拓展到刘海片品类(竞品空白)",
+            "¥50-100入门价格带提供免发卡刘海片(降低尝试门槛)",
+            "配套'30秒佩戴教程'短视频内容(差异化内容资产)"
+          ],
+          "ownDifferentiationReadiness": "weak",
+          "requiredShelfChanges": [
+            "开发魔术贴刘海片新品(非发缝贴)",
+            "拍摄佩戴方式演示短视频",
+            "在¥50-100价格带设置入门SKU"
+          ],
+          "supportingCompetitorEvidenceIds": []
+        }
+      },
+      "signalStrength": "unknown",
+      "confidence": "medium",
+      "qualityStatus": "unverified",
+      "supportingEvidenceIds": [
+        "ev_00273",
+        "ev_00279",
+        "ev_00311",
+        "ev_00316",
+        "ev_00292",
+        "ev_00293",
+        "ev_00294"
+      ],
+      "counterEvidenceIds": [],
+      "evidenceBadges": [
+        {
+          "evidenceId": "ev_00273",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00279",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00311",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit",
+            "trendStrength"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00316",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit",
+            "trendStrength"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00292",
+          "type": "enterpriseEvidence",
+          "usableFor": [
+            "ownProductFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00293",
+          "type": "enterpriseEvidence",
+          "usableFor": [
+            "ownProductFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00294",
+          "type": "enterpriseEvidence",
+          "usableFor": [
+            "ownProductFit"
+          ],
+          "traceStatus": "found"
+        }
+      ],
+      "shelfEvidence": [
+        {
+          "evidenceId": "ev_00273",
+          "snippet": "无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴｜主打‘免发卡’、‘一贴即戴’的便捷性，直击补发产品佩戴繁琐的痛点；强调‘全真发’材质，满足用户对自然真实感的需求。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00279",
+          "snippet": "【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发｜主打【无需发卡】的魔术贴固定技术，解决发缝宽、发量稀疏及白发困扰，强调“空气感蓬松”与“超强遮盖”的即时效果。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00311",
+          "snippet": "【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发｜主打【无需发卡】的魔术贴固定技术，解决发缝宽、发量稀疏及白发困扰，强调“空气感蓬松”与“超强遮盖”的即时效果。",
+          "sourceLabel": "monthly_speed_goods"
+        }
+      ],
+      "enterpriseGap": [
+        "自有产品中有'免发网'相关商品但非'免发卡/魔术贴'设计，工艺路线不同",
+        "缺少魔术贴/一贴即戴佩戴方式的演示主图或视频",
+        "SKU结构中无专门的魔术贴发缝贴产品线"
+      ],
+      "shelfGaps": [
+        "自有SKU不含魔术贴/发缝贴品类，需要新品开发",
+        "主图缺少佩戴方式演示(一贴即戴的便利性)",
+        "无用户评价验证免发卡设计的使用满意度"
+      ],
+      "recommendedFixes": [
+        "开发1-2款魔术贴发缝贴新品(参考天空树长条发缝贴MoM+31.7%增速)",
+        "主图/视频拍摄'一贴即戴'30秒佩戴演示",
+        "SKU标题突出'无需发卡/魔术贴/一贴即戴'关键词",
+        "价格带瞄准¥100-200(魔术贴发缝贴主力价格段)"
+      ],
+      "guardrailWarnings": [],
+      "sourceArtifactRefs": {
+        "reasoningRef": "reasoning/shelf_fit_report.json",
+        "evidencePackRef": "evidence/evidence_pack.json"
+      }
+    },
+    {
+      "cardId": "shelf_card_003",
+      "analysisType": "shelf",
+      "sourceSignalId": "sf_003",
+      "headline": "demand:ds_001, trend:ts_002…",
+      "subheadline": "遮白发+高颅顶是品类基础功能需求，top10中多款商品名称含'白发'或'高颅顶'。自有产品和自有市场榜单均已覆盖此方向…",
+      "displayCopy": {
+        "headline": "demand:ds_001, trend:ts_002…",
+        "summary": "遮白发+高颅顶是品类基础功能需求，top10中多款商品名称含'白发'或'高颅顶'。自有产品和自有市场榜单均已覆盖此方向…",
+        "insightExplanation": "遮白发+高颅顶是品类基础功能需求，top10中多款商品名称含'白发'或'高颅顶'。自有产品和自有市场榜单均已覆盖此方向；真实竞品也较成熟，差异化空间有限。",
+        "evidenceExplanation": "该货架判断来自已回溯的商品、SKU、价格带、主图、评价或链接证据。"
+      },
+      "shelfDisplay": {
+        "opportunityDirectionRef": "demand:ds_001, trend:ts_002, visual:vp_002",
+        "businessMeaning": "遮白发+高颅顶是品类基础功能需求，top10中多款商品名称含'白发'或'高颅顶'。自有产品和自有市场榜单均已覆盖此方向；真实竞品也较成熟，差异化空间有限。",
+        "competitorShelfFit": "strong",
+        "ownShelfFit": "strong",
+        "priceBandFit": "strong",
+        "skuFit": "strong",
+        "mainImageProof": "medium",
+        "reviewProof": "unknown",
+        "linkStructureFit": "strong",
+        "ownMarketPerformance": {
+          "hasOwnMarketProof": true,
+          "supportingOwnMarketEvidenceIds": [
+            "ev_00271",
+            "ev_00273",
+            "ev_00275",
+            "ev_00279"
+          ],
+          "businessMeaning": "自有品牌已在市场榜单验证该方向。"
+        },
+        "competitorComparison": {
+          "trueCompetitorEvidenceIds": [
+            "ev_00272",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ],
+          "competitorBrands": [
+            "君知否",
+            "悦町（饰品）"
+          ],
+          "competitorAlreadyCovers": true,
+          "differentiationRequired": true
+        },
+        "competitiveDifferentiation": {
+          "competitorAlreadyCovers": true,
+          "competitorProofLevel": "strong",
+          "competitorWeaknesses": [
+            "遮白发已成品类标配，不再是差异化卖点",
+            "竞品在遮白发方向高度同质化，消费者已难以区分"
+          ],
+          "parityRisk": "high",
+          "differentiationAngles": [
+            "遮白发已是baseline，需在轻薄/便捷/价格等维度建立差异化",
+            "可将遮白发作为产品基础保障，不做主战场"
+          ],
+          "ownDifferentiationReadiness": "strong",
+          "requiredShelfChanges": [
+            "保持遮白发SKU覆盖",
+            "主图增加遮白发效果对比(白发→黑发)",
+            "差异化竞争转向轻薄/免发卡/价格维度"
+          ],
+          "supportingCompetitorEvidenceIds": [
+            "ev_00272",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ]
+        }
+      },
+      "signalStrength": "strong",
+      "confidence": "medium",
+      "qualityStatus": "verified",
+      "supportingEvidenceIds": [
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00275",
+        "ev_00277",
+        "ev_00278",
+        "ev_00279",
+        "ev_00280",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283"
+      ],
+      "counterEvidenceIds": [],
+      "evidenceBadges": [
+        {
+          "evidenceId": "ev_00271",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00272",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00273",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00275",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00277",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00278",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00279",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00280",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00281",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00282",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00283",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        }
+      ],
+      "shelfEvidence": [
+        {
+          "evidenceId": "ev_00271",
+          "snippet": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片｜主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00272",
+          "snippet": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片｜韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00273",
+          "snippet": "无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴｜主打‘免发卡’、‘一贴即戴’的便捷性，直击补发产品佩戴繁琐的痛点；强调‘全真发’材质，满足用户对自然真实感的需求。",
+          "sourceLabel": "monthly_top_goods"
+        }
+      ],
+      "enterpriseGap": [
+        "自有15款S级产品标题均含遮白发/高颅顶，SKU覆盖充足",
+        "但所有产品均为老品，缺乏新品迭代",
+        "主图可能缺少遮白发效果对比展示"
+      ],
+      "shelfGaps": [
+        "遮白发/高颅顶方向竞品已高度饱和，差异化空间小",
+        "无用户评价数据验证自有产品在该方向的口碑",
+        "老品可能面临价格战和流量竞争加剧"
+      ],
+      "recommendedFixes": [
+        "遮白发作为基础功能保障(不做差异化主战场)",
+        "将差异化聚焦到'薄度+免发卡'等其他维度",
+        "更新主图增加遮白发前后对比效果"
+      ],
+      "guardrailWarnings": [],
+      "sourceArtifactRefs": {
+        "reasoningRef": "reasoning/shelf_fit_report.json",
+        "evidencePackRef": "evidence/evidence_pack.json"
+      }
+    },
+    {
+      "cardId": "shelf_card_004",
+      "analysisType": "shelf",
+      "sourceSignalId": "sf_004",
+      "headline": "trend:ts_002, demand:ds_001",
+      "subheadline": "品类价格带分布：¥90-230为最大带(¥794万,43%)，¥35-90为第二(¥555万,30%)。自有产品定位需…",
+      "displayCopy": {
+        "headline": "trend:ts_002, demand:ds_001",
+        "summary": "品类价格带分布：¥90-230为最大带(¥794万,43%)，¥35-90为第二(¥555万,30%)。自有产品定位需…",
+        "insightExplanation": "品类价格带分布：¥90-230为最大带(¥794万,43%)，¥35-90为第二(¥555万,30%)。自有产品定位需明确目标价格带。中价位带竞争激烈但规模最大。",
+        "evidenceExplanation": "该货架判断来自已回溯的商品、SKU、价格带、主图、评价或链接证据。"
+      },
+      "shelfDisplay": {
+        "opportunityDirectionRef": "trend:ts_002, demand:ds_001",
+        "businessMeaning": "品类价格带分布：¥90-230为最大带(¥794万,43%)，¥35-90为第二(¥555万,30%)。自有产品定位需明确目标价格带。中价位带竞争激烈但规模最大。",
+        "competitorShelfFit": "strong",
+        "ownShelfFit": "medium",
+        "priceBandFit": "strong",
+        "skuFit": "medium",
+        "mainImageProof": "medium",
+        "reviewProof": "unknown",
+        "linkStructureFit": "medium",
+        "ownMarketPerformance": {
+          "hasOwnMarketProof": true,
+          "supportingOwnMarketEvidenceIds": [
+            "ev_00271",
+            "ev_00273"
+          ],
+          "businessMeaning": "自有品牌已在市场榜单验证该方向。"
+        },
+        "competitorComparison": {
+          "trueCompetitorEvidenceIds": [
+            "ev_00281",
+            "ev_00282",
+            "ev_00283",
+            "ev_00284",
+            "ev_00285",
+            "ev_00286"
+          ],
+          "competitorBrands": [],
+          "competitorAlreadyCovers": true,
+          "differentiationRequired": true
+        },
+        "competitiveDifferentiation": {
+          "competitorAlreadyCovers": true,
+          "competitorProofLevel": "strong",
+          "competitorWeaknesses": [
+            "¥35-90带仅2个品牌(君知否¥71, 悦町¥73)，SKU密度低",
+            "¥490+带仅千姬1家(¥1019)，高端市场未被充分验证",
+            "竞品价格策略集中在¥70-220区间，¥100以下性价比市场有空间"
+          ],
+          "parityRisk": "medium",
+          "differentiationAngles": [
+            "¥50-80入门价格带：轻薄入门款，降低用户尝试门槛",
+            "¥120-180中价位：围绕免发卡/魔术贴做自有差异化证明",
+            "SKU梯度设计：入门→标准→进阶三档覆盖"
+          ],
+          "ownDifferentiationReadiness": "medium",
+          "requiredShelfChanges": [
+            "增设¥50-80入门SKU(2-3款)",
+            "¥120-180带SKU标题/主图突出免发卡差异化",
+            "清理无流量/低转化老品，集中资源到核心SKU"
+          ],
+          "supportingCompetitorEvidenceIds": [
+            "ev_00281",
+            "ev_00282",
+            "ev_00283",
+            "ev_00284",
+            "ev_00285",
+            "ev_00286"
+          ]
+        }
+      },
+      "signalStrength": "strong",
+      "confidence": "medium",
+      "qualityStatus": "verified",
+      "supportingEvidenceIds": [
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273"
+      ],
+      "counterEvidenceIds": [],
+      "evidenceBadges": [
+        {
+          "evidenceId": "ev_00281",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00282",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00283",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00284",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00285",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00286",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00271",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00272",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        },
+        {
+          "evidenceId": "ev_00273",
+          "type": "shelfEvidence",
+          "usableFor": [
+            "shelfFit"
+          ],
+          "traceStatus": "found"
+        }
+      ],
+      "shelfEvidence": [
+        {
+          "evidenceId": "ev_00271",
+          "snippet": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片｜主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00272",
+          "snippet": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片｜韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。",
+          "sourceLabel": "monthly_top_goods"
+        },
+        {
+          "evidenceId": "ev_00273",
+          "snippet": "无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴｜主打‘免发卡’、‘一贴即戴’的便捷性，直击补发产品佩戴繁琐的痛点；强调‘全真发’材质，满足用户对自然真实感的需求。",
+          "sourceLabel": "monthly_top_goods"
+        }
+      ],
+      "enterpriseGap": [
+        "自有商品分布在多个价格段，但缺少明确的价格带策略",
+        "¥35-90带竞品仅君知否(¥71)和悦町(¥73)，竞争相对宽松"
+      ],
+      "shelfGaps": [
+        "¥35-90带月销¥555万但竞品SKU密度低，是潜在机会价格带",
+        "¥90-230带月销¥794万最大但天空树/悦町多品牌密集竞争",
+        "¥490+高端带¥200万千姬独占(¥1019)，差异化工艺(无边)支撑高溢价"
+      ],
+      "recommendedFixes": [
+        "¥35-90带：增设2-3款入门SKU(轻薄+遮白发基础款)，与君知否/悦町正面竞争",
+        "¥90-230带：聚焦免发卡/魔术贴差异化，避开天空树'薄到透明'正面对标",
+        "高价位带暂不进入，除非有独特工艺支撑溢价"
+      ],
+      "guardrailWarnings": [],
+      "sourceArtifactRefs": {
+        "reasoningRef": "reasoning/shelf_fit_report.json",
+        "evidencePackRef": "evidence/evidence_pack.json"
+      }
+    }
+  ],
+  "evidenceTrace": {
+    "totalEvidenceRefs": 42,
+    "resolvedEvidenceRefs": 42,
+    "missingEvidenceIds": []
+  },
+  "strategyContext": {
+    "resolvedPackId": "resolved_enterprise_unknown",
+    "activeGates": [
+      "noDemandEvidence",
+      "weakDataQuality",
+      "visualOnlyClaim",
+      "noShelfFit",
+      "noEnterpriseFit",
+      "complianceRisk",
+      "promiseProofGap"
+    ]
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "checks": {
+      "cardsReadable": true,
+      "headlineLengthPass": true,
+      "subheadlineLengthPass": true,
+      "evidenceRefsValid": true,
+      "evidenceQuotesGrounded": true,
+      "unverifiedSignalsLabeled": true,
+      "noOpportunityScore": true
+    },
+    "issues": []
+  }
+}

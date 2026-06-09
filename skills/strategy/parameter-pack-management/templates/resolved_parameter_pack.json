@@ -1,0 +1,102 @@
+{
+  "resolvedPackId": "",
+  "taskId": "",
+  "baseIndustryPackRef": "",
+  "categoryPackRef": "",
+  "enterpriseStrategyRef": null,
+  "enterpriseProfileRef": null,
+  "enterpriseIdentity": {
+    "ownBrandNames": [],
+    "ownBrandAliases": [],
+    "ownShopNames": [],
+    "ownShopIds": [],
+    "matchPolicy": "exact_or_alias"
+  },
+  "clientOpportunityPolicyRef": null,
+  "clientOpportunityPolicy": {},
+  "clientOverlayStatus": {
+    "policyAvailable": false,
+    "enterpriseDataAvailable": false,
+    "clientOverlayAvailable": false
+  },
+  "enterpriseDataStatus": {
+    "available": false,
+    "status": "missing_or_unavailable",
+    "source": null,
+    "availableRefs": []
+  },
+  "opportunityThemeTaxonomy": {
+    "seedThemes": [],
+    "themeAnchors": [],
+    "genericStopTerms": [],
+    "mergeSignals": [],
+    "splitSignals": [],
+    "defaultThemeFallback": "merge_to_primary",
+    "emergentThemePolicy": {
+      "enabled": true,
+      "source": "insight_threads",
+      "minEvidenceRefs": 1,
+      "minLinkedStageCount": 2,
+      "maxThemes": 5
+    }
+  },
+  "themeClusteringPolicy": {
+    "minEvidenceRefsPerTheme": 1,
+    "strongPatternPriority": [],
+    "splitPreference": [],
+    "fallbackMode": "merge_to_primary"
+  },
+  "crossInsightDiscoveryPolicy": {
+    "mode": "legacy_template",
+    "enumerate": {
+      "minIntersectStrength": 0.2,
+      "termWeight": 1,
+      "evidenceWeight": 3,
+      "patternBonus": {
+        "full_chain_thread": 5,
+        "demand_shelf_fit": 3,
+        "demand_trend_alignment": 2
+      },
+      "mergeJaccardThreshold": 0.65,
+      "maxThreads": 24,
+      "minThreads": 6,
+      "threadIdPrefix": "enumerate"
+    }
+  },
+  "fallbackFlags": {
+    "categoryStrategyFallback": false,
+    "enterpriseStrategyMissing": false,
+    "enterpriseProfileMissing": false,
+    "clientPolicyMissing": false,
+    "opportunityThemeTaxonomyFallback": false,
+    "evidenceMappingFallback": false
+  },
+  "resolvedDimensionWeights": {
+    "demandStrength": 0,
+    "trendStrength": 0,
+    "contentPotential": 0,
+    "shelfFit": 0,
+    "ownProductFit": 0,
+    "competitionGap": 0,
+    "visualConsistency": 0,
+    "dataQuality": 0,
+    "executionFeasibility": 0,
+    "riskGate": 0
+  },
+  "resolvedFactWeights": {},
+  "thresholds": {},
+  "activeGates": [],
+  "resolutionTrace": [
+    {
+      "source": "industryDefault|categoryBest|enterpriseStrategy",
+      "target": "dimensionWeights|factWeights|thresholds|activeGates",
+      "field": "",
+      "operation": "set|increase|decrease|cap|require|activateGate|deactivateGate",
+      "value": "",
+      "reason": "",
+      "evidenceRefs": []
+    }
+  ],
+  "missingStrategyInputs": [],
+  "createdAt": ""
+}

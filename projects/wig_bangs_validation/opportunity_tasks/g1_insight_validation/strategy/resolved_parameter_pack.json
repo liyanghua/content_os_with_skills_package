@@ -1,0 +1,1362 @@
+{
+  "resolvedPackId": "resolved_50023285_enterprise_unknown",
+  "taskId": "g1_insight_validation",
+  "baseIndustryPackRef": "industry_default_v1",
+  "categoryPackRef": "category_50023285_pack_v1",
+  "enterpriseStrategyRef": null,
+  "enterpriseProfileRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/enterprise_profile.json",
+  "enterpriseIdentity": {
+    "ownBrandNames": [
+      "天空树"
+    ],
+    "ownBrandAliases": [
+      "Sky Tree"
+    ],
+    "ownShopNames": [
+      "天空树旗舰店",
+      "沐妍假发旗舰店"
+    ],
+    "ownShopIds": [
+      "369140217"
+    ],
+    "matchPolicy": "exact_or_alias"
+  },
+  "clientOpportunityPolicyRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/client_opportunity_policy.json",
+  "clientOpportunityPolicy": {
+    "policyId": "sky_tree_client_opportunity_policy_v1",
+    "enterpriseId": "sky_tree",
+    "enterpriseName": "天空树",
+    "version": "0.1.0",
+    "createdAt": "2026-06-01T10:02:16.557054+00:00",
+    "sourceDocs": [
+      "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+      "content-os/docs/clients_policy/oppotunity_focus.md",
+      "content-os/docs/clients_policy/hot_products.md",
+      "content-os/docs/clients_policy/visual_design/天空树人群定位和产品开发.md"
+    ],
+    "policyRules": [
+      {
+        "ruleId": "rule_modify_existing_product",
+        "ruleType": "productDecision",
+        "trigger": "有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+        "recommendedActionType": "modify_existing_product",
+        "sourceRefs": [
+          "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+          "content-os/docs/clients_policy/oppotunity_focus.md"
+        ],
+        "sourceExcerpt": "或者改品方向 * 确定接下来要重点开发的**新品方向**（比如 “针对夏天的轻薄无边款”） * 制定现有款的**优化策略**（比如给现有假发升级 “清爽不闷热” 解决闷热痛点），调整**价格带 / 卖点**（高客单上涨成营业额，上新做 “300+ 元递针款”） * 参考裂变策略（竞品打法）： * 一品百链接的产品线扩充方法（ 也可以理解为竞品对标打法) * 一、核心方法：100个链接拆解路径（7种） * 同款产品 + 不同模特"
+      },
+      {
+        "ruleId": "rule_new_product_validation",
+        "ruleType": "productDecision",
+        "trigger": "发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+        "recommendedActionType": "new_product_validation",
+        "sourceRefs": [
+          "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+          "content-os/docs/clients_policy/oppotunity_focus.md"
+        ],
+        "sourceExcerpt": "音 热门假发发型、爆款关键词、用户种草点 # 开品或者改品方向 * 确定接下来要重点开发的**新品方向**（比如 “针对夏天的轻薄无边款”） * 制定现有款的**优化策略**（比如给现有假发升级 “清爽不闷热” 解决闷热痛点），调整**价格带 / 卖点**（高客单上涨成营业额，上新做 “300+ 元递针款”） * 参考裂变策略（竞品打法）： * 一品百链接的产品线扩充方法（ 也可以理解为竞品对标打法) * 一、核心方法：100个链接拆…"
+      },
+      {
+        "ruleId": "rule_link_fission",
+        "ruleType": "linkFission",
+        "trigger": "高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+        "recommendedActionType": "link_fission_test",
+        "sourceRefs": [
+          "content-os/docs/clients_policy/hot_products.md"
+        ],
+        "sourceExcerpt": "# 一品百链接的产品线扩充方法 也可以理解为竞品对标打法。 ## 一、核心方法：100 个链接拆解路径（7 种） - 同款产品 + 不同模特 - 同款产品 + 不同角度 - 同款产品 + 不同主图 - 同款产品 + 不同价位 - 同款产品 + 不同人群 - 同款产品 + 不同卖点 - 同款产品 + 不同场景 ## 二、产品线扩充五维方法（以文胸为例） - **词**：覆盖多少关键词，如超薄文胸、小胸显大等。 - **价**：覆盖多"
+      },
+      {
+        "ruleId": "rule_visual_content_validation",
+        "ruleType": "contentValidation",
+        "trigger": "视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。",
+        "recommendedActionType": "content_validation",
+        "sourceRefs": [
+          "content-os/docs/clients_policy/visual_design/天空树人群定位和产品开发.md"
+        ],
+        "sourceExcerpt": "es/pGBa2Lm8aGReX5eksEoBKEnyVgN7R35y)人群的需求和购买心智来策划视觉表达 可以把假发购买理由分成 8 大类： [《人群拆解方法及新品开发》](https://alidocs.dingtalk.com/i/nodes/pGBa2Lm8aGReX5eksEoBKEnyVgN7R35y)是方法论，下面是假发案例。 ## 一、颜值修饰：为了“脸更小、头更饱满、比例更好” 这是非常核心的购买理由，不一定是脱发。…"
+      }
+    ],
+    "clientGuardrails": [
+      "不得仅凭视觉热度开品，视觉只能证明视觉承诺或表达方式。",
+      "缺少竞品销量或搜索转化时，不生成确定性市场结论。",
+      "没有自有商品数据时，不输出具体自有商品优化动作。",
+      "新品动作第一步是验证，不是正式立项或量产。",
+      "竞品打法只能作为对标和差异化参考，不能把自有品牌误写成竞品。"
+    ],
+    "requiredConclusions": [
+      "增长赛道",
+      "用户痛点 / 爽点",
+      "竞品爆款共性",
+      "风格 / 工艺趋势"
+    ],
+    "inferenceTasks": [
+      "新品方向",
+      "现有款优化策略",
+      "价格带 / 卖点调整",
+      "链接裂变组合",
+      "视觉到需求验证"
+    ],
+    "linkSplitMethod": {
+      "methodName": "一品百链接裂变",
+      "dimensions": [
+        {
+          "key": "keyword",
+          "label": "词",
+          "description": "搜索关键词和标题表达"
+        },
+        {
+          "key": "price",
+          "label": "价",
+          "description": "价格带、套餐或价位人群"
+        },
+        {
+          "key": "image",
+          "label": "图",
+          "description": "封面、主图角度、细节和视觉信任"
+        },
+        {
+          "key": "audience",
+          "label": "人",
+          "description": "目标人群和使用者身份"
+        },
+        {
+          "key": "scene",
+          "label": "场",
+          "description": "使用场景和内容场景"
+        },
+        {
+          "key": "selling_point",
+          "label": "性",
+          "description": "功能、工艺、效果和卖点"
+        }
+      ],
+      "splitPaths": [
+        "不同模特",
+        "不同角度",
+        "不同主图",
+        "不同价位",
+        "不同人群",
+        "不同卖点",
+        "不同场景"
+      ],
+      "guardrails": [
+        "同款产品 + 不同主图",
+        "**图**：不同角度主图，如灯光、细节、性能、材质、文案。",
+        "真实货号必须分开。",
+        "主图、详情要错开，避免重复。",
+        "上架时间要错峰，建议隔几天。",
+        "搜索标题要不同，细分产品至少 2 个关键词不同。",
+        "SKU 命名要不同，至少有 1-2 个差异化命名。"
+      ],
+      "sourceExcerpt": "# 一品百链接的产品线扩充方法 也可以理解为竞品对标打法。 ## 一、核心方法：100 个链接拆解路径（7 种） - 同款产品 + 不同模特 - 同款产品 + 不同角度 - 同款产品 + 不同主图 - 同款产品 + 不同价位 - 同款产品 + 不同人群 - 同款产品 + 不同卖点 - 同款产品 + 不同场景 ## 二、产品线扩充五维方法（以文胸为例） - **词**：覆盖多少关键词，如超薄文胸、小胸显大等。 - **价**：覆盖多少价格段，如 49 / 69 / 79 / 99 等。 - **图**：不同角度主图，如灯光、细节、性能、材质、文案。 - **人**：不同目标人群，如大码、少女、孕产等。 - **场**：不同使用场景，如太空、户外、海洋、草原等。 - **性**：不同性能卖点，如抑菌、软支撑、0 致敏、收副乳。 > 理论上，一个产品可拆出 50+ 个链接。 ## 三、链接拆分维度（5 类） - 按型号规格拆分 - 按功能功效拆分 - 按套餐组合拆分 - 按场景人群拆分 - 按价位人群拆分 ## 四、拆分注意事项 - 真实货号必须分开。 - 主图、详情要错开，"
+    },
+    "visualDemandRules": [
+      {
+        "label": "高颅顶 / 显脸小",
+        "sourceExcerpt": "| | 修饰发际线 | 发际线不够好看、拍照显脸大 | 刘海片、发际线发片 | | 改善头包脸比例 | 想要“头包脸”“高颅顶”效果 | 高颅顶假发片、蓬松卷发 | 一句话： **她买的不是假发，是“更好的头脸比例”。** --- ## 二、风格变换：为了低成本换造型 很多女性不是因为缺头发，而是因为不想真的剪、烫、染。[《低风险换发型解决方案》](htt…"
+      },
+      {
+        "label": "油头急救 / 懒人出门",
+        "sourceExcerpt": "--- | | 早八上班 / 上学 | 没时间洗头吹头 | “3分钟出门” | | 头发油了 | 不想临时洗头 | “油头急救” | | 临时约会 | 来不及做造型 | “一戴就有发型” | | 出差旅行 | 不想带卷发棒 | “免打理发型” | | 宝妈带娃 | 没时间收拾自己 | “快速恢复精致感” | 一句话： **假发是女性的“发型效率工具”。**…"
+      },
+      {
+        "label": "主播达人/拍照出片 / 氛围感",
+        "sourceExcerpt": "天甜美，明天御姐 | 不同风格整顶假发 | 一句话： **假发是低风险的风格试错工具。** --- ## 三、拍照出片：为了镜头里的自己更好看 现在很多购买假发的人，是被“拍照、视频、社交内容”驱动。[《拍照出片发型解决方案》](https://alidocs.dingtalk.com/i/nodes/MyQA2dXW7eBom6obc5vNDQEgJzl…"
+      },
+      {
+        "label": "不剪发换刘海",
+        "sourceExcerpt": "| 想奖励自己 | “买个新造型开心一下” | 精致女生小道具 | | 想换心情 | “剪头发太冲动，假发更安全” | 不剪发也能换风格 | | 想获得被夸 | “今天造型好好看” | 见人被夸发型 | 一句话： **她买的是一次“低成本变身体验”。** --- ## 八、头发保护：为了不伤真发 这类不是脱发，而是“护发型消费”。[《不伤真发的造型替代方案…"
+      },
+      {
+        "label": "不烫不染换发色",
+        "sourceExcerpt": "| | 颜值修饰人群 | 显脸小、显头包脸 | 高颅顶、修饰脸型 | | 风格尝鲜人群 | 想换发型但怕后悔 | 不剪不烫不染 | | 拍照出片人群 | 镜头里更好看 | 上镜、氛围感、出片 | | 懒人效率人群 | 快速出门 | 3分钟变美 | | 场景妆造人群 | 婚礼、聚会、约会 | 一戴完成造型 | | 职业出镜人群 | 形象稳定 | 自然、服帖、…"
+      }
+    ],
+    "qualityEval": {
+      "overallPass": true,
+      "score": 100,
+      "issues": [],
+      "warnings": []
+    }
+  },
+  "clientOverlayStatus": {
+    "policyAvailable": true,
+    "enterpriseDataAvailable": true,
+    "clientOverlayAvailable": true
+  },
+  "enterpriseDataStatus": {
+    "available": true,
+    "status": "available",
+    "source": "enterpriseProfile.ownedDataRefs",
+    "availableRefs": [
+      "shelf/raw/own_goods.json",
+      "shelf/raw/own_goods_metrics_nd.json"
+    ]
+  },
+  "opportunityThemeTaxonomy": {
+    "themeAnchors": [
+      {
+        "themeKey": "high_scalp_white_hair",
+        "label": "高颅顶遮白发",
+        "terms": [
+          "高颅顶",
+          "遮白发",
+          "遮发缝",
+          "裸感",
+          "无边"
+        ]
+      },
+      {
+        "themeKey": "oil_rescue",
+        "label": "油头急救",
+        "terms": [
+          "油头",
+          "急救",
+          "早八",
+          "快速出门",
+          "三分钟"
+        ]
+      },
+      {
+        "themeKey": "no_cut_style",
+        "label": "不剪发换刘海",
+        "terms": [
+          "不剪发",
+          "换刘海",
+          "换造型",
+          "风格尝鲜"
+        ]
+      }
+    ],
+    "genericStopTerms": [
+      "刘海",
+      "假发",
+      "补发",
+      "自然"
+    ],
+    "mergeSignals": [
+      "共享证据链",
+      "同一商品方向"
+    ],
+    "splitSignals": [
+      "独立使用场景",
+      "独立购买理由"
+    ],
+    "defaultThemeFallback": "merge_to_primary"
+  },
+  "opportunityLaneTaxonomy": {
+    "audienceLanes": [
+      {
+        "laneKey": "hair_volume_anxiety_users",
+        "label": "发量焦虑/防脱人群",
+        "terms": [
+          "发量焦虑",
+          "防脱",
+          "脱发",
+          "少发量",
+          "发量少",
+          "发际线",
+          "高额头",
+          "发缝",
+          "显发量"
+        ]
+      },
+      {
+        "laneKey": "white_hair_cover_users",
+        "label": "遮白发人群",
+        "terms": [
+          "遮白发",
+          "白发",
+          "遮发缝",
+          "妈妈",
+          "中老年",
+          "减龄"
+        ]
+      },
+      {
+        "laneKey": "young_style_tryout_users",
+        "label": "年轻风格尝鲜人群",
+        "terms": [
+          "不剪发",
+          "换刘海",
+          "换造型",
+          "风格尝鲜",
+          "空气刘海",
+          "八字刘海",
+          "旅行拍照",
+          "上镜"
+        ]
+      },
+      {
+        "laneKey": "commute_efficiency_users",
+        "label": "通勤效率用户",
+        "terms": [
+          "通勤",
+          "职场",
+          "快速出门",
+          "早八",
+          "三分钟",
+          "油头急救"
+        ]
+      }
+    ],
+    "scenarioLanes": [
+      {
+        "laneKey": "purchase_entry_scene",
+        "label": "抖音评论区购买入口",
+        "terms": [
+          "抖音",
+          "评论区",
+          "购买链接",
+          "哪里买",
+          "链接",
+          "价格",
+          "色号",
+          "下单",
+          "购买入口"
+        ]
+      },
+      {
+        "laneKey": "commute_fast_out_scene",
+        "label": "通勤快速出门",
+        "terms": [
+          "通勤",
+          "快速出门",
+          "早八",
+          "三分钟",
+          "油头急救"
+        ]
+      },
+      {
+        "laneKey": "workplace_scene",
+        "label": "职场",
+        "terms": [
+          "职场",
+          "上班",
+          "通勤",
+          "办公室"
+        ]
+      },
+      {
+        "laneKey": "travel_photo_scene",
+        "label": "旅行拍照",
+        "terms": [
+          "旅行拍照"
+        ]
+      },
+      {
+        "laneKey": "wedding_date_scene",
+        "label": "婚礼约会",
+        "terms": [
+          "婚礼",
+          "约会",
+          "伴娘",
+          "见家长"
+        ]
+      }
+    ],
+    "hairTypeLanes": [
+      {
+        "laneKey": "hair_parting_scalp_issue",
+        "label": "发缝/头顶问题",
+        "terms": [
+          "发缝",
+          "头顶",
+          "发际线",
+          "高额头",
+          "细软塌",
+          "高颅顶"
+        ]
+      },
+      {
+        "laneKey": "white_hair_issue",
+        "label": "白发问题",
+        "terms": [
+          "白发",
+          "遮白发",
+          "遮发缝"
+        ]
+      },
+      {
+        "laneKey": "hair_loss_volume_issue",
+        "label": "脱发/发量少",
+        "terms": [
+          "脱发",
+          "防脱",
+          "发量少",
+          "少发量",
+          "发量焦虑"
+        ]
+      },
+      {
+        "laneKey": "oily_hair_issue",
+        "label": "油头",
+        "terms": [
+          "油头",
+          "出油",
+          "油头急救"
+        ]
+      },
+      {
+        "laneKey": "soft_flat_hair_issue",
+        "label": "细软塌",
+        "terms": [
+          "细软塌",
+          "扁塌",
+          "塌发",
+          "蓬松"
+        ]
+      }
+    ],
+    "craftLanes": [
+      {
+        "laneKey": "thin_invisible_edge_craft",
+        "label": "轻薄无边",
+        "terms": [
+          "轻薄",
+          "无边",
+          "裸感",
+          "薄到透明",
+          "透明",
+          "网底"
+        ]
+      },
+      {
+        "laneKey": "realistic_scalp_craft",
+        "label": "仿真头皮",
+        "terms": [
+          "仿真头皮",
+          "头皮",
+          "真发",
+          "递针",
+          "手织"
+        ]
+      },
+      {
+        "laneKey": "no_hairnet_craft",
+        "label": "免发网",
+        "terms": [
+          "免发网",
+          "无发网",
+          "不用发网"
+        ]
+      },
+      {
+        "laneKey": "hand_tied_ventilation_craft",
+        "label": "递针手织",
+        "terms": [
+          "递针",
+          "手织",
+          "手钩",
+          "植发"
+        ]
+      }
+    ],
+    "styleLanes": [
+      {
+        "laneKey": "natural_invisible_style",
+        "label": "自然无感",
+        "terms": [
+          "自然",
+          "妈生",
+          "裸感",
+          "无感",
+          "看不出",
+          "不假"
+        ]
+      },
+      {
+        "laneKey": "high_scalp_style",
+        "label": "高颅顶",
+        "terms": [
+          "高颅顶",
+          "头包脸",
+          "蓬松",
+          "显发量"
+        ]
+      },
+      {
+        "laneKey": "air_bangs_style",
+        "label": "空气刘海",
+        "terms": [
+          "空气刘海",
+          "轻薄刘海",
+          "漫画刘海"
+        ]
+      },
+      {
+        "laneKey": "curtain_bangs_style",
+        "label": "八字刘海",
+        "terms": [
+          "八字刘海",
+          "法式刘海",
+          "斜刘海"
+        ]
+      }
+    ]
+  },
+  "themeClusteringPolicy": {
+    "minEvidenceRefsPerTheme": 1,
+    "strongPatternPriority": [
+      "full_chain_thread",
+      "demand_shelf_fit",
+      "trend_shelf_commercialization"
+    ],
+    "splitPreference": [
+      "scene",
+      "product_form"
+    ],
+    "fallbackMode": "merge_to_primary"
+  },
+  "fallbackFlags": {
+    "categoryStrategyFallback": false,
+    "enterpriseStrategyMissing": true,
+    "enterpriseProfileMissing": false,
+    "clientPolicyMissing": false,
+    "evidenceMappingFallback": false,
+    "opportunityThemeTaxonomyFallback": false,
+    "visualExpressionPolicyMissing": false,
+    "scenarioPolicyMissing": false
+  },
+  "resolvedDimensionWeights": {
+    "demandStrength": 0.18,
+    "trendStrength": 0.12,
+    "contentPotential": 0.12,
+    "shelfFit": 0.12,
+    "ownProductFit": 0.12,
+    "competitionGap": 0.1,
+    "visualConsistency": 0.08,
+    "dataQuality": 0.08,
+    "executionFeasibility": 0.08,
+    "riskGate": 0
+  },
+  "resolvedFactWeights": {
+    "explicitPain": 1.0,
+    "purchaseIntent": 1.0,
+    "commentRepetition": 0.8,
+    "contentEngagement": 0.4,
+    "visualPromise": 0.35,
+    "transactionEvidence": 0.9,
+    "reviewProof": 0.7,
+    "ownProductCoverage": 0.8,
+    "priceBandCapability": 0.7,
+    "proofAssetCapability": 0.7
+  },
+  "thresholds": {},
+  "activeGates": [
+    "noDemandEvidence",
+    "weakDataQuality",
+    "visualOnlyClaim",
+    "noShelfFit",
+    "noEnterpriseFit",
+    "complianceRisk",
+    "promiseProofGap"
+  ],
+  "visualExpressionPolicy": {
+    "shelfSide": {
+      "heroImage": {
+        "whiteBackground": true,
+        "productOccupancyMin": 0.55,
+        "headlineCharLimit": 8,
+        "mustShow": [
+          "shot_close_up",
+          "shot_material_macro",
+          "shot_proof_review"
+        ],
+        "mustAvoid": [
+          "claim_misleading_compare"
+        ]
+      },
+      "skuVariants": {
+        "minSkuCount": 3,
+        "differentiationDimensions": [
+          "dim_keyword",
+          "dim_price",
+          "dim_image",
+          "dim_audience",
+          "dim_scene",
+          "dim_selling_point"
+        ]
+      },
+      "video": {
+        "maxSeconds": 30,
+        "mustShow": [
+          "shot_before_after",
+          "shot_close_up",
+          "shot_real_use_scene"
+        ],
+        "captionPolicy": "caption_platform_compliant"
+      },
+      "detailPage": {
+        "modules": [
+          "detail_block_selling_proof",
+          "detail_block_material_struct",
+          "detail_block_objection_q",
+          "detail_block_review_proof"
+        ],
+        "blockOrderPolicy": "fixed"
+      },
+      "compliance": {
+        "regulatedClaims": [
+          "claim_medical_promise",
+          "claim_permanent_effect"
+        ],
+        "forbiddenPhrasesRef": "shared/visual_expression_render_map.json#claim"
+      }
+    },
+    "contentSide": {
+      "videoStoryboard": {
+        "maxSeconds": 30,
+        "hookFrameSeconds": 3,
+        "painPointFrameSeconds": [
+          0,
+          3
+        ],
+        "mustShow": [
+          "frame_pain_point_open",
+          "frame_promise_proof",
+          "frame_solution_demo"
+        ],
+        "mustAvoid": [
+          "claim_medical_promise"
+        ]
+      },
+      "script": {
+        "hookPattern": "hook_pain_resonance",
+        "languageRegister": "register_casual_zh_cn",
+        "mustAvoid": [
+          "claim_medical_promise",
+          "claim_permanent_effect"
+        ]
+      },
+      "audienceFraming": {
+        "anchorVoices": [
+          "voice_self_talk",
+          "voice_peer_talk"
+        ],
+        "scenePresets": [
+          "scene_morning_rush",
+          "scene_office_focus"
+        ]
+      }
+    },
+    "version": "0.1.0",
+    "categoryId": "wig"
+  },
+  "visualExpressionPolicySourceMap": {
+    "shelfSide.heroImage.whiteBackground": "category",
+    "shelfSide.heroImage.productOccupancyMin": "category",
+    "shelfSide.heroImage.headlineCharLimit": "category",
+    "shelfSide.heroImage.mustShow": "category",
+    "shelfSide.heroImage.mustAvoid": "industry",
+    "shelfSide.skuVariants.minSkuCount": "industry",
+    "shelfSide.skuVariants.differentiationDimensions": "industry",
+    "shelfSide.video.maxSeconds": "category",
+    "shelfSide.video.mustShow": "category",
+    "shelfSide.video.captionPolicy": "industry",
+    "shelfSide.detailPage.modules": "category",
+    "shelfSide.detailPage.blockOrderPolicy": "industry",
+    "shelfSide.compliance.regulatedClaims": "industry",
+    "shelfSide.compliance.forbiddenPhrasesRef": "industry",
+    "contentSide.videoStoryboard.maxSeconds": "category",
+    "contentSide.videoStoryboard.hookFrameSeconds": "category",
+    "contentSide.videoStoryboard.painPointFrameSeconds": "category",
+    "contentSide.videoStoryboard.mustShow": "category",
+    "contentSide.videoStoryboard.mustAvoid": "industry",
+    "contentSide.script.hookPattern": "category",
+    "contentSide.script.languageRegister": "industry",
+    "contentSide.script.mustAvoid": "category",
+    "contentSide.audienceFraming.anchorVoices": "industry",
+    "contentSide.audienceFraming.scenePresets": "industry",
+    "version": "category",
+    "categoryId": "category"
+  },
+  "visualExpressionPolicyLayerPresence": {
+    "industry": true,
+    "category": true,
+    "tenant": false
+  },
+  "scenarioPolicy": {
+    "shelf_side": {
+      "languageRegister": "register_pro_zh_cn",
+      "hookPatterns": [
+        "hook_stat_shock",
+        "hook_question_trap"
+      ],
+      "mustAvoidPhrases": [
+        "claim_misleading_compare",
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ]
+    },
+    "content_side": {
+      "languageRegister": "register_casual_zh_cn",
+      "hookPatterns": [
+        "hook_pain_resonance",
+        "hook_before_after"
+      ],
+      "mustAvoidPhrases": [
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ]
+    }
+  },
+  "scenarioPolicySourceMap": {
+    "shelf_side.languageRegister": "industry",
+    "shelf_side.hookPatterns": "industry",
+    "shelf_side.mustAvoidPhrases": "industry",
+    "content_side.languageRegister": "industry",
+    "content_side.hookPatterns": "industry",
+    "content_side.mustAvoidPhrases": "industry"
+  },
+  "scenarioPolicyLayerPresence": {
+    "industry": true,
+    "tenant": false
+  },
+  "categoryVisualPolicyRef": "categories/wig/visual_expression_policy.override.json",
+  "resolutionTrace": [
+    {
+      "source": "industryDefault",
+      "target": "dimensionWeights",
+      "field": "*",
+      "before": null,
+      "after": {
+        "demandStrength": 0.18,
+        "trendStrength": 0.12,
+        "contentPotential": 0.12,
+        "shelfFit": 0.12,
+        "ownProductFit": 0.12,
+        "competitionGap": 0.1,
+        "visualConsistency": 0.08,
+        "dataQuality": 0.08,
+        "executionFeasibility": 0.08,
+        "riskGate": 0
+      },
+      "reason": "loaded base industry pack industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "factWeights",
+      "field": "*",
+      "before": null,
+      "after": {
+        "explicitPain": 1.0,
+        "purchaseIntent": 1.0,
+        "commentRepetition": 0.8,
+        "contentEngagement": 0.4,
+        "visualPromise": 0.35,
+        "transactionEvidence": 0.9,
+        "reviewProof": 0.7,
+        "ownProductCoverage": 0.8,
+        "priceBandCapability": 0.7,
+        "proofAssetCapability": 0.7
+      },
+      "reason": "loaded base industry pack industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "activeGates",
+      "field": "*",
+      "before": null,
+      "after": [
+        "noDemandEvidence",
+        "weakDataQuality",
+        "visualOnlyClaim",
+        "noShelfFit",
+        "noEnterpriseFit",
+        "complianceRisk",
+        "promiseProofGap"
+      ],
+      "reason": "loaded base industry pack industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "categoryProfile",
+      "target": "opportunityThemeTaxonomy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "themeAnchors": [
+          {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "terms": [
+              "高颅顶",
+              "遮白发",
+              "遮发缝",
+              "裸感",
+              "无边"
+            ]
+          },
+          {
+            "themeKey": "oil_rescue",
+            "label": "油头急救",
+            "terms": [
+              "油头",
+              "急救",
+              "早八",
+              "快速出门",
+              "三分钟"
+            ]
+          },
+          {
+            "themeKey": "no_cut_style",
+            "label": "不剪发换刘海",
+            "terms": [
+              "不剪发",
+              "换刘海",
+              "换造型",
+              "风格尝鲜"
+            ]
+          }
+        ],
+        "genericStopTerms": [
+          "刘海",
+          "假发",
+          "补发",
+          "自然"
+        ],
+        "mergeSignals": [
+          "共享证据链",
+          "同一商品方向"
+        ],
+        "splitSignals": [
+          "独立使用场景",
+          "独立购买理由"
+        ],
+        "defaultThemeFallback": "merge_to_primary"
+      },
+      "reason": "loaded category opportunity theme taxonomy",
+      "evidenceRefs": []
+    },
+    {
+      "source": "categoryBest",
+      "target": "themeClusteringPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "minEvidenceRefsPerTheme": 1,
+        "strongPatternPriority": [
+          "full_chain_thread",
+          "demand_shelf_fit",
+          "trend_shelf_commercialization"
+        ],
+        "splitPreference": [
+          "scene",
+          "product_form"
+        ],
+        "fallbackMode": "merge_to_primary"
+      },
+      "reason": "loaded category theme clustering policy",
+      "evidenceRefs": []
+    },
+    {
+      "source": "enterpriseStrategy",
+      "target": "dimensionWeights",
+      "field": "*",
+      "before": {
+        "demandStrength": 0.18,
+        "trendStrength": 0.12,
+        "contentPotential": 0.12,
+        "shelfFit": 0.12,
+        "ownProductFit": 0.12,
+        "competitionGap": 0.1,
+        "visualConsistency": 0.08,
+        "dataQuality": 0.08,
+        "executionFeasibility": 0.08,
+        "riskGate": 0
+      },
+      "after": {
+        "demandStrength": 0.18,
+        "trendStrength": 0.12,
+        "contentPotential": 0.12,
+        "shelfFit": 0.12,
+        "ownProductFit": 0.12,
+        "competitionGap": 0.1,
+        "visualConsistency": 0.08,
+        "dataQuality": 0.08,
+        "executionFeasibility": 0.08,
+        "riskGate": 0
+      },
+      "reason": "missing enterprise strategy; mark enterprise unknown",
+      "evidenceRefs": []
+    },
+    {
+      "source": "enterpriseProfile",
+      "target": "enterpriseIdentity",
+      "field": "*",
+      "before": null,
+      "after": {
+        "ownBrandNames": [
+          "天空树"
+        ],
+        "ownBrandAliases": [
+          "Sky Tree"
+        ],
+        "ownShopNames": [
+          "天空树旗舰店",
+          "沐妍假发旗舰店"
+        ],
+        "ownShopIds": [
+          "369140217"
+        ],
+        "matchPolicy": "exact_or_alias"
+      },
+      "reason": "loaded enterprise identity from projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/enterprise_profile.json",
+      "evidenceRefs": []
+    },
+    {
+      "source": "clientOpportunityPolicy",
+      "target": "clientOverlayStatus",
+      "field": "*",
+      "before": null,
+      "after": {
+        "policyAvailable": true,
+        "enterpriseDataAvailable": true,
+        "clientOverlayAvailable": true
+      },
+      "reason": "loaded optional client opportunity policy from projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/client_opportunity_policy.json",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "visualExpressionPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "layerLoaded": "industry"
+      },
+      "reason": "industry visualExpressionPolicy loaded from industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "categoryBest",
+      "target": "visualExpressionPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "layerLoaded": "category",
+        "ref": "categories/wig/visual_expression_policy.override.json"
+      },
+      "reason": "category visualExpressionPolicy override applied",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.whiteBackground",
+      "before": null,
+      "after": true,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.productOccupancyMin",
+      "before": null,
+      "after": 0.5,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.headlineCharLimit",
+      "before": null,
+      "after": 8,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.mustShow",
+      "before": null,
+      "after": [
+        "shot_white_background",
+        "shot_close_up"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.mustAvoid",
+      "before": null,
+      "after": [
+        "claim_misleading_compare"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.skuVariants.minSkuCount",
+      "before": null,
+      "after": 3,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.skuVariants.differentiationDimensions",
+      "before": null,
+      "after": [
+        "dim_keyword",
+        "dim_price",
+        "dim_image",
+        "dim_audience",
+        "dim_scene",
+        "dim_selling_point"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.maxSeconds",
+      "before": null,
+      "after": 30,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.mustShow",
+      "before": null,
+      "after": [
+        "shot_real_use_scene",
+        "shot_close_up"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.captionPolicy",
+      "before": null,
+      "after": "caption_platform_compliant",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.detailPage.modules",
+      "before": null,
+      "after": [
+        "detail_block_selling_proof",
+        "detail_block_material_struct",
+        "detail_block_objection_q",
+        "detail_block_review_proof"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.detailPage.blockOrderPolicy",
+      "before": null,
+      "after": "fixed",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.compliance.regulatedClaims",
+      "before": null,
+      "after": [
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.compliance.forbiddenPhrasesRef",
+      "before": null,
+      "after": "shared/visual_expression_render_map.json#claim",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.maxSeconds",
+      "before": null,
+      "after": 30,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.hookFrameSeconds",
+      "before": null,
+      "after": 3,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.painPointFrameSeconds",
+      "before": null,
+      "after": [
+        0,
+        3
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.mustShow",
+      "before": null,
+      "after": [
+        "frame_pain_point_open",
+        "frame_promise_proof"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.mustAvoid",
+      "before": null,
+      "after": [
+        "claim_medical_promise"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.script.hookPattern",
+      "before": null,
+      "after": "hook_pain_resonance",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.script.languageRegister",
+      "before": null,
+      "after": "register_casual_zh_cn",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.script.mustAvoid",
+      "before": null,
+      "after": [
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.audienceFraming.anchorVoices",
+      "before": null,
+      "after": [
+        "voice_self_talk",
+        "voice_peer_talk"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.industry",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.audienceFraming.scenePresets",
+      "before": null,
+      "after": [
+        "scene_morning_rush",
+        "scene_office_focus"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "version",
+      "before": null,
+      "after": "0.1.0",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "categoryId",
+      "before": null,
+      "after": "wig",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.productOccupancyMin",
+      "before": 0.5,
+      "after": 0.55,
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.heroImage.mustShow",
+      "before": [
+        "shot_white_background",
+        "shot_close_up"
+      ],
+      "after": [
+        "shot_close_up",
+        "shot_material_macro",
+        "shot_proof_review"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "shelfSide.video.mustShow",
+      "before": [
+        "shot_real_use_scene",
+        "shot_close_up"
+      ],
+      "after": [
+        "shot_before_after",
+        "shot_close_up",
+        "shot_real_use_scene"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "visualExpressionPolicy.category",
+      "target": "visualExpressionPolicy",
+      "field": "contentSide.videoStoryboard.mustShow",
+      "before": [
+        "frame_pain_point_open",
+        "frame_promise_proof"
+      ],
+      "after": [
+        "frame_pain_point_open",
+        "frame_promise_proof",
+        "frame_solution_demo"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "industryDefault",
+      "target": "scenarioPolicy",
+      "field": "*",
+      "before": null,
+      "after": {
+        "layerLoaded": "industry"
+      },
+      "reason": "industry scenarioPolicy loaded from industry_default_v1",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "shelf_side.languageRegister",
+      "before": null,
+      "after": "register_pro_zh_cn",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "shelf_side.hookPatterns",
+      "before": null,
+      "after": [
+        "hook_stat_shock",
+        "hook_question_trap"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "shelf_side.mustAvoidPhrases",
+      "before": null,
+      "after": [
+        "claim_misleading_compare",
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "content_side.languageRegister",
+      "before": null,
+      "after": "register_casual_zh_cn",
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "content_side.hookPatterns",
+      "before": null,
+      "after": [
+        "hook_pain_resonance",
+        "hook_before_after"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    },
+    {
+      "source": "scenarioPolicy.industry",
+      "target": "scenarioPolicy",
+      "field": "content_side.mustAvoidPhrases",
+      "before": null,
+      "after": [
+        "claim_medical_promise",
+        "claim_permanent_effect"
+      ],
+      "reason": "leaf-merge replace",
+      "evidenceRefs": []
+    }
+  ],
+  "missingStrategyInputs": [
+    "EnterpriseOpportunityStrategy"
+  ],
+  "createdAt": "2026-06-05T03:59:08.865631+00:00"
+}

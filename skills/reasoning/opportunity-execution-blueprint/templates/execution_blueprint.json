@@ -1,0 +1,242 @@
+{
+  "$schemaVersion": "0.1.0",
+  "$comment": "Execution blueprint template. Pointer-only struct consumed by execution layer (七剑客). Every text-shaped slot must be a pointer back to upstream signals or an enum key from shared/visual_expression_render_map.json. Category-specific copy renders only at expression layer.",
+  "taskId": "<inherits-from-score-gate>",
+  "skillName": "opportunity-execution-blueprint",
+  "createdAt": "<ISO-8601 UTC>",
+  "inputRefs": {
+    "artifactRoot": "<path>",
+    "scoreGateRef": "opportunity/score_gate_result.json",
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "demandSignalsRef": "reasoning/demand_signals.json",
+    "visualHypothesesRef": "reasoning/visual_hypotheses.json",
+    "shelfFitRef": "reasoning/shelf_fit_report.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "blueprintCount": 0,
+  "blueprints": [
+    {
+      "blueprintId": "blueprint_<opportunityId>",
+      "opportunityId": "<opportunityId>",
+      "opportunityTitle": "<from candidate_opportunity_cards>",
+      "scoreBand": "high | medium | low",
+      "recommendedPath": "modify_existing_product | new_product_validation | content_validation | link_fission_test",
+      "sideRouting": {
+        "shelfSide": true,
+        "contentSide": true
+      },
+      "scenarios": [
+        {
+          "scenarioId": "<opportunityId>_shelf_side",
+          "scenarioType": "shelf_side",
+          "slicePointer": {
+            "sliceType": "audience | scene | sku | priceBand",
+            "sourceField": "demand_signals.customer | shelf_fit_report.priceBandFit",
+            "sourceRef": "<signalId>"
+          },
+          "firstScreen": {
+            "headlinePtr": {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "<signalId>"
+            },
+            "sublinePtr": {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "<signalId>"
+            },
+            "objectionHookPtr": {
+              "sourceField": "demand_signals.topFear",
+              "sourceRef": "<signalId>"
+            },
+            "proofAssetPtr": {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "<promiseId>",
+              "pattern": "<verbatim from visualPromise.proofPattern>"
+            },
+            "keyTerms": []
+          },
+          "shotList": [
+            {
+              "order": 1,
+              "shotKey": "shot_white_background",
+              "mandatory": true
+            }
+          ],
+          "detailPageBlocks": [
+            {
+              "blockOrder": 1,
+              "blockType": "selling_proof",
+              "moduleKey": "detail_block_selling_proof",
+              "contentPtr": {
+                "sourceField": "demand_signals.desiredOutcome + visual_hypotheses.visualElements",
+                "sourceRefs": ["<signalId>", "<promiseId>"]
+              },
+              "requiredAssets": ["shot_before_after", "shot_close_up"]
+            }
+          ],
+          "shelfRepair": {
+            "repairNeeded": false,
+            "directives": [
+              {
+                "directiveType": "sku_differentiation | price_band_hold | review_seeding | main_image_replace",
+                "priorityPtr": {
+                  "sourceField": "shelf_fit_report.competitorPattern",
+                  "sourceRef": "<signalId>"
+                }
+              }
+            ]
+          },
+          "contentVariants": [],
+          "renderEnums": {
+            "languageRegister": "register_casual_zh_cn",
+            "hookPatterns": ["hook_pain_resonance"],
+            "mustAvoidPhrases": []
+          }
+        },
+        {
+          "scenarioId": "<opportunityId>_content_side",
+          "scenarioType": "content_side",
+          "firstScreen": {
+            "headlinePtr": {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "<signalId>"
+            },
+            "sublinePtr": {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "<signalId>"
+            },
+            "objectionHookPtr": null,
+            "proofAssetPtr": {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "<promiseId>"
+            },
+            "keyTerms": []
+          },
+          "shotList": [
+            {
+              "order": 1,
+              "shotKey": "shot_real_use_scene",
+              "mandatory": true
+            }
+          ],
+          "detailPageBlocks": [],
+          "shelfRepair": {
+            "repairNeeded": false,
+            "directives": []
+          },
+          "contentVariants": [
+            {
+              "variantId": "v_primary",
+              "hookPatternKey": "hook_pain_resonance",
+              "sceneKey": "scene_morning_rush",
+              "voiceKey": "voice_self_talk",
+              "contentPtr": {
+                "sourceField": "demand_signals.scenario",
+                "sourceRef": "<signalId>"
+              }
+            },
+            {
+              "variantId": "v_before_after",
+              "hookPatternKey": "hook_before_after",
+              "sceneKey": "scene_date_prep",
+              "voiceKey": "voice_peer_talk",
+              "contentPtr": {
+                "sourceField": "visual_hypotheses.visualElements",
+                "sourceRef": "<promiseId>"
+              }
+            }
+          ],
+          "renderEnums": {
+            "languageRegister": "register_casual_zh_cn",
+            "hookPatterns": ["hook_pain_resonance"],
+            "mustAvoidPhrases": ["claim_medical_promise"]
+          }
+        }
+      ],
+      "linkFissionHints": {
+        "fissionRuleRef": "rule_link_fission",
+        "recommendedDimensions": [
+          {
+            "dimensionKey": "dim_keyword",
+            "splitExamplesPtr": {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+              "sourceRef": "rule_link_fission"
+            }
+          }
+        ],
+        "guardrailsPtr": {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.guardrails",
+          "sourceRef": "rule_link_fission"
+        }
+      },
+      "newProductHypothesis": {
+        "hypothesisId": "hyp_<opportunityId>",
+        "directionPtr": {
+          "sourceField": "candidate_opportunity_cards.oneLineOpportunity",
+          "sourceRef": "<opportunityId>"
+        },
+        "demandBasisPtr": {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "<signalId>"
+        },
+        "shelfGapPtr": {
+          "sourceField": "shelf_fit_report.competitorPattern",
+          "sourceRef": "<signalId>"
+        },
+        "validationNeeds": []
+      },
+      "materialGaps": [
+        {
+          "gapType": "demand_signal_unresolved | visual_signal_unresolved | shelf_signal_unresolved | visual_proof_missing | shelf_sku_missing | side_routing_empty | over_split | link_fission_dimensions_insufficient | visual_expression_policy_missing | render_map_missing | gate_rejected",
+          "sourceRef": "<signalId | promiseId | ruleId | null>",
+          "missingFieldPath": "<dotted path into upstream artifact | null>",
+          "expectedSignalIds": [],
+          "evidenceOverlap": [],
+          "severity": "low | medium | high"
+        }
+      ],
+      "sourceTrace": {
+        "scoreGateRef": "opportunity/score_gate_result.json#<opportunityId>",
+        "candidateCardRef": "insight/candidate_opportunity_cards.json#<opportunityId>",
+        "demandSignalsRef": "reasoning/demand_signals.json",
+        "visualHypothesesRef": "reasoning/visual_hypotheses.json",
+        "shelfFitRef": "reasoning/shelf_fit_report.json",
+        "resolvedPackRef": "strategy/resolved_parameter_pack.json",
+        "primarySignals": {
+          "demandSignalId": "<signalId>",
+          "visualPromiseId": "<promiseId>",
+          "shelfFitSignalId": "<signalId>"
+        },
+        "signalResolution": {
+          "demand": {
+            "selectedId": "<signalId|null>",
+            "matchMode": "signal_id | evidence_overlap | unresolved",
+            "expectedIds": [],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "visual": {
+            "selectedId": "<promiseId|null>",
+            "matchMode": "signal_id | evidence_overlap | unresolved",
+            "expectedIds": [],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "shelf": {
+            "selectedId": "<signalId|null>",
+            "matchMode": "signal_id | evidence_overlap | unresolved",
+            "expectedIds": [],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          }
+        }
+      }
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": []
+  },
+  "warnings": []
+}

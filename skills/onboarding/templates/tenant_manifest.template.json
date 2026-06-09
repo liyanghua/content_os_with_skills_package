@@ -1,0 +1,79 @@
+{
+  "tenantId": "<tenant_id>",
+  "tenantName": "<企业展示名>",
+  "version": "0.1.0",
+  "rawDocs": [
+    {
+      "alias": "primary_logic",
+      "path": "raw_docs/<主策略文档>.md",
+      "description": "客户主策略文档：赛道划分、必要结论、必要推理任务"
+    },
+    {
+      "alias": "link_fission_method",
+      "path": "raw_docs/<链接裂变方法>.md",
+      "description": "链接裂变方法论（可选）"
+    },
+    {
+      "alias": "visual_design",
+      "path": "raw_docs/<视觉策略>.md",
+      "description": "视觉到需求的策略（可选）"
+    }
+  ],
+  "policyRuleBindings": [
+    {
+      "ruleId": "rule_modify_existing_product",
+      "ruleType": "productDecision",
+      "recommendedActionType": "modify_existing_product",
+      "trigger": "有自有商品承接时优先改品",
+      "extractFrom": ["primary_logic"],
+      "matchKeywords": ["现有款", "优化策略", "价格带"]
+    },
+    {
+      "ruleId": "rule_new_product_validation",
+      "ruleType": "productDecision",
+      "recommendedActionType": "new_product_validation",
+      "trigger": "发现增长赛道或竞争空白时，先做新品/新 SKU 验证",
+      "extractFrom": ["primary_logic"],
+      "matchKeywords": ["新品方向", "差异化上新", "增长赛道"]
+    },
+    {
+      "ruleId": "rule_link_fission",
+      "ruleType": "linkFission",
+      "recommendedActionType": "link_fission_test",
+      "trigger": "高潜方向按词、价、图、人、场、性拆分链接",
+      "extractFrom": ["link_fission_method"],
+      "matchKeywords": ["一品百链", "词", "价", "图", "人", "场", "性"],
+      "dimensionDictRef": "policy_rule_dictionary.json#/linkFission/dimensions"
+    },
+    {
+      "ruleId": "rule_visual_content_validation",
+      "ruleType": "contentValidation",
+      "recommendedActionType": "content_validation",
+      "trigger": "视觉表达需对应人群、场景与购买理由",
+      "extractFrom": ["visual_design"],
+      "matchKeywords": ["购买理由", "视觉表达"]
+    }
+  ],
+  "visualTaxonomyBindings": [
+    { "label": "<视觉规则名 1>", "extractFrom": "visual_design", "matchKeyword": "<关键词>" }
+  ],
+  "guardrailsExtra": [
+    "竞品打法只能作为对标和差异化参考"
+  ],
+  "requiredConclusions": [
+    "增长赛道",
+    "用户痛点 / 爽点",
+    "竞品爆款共性",
+    "风格 / 工艺趋势"
+  ],
+  "inferenceTasks": [
+    "新品方向",
+    "现有款优化策略",
+    "价格带 / 卖点调整",
+    "链接裂变组合"
+  ],
+  "categoryRefs": ["<categoryId>"],
+  "visualExpressionOverrideRef": "overrides/visual_expression_override.json",
+  "gateOverridesRef": "overrides/gate_overrides.json",
+  "enterpriseProfileRef": "overrides/enterprise_profile.json"
+}

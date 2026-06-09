@@ -1,0 +1,11 @@
+{
+  "contentSide": {
+    "script": {
+      "languageRegister": "register_pro_zh_cn",
+      "mustAvoid__append": ["claim_unverified_data"]
+    },
+    "audienceFraming": {
+      "anchorVoices": ["voice_expert_talk", "voice_peer_talk"]
+    }
+  }
+}

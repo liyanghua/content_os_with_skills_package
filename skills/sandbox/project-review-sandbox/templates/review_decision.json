@@ -1,0 +1,12 @@
+{
+  "sessionId": "",
+  "taskId": "",
+  "opportunityId": "",
+  "roleOpinions": [],
+  "decision": "needs_more_evidence",
+  "reasons": [],
+  "riskList": [],
+  "requiredEvidence": [],
+  "nextActions": [],
+  "eventTraceRef": "sandbox/events.jsonl"
+}

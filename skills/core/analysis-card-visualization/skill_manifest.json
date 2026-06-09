@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "analysis-card-visualization",
+  "skillGroup": "core",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把推理输出转成可追溯的 HTML 评审卡片，仅做表达层，不创建新结论。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "cards", "relativePath": "visualization/analysis_signal_cards.json", "format": "json"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_analysis_signal_cards.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 30}
+  ],
+  "consumes": [
+    {"contract": "DemandSignals", "optional": true, "source": "demand-analysis"},
+    {"contract": "TrendSignals", "optional": true, "source": "trend-insight"},
+    {"contract": "VisualHypotheses", "optional": true, "source": "visual-demand-probe"},
+    {"contract": "ShelfFitReport", "optional": true, "source": "shelf-fit-analysis"}
+  ],
+  "produces": [
+    {"contract": "AnalysisSignalCards", "multiplicity": "single"}
+  ],
+  "preconditions": ["至少一条推理产物已写入"],
+  "postconditions": ["analysis_signal_cards.json 写入成功"],
+  "fallbackPolicy": ["仅部分推理产物到位时，缺失的卡片渲染为 placeholder 并标记 stats.partial=true"],
+  "guardrails": ["仅做表达；不创造 demand / trend / visual / shelf 新结论；不打分、不下评级"],
+  "tags": ["content-os", "visualization", "review"],
+  "relatedSkills": ["demand-analysis", "trend-insight", "visual-demand-probe", "shelf-fit-analysis", "insight-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "visualization", "review"], "activationHints": ["after reasoning"]},
+    "openclaw": {"toolName": "analysis-card-visualization", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

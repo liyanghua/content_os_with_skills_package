@@ -1,0 +1,656 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "content-script",
+  "skillScope": "scenario",
+  "executionStage": "content",
+  "createdAt": "2026-06-07T14:31:09.003300+00:00",
+  "sourceRefs": {
+    "briefRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/execution/content-script_brief.json",
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "actionPlanRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json",
+    "demandSignalsRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+    "visualHypothesesRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+    "shelfFitRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+    "candidateCardRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+    "resolvedPackRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+    "templatesRef": "/Users/yichen/Desktop/OntologyBrain/content_os/skills/core/opportunity-expression/templates/prompt_templates.json"
+  },
+  "stats": {
+    "ready": 2,
+    "blocked": 1,
+    "skipped": 0,
+    "total": 3,
+    "ptrTotal": 10,
+    "ptrResolved": 10,
+    "ptrFieldUnresolved": 0,
+    "ptrRefUnknown": 0,
+    "ptrEmpty": 0
+  },
+  "opportunitySlices": [
+    {
+      "opportunityId": "opportunity_001",
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_001__opportunity_001_content_side__content-script",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioId": "opportunity_001_content_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side",
+          "stage": "content",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "contentVariants": [
+              {
+                "variantId": "v_primary",
+                "hookPatternKey": "hook_pain_resonance",
+                "sceneKey": "scene_morning_rush",
+                "voiceKey": "voice_self_talk",
+                "contentPtr": {
+                  "sourceField": "demand_signals.scenario",
+                  "sourceRef": "ds_001",
+                  "value": "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                  "resolvedKey": "ds_001"
+                }
+              },
+              {
+                "variantId": "v_before_after",
+                "hookPatternKey": "hook_before_after",
+                "sceneKey": "scene_office_focus",
+                "voiceKey": "voice_peer_talk",
+                "contentPtr": {
+                  "sourceField": "visual_hypotheses.proofPattern",
+                  "sourceRef": "vp_001",
+                  "pattern": "before-after try-on demonstration",
+                  "value": "before-after try-on demonstration",
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                  "resolvedKey": "vp_001"
+                }
+              }
+            ],
+            "firstScreen": {
+              "headlinePtr": {
+                "sourceField": "demand_signals.desiredOutcome",
+                "sourceRef": "ds_001",
+                "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                "resolvedKey": "ds_001"
+              },
+              "sublinePtr": {
+                "sourceField": "demand_signals.painOrJob",
+                "sourceRef": "ds_001",
+                "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                "resolvedKey": "ds_001"
+              },
+              "objectionHookPtr": null,
+              "proofAssetPtr": {
+                "sourceField": "visual_hypotheses.proofPattern",
+                "sourceRef": "vp_001",
+                "pattern": "before-after try-on demonstration",
+                "value": "before-after try-on demonstration",
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                "resolvedKey": "vp_001"
+              },
+              "keyTerms": [
+                "遮白发",
+                "裸感",
+                "无边"
+              ]
+            },
+            "renderEnums": {
+              "languageRegister": "register_casual_zh_cn",
+              "hookPatterns": [
+                "hook_pain_resonance",
+                "hook_before_after"
+              ],
+              "mustAvoidPhrases": [
+                "claim_medical_promise",
+                "claim_permanent_effect"
+              ]
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic short-video script assistant. Each contentVariant becomes one full script (hook, body, payoff). Hard constraints: hookPatternKey selects the opening; sceneKey constrains the location; voiceKey constrains POV; every line must trace back to a resolved demand or visual slot value. Output JSON only with keys: scripts[] where each script carries variantId, hook, body, payoff, sourceTrace[].",
+            "user": "Resolved slots:\n- contentVariants (each variant.contentPtr is resolved): [{\"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"sourceField\": \"demand_signals.scenario\", \"sourceRef\": \"ds_001\", \"value\": \"在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买\"}, \"hookPatternKey\": \"hook_pain_resonance\", \"sceneKey\": \"scene_morning_rush\", \"variantId\": \"v_primary\", \"voiceKey\": \"voice_self_talk\"}, {\"contentPtr\": {\"pattern\": \"before-after try-on demonstration\", \"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"sourceField\": \"visual_hypotheses.proofPattern\", \"sourceRef\": \"vp_001\", \"value\": \"before-after try-on demonstration\"}, \"hookPatternKey\": \"hook_before_after\", \"sceneKey\": \"scene_office_focus\", \"variantId\": \"v_before_after\", \"voiceKey\": \"voice_peer_talk\"}]\n\nProduce the per-variant scripts now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "demand_signals.scenario",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "vp_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+              "resolvedKey": "vp_001"
+            },
+            {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "vp_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+              "resolvedKey": "vp_001"
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "stats": {
+        "ready": 0,
+        "blocked": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_002__opportunity_002_content_side__content-script",
+          "opportunityId": "opportunity_002",
+          "blueprintId": "blueprint_opportunity_002",
+          "scenarioId": "opportunity_002_content_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side",
+          "stage": "content",
+          "priorityHint": "P1",
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_signal_unresolved blocks content-script"
+          ],
+          "resolvedSlots": {},
+          "draftPrompt": {
+            "system": "",
+            "user": ""
+          },
+          "ptrTrace": [],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_003__opportunity_003_content_side__content-script",
+          "opportunityId": "opportunity_003",
+          "blueprintId": "blueprint_opportunity_003",
+          "scenarioId": "opportunity_003_content_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side",
+          "stage": "content",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "contentVariants": [
+              {
+                "variantId": "v_primary",
+                "hookPatternKey": "hook_pain_resonance",
+                "sceneKey": "scene_morning_rush",
+                "voiceKey": "voice_self_talk",
+                "contentPtr": {
+                  "sourceField": "demand_signals.scenario",
+                  "sourceRef": "ds_001",
+                  "value": "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                  "resolvedKey": "ds_001"
+                }
+              },
+              {
+                "variantId": "v_before_after",
+                "hookPatternKey": "hook_before_after",
+                "sceneKey": "scene_office_focus",
+                "voiceKey": "voice_peer_talk",
+                "contentPtr": {
+                  "sourceField": "visual_hypotheses.proofPattern",
+                  "sourceRef": "vp_001",
+                  "pattern": "before-after try-on demonstration",
+                  "value": "before-after try-on demonstration",
+                  "resolveStatus": "ok",
+                  "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                  "resolvedKey": "vp_001"
+                }
+              }
+            ],
+            "firstScreen": {
+              "headlinePtr": {
+                "sourceField": "demand_signals.desiredOutcome",
+                "sourceRef": "ds_001",
+                "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                "resolvedKey": "ds_001"
+              },
+              "sublinePtr": {
+                "sourceField": "demand_signals.painOrJob",
+                "sourceRef": "ds_001",
+                "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+                "resolvedKey": "ds_001"
+              },
+              "objectionHookPtr": null,
+              "proofAssetPtr": {
+                "sourceField": "visual_hypotheses.proofPattern",
+                "sourceRef": "vp_001",
+                "pattern": "before-after try-on demonstration",
+                "value": "before-after try-on demonstration",
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+                "resolvedKey": "vp_001"
+              },
+              "keyTerms": []
+            },
+            "renderEnums": {
+              "languageRegister": "register_casual_zh_cn",
+              "hookPatterns": [
+                "hook_pain_resonance",
+                "hook_before_after"
+              ],
+              "mustAvoidPhrases": [
+                "claim_medical_promise",
+                "claim_permanent_effect"
+              ]
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic short-video script assistant. Each contentVariant becomes one full script (hook, body, payoff). Hard constraints: hookPatternKey selects the opening; sceneKey constrains the location; voiceKey constrains POV; every line must trace back to a resolved demand or visual slot value. Output JSON only with keys: scripts[] where each script carries variantId, hook, body, payoff, sourceTrace[].",
+            "user": "Resolved slots:\n- contentVariants (each variant.contentPtr is resolved): [{\"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"sourceField\": \"demand_signals.scenario\", \"sourceRef\": \"ds_001\", \"value\": \"在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买\"}, \"hookPatternKey\": \"hook_pain_resonance\", \"sceneKey\": \"scene_morning_rush\", \"variantId\": \"v_primary\", \"voiceKey\": \"voice_self_talk\"}, {\"contentPtr\": {\"pattern\": \"before-after try-on demonstration\", \"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"sourceField\": \"visual_hypotheses.proofPattern\", \"sourceRef\": \"vp_001\", \"value\": \"before-after try-on demonstration\"}, \"hookPatternKey\": \"hook_before_after\", \"sceneKey\": \"scene_office_focus\", \"variantId\": \"v_before_after\", \"voiceKey\": \"voice_peer_talk\"}]\n\nProduce the per-variant scripts now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "demand_signals.scenario",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "vp_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+              "resolvedKey": "vp_001"
+            },
+            {
+              "sourceField": "demand_signals.desiredOutcome",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "demand_signals.painOrJob",
+              "sourceRef": "ds_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            },
+            {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "vp_001",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+              "resolvedKey": "vp_001"
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "handoffId": "opportunity_001__opportunity_001_content_side__content-script",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioId": "opportunity_001_content_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side",
+      "stage": "content",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "contentVariants": [
+          {
+            "variantId": "v_primary",
+            "hookPatternKey": "hook_pain_resonance",
+            "sceneKey": "scene_morning_rush",
+            "voiceKey": "voice_self_talk",
+            "contentPtr": {
+              "sourceField": "demand_signals.scenario",
+              "sourceRef": "ds_001",
+              "value": "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            }
+          },
+          {
+            "variantId": "v_before_after",
+            "hookPatternKey": "hook_before_after",
+            "sceneKey": "scene_office_focus",
+            "voiceKey": "voice_peer_talk",
+            "contentPtr": {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "vp_001",
+              "pattern": "before-after try-on demonstration",
+              "value": "before-after try-on demonstration",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+              "resolvedKey": "vp_001"
+            }
+          }
+        ],
+        "firstScreen": {
+          "headlinePtr": {
+            "sourceField": "demand_signals.desiredOutcome",
+            "sourceRef": "ds_001",
+            "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+            "resolveStatus": "ok",
+            "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+            "resolvedKey": "ds_001"
+          },
+          "sublinePtr": {
+            "sourceField": "demand_signals.painOrJob",
+            "sourceRef": "ds_001",
+            "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+            "resolveStatus": "ok",
+            "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+            "resolvedKey": "ds_001"
+          },
+          "objectionHookPtr": null,
+          "proofAssetPtr": {
+            "sourceField": "visual_hypotheses.proofPattern",
+            "sourceRef": "vp_001",
+            "pattern": "before-after try-on demonstration",
+            "value": "before-after try-on demonstration",
+            "resolveStatus": "ok",
+            "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+            "resolvedKey": "vp_001"
+          },
+          "keyTerms": [
+            "遮白发",
+            "裸感",
+            "无边"
+          ]
+        },
+        "renderEnums": {
+          "languageRegister": "register_casual_zh_cn",
+          "hookPatterns": [
+            "hook_pain_resonance",
+            "hook_before_after"
+          ],
+          "mustAvoidPhrases": [
+            "claim_medical_promise",
+            "claim_permanent_effect"
+          ]
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic short-video script assistant. Each contentVariant becomes one full script (hook, body, payoff). Hard constraints: hookPatternKey selects the opening; sceneKey constrains the location; voiceKey constrains POV; every line must trace back to a resolved demand or visual slot value. Output JSON only with keys: scripts[] where each script carries variantId, hook, body, payoff, sourceTrace[].",
+        "user": "Resolved slots:\n- contentVariants (each variant.contentPtr is resolved): [{\"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"sourceField\": \"demand_signals.scenario\", \"sourceRef\": \"ds_001\", \"value\": \"在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买\"}, \"hookPatternKey\": \"hook_pain_resonance\", \"sceneKey\": \"scene_morning_rush\", \"variantId\": \"v_primary\", \"voiceKey\": \"voice_self_talk\"}, {\"contentPtr\": {\"pattern\": \"before-after try-on demonstration\", \"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"sourceField\": \"visual_hypotheses.proofPattern\", \"sourceRef\": \"vp_001\", \"value\": \"before-after try-on demonstration\"}, \"hookPatternKey\": \"hook_before_after\", \"sceneKey\": \"scene_office_focus\", \"variantId\": \"v_before_after\", \"voiceKey\": \"voice_peer_talk\"}]\n\nProduce the per-variant scripts now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "demand_signals.scenario",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "visual_hypotheses.proofPattern",
+          "sourceRef": "vp_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+          "resolvedKey": "vp_001"
+        },
+        {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "visual_hypotheses.proofPattern",
+          "sourceRef": "vp_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+          "resolvedKey": "vp_001"
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_002__opportunity_002_content_side__content-script",
+      "opportunityId": "opportunity_002",
+      "blueprintId": "blueprint_opportunity_002",
+      "scenarioId": "opportunity_002_content_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side",
+      "stage": "content",
+      "priorityHint": "P1",
+      "status": "blocked",
+      "blockedReasons": [
+        "high-severity gap visual_signal_unresolved blocks content-script"
+      ],
+      "resolvedSlots": {},
+      "draftPrompt": {
+        "system": "",
+        "user": ""
+      },
+      "ptrTrace": [],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_003__opportunity_003_content_side__content-script",
+      "opportunityId": "opportunity_003",
+      "blueprintId": "blueprint_opportunity_003",
+      "scenarioId": "opportunity_003_content_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side",
+      "stage": "content",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "contentVariants": [
+          {
+            "variantId": "v_primary",
+            "hookPatternKey": "hook_pain_resonance",
+            "sceneKey": "scene_morning_rush",
+            "voiceKey": "voice_self_talk",
+            "contentPtr": {
+              "sourceField": "demand_signals.scenario",
+              "sourceRef": "ds_001",
+              "value": "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+              "resolvedKey": "ds_001"
+            }
+          },
+          {
+            "variantId": "v_before_after",
+            "hookPatternKey": "hook_before_after",
+            "sceneKey": "scene_office_focus",
+            "voiceKey": "voice_peer_talk",
+            "contentPtr": {
+              "sourceField": "visual_hypotheses.proofPattern",
+              "sourceRef": "vp_001",
+              "pattern": "before-after try-on demonstration",
+              "value": "before-after try-on demonstration",
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+              "resolvedKey": "vp_001"
+            }
+          }
+        ],
+        "firstScreen": {
+          "headlinePtr": {
+            "sourceField": "demand_signals.desiredOutcome",
+            "sourceRef": "ds_001",
+            "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+            "resolveStatus": "ok",
+            "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+            "resolvedKey": "ds_001"
+          },
+          "sublinePtr": {
+            "sourceField": "demand_signals.painOrJob",
+            "sourceRef": "ds_001",
+            "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+            "resolveStatus": "ok",
+            "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+            "resolvedKey": "ds_001"
+          },
+          "objectionHookPtr": null,
+          "proofAssetPtr": {
+            "sourceField": "visual_hypotheses.proofPattern",
+            "sourceRef": "vp_001",
+            "pattern": "before-after try-on demonstration",
+            "value": "before-after try-on demonstration",
+            "resolveStatus": "ok",
+            "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+            "resolvedKey": "vp_001"
+          },
+          "keyTerms": []
+        },
+        "renderEnums": {
+          "languageRegister": "register_casual_zh_cn",
+          "hookPatterns": [
+            "hook_pain_resonance",
+            "hook_before_after"
+          ],
+          "mustAvoidPhrases": [
+            "claim_medical_promise",
+            "claim_permanent_effect"
+          ]
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic short-video script assistant. Each contentVariant becomes one full script (hook, body, payoff). Hard constraints: hookPatternKey selects the opening; sceneKey constrains the location; voiceKey constrains POV; every line must trace back to a resolved demand or visual slot value. Output JSON only with keys: scripts[] where each script carries variantId, hook, body, payoff, sourceTrace[].",
+        "user": "Resolved slots:\n- contentVariants (each variant.contentPtr is resolved): [{\"contentPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json\", \"resolvedKey\": \"ds_001\", \"sourceField\": \"demand_signals.scenario\", \"sourceRef\": \"ds_001\", \"value\": \"在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买\"}, \"hookPatternKey\": \"hook_pain_resonance\", \"sceneKey\": \"scene_morning_rush\", \"variantId\": \"v_primary\", \"voiceKey\": \"voice_self_talk\"}, {\"contentPtr\": {\"pattern\": \"before-after try-on demonstration\", \"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json\", \"resolvedKey\": \"vp_001\", \"sourceField\": \"visual_hypotheses.proofPattern\", \"sourceRef\": \"vp_001\", \"value\": \"before-after try-on demonstration\"}, \"hookPatternKey\": \"hook_before_after\", \"sceneKey\": \"scene_office_focus\", \"variantId\": \"v_before_after\", \"voiceKey\": \"voice_peer_talk\"}]\n\nProduce the per-variant scripts now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "demand_signals.scenario",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "visual_hypotheses.proofPattern",
+          "sourceRef": "vp_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+          "resolvedKey": "vp_001"
+        },
+        {
+          "sourceField": "demand_signals.desiredOutcome",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "demand_signals.painOrJob",
+          "sourceRef": "ds_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+          "resolvedKey": "ds_001"
+        },
+        {
+          "sourceField": "visual_hypotheses.proofPattern",
+          "sourceRef": "vp_001",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+          "resolvedKey": "vp_001"
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    }
+  ]
+}

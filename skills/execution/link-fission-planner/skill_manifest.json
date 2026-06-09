@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "link-fission-planner",
+  "skillGroup": "execution",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把 blueprint 的 linkFissionHints 翻译成 opportunity 维度的链接裂变规则 brief。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "opportunity",
+  "executionStage": "shelf",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"}
+  ],
+  "outputs": [
+    {"alias": "brief", "relativePath": "execution/link-fission-planner_brief.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBrief"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_link_fission_planner_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_link_fission_planner_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": true, "source": "opportunity-action-plan"},
+    {"contract": "ClientOpportunityPolicy", "optional": true, "source": "client-opportunity-policy"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBrief", "multiplicity": "single", "describes": "link-fission-planner opportunity-scoped brief (shelf side)"}
+  ],
+  "preconditions": [
+    "execution_blueprint.json present and validated",
+    "blueprint 中至少 1 个 opportunity 含 linkFissionHints[]"
+  ],
+  "postconditions": [
+    "execution/link-fission-planner_brief.json exists",
+    "stats.ready + stats.blocked + stats.skipped == stats.total"
+  ],
+  "fallbackPolicy": [
+    "blueprint 缺 linkFissionHints → item.status=blocked 并写 blockedReasons"
+  ],
+  "guardrails": [
+    "本 skill 不上架链接、不写图文素材；只产维度组合 spec",
+    "不引用品类字面量；维度名走 policy_rule_dictionary 枚举"
+  ],
+  "tags": ["content-os", "execution", "link-fission"],
+  "relatedSkills": ["opportunity-action-plan", "opportunity-execution-blueprint", "client-opportunity-policy"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "execution", "link-fission-planner"], "activationHints": ["after action-plan handoff", "opportunity-scope shelf side"]},
+    "openclaw": {"toolName": "link-fission-planner", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

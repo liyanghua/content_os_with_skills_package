@@ -1,0 +1,1613 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-vector-optimizer",
+  "createdAt": "2026-06-09T02:49:19.300949+00:00",
+  "inputRefs": {
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "laneOpportunityCandidatesRef": "insight/lane_opportunity_candidates.json",
+    "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json",
+    "laneEvidenceMatrixRef": "insight/lane_evidence_matrix.json"
+  },
+  "opportunityVectors": [
+    {
+      "opportunityVectorId": "ov_001",
+      "opportunityId": "opportunity_001",
+      "laneCandidateId": "loc_001",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "title": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+      "themeProvenance": {
+        "origin": "seed",
+        "themeKey": "high_scalp_white_hair",
+        "label": "高颅顶遮白发",
+        "matchedTerms": [
+          "遮白发",
+          "裸感",
+          "无边"
+        ],
+        "sourceThreadIds": [
+          "thread_006",
+          "thread_003",
+          "thread_004",
+          "thread_005"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077"
+        ],
+        "linkedSignalRefs": {
+          "demand": [
+            "ds_001"
+          ],
+          "trend": [
+            "ts_001"
+          ],
+          "visual": [
+            "vp_001"
+          ],
+          "shelf": [
+            "sf_001"
+          ]
+        },
+        "provenanceNote": "这是品类先验主题，本次因洞察线程和证据命中而生成候选机会。",
+        "coverageStatus": {
+          "ownCoveredTerms": [
+            "高颅顶",
+            "遮白发",
+            "裸感",
+            "无边"
+          ],
+          "uncoveredTerms": [
+            "遮发缝"
+          ],
+          "coveredOwnGoodsIds": [
+            "886079113731",
+            "1033187011110",
+            "739107419554",
+            "1009983449772",
+            "720430979715",
+            "1029318423235",
+            "1037565744391",
+            "1034412162105"
+          ],
+          "coverageRatio": 0.8,
+          "verdict": "fully_covered"
+        }
+      },
+      "businessReadinessSeed": "validated",
+      "readinessReasons": [],
+      "sourceEvidenceRefs": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077"
+      ],
+      "laneSummary": {
+        "matchedLanes": {
+          "audienceLanes": [
+            {
+              "laneKey": "hair_volume_anxiety_users",
+              "label": "发量焦虑/防脱人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "white_hair_cover_users",
+              "label": "遮白发人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "craftLanes": [
+            {
+              "laneKey": "thin_invisible_edge_craft",
+              "label": "轻薄无边",
+              "laneType": "craftLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hand_tied_ventilation_craft",
+              "label": "递针手织",
+              "laneType": "craftLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "styleLanes": [
+            {
+              "laneKey": "natural_invisible_style",
+              "label": "自然无感",
+              "laneType": "styleLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "air_bangs_style",
+              "label": "空气刘海",
+              "laneType": "styleLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "scenarioLanes": [
+            {
+              "laneKey": "purchase_entry_scene",
+              "label": "抖音评论区购买入口",
+              "laneType": "scenarioLanes",
+              "evidenceCount": 9,
+              "proxyOnly": false
+            }
+          ],
+          "hairTypeLanes": [
+            {
+              "laneKey": "hair_parting_scalp_issue",
+              "label": "发缝/头顶问题",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hair_loss_volume_issue",
+              "label": "脱发/发量少",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ]
+        },
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": []
+      },
+      "evidenceRoles": {
+        "userEvidenceCount": 12,
+        "shelfEvidenceCount": 0,
+        "ownEvidenceCount": 0,
+        "proxyEvidenceCount": 0,
+        "supportingEvidenceCount": 12,
+        "proxyOnly": false
+      },
+      "proxyOnly": false,
+      "dimensions": {
+        "demandCluster": {
+          "value": "发量焦虑/防脱人群、遮白发人群 × 抖音评论区购买入口 × 发缝/头顶问题、脱发/发量少 × 轻薄无边、递针手织 × 自然无感、空气刘海",
+          "score": 0.88,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失",
+            "缺少真实用户独立试戴反馈",
+            "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+            "缺少主图层面的轻薄工艺可视化展示"
+          ],
+          "businessReason": "存在明确用户痛点和购买意图证据。",
+          "signalRole": "verifiedSignal"
+        },
+        "scenarioPersona": {
+          "value": "发量焦虑/防脱人群、遮白发人群在抖音评论区购买入口下的购买/使用任务",
+          "score": 0.72,
+          "confidence": "medium",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [],
+          "businessReason": "由标准人群 lane 与场景 lane 的结构化组合计算，不直接复制需求命题。",
+          "signalRole": "verifiedSignal"
+        },
+        "painJob": {
+          "value": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "score": 0.88,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失",
+            "缺少真实用户独立试戴反馈",
+            "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+            "缺少主图层面的轻薄工艺可视化展示"
+          ],
+          "businessReason": "痛点任务来自用户原话、顾虑和供给缺口，必须与需求簇区分。",
+          "signalRole": "verifiedSignal"
+        },
+        "trendSignal": {
+          "value": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+          "score": 0.76,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00310",
+            "ev_00311",
+            "ev_00312",
+            "ev_00313",
+            "ev_00314",
+            "ev_00315",
+            "ev_00316",
+            "ev_00317",
+            "ev_00318",
+            "ev_00319"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺趋势稳定性"
+          ],
+          "businessReason": "趋势与增长事实指向该机会方向。",
+          "signalRole": "verifiedSignal"
+        },
+        "keywordDemand": {
+          "value": [
+            "头顶",
+            "白发",
+            "真发",
+            "自然",
+            "轻薄"
+          ],
+          "score": 0.5973,
+          "confidence": "medium",
+          "supportingEvidenceRefs": [
+            "ev_03736",
+            "ev_03737",
+            "ev_03738",
+            "ev_03739",
+            "ev_03740"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺行业关键词 7D 真实数据"
+          ],
+          "businessReason": "关键词需求是搜索/货架代理信号，只进入趋势和内容潜力，不进入已验证需求。",
+          "signalRole": "proxySignal"
+        },
+        "visualPromise": {
+          "value": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+          "score": 0.71,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00001",
+            "ev_00067",
+            "ev_00133",
+            "ev_00155",
+            "ev_00161",
+            "ev_00227",
+            "ev_00111",
+            "ev_00158",
+            "ev_00205"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [],
+          "businessReason": "视觉承诺可增强机会，但缺真实证明时必须进入补证任务。",
+          "signalRole": "verifiedSignal"
+        },
+        "shelfCoverage": {
+          "value": {
+            "coverageVerdict": "fully_covered",
+            "coverageRatio": 0.8,
+            "shelfReason": "货架事实显示该方向存在商品化承接。"
+          },
+          "score": 0.76,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00271",
+            "ev_00272",
+            "ev_00273",
+            "ev_00274",
+            "ev_00275",
+            "ev_00281",
+            "ev_00282",
+            "ev_00283",
+            "ev_00284",
+            "ev_00285",
+            "ev_00286",
+            "ev_00276",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [],
+          "businessReason": "计算货架是否已经能承接购买意图，以及承接是否只是同质覆盖。",
+          "signalRole": "verifiedSignal"
+        },
+        "competitionGap": {
+          "value": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+          "score": 0.64,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00271",
+            "ev_00272",
+            "ev_00273",
+            "ev_00274",
+            "ev_00275",
+            "ev_00281",
+            "ev_00282",
+            "ev_00283",
+            "ev_00284",
+            "ev_00285",
+            "ev_00286",
+            "ev_00276",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "需要继续确认差异化角度和同质化风险。"
+          ],
+          "businessReason": "竞争空白定义为承接低效、证明不足或价格/表达错位，不等于无人覆盖。",
+          "signalRole": "verifiedSignal"
+        },
+        "ownCoverage": {
+          "value": {
+            "coveredTerms": [
+              "高颅顶",
+              "遮白发",
+              "裸感",
+              "无边"
+            ],
+            "uncoveredTerms": [
+              "遮发缝"
+            ],
+            "coverageVerdict": "fully_covered",
+            "ownFeasibility": "已有 46 个自有商品或经营指标可用于改品验证，观察期成交金额 ¥380.43。"
+          },
+          "score": 0.68,
+          "confidence": "high",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "仍需确认具体 SKU、主图、评价与价格带承接。"
+          ],
+          "businessReason": "自有覆盖用于区分新机会、承接优化和反向证据。",
+          "signalRole": "verifiedSignal"
+        },
+        "verifiableAction": {
+          "value": "用端到端样本做转化验证",
+          "score": 0.75,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [],
+          "businessReason": "可验证动作决定机会是否适合进入短期转化验证。",
+          "signalRole": "verifiedSignal"
+        },
+        "reverseEvidence": {
+          "value": [
+            "自有已覆盖：高颅顶、遮白发、裸感、无边",
+            "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失"
+          ],
+          "score": 0.75,
+          "confidence": "high",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "missingProof": [],
+          "businessReason": "反向证据用于扣分、降级和解释为什么不是新机会。",
+          "signalRole": "counterSignal"
+        }
+      },
+      "similarityKeys": [
+        "想购买到自然轻薄的刘海假发片",
+        "但找不到合适的品牌",
+        "款式",
+        "购买入口",
+        "自有产品卖点未对齐竞品",
+        "薄到透明",
+        "的核心承诺",
+        "缺少主图层面的轻薄工艺可视化展示",
+        "无用户评价数据验证自有产品自然感体验",
+        "coverageVerdict",
+        "fully",
+        "covered",
+        "coverageRatio",
+        "0",
+        "8",
+        "shelfReason"
+      ],
+      "scoreInputs": {
+        "demand": 0.88,
+        "trend": 0.76,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.64,
+        "ownDifferentiationUpside": 0.19999999999999996,
+        "actionFeasibility": 0.75,
+        "reverseEvidencePenalty": 0.75
+      },
+      "optimizationScore": 0.4978
+    },
+    {
+      "opportunityVectorId": "ov_002",
+      "opportunityId": "opportunity_002",
+      "laneCandidateId": "loc_002",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "title": "自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证",
+      "themeProvenance": {
+        "origin": "emergent",
+        "themeKey": "emergent_d461361d",
+        "label": "想购买到轻薄的片但找不到合适的品牌…",
+        "matchedTerms": [],
+        "sourceThreadIds": [
+          "thread_001"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077"
+        ],
+        "linkedSignalRefs": {
+          "demand": [
+            "ds_001"
+          ],
+          "trend": [
+            "ts_001"
+          ],
+          "visual": [],
+          "shelf": []
+        },
+        "provenanceNote": "这是本轮洞察线程中新发现且有证据支撑的涌现主题。",
+        "coverageStatus": {
+          "ownCoveredTerms": [],
+          "uncoveredTerms": [],
+          "coveredOwnGoodsIds": [],
+          "coverageRatio": 0.0,
+          "verdict": "uncovered"
+        }
+      },
+      "businessReadinessSeed": "candidate_needs_proof",
+      "readinessReasons": [],
+      "sourceEvidenceRefs": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077"
+      ],
+      "laneSummary": {
+        "matchedLanes": {
+          "audienceLanes": [
+            {
+              "laneKey": "hair_volume_anxiety_users",
+              "label": "发量焦虑/防脱人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "white_hair_cover_users",
+              "label": "遮白发人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "craftLanes": [
+            {
+              "laneKey": "thin_invisible_edge_craft",
+              "label": "轻薄无边",
+              "laneType": "craftLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hand_tied_ventilation_craft",
+              "label": "递针手织",
+              "laneType": "craftLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "styleLanes": [
+            {
+              "laneKey": "natural_invisible_style",
+              "label": "自然无感",
+              "laneType": "styleLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "air_bangs_style",
+              "label": "空气刘海",
+              "laneType": "styleLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "scenarioLanes": [
+            {
+              "laneKey": "purchase_entry_scene",
+              "label": "抖音评论区购买入口",
+              "laneType": "scenarioLanes",
+              "evidenceCount": 9,
+              "proxyOnly": false
+            }
+          ],
+          "hairTypeLanes": [
+            {
+              "laneKey": "hair_parting_scalp_issue",
+              "label": "发缝/头顶问题",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hair_loss_volume_issue",
+              "label": "脱发/发量少",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ]
+        },
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": []
+      },
+      "evidenceRoles": {
+        "userEvidenceCount": 12,
+        "shelfEvidenceCount": 0,
+        "ownEvidenceCount": 0,
+        "proxyEvidenceCount": 0,
+        "supportingEvidenceCount": 12,
+        "proxyOnly": false
+      },
+      "proxyOnly": false,
+      "dimensions": {
+        "demandCluster": {
+          "value": "发量焦虑/防脱人群、遮白发人群 × 抖音评论区购买入口 × 发缝/头顶问题、脱发/发量少 × 轻薄无边、递针手织 × 自然无感、空气刘海",
+          "score": 0.88,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失",
+            "缺少真实用户独立试戴反馈",
+            "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+            "缺少主图层面的轻薄工艺可视化展示"
+          ],
+          "businessReason": "存在明确用户痛点和购买意图证据。",
+          "signalRole": "verifiedSignal"
+        },
+        "scenarioPersona": {
+          "value": "发量焦虑/防脱人群、遮白发人群在抖音评论区购买入口下的购买/使用任务",
+          "score": 0.72,
+          "confidence": "medium",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [],
+          "businessReason": "由标准人群 lane 与场景 lane 的结构化组合计算，不直接复制需求命题。",
+          "signalRole": "verifiedSignal"
+        },
+        "painJob": {
+          "value": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "score": 0.88,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失",
+            "缺少真实用户独立试戴反馈",
+            "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+            "缺少主图层面的轻薄工艺可视化展示"
+          ],
+          "businessReason": "痛点任务来自用户原话、顾虑和供给缺口，必须与需求簇区分。",
+          "signalRole": "verifiedSignal"
+        },
+        "trendSignal": {
+          "value": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+          "score": 0.76,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00310",
+            "ev_00311",
+            "ev_00312",
+            "ev_00313",
+            "ev_00314",
+            "ev_00315",
+            "ev_00316",
+            "ev_00317",
+            "ev_00318",
+            "ev_00319"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺趋势稳定性"
+          ],
+          "businessReason": "趋势与增长事实指向该机会方向。",
+          "signalRole": "verifiedSignal"
+        },
+        "keywordDemand": {
+          "value": [
+            "头顶",
+            "白发",
+            "真发",
+            "自然",
+            "轻薄"
+          ],
+          "score": 0.5973,
+          "confidence": "medium",
+          "supportingEvidenceRefs": [
+            "ev_03736",
+            "ev_03737",
+            "ev_03738",
+            "ev_03739",
+            "ev_03740"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺行业关键词 7D 真实数据"
+          ],
+          "businessReason": "关键词需求是搜索/货架代理信号，只进入趋势和内容潜力，不进入已验证需求。",
+          "signalRole": "proxySignal"
+        },
+        "visualPromise": {
+          "value": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+          "score": 0.47,
+          "confidence": "low",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "真人试戴前后对比",
+            "发缝/网底近景",
+            "真实评价/买家秀"
+          ],
+          "businessReason": "视觉承诺可增强机会，但缺真实证明时必须进入补证任务。",
+          "signalRole": "verifiedSignal"
+        },
+        "shelfCoverage": {
+          "value": {
+            "coverageVerdict": "uncovered",
+            "coverageRatio": 0.0,
+            "shelfReason": "货架承接证据不足。"
+          },
+          "score": 0.48,
+          "confidence": "low",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少该机会的货架承接、竞品或自有商品证据。"
+          ],
+          "businessReason": "计算货架是否已经能承接购买意图，以及承接是否只是同质覆盖。",
+          "signalRole": "verifiedSignal"
+        },
+        "competitionGap": {
+          "value": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+          "score": 0.45,
+          "confidence": "low",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少真实竞品对比证据。"
+          ],
+          "businessReason": "竞争空白定义为承接低效、证明不足或价格/表达错位，不等于无人覆盖。",
+          "signalRole": "verifiedSignal"
+        },
+        "ownCoverage": {
+          "value": {
+            "coveredTerms": [],
+            "uncoveredTerms": [],
+            "coverageVerdict": "uncovered",
+            "ownFeasibility": "已有 46 个自有商品或经营指标可用于改品验证，观察期成交金额 ¥380.43。"
+          },
+          "score": 0.68,
+          "confidence": "high",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "仍需确认具体 SKU、主图、评价与价格带承接。"
+          ],
+          "businessReason": "自有覆盖用于区分新机会、承接优化和反向证据。",
+          "signalRole": "verifiedSignal"
+        },
+        "verifiableAction": {
+          "value": "在趋势上升期做内容裂变验证",
+          "score": 0.75,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺视觉证明",
+            "缺货架承接证据"
+          ],
+          "businessReason": "可验证动作决定机会是否适合进入短期转化验证。",
+          "signalRole": "verifiedSignal"
+        },
+        "reverseEvidence": {
+          "value": [
+            "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+            "缺视觉证明",
+            "缺货架承接证据",
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失"
+          ],
+          "score": 0.875,
+          "confidence": "high",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "missingProof": [],
+          "businessReason": "反向证据用于扣分、降级和解释为什么不是新机会。",
+          "signalRole": "counterSignal"
+        }
+      },
+      "similarityKeys": [
+        "想购买到自然轻薄的刘海假发片",
+        "但找不到合适的品牌",
+        "款式",
+        "购买入口",
+        "自有产品卖点未对齐竞品",
+        "薄到透明",
+        "的核心承诺",
+        "缺少主图层面的轻薄工艺可视化展示",
+        "无用户评价数据验证自有产品自然感体验",
+        "coverageVerdict",
+        "uncovered",
+        "coverageRatio",
+        "0",
+        "shelfReason",
+        "货架承接证据不足",
+        "coveredTerms"
+      ],
+      "scoreInputs": {
+        "demand": 0.88,
+        "trend": 0.76,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.45,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.75,
+        "reverseEvidencePenalty": 0.875
+      },
+      "optimizationScore": 0.5503
+    },
+    {
+      "opportunityVectorId": "ov_003",
+      "opportunityId": "opportunity_003",
+      "laneCandidateId": "loc_003",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "title": "自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景",
+      "themeProvenance": {
+        "origin": "emergent",
+        "themeKey": "emergent_deae9237",
+        "label": "视觉承诺可服务真实需求但仍需需求证…",
+        "matchedTerms": [],
+        "sourceThreadIds": [
+          "thread_002"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077"
+        ],
+        "linkedSignalRefs": {
+          "demand": [
+            "ds_001"
+          ],
+          "trend": [],
+          "visual": [
+            "vp_001"
+          ],
+          "shelf": []
+        },
+        "provenanceNote": "这是本轮洞察线程中新发现且有证据支撑的涌现主题。",
+        "coverageStatus": {
+          "ownCoveredTerms": [],
+          "uncoveredTerms": [],
+          "coveredOwnGoodsIds": [],
+          "coverageRatio": 0.0,
+          "verdict": "uncovered"
+        }
+      },
+      "businessReadinessSeed": "candidate_needs_proof",
+      "readinessReasons": [],
+      "sourceEvidenceRefs": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077"
+      ],
+      "laneSummary": {
+        "matchedLanes": {
+          "audienceLanes": [
+            {
+              "laneKey": "hair_volume_anxiety_users",
+              "label": "发量焦虑/防脱人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "white_hair_cover_users",
+              "label": "遮白发人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "craftLanes": [
+            {
+              "laneKey": "thin_invisible_edge_craft",
+              "label": "轻薄无边",
+              "laneType": "craftLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hand_tied_ventilation_craft",
+              "label": "递针手织",
+              "laneType": "craftLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "styleLanes": [
+            {
+              "laneKey": "natural_invisible_style",
+              "label": "自然无感",
+              "laneType": "styleLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "air_bangs_style",
+              "label": "空气刘海",
+              "laneType": "styleLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "scenarioLanes": [
+            {
+              "laneKey": "purchase_entry_scene",
+              "label": "抖音评论区购买入口",
+              "laneType": "scenarioLanes",
+              "evidenceCount": 9,
+              "proxyOnly": false
+            }
+          ],
+          "hairTypeLanes": [
+            {
+              "laneKey": "hair_parting_scalp_issue",
+              "label": "发缝/头顶问题",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hair_loss_volume_issue",
+              "label": "脱发/发量少",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ]
+        },
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": []
+      },
+      "evidenceRoles": {
+        "userEvidenceCount": 12,
+        "shelfEvidenceCount": 0,
+        "ownEvidenceCount": 0,
+        "proxyEvidenceCount": 0,
+        "supportingEvidenceCount": 12,
+        "proxyOnly": false
+      },
+      "proxyOnly": false,
+      "dimensions": {
+        "demandCluster": {
+          "value": "发量焦虑/防脱人群、遮白发人群 × 抖音评论区购买入口 × 发缝/头顶问题、脱发/发量少 × 轻薄无边、递针手织 × 自然无感、空气刘海",
+          "score": 0.88,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失",
+            "缺少真实用户独立试戴反馈",
+            "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+            "缺少主图层面的轻薄工艺可视化展示"
+          ],
+          "businessReason": "存在明确用户痛点和购买意图证据。",
+          "signalRole": "verifiedSignal"
+        },
+        "scenarioPersona": {
+          "value": "发量焦虑/防脱人群、遮白发人群在抖音评论区购买入口下的购买/使用任务",
+          "score": 0.72,
+          "confidence": "medium",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [],
+          "businessReason": "由标准人群 lane 与场景 lane 的结构化组合计算，不直接复制需求命题。",
+          "signalRole": "verifiedSignal"
+        },
+        "painJob": {
+          "value": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "score": 0.88,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失",
+            "缺少真实用户独立试戴反馈",
+            "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+            "缺少主图层面的轻薄工艺可视化展示"
+          ],
+          "businessReason": "痛点任务来自用户原话、顾虑和供给缺口，必须与需求簇区分。",
+          "signalRole": "verifiedSignal"
+        },
+        "trendSignal": {
+          "value": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+          "score": 0.5,
+          "confidence": "low",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺趋势稳定性"
+          ],
+          "businessReason": "趋势证据不足。",
+          "signalRole": "verifiedSignal"
+        },
+        "keywordDemand": {
+          "value": [
+            "头顶",
+            "白发",
+            "真发",
+            "自然",
+            "轻薄"
+          ],
+          "score": 0.5973,
+          "confidence": "medium",
+          "supportingEvidenceRefs": [
+            "ev_03736",
+            "ev_03737",
+            "ev_03738",
+            "ev_03739",
+            "ev_03740"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺行业关键词 7D 真实数据"
+          ],
+          "businessReason": "关键词需求是搜索/货架代理信号，只进入趋势和内容潜力，不进入已验证需求。",
+          "signalRole": "proxySignal"
+        },
+        "visualPromise": {
+          "value": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+          "score": 0.71,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00001",
+            "ev_00067",
+            "ev_00133",
+            "ev_00155",
+            "ev_00161",
+            "ev_00227",
+            "ev_00111",
+            "ev_00158",
+            "ev_00205"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [],
+          "businessReason": "视觉承诺可增强机会，但缺真实证明时必须进入补证任务。",
+          "signalRole": "verifiedSignal"
+        },
+        "shelfCoverage": {
+          "value": {
+            "coverageVerdict": "uncovered",
+            "coverageRatio": 0.0,
+            "shelfReason": "货架承接证据不足。"
+          },
+          "score": 0.48,
+          "confidence": "low",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少该机会的货架承接、竞品或自有商品证据。"
+          ],
+          "businessReason": "计算货架是否已经能承接购买意图，以及承接是否只是同质覆盖。",
+          "signalRole": "verifiedSignal"
+        },
+        "competitionGap": {
+          "value": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+          "score": 0.45,
+          "confidence": "low",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺少真实竞品对比证据。"
+          ],
+          "businessReason": "竞争空白定义为承接低效、证明不足或价格/表达错位，不等于无人覆盖。",
+          "signalRole": "verifiedSignal"
+        },
+        "ownCoverage": {
+          "value": {
+            "coveredTerms": [],
+            "uncoveredTerms": [],
+            "coverageVerdict": "uncovered",
+            "ownFeasibility": "已有 46 个自有商品或经营指标可用于改品验证，观察期成交金额 ¥380.43。"
+          },
+          "score": 0.68,
+          "confidence": "high",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "仍需确认具体 SKU、主图、评价与价格带承接。"
+          ],
+          "businessReason": "自有覆盖用于区分新机会、承接优化和反向证据。",
+          "signalRole": "verifiedSignal"
+        },
+        "verifiableAction": {
+          "value": "用真人近景内容承接需求场景",
+          "score": 0.75,
+          "confidence": "high",
+          "supportingEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "counterEvidenceRefs": [],
+          "missingProof": [
+            "缺趋势信号",
+            "缺货架承接证据"
+          ],
+          "businessReason": "可验证动作决定机会是否适合进入短期转化验证。",
+          "signalRole": "verifiedSignal"
+        },
+        "reverseEvidence": {
+          "value": [
+            "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+            "缺趋势信号",
+            "缺货架承接证据",
+            "缺少电商详情页Q&A购买决策数据",
+            "缺少复购率和用户评论数据",
+            "缺少YoY同比数据",
+            "部分speedType=3商品MoM数据缺失"
+          ],
+          "score": 0.875,
+          "confidence": "high",
+          "supportingEvidenceRefs": [],
+          "counterEvidenceRefs": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034"
+          ],
+          "missingProof": [],
+          "businessReason": "反向证据用于扣分、降级和解释为什么不是新机会。",
+          "signalRole": "counterSignal"
+        }
+      },
+      "similarityKeys": [
+        "想购买到自然轻薄的刘海假发片",
+        "但找不到合适的品牌",
+        "款式",
+        "购买入口",
+        "自有产品卖点未对齐竞品",
+        "薄到透明",
+        "的核心承诺",
+        "缺少主图层面的轻薄工艺可视化展示",
+        "无用户评价数据验证自有产品自然感体验",
+        "coverageVerdict",
+        "uncovered",
+        "coverageRatio",
+        "0",
+        "shelfReason",
+        "货架承接证据不足",
+        "coveredTerms"
+      ],
+      "scoreInputs": {
+        "demand": 0.88,
+        "trend": 0.5,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.45,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.75,
+        "reverseEvidencePenalty": 0.875
+      },
+      "optimizationScore": 0.5139
+    }
+  ],
+  "quality": {
+    "vectorCount": 3,
+    "dimensionCompletenessRate": 1.0,
+    "reverseEvidenceAttachedRate": 1.0,
+    "proxyOnlyVectorCount": 0,
+    "legacyInputMode": false
+  }
+}

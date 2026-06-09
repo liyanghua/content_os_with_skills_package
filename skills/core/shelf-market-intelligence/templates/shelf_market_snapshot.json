@@ -1,0 +1,44 @@
+{
+  "taskId": "shelf_wig_category_202604",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-05-29T00:00:00+08:00",
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片",
+    "tenantId": "008385"
+  },
+  "sourceRefs": {
+    "rawShelfManifest": "shelf/raw_shelf_manifest.json",
+    "collectionPlan": "shelf/shelf_collection_plan.json"
+  },
+  "competition": {
+    "topGoodsByRevenue": [],
+    "fastGrowingGoods": [],
+    "stableWinners": [],
+    "emergingGoods": [],
+    "brandConcentration": [],
+    "sellingPointClusters": [],
+    "keywordClusters": []
+  },
+  "priceBands": {
+    "bands": [],
+    "revenueByBand": [],
+    "topGoodsByBand": [],
+    "keywordByBand": [],
+    "coverageGaps": []
+  },
+  "keywordPriceDemandProxy": {
+    "keywords": [],
+    "signals": [],
+    "limitations": ["Shelf data is a demand proxy, not final verified user demand."]
+  },
+  "ownProductFitProxy": {
+    "ownProducts": [],
+    "matchedPriceBands": [],
+    "matchedKeywords": [],
+    "trafficGaps": [],
+    "conversionGaps": [],
+    "refundOrExperienceRisks": []
+  },
+  "dataGaps": []
+}

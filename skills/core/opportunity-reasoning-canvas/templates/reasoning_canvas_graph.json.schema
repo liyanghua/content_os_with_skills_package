@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "reasoning_canvas_graph.json.schema",
+  "title": "ReasoningCanvasGraph",
+  "type": "object",
+  "required": ["schemaVersion", "taskId", "nodes", "edges", "sourceArtifacts", "qualityEval"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "0.1.0" },
+    "taskId":        { "type": "string" },
+    "generatedAt":   { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "title", "summary", "status"],
+        "properties": {
+          "id":         { "type": "string" },
+          "type":       {
+            "type": "string",
+            "enum": ["scenario", "demand", "trend", "visual_promise", "opportunity",
+                     "fact", "gap", "action", "expression"]
+          },
+          "title":      { "type": "string" },
+          "summary":    { "type": "string" },
+          "status":     {
+            "type": "string",
+            "enum": ["supported", "ready", "blocked", "skipped",
+                     "evidence_required", "partial", "missing"]
+          },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "sourceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["pointer"],
+              "properties": {
+                "pointer":     { "type": "string" },
+                "sourceField": { "type": "string" }
+              }
+            }
+          },
+          "details":      { "type": "object" },
+          "businessView": { "type": "object" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "relationType"],
+        "properties": {
+          "id":           { "type": "string" },
+          "from":         { "type": "string" },
+          "to":           { "type": "string" },
+          "relationType": {
+            "type": "string",
+            "enum": ["supports", "derives_from", "blocks", "degrades", "renders",
+                     "drives", "produces", "verifies", "fulfills", "scopes_to"]
+          },
+          "weight":       { "type": "number" },
+          "evidenceRefs": { "type": "array", "items": { "type": "string" } },
+          "ruleId":       { "type": "string" }
+        }
+      }
+    },
+    "adjacencyMap": {
+      "description": "node id -> outbound edge id list (precomputed for renderers)",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "activePathByOpportunity": {
+      "description": "opportunityId -> ordered node id chain (scenario|demand|trend|visual|opportunity|fact|gap|action)",
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "sourceArtifacts": {
+      "type": "object",
+      "properties": {
+        "candidateOpportunityCardsRef": { "type": "string" },
+        "scoreGateRef":                  { "type": "string" },
+        "executionBlueprintRefs":        { "type": "array", "items": { "type": "string" } },
+        "opportunityActionPlanRef":      { "type": "string" },
+        "expressionDirRef":              { "type": "string" },
+        "evidencePackRef":                { "type": "string" },
+        "metricMatrixRef":                { "type": "string" }
+      }
+    },
+    "qualityEval": {
+      "type": "object",
+      "required": ["overallPass", "score", "issueCount", "warningCount", "derivation"],
+      "properties": {
+        "overallPass":   { "type": "boolean" },
+        "score":         { "type": "number" },
+        "issueCount":    { "type": "integer" },
+        "warningCount":  { "type": "integer" },
+        "issues":        { "type": "array" },
+        "warnings":      { "type": "array" },
+        "derivation":    { "type": "string", "const": "canvas_graph_contract" }
+      }
+    }
+  }
+}

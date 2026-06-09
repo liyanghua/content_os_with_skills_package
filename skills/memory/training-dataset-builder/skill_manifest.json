@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "training-dataset-builder",
+  "skillGroup": "memory",
+  "stage": "L6.memory",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把已复盘的卡片、评分门槛、沙盘决策、行业记忆与实验结果转成监督或偏好训练样本。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "opportunityCards", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity cards"},
+    {"alias": "scoreGateResult", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "score gate 结果"},
+    {"alias": "reviewDecision", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "复盘决策，可选"},
+    {"alias": "experimentFeedback", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "实验反馈，可选"},
+    {"alias": "industryMemoryItems", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "行业记忆条目，可选"},
+    {"alias": "evalRecords", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "评估记录"}
+  ],
+  "outputs": [
+    {"alias": "supervisedSamples", "relativePath": "training/supervised_samples.jsonl", "format": "txt", "schemaRef": "shared/training_sample_schema.md"},
+    {"alias": "preferencePairs", "relativePath": "training/preference_pairs.jsonl", "format": "txt", "schemaRef": "shared/training_sample_schema.md"},
+    {"alias": "reasoningTraceSamples", "relativePath": "training/reasoning_trace_samples.jsonl", "format": "txt", "schemaRef": "shared/training_sample_schema.md"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "opportunity-card"},
+    {"contract": "ScoreGateResult", "optional": false, "source": "opportunity-score-gate"},
+    {"contract": "ExperimentFeedback", "optional": true, "source": "experiment-feedback"},
+    {"contract": "IndustryMemoryItem", "optional": true, "source": "industry-memory"}
+  ],
+  "produces": [
+    {"contract": "TrainingSample", "multiplicity": "list", "describes": "SupervisedSample / PreferencePair / ReasoningTraceSample"}
+  ],
+  "preconditions": [
+    "存在已复盘/已评估/有结果标签的产物"
+  ],
+  "postconditions": [
+    "样本含 gate 标签而非仅 score 标签",
+    "保留负面与被 block 的样本"
+  ],
+  "fallbackPolicy": [
+    "仅有部分标签时只产监督样本，不强造偏好对"
+  ],
+  "guardrails": [
+    "只用已复盘/已评估/有结果标签的产物",
+    "私有原始数据以 ref 或脱敏摘要保留",
+    "不在未复盘的原始输出上训练"
+  ],
+  "tags": ["content-os", "memory", "training-data"],
+  "relatedSkills": ["industry-memory", "experiment-feedback"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "training-data"], "activationHints": ["reviewed artifacts ready for dataset"]},
+    "openclaw": {"toolName": "training-dataset-builder", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

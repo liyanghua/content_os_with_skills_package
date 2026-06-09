@@ -1,0 +1,81 @@
+{
+  "taskId": "",
+  "skillName": "opportunity-card",
+  "createdAt": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "opportunityDirectionsRef": "reasoning/opportunity_directions.json",
+    "insightReportRef": "insight/insight_report.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "preflight": {
+    "status": "passed",
+    "issues": [],
+    "warnings": []
+  },
+  "opportunityCards": [
+    {
+      "opportunityId": "",
+      "themeId": "",
+      "title": "",
+      "enterpriseActionMode": "ka_default_validation",
+      "primaryActionPath": "observe",
+      "primaryActionPathLabel": "观察",
+      "recommendedPathOrder": [],
+      "recommendedPathLabels": [],
+      "genericOpportunityJudgement": {
+        "status": "available",
+        "what": "",
+        "whyWorthTesting": "",
+        "businessBoundary": ""
+      },
+      "clientAdaptationJudgement": {
+        "policyAvailable": false,
+        "enterpriseDataAvailable": false,
+        "status": "not_evaluated",
+        "policyMessage": "未提供客户策略，当前为通用品类机会判断。",
+        "enterpriseDataMessage": "未提供可用企业自有数据，暂不判断该企业承接能力。",
+        "matchedActions": [],
+        "enterpriseDataStatus": "missing_or_unavailable"
+      },
+      "opportunityJudgement": {
+        "what": "",
+        "whyWorthTesting": "",
+        "evidenceStrength": "",
+        "businessBoundary": ""
+      },
+      "ownProductOptimization": {
+        "summary": "",
+        "actions": []
+      },
+      "newProductOrSku": {
+        "summary": "",
+        "actions": []
+      },
+      "contentMarketingValidation": {
+        "summary": "",
+        "actions": []
+      },
+      "shelfRepair": {
+        "summary": "",
+        "actions": []
+      },
+      "doNotDoYet": {
+        "summary": "",
+        "items": []
+      },
+      "traceRefs": {
+        "sourceInsightThreadIds": [],
+        "sourceEvidenceRefs": [],
+        "sourceMetricRefs": []
+      }
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 0,
+    "issues": [],
+    "warnings": []
+  }
+}

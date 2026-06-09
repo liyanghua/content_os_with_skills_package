@@ -1,0 +1,314 @@
+{
+  "taskId": "g1_insight_validation",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
+  },
+  "strategyRef": {
+    "resolvedPackId": "resolved_enterprise_unknown",
+    "categoryProfileRef": "50023285"
+  },
+  "preflight": {
+    "status": "passed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 339,
+    "trendStrengthCount": 25,
+    "latentTrendEvidenceCount": 25,
+    "contentHotspotEvidenceCount": 33,
+    "classificationRiskCount": 0
+  },
+  "appliedDimensionWeights": {
+    "trendStrength": 0.12,
+    "demandStrength": 0.18,
+    "shelfFit": 0.12
+  },
+  "appliedFactWeights": {
+    "contentHotspot": 0.4,
+    "competitorPattern": "derived from shelf speed/top lists",
+    "priceBandMovement": "derived from keyword_price_demand_proxy",
+    "lifecycleEvidence": "derived from salesRevenueMoM/speedType"
+  },
+  "activeGates": [
+    "weakDataQuality",
+    "visualOnlyClaim"
+  ],
+  "trendSignals": [
+    {
+      "signalId": "ts_001",
+      "trendName": "刘海假发片月环比高速增长",
+      "trendType": "lifecycleSignal",
+      "businessMeaning": "月环比增速超过30%的商品出现，说明品类处于加速增长阶段，市场热度正在转化为实际交易规模扩张",
+      "trendDirection": "growing",
+      "description": "品类中出现多款月环比高速增长商品：裸感无边(MoM+91.8%)、长条发缝贴(MoM+31.7%)。品类整体处于增长期。",
+      "lifecycle": "growing",
+      "strength": "high",
+      "supportingEvidenceIds": [
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319"
+      ],
+      "counterEvidenceIds": [],
+      "lifecycleEvidenceIds": [
+        "ev_00310",
+        "ev_00311"
+      ],
+      "saturationEvidenceIds": [],
+      "missingEvidence": [
+        "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "appliedRules": [
+        "dimensionWeight.trendStrength=0.12",
+        "gate.weakDataQuality: active but speed/lifecycle evidence present",
+        "2 goods with MoM > 10%"
+      ],
+      "sourceEvidenceTypes": [
+        "shelfEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsTrend": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+      "whyThisIsNotDemand": "增速信号反映品类规模变化，不直接说明用户需求是什么。需结合demand-analysis的痛点信号。",
+      "confidence": "high"
+    },
+    {
+      "signalId": "ts_002",
+      "trendName": "关键词维度需求规模分布",
+      "trendType": "priceBandTrend",
+      "businessMeaning": "'女'=1393万(258款), '白发'=494万(103款), '自然'=275万(97款)——遮白发和自然感是核心购买方向",
+      "trendDirection": "stable",
+      "description": "关键词聚合收入揭示品类需求结构：遮白发和自然感合计占比最大，说明这是品类主流消费动因。",
+      "lifecycle": "mature",
+      "strength": "medium",
+      "supportingEvidenceIds": [
+        "ev_00287",
+        "ev_00288",
+        "ev_00289",
+        "ev_00290",
+        "ev_00291"
+      ],
+      "counterEvidenceIds": [],
+      "lifecycleEvidenceIds": [],
+      "saturationEvidenceIds": [],
+      "missingEvidence": [
+        "仅单月数据(2026-04)，缺少多期趋势对比",
+        "关键词间可能有商品重叠"
+      ],
+      "appliedRules": [
+        "dimensionWeight.trendStrength=0.12",
+        "keyword_price_demand_proxy is a trend PROXY — labeled as proxy",
+        "gate.weakDataQuality: active, single-period → confidence=medium"
+      ],
+      "sourceEvidenceTypes": [
+        "shelfEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsTrend": "关键词收入规模反映品类细分方向的市场容量，属于品类结构趋势性特征。",
+      "whyThisIsNotDemand": "关键词聚合收入是供给侧指标，不直接等于用户需求。",
+      "confidence": "medium"
+    },
+    {
+      "signalId": "ts_003",
+      "trendName": "无需发卡/魔术贴新工艺趋势",
+      "trendType": "craftTrend",
+      "businessMeaning": "多款新品采用魔术贴/免发卡设计，主打便捷佩戴，是品类创新方向",
+      "trendDirection": "emerging",
+      "description": "月榜长条发缝贴(MoM+31.7%)和极窄发缝贴均为新品，周榜中'不用戴发卡魔术贴'进入top10，4款产品采用新固定工艺。",
+      "lifecycle": "emerging",
+      "strength": "medium",
+      "supportingEvidenceIds": [
+        "ev_00311",
+        "ev_00316",
+        "ev_00333",
+        "ev_00339"
+      ],
+      "counterEvidenceIds": [],
+      "lifecycleEvidenceIds": [
+        "ev_00311",
+        "ev_00316"
+      ],
+      "saturationEvidenceIds": [],
+      "missingEvidence": [
+        "缺少该工艺方向的历史销售对比",
+        "周榜商品revenue=0，无法量化新品规模"
+      ],
+      "appliedRules": [
+        "dimensionWeight.trendStrength=0.12",
+        "gate.weakDataQuality: active → confidence medium",
+        "4 card-free products in speed/top lists"
+      ],
+      "sourceEvidenceTypes": [
+        "shelfEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsTrend": "新工艺在月榜增速和周榜排名中同时出现，说明供给侧集中推出该方向产品。",
+      "whyThisIsNotDemand": "新品上架不等于市场已验证需求。需demand-analysis中佩戴不便评论交叉确认。",
+      "confidence": "medium"
+    },
+    {
+      "signalId": "ts_004",
+      "trendName": "刘海假发片内容热度高",
+      "trendType": "contentHotspot",
+      "businessMeaning": "14条内容总点赞645,433，头部内容20.8万赞，品类在抖音有显著存在感",
+      "trendDirection": "growing",
+      "description": "14条内容、19条互动数据：总点赞645,433、总评论9,416、总收藏195,586。头部单条20.8万赞。",
+      "lifecycle": "growing",
+      "strength": "medium",
+      "supportingEvidenceIds": [
+        "ev_00287",
+        "ev_00288",
+        "ev_00289",
+        "ev_00001",
+        "ev_00023",
+        "ev_00045",
+        "ev_00067",
+        "ev_00089",
+        "ev_00111",
+        "ev_00133",
+        "ev_00155",
+        "ev_00158",
+        "ev_00161",
+        "ev_00183",
+        "ev_00205",
+        "ev_00227",
+        "ev_00249",
+        "ev_00002",
+        "ev_00024",
+        "ev_00046",
+        "ev_00068",
+        "ev_00090"
+      ],
+      "counterEvidenceIds": [],
+      "lifecycleEvidenceIds": [],
+      "saturationEvidenceIds": [],
+      "missingEvidence": [
+        "仅Douyin单平台数据",
+        "缺少发布时间序列",
+        "内容热度不等于市场趋势持久性"
+      ],
+      "appliedRules": [
+        "dimensionWeight.trendStrength=0.12",
+        "content hotspot → strength capped at medium per guardrail",
+        "gate.weakDataQuality: active → confidence medium",
+        "keyword_price_demand_proxy blocks used as supporting — marked as PROXY evidence, not direct trend measurement"
+      ],
+      "sourceEvidenceTypes": [
+        "contentEvidence",
+        "engagementEvidence"
+      ],
+      "classificationRisk": [
+        "contentHotspot is not durable trend — guardrail applied"
+      ],
+      "whyThisIsTrend": "内容热度与货架增速同向，形成趋势佐证。",
+      "whyThisIsNotDemand": "点赞收藏是内容消费行为，不等于购买需求。",
+      "confidence": "medium"
+    },
+    {
+      "signalId": "ts_005",
+      "trendName": "周榜新品与新品牌涌入",
+      "trendType": "competitorPattern",
+      "businessMeaning": "周榜top10中出现7个非头部品牌，品类竞争格局正从集中走向多元分化",
+      "trendDirection": "emerging",
+      "description": "传统龙头(天空树、君知否)之外7个新品牌进入周榜：黛萌、GIA、景怡、同秀、金凯丽、闪格等。新品主打差异化：裸感无边、云感高颅顶、法式刘海。",
+      "lifecycle": "emerging",
+      "strength": "medium",
+      "supportingEvidenceIds": [
+        "ev_00330",
+        "ev_00331",
+        "ev_00332",
+        "ev_00333",
+        "ev_00334",
+        "ev_00335",
+        "ev_00336",
+        "ev_00337",
+        "ev_00338",
+        "ev_00339"
+      ],
+      "counterEvidenceIds": [],
+      "lifecycleEvidenceIds": [
+        "ev_00330",
+        "ev_00331",
+        "ev_00332",
+        "ev_00333",
+        "ev_00334"
+      ],
+      "saturationEvidenceIds": [],
+      "missingEvidence": [
+        "周榜商品revenue=0，无法量化",
+        "缺少历史周榜对比"
+      ],
+      "appliedRules": [
+        "dimensionWeight.trendStrength=0.12",
+        "gate.weakDataQuality: active → confidence medium",
+        "competitorPattern: 7 new brands in weekly top-10"
+      ],
+      "sourceEvidenceTypes": [
+        "shelfEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsTrend": "多品牌涌入说明品类有吸引力，竞争格局变化是趋势信号。",
+      "whyThisIsNotDemand": "品牌涌入是供给侧行为，可能代表供给过剩而非需求增长。",
+      "confidence": "medium"
+    }
+  ],
+  "trendLifecycleReport": [
+    {
+      "lifecycleId": "lc_001",
+      "signalId": "ts_001",
+      "stage": "growing",
+      "evidence": "Monthly speed MoM > 30%: top=91.8%",
+      "confidence": "high",
+      "implication": "品类处于增长扩张期，适合新进入"
+    },
+    {
+      "lifecycleId": "lc_002",
+      "signalId": "ts_002",
+      "stage": "mature",
+      "evidence": "Keyword structure well-established: 遮白发+自然感 dominating",
+      "confidence": "medium",
+      "implication": "核心需求结构已成熟，增长来自细分升级"
+    },
+    {
+      "lifecycleId": "lc_003",
+      "signalId": "ts_003",
+      "stage": "emerging",
+      "evidence": "Magic-tape products in speed + top-10",
+      "confidence": "medium",
+      "implication": "新工艺萌芽期，先发品牌可能建立壁垒"
+    },
+    {
+      "lifecycleId": "lc_004",
+      "signalId": "ts_005",
+      "stage": "emerging",
+      "evidence": "7 new brands in weekly top-10",
+      "confidence": "medium",
+      "implication": "竞争从集中走向分散"
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 90,
+    "checks": {
+      "evidenceRefsValid": true,
+      "trendEvidenceValid": true,
+      "lifecycleExplicit": true,
+      "trendDemandSeparationPass": true,
+      "businessMeaningPass": true,
+      "gapsExplicit": true,
+      "strategyConsumed": true,
+      "noOpportunityScore": true
+    },
+    "issues": []
+  }
+}

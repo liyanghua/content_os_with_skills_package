@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-sandbox-generation",
+  "skillGroup": "sandbox",
+  "stage": "L6.sandbox",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "在最终业务复盘前，跑一场可被审阅的多角色商机生成会，让卡片创建过程可观察、可辩论、可修订。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "evidencePack", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "evidence pack"},
+    {"alias": "insightReport", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "insight report"},
+    {"alias": "opportunityCards", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "已有 opportunity cards，可选"},
+    {"alias": "categoryBestPack", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "repo-scoped", "description": "品类最优参数包，可选"},
+    {"alias": "enterpriseStrategy", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "企业策略，可选"}
+  ],
+  "outputs": [
+    {"alias": "sessionLog", "relativePath": "sandbox/opportunity_generation_session.json", "format": "json"},
+    {"alias": "events", "relativePath": "sandbox/events.jsonl", "format": "txt"},
+    {"alias": "revisedOpportunityCards", "relativePath": "sandbox/revised_opportunity_cards.json", "format": "json"},
+    {"alias": "consensusReport", "relativePath": "sandbox/consensus_report.json", "format": "json"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "InsightReport", "optional": false, "source": "insight-report"},
+    {"contract": "CandidateOpportunityCards", "optional": true, "source": "opportunity-card"}
+  ],
+  "produces": [
+    {"contract": "SandboxSession", "multiplicity": "single", "describes": "多角色商机生成沙盘记录"},
+    {"contract": "RevisedOpportunityCards", "multiplicity": "single", "describes": "修订后的 opportunity cards"}
+  ],
+  "preconditions": [
+    "evidence pack 与 insight report 就绪"
+  ],
+  "postconditions": [
+    "每条角色论点引用 evidence 或显式标记假设",
+    "events 与 session log 可被 sandbox-event-stream 复演"
+  ],
+  "fallbackPolicy": [
+    "缺品类/企业参数时仍可跑生成，但不出 enterprise-aware 修订"
+  ],
+  "guardrails": [
+    "不替代 evidence pack 与评分",
+    "角色论点必须引证或标假设"
+  ],
+  "tags": ["content-os", "sandbox", "opportunity-generation"],
+  "relatedSkills": ["opportunity-card", "opportunity-score-gate", "sandbox-event-stream"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "sandbox"], "activationHints": ["before final review", "make card creation auditable"]},
+    "openclaw": {"toolName": "opportunity-sandbox-generation", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

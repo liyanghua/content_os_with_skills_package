@@ -1,0 +1,523 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-score-gate-display",
+  "createdAt": "2026-06-07T14:21:35.070905+00:00",
+  "scoreProfile": {
+    "defaultRankingBasis": "client_adjusted",
+    "rankingLabel": "客户适配排序",
+    "scoreDisplayMode": "band_with_explanation",
+    "exactScoreVisibility": "trace_only",
+    "inputMode": "evaluation_matrix",
+    "legacyInputMode": false
+  },
+  "summary": {
+    "opportunityCount": 3,
+    "rankingBasis": "client_adjusted",
+    "rankingLabel": "客户适配排序",
+    "clientPolicyStatus": "available",
+    "enterpriseDataStatus": "available",
+    "scoreBands": {
+      "medium": 3
+    }
+  },
+  "items": [
+    {
+      "opportunityId": "opportunity_001",
+      "rank": 1,
+      "title": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+      "scoreBand": "medium",
+      "scoreBandLabel": "中",
+      "recommendationLabel": "补证明后验证",
+      "defaultRankingBasis": "client_adjusted",
+      "baseWeightedScore": 0.7745,
+      "clientAdjustedWeightedScore": 0.7148,
+      "baseScoreTrace": {
+        "weightedScore": 0.7745,
+        "dimensionScores": {
+          "demandStrength": 0.88,
+          "trendStrength": 0.76,
+          "contentPotential": 0.88,
+          "shelfFit": 0.76,
+          "competitionGap": 0.64,
+          "visualConsistency": 0.71,
+          "dataQuality": 0.68,
+          "executionFeasibility": 0.75
+        },
+        "dimensionWeights": {
+          "demandStrength": 0.2045,
+          "trendStrength": 0.1364,
+          "contentPotential": 0.1364,
+          "shelfFit": 0.1364,
+          "competitionGap": 0.1136,
+          "visualConsistency": 0.0909,
+          "dataQuality": 0.0909,
+          "executionFeasibility": 0.0909
+        },
+        "decision": "evaluate"
+      },
+      "clientAdjustedScoreTrace": {
+        "weightedScore": 0.7148,
+        "dimensionScores": {
+          "demandStrength": 0.88,
+          "trendStrength": 0.76,
+          "contentPotential": 0.88,
+          "shelfFit": 0.76,
+          "competitionGap": 0.64,
+          "visualConsistency": 0.71,
+          "dataQuality": 0.68,
+          "executionFeasibility": 0.75,
+          "ownProductFit": 0.68,
+          "clientPolicyFit": 0.66,
+          "enterpriseCapabilityFit": 0.5,
+          "constraintRisk": 0.5
+        },
+        "dimensionWeights": {
+          "demandStrength": 0.1385,
+          "trendStrength": 0.0923,
+          "contentPotential": 0.0923,
+          "shelfFit": 0.0923,
+          "competitionGap": 0.0769,
+          "visualConsistency": 0.0615,
+          "dataQuality": 0.0615,
+          "executionFeasibility": 0.0615,
+          "ownProductFit": 0.0923,
+          "clientPolicyFit": 0.0769,
+          "enterpriseCapabilityFit": 0.0769,
+          "constraintRisk": 0.0769
+        },
+        "decision": "evaluate"
+      },
+      "dimensionHighlights": [
+        {
+          "dimension": "demandStrength",
+          "label": "需求",
+          "level": "强",
+          "reason": "存在明确用户痛点和购买意图证据。"
+        },
+        {
+          "dimension": "contentPotential",
+          "label": "内容",
+          "level": "强",
+          "reason": "内容互动指标可支持低成本内容验证。"
+        },
+        {
+          "dimension": "trendStrength",
+          "label": "趋势",
+          "level": "强",
+          "reason": "趋势与增长事实指向该机会方向。"
+        },
+        {
+          "dimension": "shelfFit",
+          "label": "货架",
+          "level": "强",
+          "reason": "货架事实显示该方向存在商品化承接。"
+        },
+        {
+          "dimension": "executionFeasibility",
+          "label": "执行可行性",
+          "level": "强",
+          "reason": "候选机会已有初步验证路径，可进入 score-gate 排序。"
+        },
+        {
+          "dimension": "visualConsistency",
+          "label": "视觉",
+          "level": "中",
+          "reason": "视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。"
+        },
+        {
+          "dimension": "dataQuality",
+          "label": "数据质量",
+          "level": "中",
+          "reason": "综合报告质量与指标矩阵质量决定该机会是否适合进入评分。"
+        }
+      ],
+      "triggeredGates": [
+        "promiseProofGap"
+      ],
+      "requiredEvidence": [
+        "需要继续确认差异化角度和同质化风险。",
+        "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+        "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。",
+        "仍需确认具体 SKU、主图、评价与价格带承接。",
+        "缺少 enterprise capability/constraint/evidence 输入。",
+        "缺少企业约束画像。"
+      ],
+      "primaryActionPath": "modify_existing_product",
+      "primaryActionPathLabel": "改品优化",
+      "clientPolicyHits": [
+        "有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+        "发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+        "高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+        "视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。"
+      ],
+      "rankingReason": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证 已有候选机会证据链，但当前触发 promiseProofGap，需要先补齐关键证明。",
+      "traceRefs": {
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_003",
+          "thread_004",
+          "thread_005"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json"
+        ],
+        "sourceDimensionFacts": [
+          "competitionGap",
+          "contentPotential",
+          "dataQuality",
+          "demandStrength",
+          "executionFeasibility",
+          "shelfFit",
+          "trendStrength",
+          "visualConsistency"
+        ]
+      }
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "rank": 2,
+      "title": "自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证",
+      "scoreBand": "medium",
+      "scoreBandLabel": "中",
+      "recommendationLabel": "补证明后验证",
+      "defaultRankingBasis": "client_adjusted",
+      "baseWeightedScore": 0.693,
+      "clientAdjustedWeightedScore": 0.6595,
+      "baseScoreTrace": {
+        "weightedScore": 0.693,
+        "dimensionScores": {
+          "demandStrength": 0.88,
+          "trendStrength": 0.76,
+          "contentPotential": 0.88,
+          "shelfFit": 0.48,
+          "competitionGap": 0.45,
+          "visualConsistency": 0.47,
+          "dataQuality": 0.68,
+          "executionFeasibility": 0.75
+        },
+        "dimensionWeights": {
+          "demandStrength": 0.2045,
+          "trendStrength": 0.1364,
+          "contentPotential": 0.1364,
+          "shelfFit": 0.1364,
+          "competitionGap": 0.1136,
+          "visualConsistency": 0.0909,
+          "dataQuality": 0.0909,
+          "executionFeasibility": 0.0909
+        },
+        "decision": "evaluate"
+      },
+      "clientAdjustedScoreTrace": {
+        "weightedScore": 0.6595,
+        "dimensionScores": {
+          "demandStrength": 0.88,
+          "trendStrength": 0.76,
+          "contentPotential": 0.88,
+          "shelfFit": 0.48,
+          "competitionGap": 0.45,
+          "visualConsistency": 0.47,
+          "dataQuality": 0.68,
+          "executionFeasibility": 0.75,
+          "ownProductFit": 0.68,
+          "clientPolicyFit": 0.66,
+          "enterpriseCapabilityFit": 0.5,
+          "constraintRisk": 0.5
+        },
+        "dimensionWeights": {
+          "demandStrength": 0.1385,
+          "trendStrength": 0.0923,
+          "contentPotential": 0.0923,
+          "shelfFit": 0.0923,
+          "competitionGap": 0.0769,
+          "visualConsistency": 0.0615,
+          "dataQuality": 0.0615,
+          "executionFeasibility": 0.0615,
+          "ownProductFit": 0.0923,
+          "clientPolicyFit": 0.0769,
+          "enterpriseCapabilityFit": 0.0769,
+          "constraintRisk": 0.0769
+        },
+        "decision": "evaluate"
+      },
+      "dimensionHighlights": [
+        {
+          "dimension": "demandStrength",
+          "label": "需求",
+          "level": "强",
+          "reason": "存在明确用户痛点和购买意图证据。"
+        },
+        {
+          "dimension": "contentPotential",
+          "label": "内容",
+          "level": "强",
+          "reason": "内容互动指标可支持低成本内容验证。"
+        },
+        {
+          "dimension": "trendStrength",
+          "label": "趋势",
+          "level": "强",
+          "reason": "趋势与增长事实指向该机会方向。"
+        },
+        {
+          "dimension": "executionFeasibility",
+          "label": "执行可行性",
+          "level": "强",
+          "reason": "候选机会已有初步验证路径，可进入 score-gate 排序。"
+        },
+        {
+          "dimension": "dataQuality",
+          "label": "数据质量",
+          "level": "中",
+          "reason": "综合报告质量与指标矩阵质量决定该机会是否适合进入评分。"
+        },
+        {
+          "dimension": "ownProductFit",
+          "label": "自有商品",
+          "level": "中",
+          "reason": "已发现自有商品和经营指标，可进入企业适配判断。"
+        },
+        {
+          "dimension": "clientPolicyFit",
+          "label": "客户策略",
+          "level": "中",
+          "reason": "已发现客户策略规则，可用于客户适配排序和后续动作方案。"
+        }
+      ],
+      "triggeredGates": [
+        "promiseProofGap"
+      ],
+      "requiredEvidence": [
+        "缺少该机会的视觉承诺或证明素材证据。",
+        "缺少该机会的货架承接、竞品或自有商品证据。",
+        "缺少真实竞品对比证据。",
+        "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+        "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。",
+        "仍需确认具体 SKU、主图、评价与价格带承接。"
+      ],
+      "primaryActionPath": "modify_existing_product",
+      "primaryActionPathLabel": "改品优化",
+      "clientPolicyHits": [
+        "有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+        "发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+        "高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+        "视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。"
+      ],
+      "rankingReason": "自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证 已有候选机会证据链，但当前触发 promiseProofGap，需要先补齐关键证明。",
+      "traceRefs": {
+        "sourceInsightThreadIds": [
+          "thread_001"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json"
+        ],
+        "sourceDimensionFacts": [
+          "competitionGap",
+          "contentPotential",
+          "dataQuality",
+          "demandStrength",
+          "executionFeasibility",
+          "shelfFit",
+          "trendStrength",
+          "visualConsistency"
+        ]
+      }
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "rank": 3,
+      "title": "自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景",
+      "scoreBand": "medium",
+      "scoreBandLabel": "中",
+      "recommendationLabel": "补证明后验证",
+      "defaultRankingBasis": "client_adjusted",
+      "baseWeightedScore": 0.6793,
+      "clientAdjustedWeightedScore": 0.6503,
+      "baseScoreTrace": {
+        "weightedScore": 0.6793,
+        "dimensionScores": {
+          "demandStrength": 0.88,
+          "trendStrength": 0.5,
+          "contentPotential": 0.88,
+          "shelfFit": 0.48,
+          "competitionGap": 0.45,
+          "visualConsistency": 0.71,
+          "dataQuality": 0.68,
+          "executionFeasibility": 0.75
+        },
+        "dimensionWeights": {
+          "demandStrength": 0.2045,
+          "trendStrength": 0.1364,
+          "contentPotential": 0.1364,
+          "shelfFit": 0.1364,
+          "competitionGap": 0.1136,
+          "visualConsistency": 0.0909,
+          "dataQuality": 0.0909,
+          "executionFeasibility": 0.0909
+        },
+        "decision": "evaluate"
+      },
+      "clientAdjustedScoreTrace": {
+        "weightedScore": 0.6503,
+        "dimensionScores": {
+          "demandStrength": 0.88,
+          "trendStrength": 0.5,
+          "contentPotential": 0.88,
+          "shelfFit": 0.48,
+          "competitionGap": 0.45,
+          "visualConsistency": 0.71,
+          "dataQuality": 0.68,
+          "executionFeasibility": 0.75,
+          "ownProductFit": 0.68,
+          "clientPolicyFit": 0.66,
+          "enterpriseCapabilityFit": 0.5,
+          "constraintRisk": 0.5
+        },
+        "dimensionWeights": {
+          "demandStrength": 0.1385,
+          "trendStrength": 0.0923,
+          "contentPotential": 0.0923,
+          "shelfFit": 0.0923,
+          "competitionGap": 0.0769,
+          "visualConsistency": 0.0615,
+          "dataQuality": 0.0615,
+          "executionFeasibility": 0.0615,
+          "ownProductFit": 0.0923,
+          "clientPolicyFit": 0.0769,
+          "enterpriseCapabilityFit": 0.0769,
+          "constraintRisk": 0.0769
+        },
+        "decision": "evaluate"
+      },
+      "dimensionHighlights": [
+        {
+          "dimension": "demandStrength",
+          "label": "需求",
+          "level": "强",
+          "reason": "存在明确用户痛点和购买意图证据。"
+        },
+        {
+          "dimension": "contentPotential",
+          "label": "内容",
+          "level": "强",
+          "reason": "内容互动指标可支持低成本内容验证。"
+        },
+        {
+          "dimension": "executionFeasibility",
+          "label": "执行可行性",
+          "level": "强",
+          "reason": "候选机会已有初步验证路径，可进入 score-gate 排序。"
+        },
+        {
+          "dimension": "visualConsistency",
+          "label": "视觉",
+          "level": "中",
+          "reason": "视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。"
+        },
+        {
+          "dimension": "dataQuality",
+          "label": "数据质量",
+          "level": "中",
+          "reason": "综合报告质量与指标矩阵质量决定该机会是否适合进入评分。"
+        },
+        {
+          "dimension": "ownProductFit",
+          "label": "自有商品",
+          "level": "中",
+          "reason": "已发现自有商品和经营指标，可进入企业适配判断。"
+        },
+        {
+          "dimension": "clientPolicyFit",
+          "label": "客户策略",
+          "level": "中",
+          "reason": "已发现客户策略规则，可用于客户适配排序和后续动作方案。"
+        }
+      ],
+      "triggeredGates": [
+        "promiseProofGap"
+      ],
+      "requiredEvidence": [
+        "缺少该机会的趋势或增长证据。",
+        "缺少该机会的货架承接、竞品或自有商品证据。",
+        "缺少真实竞品对比证据。",
+        "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+        "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。",
+        "仍需确认具体 SKU、主图、评价与价格带承接。"
+      ],
+      "primaryActionPath": "modify_existing_product",
+      "primaryActionPathLabel": "改品优化",
+      "clientPolicyHits": [
+        "有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+        "发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+        "高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+        "视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。"
+      ],
+      "rankingReason": "自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景 已有候选机会证据链，但当前触发 promiseProofGap，需要先补齐关键证明。",
+      "traceRefs": {
+        "sourceInsightThreadIds": [
+          "thread_002"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json"
+        ],
+        "sourceDimensionFacts": [
+          "competitionGap",
+          "contentPotential",
+          "dataQuality",
+          "demandStrength",
+          "executionFeasibility",
+          "shelfFit",
+          "trendStrength",
+          "visualConsistency"
+        ]
+      }
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": []
+  }
+}

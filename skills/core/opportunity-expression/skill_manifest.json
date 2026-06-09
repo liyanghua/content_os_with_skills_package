@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-expression",
+  "skillGroup": "core",
+  "stage": "L5.handoff",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "解析 7 个 execution brief 中的 ptr 并拼装确定性 prompt，输出 expression/<skillId>_expression.json；本 skill 自身不调 LLM。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "task",
+  "executionStage": "both",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "skillId", "argName": "--skill-id", "required": false, "type": "string", "description": "build for one skillId; default builds for all 7"},
+    {"alias": "templates", "argName": "--templates", "required": false, "type": "path", "description": "override path to prompt_templates.json"},
+    {"alias": "brief", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "execution/<skillId>_brief.json"},
+    {"alias": "demandSignals", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "reasoning/demand_signals.json"},
+    {"alias": "visualHypotheses", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "reasoning/visual_hypotheses.json"},
+    {"alias": "shelfFitReport", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "reasoning/shelf_fit_report.json"},
+    {"alias": "candidateCards", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "insight/candidate_opportunity_cards.json"},
+    {"alias": "resolvedPack", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "strategy/resolved_parameter_pack.json"}
+  ],
+  "outputs": [
+    {"alias": "expressionPerSkill", "relativePath": "expression/<skillId>_expression.json", "format": "json", "schemaRef": "shared/schemas.md#ExpressionDoc"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_opportunity_expression.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60},
+    {"name": "validate", "entry": "scripts/validate_opportunity_expression.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBrief", "optional": false, "source": "execution/*"},
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": false, "source": "opportunity-action-plan"},
+    {"contract": "DemandSignals", "optional": false, "source": "demand-signal-extractor"},
+    {"contract": "VisualHypotheses", "optional": false, "source": "visual-hypothesis-extractor"},
+    {"contract": "ShelfFitReport", "optional": false, "source": "shelf-fit-evaluator"},
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "candidate-opportunity-card"},
+    {"contract": "ResolvedParameterPack", "optional": false, "source": "parameter-pack-management"}
+  ],
+  "produces": [
+    {"contract": "ExpressionDoc", "multiplicity": "multiple", "describes": "one resolvedSlots+draftPrompt doc per skillId"}
+  ],
+  "preconditions": [
+    "all 7 execution/<skillId>_brief.json present and validated",
+    "canonical upstream docs (demand_signals / visual_hypotheses / shelf_fit_report / candidate_opportunity_cards / resolved_parameter_pack) present"
+  ],
+  "postconditions": [
+    "expression/<skillId>_expression.json exists for every requested skillId",
+    "stats.ready + stats.blocked + stats.skipped == stats.total per file"
+  ],
+  "fallbackPolicy": [
+    "missing upstream doc → every ptr against it resolves with status=ref_unknown",
+    "unknown sub-path within resolved record → ptr resolves with status=field_unresolved",
+    "every non-empty ptr in a ready item fails to resolve → item downgraded to blocked with sourceFields listed"
+  ],
+  "guardrails": [
+    "本 skill 不调 LLM；draftPrompt 为模板渲染结果",
+    "不引用品类/租户字面量；模板与代码均通用",
+    "ptr 解析失败一律 fail-loud，不做静默兜底"
+  ],
+  "tags": ["content-os", "core", "expression"],
+  "relatedSkills": [
+    "opportunity-action-plan",
+    "opportunity-execution-blueprint",
+    "title-optimizer",
+    "main-image-spec",
+    "detail-page-builder",
+    "video-storyboard",
+    "content-script",
+    "link-fission-planner",
+    "new-product-validation"
+  ],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "core", "opportunity-expression"], "activationHints": ["after all execution briefs"]},
+    "openclaw": {"toolName": "opportunity-expression", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

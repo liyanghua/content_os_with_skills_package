@@ -1,0 +1,662 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "detail-page-builder",
+  "skillScope": "scenario",
+  "executionStage": "shelf",
+  "createdAt": "2026-06-07T14:25:05.882827+00:00",
+  "sourceRefs": {
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "actionPlanRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json"
+  },
+  "stats": {
+    "ready": 1,
+    "blocked": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "decisionContextRoot": {
+    "opportunity_001": {
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/0",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_001/sourceTrace/fiveDimensionTrace"
+    },
+    "opportunity_002": {
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/1",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_002/sourceTrace/fiveDimensionTrace"
+    },
+    "opportunity_003": {
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/2",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_003/sourceTrace/fiveDimensionTrace"
+    }
+  },
+  "opportunitySlices": [
+    {
+      "opportunityId": "opportunity_001",
+      "decisionContext": {
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/0",
+        "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_001/sourceTrace/fiveDimensionTrace"
+      },
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "status": "ready",
+          "priorityHint": "P1",
+          "blockedReasons": [],
+          "stage": "shelf",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual",
+              "shelf"
+            ],
+            "contextDimensions": [
+              "metric"
+            ]
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            }
+          ],
+          "decisionContextRef": "execution/detail-page-builder_brief.json#decisionContextRoot/opportunity_001",
+          "scenarioId": "opportunity_001_shelf_side",
+          "slice": {
+            "detailPageBlocks": [
+              {
+                "blockOrder": 1,
+                "blockType": "selling_proof",
+                "moduleKey": "detail_block_selling_proof",
+                "contentPtr": {
+                  "sourceField": "demand_signals.desiredOutcome + visual_hypotheses.visualElements",
+                  "sourceRefs": [
+                    "ds_001",
+                    "vp_001"
+                  ],
+                  "compositePtrs": [
+                    {
+                      "sourceField": "demand_signals.desiredOutcome",
+                      "sourceRef": "ds_001"
+                    },
+                    {
+                      "sourceField": "visual_hypotheses.visualElements",
+                      "sourceRef": "vp_001"
+                    }
+                  ]
+                },
+                "requiredAssets": [
+                  "shot_before_after",
+                  "shot_close_up"
+                ]
+              },
+              {
+                "blockOrder": 2,
+                "blockType": "material_structure",
+                "moduleKey": "detail_block_material_struct",
+                "contentPtr": {
+                  "sourceField": "candidate_opportunity_cards.evidenceChain.shelf.keyFacts",
+                  "sourceRefs": [
+                    "opportunity_001"
+                  ]
+                },
+                "requiredAssets": [
+                  "shot_material_macro",
+                  "shot_packaging_unbox"
+                ]
+              },
+              {
+                "blockOrder": 3,
+                "blockType": "objection_answer",
+                "moduleKey": "detail_block_objection_q",
+                "contentPtr": {
+                  "sourceField": "demand_signals.topFear + visual_hypotheses.missingEvidence",
+                  "sourceRefs": [
+                    "ds_001",
+                    "vp_001"
+                  ],
+                  "compositePtrs": [
+                    {
+                      "sourceField": "demand_signals.topFear",
+                      "sourceRef": "ds_001"
+                    },
+                    {
+                      "sourceField": "visual_hypotheses.missingEvidence",
+                      "sourceRef": "vp_001"
+                    }
+                  ]
+                },
+                "requiredAssets": [
+                  "shot_proof_review",
+                  "shot_failure_alternative"
+                ]
+              },
+              {
+                "blockOrder": 4,
+                "blockType": "review_proof",
+                "moduleKey": "detail_block_review_proof",
+                "contentPtr": {
+                  "sourceField": "candidate_opportunity_cards.evidenceChain.demand.summary",
+                  "sourceRefs": [
+                    "opportunity_001"
+                  ]
+                },
+                "requiredAssets": [
+                  "shot_proof_review"
+                ]
+              }
+            ],
+            "shelfRepair": {
+              "repairNeeded": true,
+              "directives": [
+                {
+                  "directiveType": "sku_differentiation",
+                  "priorityPtr": {
+                    "sourceField": "shelf_fit_report.competitorPattern",
+                    "sourceRef": "sf_001"
+                  }
+                },
+                {
+                  "directiveType": "price_band_hold"
+                }
+              ]
+            },
+            "detailPageSlotPlan": {
+              "slotCount": 8,
+              "slots": [
+                {
+                  "slotIndex": 1,
+                  "blockType": "selling_proof",
+                  "contentRef": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+                  "evidenceRefs": [
+                    "ev_00001"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 2,
+                  "blockType": "before_after",
+                  "contentRef": "before-after try-on demonstration",
+                  "evidenceRefs": [
+                    "ev_00067"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 3,
+                  "blockType": "material_structure",
+                  "contentRef": "结构与材料解析",
+                  "evidenceRefs": [
+                    "ev_00133"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 4,
+                  "blockType": "scene_use",
+                  "contentRef": "真实使用场景",
+                  "evidenceRefs": [
+                    "ev_00155"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 5,
+                  "blockType": "size_compatibility",
+                  "contentRef": "尺寸 / 适配性展示",
+                  "evidenceRefs": [
+                    "ev_00161"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 6,
+                  "blockType": "objection_answer",
+                  "contentRef": "高频疑问的明确解释",
+                  "evidenceRefs": [
+                    "ev_00227"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 7,
+                  "blockType": "review_proof",
+                  "contentRef": "真实评价数据汇总",
+                  "evidenceRefs": [
+                    "ev_00111"
+                  ],
+                  "gapRefs": []
+                },
+                {
+                  "slotIndex": 8,
+                  "blockType": "ops_promise",
+                  "contentRef": "服务 / 物流 / 售后承诺",
+                  "evidenceRefs": [
+                    "ev_00158"
+                  ],
+                  "gapRefs": []
+                }
+              ],
+              "templateSource": "industry_default.detailPageSlots.template"
+            },
+            "targetItemSelection": {
+              "themeKey": "theme_001",
+              "themeAnchorTerms": [
+                "遮白发",
+                "裸感",
+                "无边"
+              ],
+              "selfTopK": [
+                {
+                  "goodsId": "886079113731",
+                  "goodsName": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+                  "brandName": "天空树",
+                  "monthlyGmv": 1841891.0,
+                  "unitPrice": 199.38,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "1033187011110",
+                  "goodsName": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+                  "brandName": "天空树",
+                  "monthlyGmv": 243472.0,
+                  "unitPrice": 174.41,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "739107419554",
+                  "goodsName": "天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海",
+                  "brandName": "天空树",
+                  "monthlyGmv": 173851.0,
+                  "unitPrice": 66.13,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                }
+              ],
+              "competitorBenchmarks": [
+                {
+                  "goodsId": "734691003235",
+                  "goodsName": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+                  "brandName": "君知否",
+                  "monthlyGmv": 930146.0,
+                  "unitPrice": 71.48,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "1005961990846",
+                  "goodsName": "刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片",
+                  "brandName": "悦町（饰品）",
+                  "monthlyGmv": 324881.0,
+                  "unitPrice": 166.95,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                },
+                {
+                  "goodsId": "1009388372430",
+                  "goodsName": "悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片",
+                  "brandName": "悦町（饰品）",
+                  "monthlyGmv": 311343.0,
+                  "unitPrice": 73.29,
+                  "scoreOnTheme": 1,
+                  "why": "命中主题锚词"
+                }
+              ],
+              "selectionRule": "themeAnchor match preferred, then monthlyGmv desc",
+              "evidenceRefs": [
+                "metrics/metric_matrix.json#marketCompetition.ownMarketPerformance.topRevenueGoods",
+                "metrics/metric_matrix.json#marketCompetition.trueCompetitors.topRevenueGoods"
+              ]
+            }
+          },
+          "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/detailPageSlotPlan",
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "decisionContext": {
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/1",
+        "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_002/sourceTrace/fiveDimensionTrace"
+      },
+      "stats": {
+        "ready": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "items": []
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "decisionContext": {
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/2",
+        "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_003/sourceTrace/fiveDimensionTrace"
+      },
+      "stats": {
+        "ready": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+      "status": "ready",
+      "priorityHint": "P1",
+      "blockedReasons": [],
+      "stage": "shelf",
+      "traceCoverage": {
+        "requiredDimensions": [
+          "demand",
+          "visual",
+          "shelf"
+        ],
+        "contextDimensions": [
+          "metric"
+        ]
+      },
+      "materialGapRefs": [
+        {
+          "gapId": "opportunity_001__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "sourceRef": "vp_001",
+          "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+          "severity": "high",
+          "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+        },
+        {
+          "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "sourceRef": "vp_001",
+          "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+          "severity": "high",
+          "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+        }
+      ],
+      "decisionContextRef": "execution/detail-page-builder_brief.json#decisionContextRoot/opportunity_001",
+      "scenarioId": "opportunity_001_shelf_side",
+      "slice": {
+        "detailPageBlocks": [
+          {
+            "blockOrder": 1,
+            "blockType": "selling_proof",
+            "moduleKey": "detail_block_selling_proof",
+            "contentPtr": {
+              "sourceField": "demand_signals.desiredOutcome + visual_hypotheses.visualElements",
+              "sourceRefs": [
+                "ds_001",
+                "vp_001"
+              ],
+              "compositePtrs": [
+                {
+                  "sourceField": "demand_signals.desiredOutcome",
+                  "sourceRef": "ds_001"
+                },
+                {
+                  "sourceField": "visual_hypotheses.visualElements",
+                  "sourceRef": "vp_001"
+                }
+              ]
+            },
+            "requiredAssets": [
+              "shot_before_after",
+              "shot_close_up"
+            ]
+          },
+          {
+            "blockOrder": 2,
+            "blockType": "material_structure",
+            "moduleKey": "detail_block_material_struct",
+            "contentPtr": {
+              "sourceField": "candidate_opportunity_cards.evidenceChain.shelf.keyFacts",
+              "sourceRefs": [
+                "opportunity_001"
+              ]
+            },
+            "requiredAssets": [
+              "shot_material_macro",
+              "shot_packaging_unbox"
+            ]
+          },
+          {
+            "blockOrder": 3,
+            "blockType": "objection_answer",
+            "moduleKey": "detail_block_objection_q",
+            "contentPtr": {
+              "sourceField": "demand_signals.topFear + visual_hypotheses.missingEvidence",
+              "sourceRefs": [
+                "ds_001",
+                "vp_001"
+              ],
+              "compositePtrs": [
+                {
+                  "sourceField": "demand_signals.topFear",
+                  "sourceRef": "ds_001"
+                },
+                {
+                  "sourceField": "visual_hypotheses.missingEvidence",
+                  "sourceRef": "vp_001"
+                }
+              ]
+            },
+            "requiredAssets": [
+              "shot_proof_review",
+              "shot_failure_alternative"
+            ]
+          },
+          {
+            "blockOrder": 4,
+            "blockType": "review_proof",
+            "moduleKey": "detail_block_review_proof",
+            "contentPtr": {
+              "sourceField": "candidate_opportunity_cards.evidenceChain.demand.summary",
+              "sourceRefs": [
+                "opportunity_001"
+              ]
+            },
+            "requiredAssets": [
+              "shot_proof_review"
+            ]
+          }
+        ],
+        "shelfRepair": {
+          "repairNeeded": true,
+          "directives": [
+            {
+              "directiveType": "sku_differentiation",
+              "priorityPtr": {
+                "sourceField": "shelf_fit_report.competitorPattern",
+                "sourceRef": "sf_001"
+              }
+            },
+            {
+              "directiveType": "price_band_hold"
+            }
+          ]
+        },
+        "detailPageSlotPlan": {
+          "slotCount": 8,
+          "slots": [
+            {
+              "slotIndex": 1,
+              "blockType": "selling_proof",
+              "contentRef": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+              "evidenceRefs": [
+                "ev_00001"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 2,
+              "blockType": "before_after",
+              "contentRef": "before-after try-on demonstration",
+              "evidenceRefs": [
+                "ev_00067"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 3,
+              "blockType": "material_structure",
+              "contentRef": "结构与材料解析",
+              "evidenceRefs": [
+                "ev_00133"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 4,
+              "blockType": "scene_use",
+              "contentRef": "真实使用场景",
+              "evidenceRefs": [
+                "ev_00155"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 5,
+              "blockType": "size_compatibility",
+              "contentRef": "尺寸 / 适配性展示",
+              "evidenceRefs": [
+                "ev_00161"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 6,
+              "blockType": "objection_answer",
+              "contentRef": "高频疑问的明确解释",
+              "evidenceRefs": [
+                "ev_00227"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 7,
+              "blockType": "review_proof",
+              "contentRef": "真实评价数据汇总",
+              "evidenceRefs": [
+                "ev_00111"
+              ],
+              "gapRefs": []
+            },
+            {
+              "slotIndex": 8,
+              "blockType": "ops_promise",
+              "contentRef": "服务 / 物流 / 售后承诺",
+              "evidenceRefs": [
+                "ev_00158"
+              ],
+              "gapRefs": []
+            }
+          ],
+          "templateSource": "industry_default.detailPageSlots.template"
+        },
+        "targetItemSelection": {
+          "themeKey": "theme_001",
+          "themeAnchorTerms": [
+            "遮白发",
+            "裸感",
+            "无边"
+          ],
+          "selfTopK": [
+            {
+              "goodsId": "886079113731",
+              "goodsName": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+              "brandName": "天空树",
+              "monthlyGmv": 1841891.0,
+              "unitPrice": 199.38,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "1033187011110",
+              "goodsName": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+              "brandName": "天空树",
+              "monthlyGmv": 243472.0,
+              "unitPrice": 174.41,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "739107419554",
+              "goodsName": "天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海",
+              "brandName": "天空树",
+              "monthlyGmv": 173851.0,
+              "unitPrice": 66.13,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            }
+          ],
+          "competitorBenchmarks": [
+            {
+              "goodsId": "734691003235",
+              "goodsName": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+              "brandName": "君知否",
+              "monthlyGmv": 930146.0,
+              "unitPrice": 71.48,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "1005961990846",
+              "goodsName": "刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片",
+              "brandName": "悦町（饰品）",
+              "monthlyGmv": 324881.0,
+              "unitPrice": 166.95,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            },
+            {
+              "goodsId": "1009388372430",
+              "goodsName": "悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片",
+              "brandName": "悦町（饰品）",
+              "monthlyGmv": 311343.0,
+              "unitPrice": 73.29,
+              "scoreOnTheme": 1,
+              "why": "命中主题锚词"
+            }
+          ],
+          "selectionRule": "themeAnchor match preferred, then monthlyGmv desc",
+          "evidenceRefs": [
+            "metrics/metric_matrix.json#marketCompetition.ownMarketPerformance.topRevenueGoods",
+            "metrics/metric_matrix.json#marketCompetition.trueCompetitors.topRevenueGoods"
+          ]
+        }
+      },
+      "detailPageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/detailPageSlotPlan",
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-vector-optimizer",
+  "skillGroup": "core",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把多源证据和候选机会转成可计算机会向量，生成去重、反向证据和质量评估结果。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "laneTaxonomy", "relativePath": "strategy/lane_taxonomy_resolved.json", "format": "json", "schemaRef": "shared/schemas.md#LaneTaxonomyResolved"},
+    {"alias": "laneEvidenceMatrix", "relativePath": "insight/lane_evidence_matrix.json", "format": "json", "schemaRef": "shared/schemas.md#LaneEvidenceMatrix"},
+    {"alias": "laneOpportunityCandidates", "relativePath": "insight/lane_opportunity_candidates.json", "format": "json", "schemaRef": "shared/schemas.md#LaneOpportunityCandidates"},
+    {"alias": "opportunityVectorMatrix", "relativePath": "insight/opportunity_vector_matrix.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityVectorMatrix"},
+    {"alias": "opportunityOptimizationResult", "relativePath": "insight/opportunity_optimization_result.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityOptimizationResult"},
+    {"alias": "opportunityQualityReportJson", "relativePath": "evaluation/opportunity_quality_report.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityQualityReport"},
+    {"alias": "opportunityQualityReportHtml", "relativePath": "evaluation/opportunity_quality_report.html", "format": "html"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_opportunity_vector_optimizer.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60},
+    {"name": "validate", "entry": "scripts/validate_opportunity_vector_optimizer.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "insight-report"},
+    {"contract": "OpportunityEvaluationMatrix", "optional": true, "source": "insight-report"},
+    {"contract": "ScoreGateResult", "optional": true, "source": "opportunity-score-gate"},
+    {"contract": "ResolvedParameterPack", "optional": true, "source": "parameter-pack-management"}
+  ],
+  "produces": [
+    {"contract": "LaneTaxonomyResolved", "multiplicity": "single"},
+    {"contract": "LaneEvidenceMatrix", "multiplicity": "single"},
+    {"contract": "LaneOpportunityCandidates", "multiplicity": "single"},
+    {"contract": "OpportunityVectorMatrix", "multiplicity": "single"},
+    {"contract": "OpportunityOptimizationResult", "multiplicity": "single"},
+    {"contract": "OpportunityQualityReport", "multiplicity": "single"}
+  ],
+  "preconditions": ["evidence_pack.json 和 candidate_opportunity_cards.json 已就位"],
+  "postconditions": ["机会向量、优化分组和质量评估报告写入成功"],
+  "fallbackPolicy": ["category_profile 缺少赛道 taxonomy 时使用保守内置类目通用赛道并在 quality 中标记 fallback"],
+  "guardrails": ["不调用 LLM；关键词/货架代理不得证明已验证需求；自有已覆盖必须进入反向证据；重复机会只合并不删除 source JSON"],
+  "tags": ["content-os", "opportunity", "optimization", "evaluation"],
+  "relatedSkills": ["evidence-pack", "insight-report", "opportunity-score-gate", "opportunity-reasoning-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "opportunity", "optimization"], "activationHints": ["after insight-report", "before business-brief"]},
+    "openclaw": {"toolName": "opportunity-vector-optimizer", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

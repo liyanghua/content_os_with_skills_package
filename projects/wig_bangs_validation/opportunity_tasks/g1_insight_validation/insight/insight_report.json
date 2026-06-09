@@ -1,0 +1,1959 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "insight-report",
+  "createdAt": "2026-06-07T14:21:26.889581+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "evidence": "evidence/evidence_pack.json",
+    "resolved": "strategy/resolved_parameter_pack.json",
+    "trace": "strategy/analysis_strategy_trace.json",
+    "demand": "reasoning/demand_signals.json",
+    "trend": "reasoning/trend_signals.json",
+    "visual": "reasoning/visual_hypotheses.json",
+    "shelf": "reasoning/shelf_fit_report.json"
+  },
+  "metricMatrixRef": "metrics/metric_matrix.json",
+  "preflight": {
+    "status": "passed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "sourceQuality": {
+    "demand": true,
+    "trend": true,
+    "visual": true,
+    "shelf": true
+  },
+  "strategyContext": {
+    "resolvedPackId": "resolved_50023285_enterprise_unknown",
+    "fallbackFlags": {
+      "categoryStrategyFallback": false,
+      "enterpriseStrategyMissing": true,
+      "enterpriseProfileMissing": false,
+      "clientPolicyMissing": false,
+      "evidenceMappingFallback": false,
+      "opportunityThemeTaxonomyFallback": false,
+      "visualExpressionPolicyMissing": false,
+      "scenarioPolicyMissing": false
+    },
+    "activeGates": [
+      "noDemandEvidence",
+      "weakDataQuality",
+      "visualOnlyClaim",
+      "noShelfFit",
+      "noEnterpriseFit",
+      "complianceRisk",
+      "promiseProofGap"
+    ],
+    "missingStrategyInputs": [
+      "EnterpriseOpportunityStrategy"
+    ]
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 339,
+    "demandSignalCount": 5,
+    "trendSignalCount": 5,
+    "visualPromiseCount": 4,
+    "shelfSignalCount": 4
+  },
+  "metricSummary": {
+    "status": "available",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "contentEngagement": {
+      "contentCount": 14,
+      "likedCount": 645433,
+      "collectedCount": 195586,
+      "commentCount": 9416,
+      "shareCount": 124985,
+      "interactionCount": 975420,
+      "topContentCount": 5
+    },
+    "marketCompetition": {
+      "ownMarketGoodsCount": 5,
+      "trueCompetitorCount": 5,
+      "ownershipConflictCount": 449,
+      "qualityStatus": "verified"
+    },
+    "ownProductPerformance": {
+      "ownGoodsCount": 46,
+      "observationWindow": "2026-05-10 至 2026-05-13",
+      "visitors": 812,
+      "realAmount": 380.43,
+      "realBuyers": 10,
+      "conversionRate": 0.012315,
+      "uvValue": 0.46851,
+      "dailyTrend": {
+        "firstDate": "2026-05-10",
+        "lastDate": "2026-05-13",
+        "firstRealAmount": 6.8,
+        "lastRealAmount": 185.2,
+        "firstVisitors": 223,
+        "lastVisitors": 175,
+        "realAmountDirection": "growing",
+        "visitorsDirection": "declining"
+      }
+    },
+    "dataQualityWarnings": [
+      "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+      "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+    ],
+    "qualityEval": {
+      "overallPass": true,
+      "score": 100,
+      "checks": {
+        "contentMetricsAvailable": true,
+        "marketMetricsAvailable": true,
+        "ownMetricsAvailable": true,
+        "ownershipConflictsExcluded": true
+      },
+      "issues": [],
+      "warnings": [
+        "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+        "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+      ]
+    }
+  },
+  "executiveSummary": {
+    "oneLineJudgement": "目标方向具备跨阶段共振",
+    "evidenceState": "需求 5｜趋势 5｜视觉 4｜货架 4",
+    "recommendedPath": "enter_opportunity_translation"
+  },
+  "crossInsightCandidates": [
+    {
+      "candidateId": "ci_001",
+      "crossStagePattern": "demand_trend_alignment",
+      "signalRefs": [
+        "ds_001",
+        "ts_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319"
+      ],
+      "reason": "需求信号与增长趋势共享核心方向",
+      "promoted": true
+    },
+    {
+      "candidateId": "ci_002",
+      "crossStagePattern": "demand_visual_alignment",
+      "signalRefs": [
+        "ds_001",
+        "vp_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205"
+      ],
+      "reason": "视觉承诺与需求痛点共享表达",
+      "promoted": true
+    },
+    {
+      "candidateId": "ci_003",
+      "crossStagePattern": "demand_shelf_fit",
+      "signalRefs": [
+        "ds_001",
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "reason": "需求方向与货架承接方向相互命中",
+      "promoted": true
+    },
+    {
+      "candidateId": "ci_004",
+      "crossStagePattern": "trend_shelf_commercialization",
+      "signalRefs": [
+        "ts_001",
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "reason": "趋势方向已经出现商品化承接",
+      "promoted": true
+    },
+    {
+      "candidateId": "ci_005",
+      "crossStagePattern": "visual_shelf_consistency",
+      "signalRefs": [
+        "vp_001",
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "reason": "视觉承诺与货架证明方向一致",
+      "promoted": true
+    },
+    {
+      "candidateId": "ci_006",
+      "crossStagePattern": "full_chain_thread",
+      "signalRefs": [
+        "ds_001",
+        "ts_001",
+        "vp_001",
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319",
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "reason": "需求、趋势、视觉、货架形成完整链路",
+      "promoted": true
+    }
+  ],
+  "insightThreads": [
+    {
+      "threadId": "thread_001",
+      "headline": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口 与 刘海假发片月…",
+      "businessMeaning": "月环比增速超过30%的商品出现，说明品类处于加速增长阶段，市场热度正在转化为实际交易规模扩张",
+      "crossStagePattern": "demand_trend_alignment",
+      "linkedDemandSignalIds": [
+        "ds_001"
+      ],
+      "linkedTrendSignalIds": [
+        "ts_001"
+      ],
+      "linkedVisualPromiseIds": [],
+      "linkedShelfSignalIds": [],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319"
+      ],
+      "confidence": "medium",
+      "whatIsKnown": [
+        "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。",
+        "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。"
+      ],
+      "whatIsHypothesis": [
+        "增速信号反映品类规模变化，不直接说明用户需求是什么。需结合demand-analysis的痛点信号。"
+      ],
+      "whatIsMissing": [
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "risksAndGuardrails": [
+        "趋势信号不能替代真实需求证据"
+      ],
+      "recommendedNextStep": "enter_opportunity_translation"
+    },
+    {
+      "threadId": "thread_002",
+      "headline": "视觉承诺可服务真实需求，但仍需需求证据闭环",
+      "businessMeaning": "内容创作者通过教程和试戴对比展示'自然到看不出是假发'的效果，暗示用户可以期待同样效果",
+      "crossStagePattern": "demand_visual_alignment",
+      "linkedDemandSignalIds": [
+        "ds_001"
+      ],
+      "linkedTrendSignalIds": [],
+      "linkedVisualPromiseIds": [
+        "vp_001"
+      ],
+      "linkedShelfSignalIds": [],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205"
+      ],
+      "confidence": "medium",
+      "whatIsKnown": [
+        "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。"
+      ],
+      "whatIsHypothesis": [
+        "视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。"
+      ],
+      "whatIsMissing": [
+        "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+      ],
+      "risksAndGuardrails": [
+        "视觉内容不能升级为 verified demand"
+      ],
+      "recommendedNextStep": "enter_opportunity_translation"
+    },
+    {
+      "threadId": "thread_003",
+      "headline": "需求方向已有货架承接，但自有能力不能假设成立",
+      "businessMeaning": "用户核心需求是'薄到透明、自然无感'的刘海片。自有品牌天空树(#1)已用'裸感无边'验证该方向，月销¥184万；真实竞品君知否(#2)以'轻薄空气'跟进。品类头部竞争已围绕轻薄自然展开。",
+      "crossStagePattern": "demand_shelf_fit",
+      "linkedDemandSignalIds": [
+        "ds_001"
+      ],
+      "linkedTrendSignalIds": [],
+      "linkedVisualPromiseIds": [],
+      "linkedShelfSignalIds": [
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "confidence": "medium",
+      "whatIsKnown": [
+        "自有品牌市场承接已出现"
+      ],
+      "whatIsHypothesis": [
+        "自有货架承接需要企业 SKU、主图、评价证明"
+      ],
+      "whatIsMissing": [
+        "自有商品标题均含'免发网/蓬松/遮白发'但未突出'薄到透明'极致轻薄差异化卖点",
+        "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+        "15款自有产品均为老品，无新品迭代响应轻薄趋势",
+        "自有产品卖点未对齐竞品'薄到透明'的核心承诺",
+        "缺少主图层面的轻薄工艺可视化展示",
+        "无用户评价数据验证自有产品自然感体验"
+      ],
+      "risksAndGuardrails": [
+        "自有承接需复核",
+        "自有市场表现不能替代真实竞品差异化判断",
+        "需要围绕真实竞品保留差异化证明",
+        "竞品已覆盖且存在同质化风险"
+      ],
+      "recommendedNextStep": "collect_more_evidence"
+    },
+    {
+      "threadId": "thread_004",
+      "headline": "增长方向已经出现货架商品化承接",
+      "businessMeaning": "用户核心需求是'薄到透明、自然无感'的刘海片。自有品牌天空树(#1)已用'裸感无边'验证该方向，月销¥184万；真实竞品君知否(#2)以'轻薄空气'跟进。品类头部竞争已围绕轻薄自然展开。",
+      "crossStagePattern": "trend_shelf_commercialization",
+      "linkedDemandSignalIds": [],
+      "linkedTrendSignalIds": [
+        "ts_001"
+      ],
+      "linkedVisualPromiseIds": [],
+      "linkedShelfSignalIds": [
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "confidence": "medium",
+      "whatIsKnown": [
+        "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+        "自有品牌市场承接已出现"
+      ],
+      "whatIsHypothesis": [
+        "商品化存在不等于自有可直接进入"
+      ],
+      "whatIsMissing": [
+        "自有商品标题均含'免发网/蓬松/遮白发'但未突出'薄到透明'极致轻薄差异化卖点",
+        "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+        "15款自有产品均为老品，无新品迭代响应轻薄趋势",
+        "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "risksAndGuardrails": [
+        "需要差异化，否则进入同质化竞争",
+        "自有市场表现不能替代真实竞品差异化判断",
+        "需要围绕真实竞品保留差异化证明"
+      ],
+      "recommendedNextStep": "collect_more_evidence"
+    },
+    {
+      "threadId": "thread_005",
+      "headline": "视觉承诺与货架表达可相互校验",
+      "businessMeaning": "内容创作者通过教程和试戴对比展示'自然到看不出是假发'的效果，暗示用户可以期待同样效果",
+      "crossStagePattern": "visual_shelf_consistency",
+      "linkedDemandSignalIds": [],
+      "linkedTrendSignalIds": [],
+      "linkedVisualPromiseIds": [
+        "vp_001"
+      ],
+      "linkedShelfSignalIds": [
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "confidence": "medium",
+      "whatIsKnown": [
+        "9条内容展示佩戴后自然效果，标题含'自然''教程''打理'等关键词，构成一致的视觉承诺：刘海片佩戴后可以达到看不出假发的自然感。"
+      ],
+      "whatIsHypothesis": [
+        "视觉证明不是需求证明"
+      ],
+      "whatIsMissing": [
+        "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍",
+        "自有产品卖点未对齐竞品'薄到透明'的核心承诺",
+        "缺少主图层面的轻薄工艺可视化展示",
+        "无用户评价数据验证自有产品自然感体验"
+      ],
+      "risksAndGuardrails": [
+        "主图承诺需要评价和真实佩戴证明支撑"
+      ],
+      "recommendedNextStep": "collect_more_evidence"
+    },
+    {
+      "threadId": "thread_006",
+      "headline": "目标方向具备跨阶段共振",
+      "businessMeaning": "需求、趋势、视觉承诺和货架承接指向同一方向，但进入机会转译前仍要保留企业承接和差异化边界。",
+      "crossStagePattern": "full_chain_thread",
+      "linkedDemandSignalIds": [
+        "ds_001"
+      ],
+      "linkedTrendSignalIds": [
+        "ts_001"
+      ],
+      "linkedVisualPromiseIds": [
+        "vp_001"
+      ],
+      "linkedShelfSignalIds": [
+        "sf_001"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319",
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ],
+      "confidence": "medium",
+      "whatIsKnown": [
+        "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。",
+        "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+        "自有品牌市场承接已出现"
+      ],
+      "whatIsHypothesis": [
+        "视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。"
+      ],
+      "whatIsMissing": [
+        "自有商品标题均含'免发网/蓬松/遮白发'但未突出'薄到透明'极致轻薄差异化卖点",
+        "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+        "15款自有产品均为老品，无新品迭代响应轻薄趋势",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+      ],
+      "risksAndGuardrails": [
+        "视觉承诺不能替代需求证明",
+        "企业承接仍需自有货架数据",
+        "自有市场表现不能替代真实竞品差异化判断",
+        "需要围绕真实竞品保留差异化证明"
+      ],
+      "recommendedNextStep": "enter_opportunity_translation"
+    }
+  ],
+  "evidenceGaps": [
+    "缺少电商详情页Q&A购买决策数据",
+    "缺少复购率和用户评论数据",
+    "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+    "部分speedType=3商品MoM数据缺失",
+    "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+    "缺少真实用户独立试戴反馈，现有内容均为创作者自拍",
+    "自有商品标题均含'免发网/蓬松/遮白发'但未突出'薄到透明'极致轻薄差异化卖点",
+    "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+    "15款自有产品均为老品，无新品迭代响应轻薄趋势",
+    "自有产品卖点未对齐竞品'薄到透明'的核心承诺",
+    "缺少主图层面的轻薄工艺可视化展示",
+    "无用户评价数据验证自有产品自然感体验"
+  ],
+  "risksAndGuardrails": [
+    "noDemandEvidence",
+    "weakDataQuality",
+    "visualOnlyClaim",
+    "noShelfFit",
+    "noEnterpriseFit",
+    "complianceRisk",
+    "promiseProofGap",
+    "EnterpriseOpportunityStrategy",
+    "趋势信号不能替代真实需求证据",
+    "视觉内容不能升级为 verified demand",
+    "自有承接需复核",
+    "自有市场表现不能替代真实竞品差异化判断",
+    "需要围绕真实竞品保留差异化证明",
+    "竞品已覆盖且存在同质化风险",
+    "需要差异化，否则进入同质化竞争",
+    "主图承诺需要评价和真实佩戴证明支撑",
+    "视觉承诺不能替代需求证明",
+    "企业承接仍需自有货架数据"
+  ],
+  "downstreamHandoff": {
+    "readyForOpportunityTranslation": true,
+    "eligibleThreadIds": [
+      "thread_001",
+      "thread_002",
+      "thread_006"
+    ],
+    "blockedReasons": [],
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+    "eligibleCandidateOpportunityIds": [
+      "opportunity_001",
+      "opportunity_002",
+      "opportunity_003"
+    ]
+  },
+  "coreSynthesis": {
+    "coreSummary": {
+      "oneLineInsight": "目标方向具备跨阶段共振",
+      "businessMeaning": "需求、趋势、视觉承诺和货架承接指向同一方向，但进入机会转译前仍要保留企业承接和差异化边界。",
+      "evidenceStrength": "validated",
+      "recommendedNextStep": "enter_opportunity_translation",
+      "sourceThreadIds": [
+        "thread_006"
+      ],
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319",
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ]
+    },
+    "coreViewpoints": [
+      {
+        "viewpointId": "viewpoint_001",
+        "headline": "目标方向具备跨阶段共振",
+        "whyItMatters": "需求、趋势、视觉承诺和货架承接指向同一方向，但进入机会转译前仍要保留企业承接和差异化边界。",
+        "whatSupportsIt": [
+          "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。",
+          "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+          "自有品牌市场承接已出现"
+        ],
+        "whatRemainsHypothesis": [
+          "视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。"
+        ],
+        "sourceThreadIds": [
+          "thread_006"
+        ],
+        "supportingEvidenceIds": [
+          "ev_00008",
+          "ev_00009",
+          "ev_00011",
+          "ev_00016",
+          "ev_00017",
+          "ev_00034",
+          "ev_00035",
+          "ev_00036",
+          "ev_00038",
+          "ev_00043",
+          "ev_00051",
+          "ev_00077",
+          "ev_00080",
+          "ev_00091",
+          "ev_00096",
+          "ev_00097",
+          "ev_00117",
+          "ev_00119",
+          "ev_00121",
+          "ev_00138",
+          "ev_00146",
+          "ev_00153",
+          "ev_00168",
+          "ev_00175",
+          "ev_00179",
+          "ev_00182",
+          "ev_00185",
+          "ev_00190",
+          "ev_00191",
+          "ev_00195",
+          "ev_00201",
+          "ev_00210",
+          "ev_00216",
+          "ev_00221",
+          "ev_00233",
+          "ev_00234",
+          "ev_00235",
+          "ev_00237",
+          "ev_00241",
+          "ev_00242",
+          "ev_00243",
+          "ev_00244",
+          "ev_00247",
+          "ev_00248",
+          "ev_00260",
+          "ev_00268",
+          "ev_00270",
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317",
+          "ev_00318",
+          "ev_00319",
+          "ev_00001",
+          "ev_00067",
+          "ev_00133",
+          "ev_00155",
+          "ev_00161",
+          "ev_00227",
+          "ev_00111",
+          "ev_00158",
+          "ev_00205",
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00281",
+          "ev_00282",
+          "ev_00283",
+          "ev_00284",
+          "ev_00285",
+          "ev_00286",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278",
+          "ev_00280"
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "supportingLogic": {
+      "sourceFacts": {
+        "demand": {
+          "stage": "demand",
+          "title": "需求事实",
+          "summary": "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。",
+          "keyFacts": [
+            "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+            "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+            "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+            "找到适合自己发色和脸型的刘海片，能顺利下单购买"
+          ],
+          "detailFacts": [
+            {
+              "label": "用户人群",
+              "value": "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区"
+            },
+            {
+              "label": "典型场景",
+              "value": "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买"
+            },
+            {
+              "label": "痛点/任务",
+              "value": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口"
+            },
+            {
+              "label": "期待结果",
+              "value": "找到适合自己发色和脸型的刘海片，能顺利下单购买"
+            },
+            {
+              "label": "需求判断",
+              "value": "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。"
+            },
+            {
+              "label": "信号",
+              "value": "ds_001"
+            },
+            {
+              "label": "证据",
+              "value": "ev_00008、ev_00009、ev_00011、ev_00016、ev_00017、ev_00034、ev_00035、ev_00036、ev_00038、ev_00043、ev_00051、ev_00077、ev_00080、ev_00091、ev_00096、ev_00097、ev_00117、ev_00119、ev_00121、ev_00138、ev_00146、ev_00153、ev_00168、ev_00175、ev_00179、ev_00182、ev_00185、ev_00190、ev_00191、ev_00195、ev_00201、ev_00210、ev_00216、ev_00221、ev_00233、ev_00234、ev_00235、ev_00237、ev_00241、ev_00242、ev_00243、ev_00244、ev_00247、ev_00248、ev_00260、ev_00268、ev_00270"
+            },
+            {
+              "label": "反证据",
+              "value": "ev_00307、ev_00308、ev_00309"
+            },
+            {
+              "label": "未代表信号",
+              "value": "本卡仅代表 ds_001; 另有 4 个未代表的需求信号(strong: ds_002; medium: ds_003、ds_004、ds_005), 多卡拆分待 P2 处理"
+            }
+          ],
+          "signalIds": [
+            "ds_001"
+          ],
+          "evidenceIds": [
+            "ev_00008",
+            "ev_00009",
+            "ev_00011",
+            "ev_00016",
+            "ev_00017",
+            "ev_00034",
+            "ev_00035",
+            "ev_00036",
+            "ev_00038",
+            "ev_00043",
+            "ev_00051",
+            "ev_00077",
+            "ev_00080",
+            "ev_00091",
+            "ev_00096",
+            "ev_00097",
+            "ev_00117",
+            "ev_00119",
+            "ev_00121",
+            "ev_00138",
+            "ev_00146",
+            "ev_00153",
+            "ev_00168",
+            "ev_00175",
+            "ev_00179",
+            "ev_00182",
+            "ev_00185",
+            "ev_00190",
+            "ev_00191",
+            "ev_00195",
+            "ev_00201",
+            "ev_00210",
+            "ev_00216",
+            "ev_00221",
+            "ev_00233",
+            "ev_00234",
+            "ev_00235",
+            "ev_00237",
+            "ev_00241",
+            "ev_00242",
+            "ev_00243",
+            "ev_00244",
+            "ev_00247",
+            "ev_00248",
+            "ev_00260",
+            "ev_00268",
+            "ev_00270"
+          ],
+          "counterEvidenceIds": [
+            "ev_00307",
+            "ev_00308",
+            "ev_00309"
+          ],
+          "alternativeSignalIds": [
+            "ds_002",
+            "ds_003",
+            "ds_004",
+            "ds_005"
+          ],
+          "coverageNote": "本卡仅代表 ds_001; 另有 4 个未代表的需求信号(strong: ds_002; medium: ds_003、ds_004、ds_005), 多卡拆分待 P2 处理",
+          "status": "available"
+        },
+        "trend": {
+          "stage": "trend",
+          "title": "趋势事实",
+          "summary": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+          "keyFacts": [
+            "刘海假发片月环比高速增长",
+            "growing",
+            "growing",
+            "增速信号反映品类规模变化，不直接说明用户需求是什么。需结合demand-analysis的痛点信号。"
+          ],
+          "detailFacts": [
+            {
+              "label": "趋势名称",
+              "value": "刘海假发片月环比高速增长"
+            },
+            {
+              "label": "变化方向",
+              "value": "growing"
+            },
+            {
+              "label": "生命周期",
+              "value": "growing"
+            },
+            {
+              "label": "扩散依据",
+              "value": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。"
+            },
+            {
+              "label": "边界",
+              "value": "增速信号反映品类规模变化，不直接说明用户需求是什么。需结合demand-analysis的痛点信号。"
+            },
+            {
+              "label": "信号",
+              "value": "ts_001"
+            },
+            {
+              "label": "证据",
+              "value": "ev_00310、ev_00311、ev_00312、ev_00313、ev_00314、ev_00315、ev_00316、ev_00317、ev_00318、ev_00319"
+            }
+          ],
+          "signalIds": [
+            "ts_001"
+          ],
+          "evidenceIds": [
+            "ev_00310",
+            "ev_00311",
+            "ev_00312",
+            "ev_00313",
+            "ev_00314",
+            "ev_00315",
+            "ev_00316",
+            "ev_00317",
+            "ev_00318",
+            "ev_00319"
+          ],
+          "counterEvidenceIds": [],
+          "status": "available"
+        },
+        "visual": {
+          "stage": "visual",
+          "title": "视觉事实",
+          "summary": "9条内容展示佩戴后自然效果，标题含'自然''教程''打理'等关键词，构成一致的视觉承诺：刘海片佩戴后可以达到看不出假发的自然感。",
+          "keyFacts": [
+            "佩戴后达到自然无感的视觉效果",
+            "before-after try-on demonstration",
+            "真人试戴前后对比、保姆级刘海教程、打理/修理教程展示自然过渡效果",
+            "视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。"
+          ],
+          "detailFacts": [
+            {
+              "label": "视觉承诺",
+              "value": "佩戴后达到自然无感的视觉效果"
+            },
+            {
+              "label": "证明方式",
+              "value": "before-after try-on demonstration"
+            },
+            {
+              "label": "可见元素",
+              "value": "真人试戴前后对比、保姆级刘海教程、打理/修理教程展示自然过渡效果"
+            },
+            {
+              "label": "视觉判断",
+              "value": "9条内容展示佩戴后自然效果，标题含'自然''教程''打理'等关键词，构成一致的视觉承诺：刘海片佩戴后可以达到看不出假发的自然感。"
+            },
+            {
+              "label": "需求边界",
+              "value": "视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。"
+            },
+            {
+              "label": "信号",
+              "value": "vp_001"
+            },
+            {
+              "label": "证据",
+              "value": "ev_00001、ev_00067、ev_00133、ev_00155、ev_00161、ev_00227、ev_00111、ev_00158、ev_00205"
+            }
+          ],
+          "signalIds": [
+            "vp_001"
+          ],
+          "evidenceIds": [
+            "ev_00001",
+            "ev_00067",
+            "ev_00133",
+            "ev_00155",
+            "ev_00161",
+            "ev_00227",
+            "ev_00111",
+            "ev_00158",
+            "ev_00205"
+          ],
+          "counterEvidenceIds": [],
+          "status": "available"
+        },
+        "shelf": {
+          "stage": "shelf",
+          "title": "货架事实",
+          "summary": "用户核心需求是'薄到透明、自然无感'的刘海片。自有品牌天空树(#1)已用'裸感无边'验证该方向，月销¥184万；真实竞品君知否(#2)以'轻薄空气'跟进。品类头部竞争已围绕轻薄自然展开。",
+          "keyFacts": [
+            "demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003",
+            "自有品牌市场承接已出现",
+            "真实竞品：君知否、乐甜、CHIC CHANGE/千姬、悦町（饰品）",
+            "差异化：35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一、可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点、用'免发网+超薄'组合卖点区别于竞品的'薄到透明'单一维度",
+            "自有品牌已在市场榜单验证该方向。"
+          ],
+          "detailFacts": [
+            {
+              "label": "承接方向",
+              "value": "demand:ds_001+ds_002, trend:ts_001, visual:vp_001+vp_003"
+            },
+            {
+              "label": "自有市场表现",
+              "value": "自有品牌已在市场榜单验证该方向。"
+            },
+            {
+              "label": "真实竞品",
+              "value": "君知否、乐甜、CHIC CHANGE/千姬、悦町（饰品）"
+            },
+            {
+              "label": "差异化",
+              "value": "35-90元价格带(¥555万月销)中轻薄方向竞品覆盖薄弱，君知否(¥71)是唯一、可引入可量化轻薄指标(网底厚度/透气孔密度)作为差异化信任锚点、用'免发网+超薄'组合卖点区别于竞品的'薄到透明'单一维度"
+            },
+            {
+              "label": "同质化风险",
+              "value": "high"
+            },
+            {
+              "label": "企业缺口",
+              "value": "自有商品标题均含'免发网/蓬松/遮白发'但未突出'薄到透明'极致轻薄差异化卖点、缺少针对轻薄感的主图视觉证据(超薄网底对比图等)、15款自有产品均为老品，无新品迭代响应轻薄趋势"
+            },
+            {
+              "label": "货架缺口",
+              "value": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验"
+            },
+            {
+              "label": "信号",
+              "value": "sf_001"
+            },
+            {
+              "label": "证据",
+              "value": "ev_00271、ev_00272、ev_00273、ev_00274、ev_00275、ev_00281、ev_00282、ev_00283、ev_00284、ev_00285、ev_00286、ev_00276、ev_00277、ev_00278、ev_00280"
+            }
+          ],
+          "signalIds": [
+            "sf_001"
+          ],
+          "evidenceIds": [
+            "ev_00271",
+            "ev_00272",
+            "ev_00273",
+            "ev_00274",
+            "ev_00275",
+            "ev_00281",
+            "ev_00282",
+            "ev_00283",
+            "ev_00284",
+            "ev_00285",
+            "ev_00286",
+            "ev_00276",
+            "ev_00277",
+            "ev_00278",
+            "ev_00280"
+          ],
+          "counterEvidenceIds": [],
+          "status": "available"
+        }
+      },
+      "sourceCoverage": [
+        "demand",
+        "trend",
+        "visual",
+        "shelf"
+      ],
+      "crossValidationMethods": [
+        "demand_trend_alignment",
+        "demand_visual_alignment",
+        "demand_shelf_fit",
+        "trend_shelf_commercialization",
+        "visual_shelf_consistency",
+        "full_chain_thread"
+      ],
+      "reasoningSteps": [
+        "先确认真实需求证据，避免把趋势、视觉或货架热度升级成需求。",
+        "再检查趋势增长与需求表达是否指向同一场景或任务。",
+        "用视觉承诺验证前台表达是否能承载该需求，但仍保留视觉假设边界。",
+        "最后用货架与竞品/自有市场证据检查商业化承接和差异化缺口。"
+      ],
+      "keyEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270",
+        "ev_00310",
+        "ev_00311",
+        "ev_00312",
+        "ev_00313",
+        "ev_00314",
+        "ev_00315",
+        "ev_00316",
+        "ev_00317",
+        "ev_00318",
+        "ev_00319",
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205",
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00281",
+        "ev_00282",
+        "ev_00283",
+        "ev_00284",
+        "ev_00285",
+        "ev_00286",
+        "ev_00276",
+        "ev_00277",
+        "ev_00278",
+        "ev_00280"
+      ]
+    },
+    "visualEvidenceAssets": [
+      {
+        "assetType": "coverImage",
+        "url": "https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813c001/okSLDfjSAEZCQSiXGApgFCTdIf9sAAsWBAVATq?lk3s=138a59ce&x-expires=2095480800&x-signature=snG%2FqoGnUewfNS29ZsKd6MWZdjI%3D&from=327834062&s=PackSourceEnum_SEARCH&se=false&sc=cover&biz_tag=pcweb_cover&l=2026053014284500CF6A6C1A9BEF6283E2",
+        "sourceEvidenceId": "ev_00001",
+        "displayRole": "representative",
+        "caption": "你们要的漫画刘海片修理教程来咯",
+        "traceStatus": "found"
+      },
+      {
+        "assetType": "coverImage",
+        "url": "https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813c001/oMJRAkDAAITAFDeQDEfE7nNAA5H39fBcAEBdmE?lk3s=138a59ce&x-expires=2095480800&x-signature=Kj6zSnCq0uFo9oJa4lR6cIhFYdk%3D&from=327834062&s=PackSourceEnum_SEARCH&se=false&sc=cover&biz_tag=pcweb_cover&l=2026053014284500CF6A6C1A9BEF6283E2",
+        "sourceEvidenceId": "ev_00067",
+        "displayRole": "supporting",
+        "caption": "20000人点赞的保姆级刘海教程\n#刘海教程 #假发片 #假发 #醒发教程 #假发分享",
+        "traceStatus": "found"
+      },
+      {
+        "assetType": "coverImage",
+        "url": "https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813/oklH2nA8DGQIDpoxCAQA1dyefRfAGLIGAHIIe0?lk3s=138a59ce&x-expires=2095480800&x-signature=HTBSJzUEwuB9FiNR57YgQk%2FfmQ0%3D&from=327834062&s=PackSourceEnum_SEARCH&se=false&sc=cover&biz_tag=pcweb_cover&l=2026053014284500CF6A6C1A9BEF6283E2",
+        "sourceEvidenceId": "ev_00133",
+        "displayRole": "supporting",
+        "caption": "假刘海打理教程！ #无广 #假发 #教程",
+        "traceStatus": "found"
+      },
+      {
+        "assetType": "coverImage",
+        "url": "https://p3-pc-sign.douyinpic.com/obj/tos-cn-i-0813c000-ce/o4A2EisdCcMUAGBBaqDaKAPAAZloDQHpAIiPk?lk3s=138a59ce&x-expires=2095480800&x-signature=jqH0T7s6BvWHQIb5V15mSr32PSA%3D&from=327834062&s=PackSourceEnum_SEARCH&se=false&sc=cover&biz_tag=pcweb_cover&l=2026053014284500CF6A6C1A9BEF6283E2",
+        "sourceEvidenceId": "ev_00155",
+        "displayRole": "supporting",
+        "caption": "原来我离出片只差一个假刘海片！\n#发型教程 #假刘海 #刘海片 #假发分享 #真人发丝假发",
+        "traceStatus": "found"
+      }
+    ],
+    "referenceFactsByStageTop5": [
+      {
+        "sourceStage": "demand",
+        "sourceLabel": "需求事实",
+        "facts": [
+          {
+            "factId": "ref_demand_001",
+            "sourceStage": "demand",
+            "factText": "夹板有链接吗？",
+            "sourceLabel": "需求事实",
+            "reasonUsed": "用于确认真实用户需求和购买意图",
+            "traceEvidenceId": "ev_00008"
+          },
+          {
+            "factId": "ref_demand_002",
+            "sourceStage": "demand",
+            "factText": "为什么我点进去链接只有摩卡色和自然色呀？想要浅棕色[流泪][流泪]",
+            "sourceLabel": "需求事实",
+            "reasonUsed": "用于确认真实用户需求和购买意图",
+            "traceEvidenceId": "ev_00009"
+          },
+          {
+            "factId": "ref_demand_003",
+            "sourceStage": "demand",
+            "factText": "买了丑的钥匙很厚像是别人修剪过的根本没有主播那么长那么轻薄带上像村姑[钱]",
+            "sourceLabel": "需求事实",
+            "reasonUsed": "用于确认真实用户需求和购买意图",
+            "traceEvidenceId": "ev_00011"
+          },
+          {
+            "factId": "ref_demand_004",
+            "sourceStage": "demand",
+            "factText": "浅棕色的链接怎么没有",
+            "sourceLabel": "需求事实",
+            "reasonUsed": "用于确认真实用户需求和购买意图",
+            "traceEvidenceId": "ev_00016"
+          },
+          {
+            "factId": "ref_demand_005",
+            "sourceStage": "demand",
+            "factText": "我想要直板夹链接 宝",
+            "sourceLabel": "需求事实",
+            "reasonUsed": "用于确认真实用户需求和购买意图",
+            "traceEvidenceId": "ev_00017"
+          }
+        ]
+      },
+      {
+        "sourceStage": "trend",
+        "sourceLabel": "趋势事实",
+        "facts": [
+          {
+            "factId": "ref_trend_001",
+            "sourceStage": "trend",
+            "factText": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+            "sourceLabel": "趋势事实",
+            "reasonUsed": "用于确认增长方向和扩散速度",
+            "traceEvidenceId": "ev_00310"
+          },
+          {
+            "factId": "ref_trend_002",
+            "sourceStage": "trend",
+            "factText": "【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发",
+            "sourceLabel": "趋势事实",
+            "reasonUsed": "用于确认增长方向和扩散速度",
+            "traceEvidenceId": "ev_00311"
+          },
+          {
+            "factId": "ref_trend_003",
+            "sourceStage": "trend",
+            "factText": "刘海假发女片头顶补发真发增发量遮白发高颅顶自然前额无痕补发片",
+            "sourceLabel": "趋势事实",
+            "reasonUsed": "用于确认增长方向和扩散速度",
+            "traceEvidenceId": "ev_00312"
+          },
+          {
+            "factId": "ref_trend_004",
+            "sourceStage": "trend",
+            "factText": "刘海假发女片头顶补发蓬松高颅顶真发遮白发自然前额空气八字刘海",
+            "sourceLabel": "趋势事实",
+            "reasonUsed": "用于确认增长方向和扩散速度",
+            "traceEvidenceId": "ev_00313"
+          },
+          {
+            "factId": "ref_trend_005",
+            "sourceStage": "trend",
+            "factText": "大面积遮白发假发女片头顶增发量蓬松高颅顶全真发前额无痕补发片",
+            "sourceLabel": "趋势事实",
+            "reasonUsed": "用于确认增长方向和扩散速度",
+            "traceEvidenceId": "ev_00314"
+          }
+        ]
+      },
+      {
+        "sourceStage": "visual",
+        "sourceLabel": "视觉事实",
+        "facts": [
+          {
+            "factId": "ref_visual_001",
+            "sourceStage": "visual",
+            "factText": "你们要的漫画刘海片修理教程来咯",
+            "sourceLabel": "视觉事实",
+            "reasonUsed": "用于确认视觉承诺和展示方式",
+            "traceEvidenceId": "ev_00001"
+          },
+          {
+            "factId": "ref_visual_002",
+            "sourceStage": "visual",
+            "factText": "20000人点赞的保姆级刘海教程 #刘海教程 #假发片 #假发 #醒发教程 #假发分享",
+            "sourceLabel": "视觉事实",
+            "reasonUsed": "用于确认视觉承诺和展示方式",
+            "traceEvidenceId": "ev_00067"
+          },
+          {
+            "factId": "ref_visual_003",
+            "sourceStage": "visual",
+            "factText": "假刘海打理教程！ #无广 #假发 #教程",
+            "sourceLabel": "视觉事实",
+            "reasonUsed": "用于确认视觉承诺和展示方式",
+            "traceEvidenceId": "ev_00133"
+          },
+          {
+            "factId": "ref_visual_004",
+            "sourceStage": "visual",
+            "factText": "原来我离出片只差一个假刘海片！ #发型教程 #假刘海 #刘海片 #假发分享 #真人发丝假发",
+            "sourceLabel": "视觉事实",
+            "reasonUsed": "用于确认视觉承诺和展示方式",
+            "traceEvidenceId": "ev_00155"
+          },
+          {
+            "factId": "ref_visual_005",
+            "sourceStage": "visual",
+            "factText": "细软塌焚决交出！（妈妈级别的教程） #假发片#最自然的假发片#细软塌焚决#打理教程",
+            "sourceLabel": "视觉事实",
+            "reasonUsed": "用于确认视觉承诺和展示方式",
+            "traceEvidenceId": "ev_00161"
+          }
+        ]
+      },
+      {
+        "sourceStage": "shelf",
+        "sourceLabel": "货架事实",
+        "facts": [
+          {
+            "factId": "ref_shelf_001",
+            "sourceStage": "shelf",
+            "factText": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+            "sourceLabel": "货架事实",
+            "reasonUsed": "用于确认货架承接、竞品和差异化",
+            "traceEvidenceId": "ev_00271"
+          },
+          {
+            "factId": "ref_shelf_002",
+            "sourceStage": "shelf",
+            "factText": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+            "sourceLabel": "货架事实",
+            "reasonUsed": "用于确认货架承接、竞品和差异化",
+            "traceEvidenceId": "ev_00272"
+          },
+          {
+            "factId": "ref_shelf_003",
+            "sourceStage": "shelf",
+            "factText": "无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴",
+            "sourceLabel": "货架事实",
+            "reasonUsed": "用于确认货架承接、竞品和差异化",
+            "traceEvidenceId": "ev_00273"
+          },
+          {
+            "factId": "ref_shelf_004",
+            "sourceStage": "shelf",
+            "factText": "假刘海真发发片轻薄胎毛刘海自然前额头顶补发假发片发际线假发贴",
+            "sourceLabel": "货架事实",
+            "reasonUsed": "用于确认货架承接、竞品和差异化",
+            "traceEvidenceId": "ev_00274"
+          },
+          {
+            "factId": "ref_shelf_005",
+            "sourceStage": "shelf",
+            "factText": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+            "sourceLabel": "货架事实",
+            "reasonUsed": "用于确认货架承接、竞品和差异化",
+            "traceEvidenceId": "ev_00275"
+          }
+        ]
+      }
+    ],
+    "riskAndGapSummary": {
+      "risks": [
+        "noDemandEvidence",
+        "weakDataQuality",
+        "visualOnlyClaim",
+        "noShelfFit",
+        "noEnterpriseFit",
+        "complianceRisk",
+        "promiseProofGap",
+        "EnterpriseOpportunityStrategy",
+        "趋势信号不能替代真实需求证据",
+        "视觉内容不能升级为 verified demand",
+        "自有承接需复核",
+        "自有市场表现不能替代真实竞品差异化判断",
+        "需要围绕真实竞品保留差异化证明",
+        "竞品已覆盖且存在同质化风险",
+        "需要差异化，否则进入同质化竞争",
+        "主图承诺需要评价和真实佩戴证明支撑",
+        "视觉承诺不能替代需求证明",
+        "企业承接仍需自有货架数据"
+      ],
+      "gaps": [
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+        "部分speedType=3商品MoM数据缺失",
+        "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍",
+        "自有商品标题均含'免发网/蓬松/遮白发'但未突出'薄到透明'极致轻薄差异化卖点",
+        "缺少针对轻薄感的主图视觉证据(超薄网底对比图等)",
+        "15款自有产品均为老品，无新品迭代响应轻薄趋势",
+        "自有产品卖点未对齐竞品'薄到透明'的核心承诺",
+        "缺少主图层面的轻薄工艺可视化展示",
+        "无用户评价数据验证自有产品自然感体验"
+      ],
+      "nonUpgradeableClaims": [
+        "视觉承诺不能升级为真实需求",
+        "趋势增长不能替代购买意图",
+        "自有市场表现不能替代真实竞品差异化判断"
+      ]
+    }
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "checks": {
+      "sourceQualityPass": true,
+      "threadCountPass": true,
+      "threadRefsPass": true,
+      "evidenceRefsPass": true,
+      "nextStepsValid": true,
+      "coreSynthesisPass": true,
+      "sourceFactsPass": true,
+      "coreViewpointRefsPass": true,
+      "noOpportunityScore": true
+    },
+    "issues": []
+  }
+}

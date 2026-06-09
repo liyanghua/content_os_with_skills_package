@@ -1,0 +1,345 @@
+{
+  "taskId": "shelf_liuhaipian_202604",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-06-08T10:47:52.901932+00:00",
+  "source": {
+    "provider": "sky_tree_market_insight",
+    "baseUrl": "https://ds-proxy.zw-ai.com",
+    "tenantId": "008385",
+    "userId": "1992156223758704642"
+  },
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片"
+  },
+  "toolExecutions": [
+    {
+      "toolName": "sky_tree.market.monthly_top_goods",
+      "endpoint": "/ind-api/data/ads_ind_trade_category_goods_m",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-04-01",
+        "end_date": "2026-04-01",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/monthly_top_goods.json",
+      "recordCount": 300,
+      "status": "success",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.monthly_speed_goods",
+      "endpoint": "/ind-api/data/ads_ind_sycm_speed_category_goods_m",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-04-01",
+        "end_date": "2026-04-01",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/monthly_speed_goods.json",
+      "recordCount": 355,
+      "status": "success",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.weekly_top_goods",
+      "endpoint": "/ind-api/data/ads_ind_trade_category_goods_w",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-05-04",
+        "end_date": "2026-05-04",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "week:2026-05-04",
+      "rawResponsePath": "shelf/raw/weekly_top_goods.json",
+      "recordCount": 300,
+      "status": "success",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.weekly_speed_goods",
+      "endpoint": "/ind-api/data/ads_ind_category_speed_goods_w",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "start_date": "2026-05-04",
+        "end_date": "2026-05-04",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "week:2026-05-04",
+      "rawResponsePath": "shelf/raw/weekly_speed_goods.json",
+      "recordCount": 300,
+      "status": "success",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.price_band_summary",
+      "endpoint": "/ind-api/data/ads_price_range_rank_m",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "business_date": "2026-04-01",
+        "is_top300": null,
+        "keywords": ""
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/price_band_summary.json",
+      "recordCount": 6,
+      "status": "success",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.industry_keywords_7d",
+      "endpoint": "/ind-api/data/ads_industry_keywords_7d",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "category_id": "50023285",
+        "start_date": "2026-05-16",
+        "end_date": "2026-05-16",
+        "pageNum": 1,
+        "pageSize": 300
+      },
+      "period": "7d:2026-05-16",
+      "rawResponsePath": "shelf/raw/industry_keywords_7d.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.self.goods_list",
+      "endpoint": "/self-api/data/goods/get_goods",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "shop_id": "369140217",
+        "c_id": "50023285",
+        "user_id_list": "1992156223758704642",
+        "start_date": "2026-05-13",
+        "end_date": "2026-05-13",
+        "sortColumn": "real_amount",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "period": "current",
+      "rawResponsePath": "shelf/raw/own_goods.json",
+      "recordCount": 46,
+      "status": "success",
+      "warnings": []
+    },
+    {
+      "toolName": "sky_tree.market.price_band_goods",
+      "endpoint": "/ind-api/data/ads_goods_price_range_rank_m_cust_price",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "cid": "50023285",
+        "business_date": "2026-04-01",
+        "is_top300": null,
+        "pageNum": 1,
+        "pageSize": 100,
+        "keywords": "头顶|白发|自然|轻薄|真发"
+      },
+      "period": "month:2026-04-01",
+      "rawResponsePath": "shelf/raw/price_band_goods_*.json",
+      "recordCount": 2018,
+      "status": "success",
+      "warnings": [
+        "open-ended price band used max_price=99999 as ceiling (API requires max_price)."
+      ],
+      "fileBreakdown": [
+        {
+          "file": "price_band_goods_230_490_头顶.json",
+          "recordCount": 214,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_230_490_白发.json",
+          "recordCount": 153,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_230_490_自然.json",
+          "recordCount": 10,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_230_490_轻薄.json",
+          "recordCount": 14,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_230_490_真发.json",
+          "recordCount": 86,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_1140_inf_头顶.json",
+          "recordCount": 16,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_1140_inf_白发.json",
+          "recordCount": 6,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_1140_inf_自然.json",
+          "recordCount": 1,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_1140_inf_轻薄.json",
+          "recordCount": 2,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_1140_inf_真发.json",
+          "recordCount": 6,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_35_头顶.json",
+          "recordCount": 48,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_35_白发.json",
+          "recordCount": 26,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_35_自然.json",
+          "recordCount": 57,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_35_轻薄.json",
+          "recordCount": 4,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_35_真发.json",
+          "recordCount": 82,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_90_230_头顶.json",
+          "recordCount": 264,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_90_230_白发.json",
+          "recordCount": 160,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_90_230_自然.json",
+          "recordCount": 13,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_90_230_轻薄.json",
+          "recordCount": 15,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_90_230_真发.json",
+          "recordCount": 104,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_490_1140_头顶.json",
+          "recordCount": 141,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_490_1140_白发.json",
+          "recordCount": 82,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_490_1140_自然.json",
+          "recordCount": 5,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_490_1140_轻薄.json",
+          "recordCount": 15,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_490_1140_真发.json",
+          "recordCount": 66,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_35_90_头顶.json",
+          "recordCount": 180,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_35_90_白发.json",
+          "recordCount": 68,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_35_90_自然.json",
+          "recordCount": 56,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_35_90_轻薄.json",
+          "recordCount": 7,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_35_90_真发.json",
+          "recordCount": 117,
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "toolName": "sky_tree.self.goods_metrics_nd",
+      "endpoint": "/self-api/data/goods/ads_fact_item_summary_nd",
+      "tenantId": "008385",
+      "userId": "1992156223758704642",
+      "categoryId": "50023285",
+      "requestParams": {
+        "start_date": "2026-05-10",
+        "end_date": "2026-05-13",
+        "goods_id_list": "858945669535,1007497424887,1041004727308,1043262497869,858793395631,858333044254,869501366841,865489563355,1030115163196,947014795074,870267359369,923352679353,1039197002996,858984182952,1024022477789,1044643027951,920032485696,1024443302601,856747936622,1044482896386,927335638969,1027198003813,923134598800,855152489422,878289933542,928331664683,1027899654596,922552513830,894735270407,849367903027,857098456509,923831010665,848912672458,1018558337190,1012197819771,846834335134,1026517793899,851755504625,868085106546,996040031426,907968717943,851448175481,907509111654,880000189209,861485415511,852626299003"
+      },
+      "period": "nd:2026-05-10_to_2026-05-13",
+      "rawResponsePath": "shelf/raw/own_goods_metrics_nd.json",
+      "recordCount": 140,
+      "status": "success",
+      "warnings": []
+    }
+  ],
+  "overallStatus": "complete",
+  "gapsSummary": "All 9 tools executed successfully. 9/9 success."
+}

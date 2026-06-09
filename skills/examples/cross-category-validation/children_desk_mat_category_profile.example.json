@@ -1,0 +1,11 @@
+{
+  "categoryId": "children-desk-mat",
+  "categoryName": "儿童桌垫",
+  "demandTypes": ["防污易清洁", "护眼", "防滑", "安全无味", "尺寸适配", "学习场景收纳"],
+  "trendDimensions": ["护眼学习桌搭", "低气味材质", "可擦写", "大尺寸覆盖", "儿童房视觉统一"],
+  "visualPromiseTypes": ["干净整洁", "护眼柔和", "安全材质", "桌面保护", "学习氛围"],
+  "proofContentPatterns": ["污渍擦拭对比", "材质近拍", "尺寸覆盖展示", "儿童使用场景", "气味/检测证明"],
+  "shelfFields": ["尺寸", "材质", "厚度", "颜色", "气味说明", "检测证明", "价格带", "评价证明"],
+  "riskGates": ["noDemandEvidence", "promiseProofGap", "complianceRisk", "noShelfFit"],
+  "defaultParameterPackRef": "children_desk_mat_parameter_pack.example.json"
+}

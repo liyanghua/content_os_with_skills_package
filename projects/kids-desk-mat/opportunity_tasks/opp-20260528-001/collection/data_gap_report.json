@@ -1,0 +1,47 @@
+{
+  "taskId": "opp-20260528-001",
+  "assessedAt": "2026-05-28T20:43:50.214462",
+  "gaps": [
+    {
+      "gapId": "gap-001",
+      "sourceType": "comments",
+      "description": "用户评论数据未导入：文件路径或文本内容待提供",
+      "impact": "无法提取用户痛点、需求频率、差评主题",
+      "blocking": true,
+      "action": "请提供评论文件路径或直接粘贴评论文本"
+    },
+    {
+      "gapId": "gap-002",
+      "sourceType": "competitor_products",
+      "description": "竞品截图未导入：文件路径待提供",
+      "impact": "无法分析价格带分布、主图风格、卖点结构",
+      "blocking": true,
+      "action": "请提供截图文件路径"
+    },
+    {
+      "gapId": "gap-003",
+      "sourceType": "content_platform",
+      "description": "达人视频摘要未导入：文件路径或文本待提供",
+      "impact": "无法分析内容热度、种草角度、前3秒模式",
+      "blocking": true,
+      "action": "请提供摘要文件路径或文本"
+    },
+    {
+      "gapId": "gap-004",
+      "sourceType": "category_profile",
+      "description": "无品类基础画像：类目规模、增速、搜索趋势未知",
+      "impact": "无法判断品类大盘是增长还是萎缩",
+      "blocking": false,
+      "action": "可从竞品数据反推基础画像，非阻塞项"
+    },
+    {
+      "gapId": "gap-005",
+      "sourceType": "enterprise_strategy",
+      "description": "无企业策略输入",
+      "impact": "无法做企业定制化评分，使用品类通用参数",
+      "blocking": false,
+      "action": "跳过 enterprise-data-fusion，后续可用品类通用逻辑"
+    }
+  ],
+  "overallReadiness": "blocked_pending_data_upload"
+}

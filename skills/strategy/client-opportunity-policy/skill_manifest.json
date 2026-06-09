@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "client-opportunity-policy",
+  "skillGroup": "strategy",
+  "stage": "L3.strategy_overlay",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把租户原始策略文档经 tenant manifest 转成结构化 ClientOpportunityPolicy overlay，不内嵌任何企业字面量。",
+  "owner": "content-os",
+  "version": "0.2.0",
+  "inputs": [
+    {"alias": "tenantManifest", "argName": "--tenant-manifest", "required": true, "type": "path", "pathScope": "tenant-scoped", "description": "tenants/<tenantId>/tenant_manifest.json，唯一业务入口，含 rawDocs + policyRuleBindings"},
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped", "description": "本次分析产物根，policy 写出到 strategy/ 下"},
+    {"alias": "ruleDict", "argName": "--rule-dict", "required": false, "type": "path", "pathScope": "repo-scoped", "description": "policy_rule_dictionary 模板；缺省按 repo-root walking 自动定位", "fallback": "skills/onboarding/templates/policy_rule_dictionary.template.json"}
+  ],
+  "outputs": [
+    {"alias": "clientPolicy", "relativePath": "strategy/client_opportunity_policy.json", "format": "json", "schemaRef": "shared/schemas.md#ClientOpportunityPolicy"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_client_opportunity_policy.py", "args": ["--tenant-manifest", "{tenantManifestPath}", "--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_client_opportunity_policy.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "TenantManifest", "optional": false, "source": "onboarding"}
+  ],
+  "produces": [
+    {"contract": "ClientOpportunityPolicy", "multiplicity": "single", "describes": "企业策略 overlay，喂给 parameter-pack-management resolver"}
+  ],
+  "preconditions": [
+    "工作区已存在 tenant_manifest.json 且 rawDocs 路径可解析",
+    "policy_rule_dictionary 可解析，每条 binding 的 ruleType/recommendedActionType 合法"
+  ],
+  "postconditions": [
+    "strategy/client_opportunity_policy.json 写入成功",
+    "enterpriseId/enterpriseName 来自 manifest.tenantId/tenantName 而非脚本字面量",
+    "每条 rule 的 excerpt 可反查到 rawDoc 与 matchKeywords"
+  ],
+  "fallbackPolicy": [
+    "缺 tenant_manifest 时跳过 client overlay，不阻塞主链",
+    "某 rawDoc 缺失时跳过对应 binding 并记 materialGaps"
+  ],
+  "guardrails": [
+    "脚本本体不写任何企业字面量、文档名或维度字典；全部来自 manifest + rule dictionary",
+    "未知或不匹配的 ruleType/action 视为 hard issue",
+    "竞品打法只能作为对标和差异化参考"
+  ],
+  "tags": ["content-os", "client-policy", "tenant-onboarding", "strategy"],
+  "relatedSkills": ["parameter-pack-management", "opportunity-card", "opportunity-score-gate"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "client-policy", "tenant-onboarding"], "activationHints": ["tenant manifest provided", "before parameter-pack resolve"]},
+    "openclaw": {"toolName": "client-opportunity-policy", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "tenant"}
+  }
+}

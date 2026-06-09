@@ -1,0 +1,128 @@
+{
+  "taskId": "",
+  "skillName": "insight-report",
+  "createdAt": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "insightReportRef": "insight/insight_report.json",
+    "evidencePackRef": "evidence/evidence_pack.json"
+  },
+  "preflight": {
+    "status": "pending|passed|warning|failed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "deckSections": [
+    {
+      "sectionId": "key_insight_viewpoint",
+      "title": "",
+      "cardIds": []
+    },
+    {
+      "sectionId": "metric_overview",
+      "title": "",
+      "cardIds": []
+    },
+    {
+      "sectionId": "evidence_support",
+      "title": "",
+      "cardIds": []
+    },
+    {
+      "sectionId": "key_fact_references",
+      "title": "",
+      "cardIds": []
+    },
+    {
+      "sectionId": "risk_gap",
+      "title": "",
+      "cardIds": []
+    }
+  ],
+  "cards": [
+    {
+      "cardId": "",
+      "cardType": "key_insight_viewpoint|evidence_support|key_fact_references|risk_gap",
+      "headline": "",
+      "subheadline": "",
+      "displayCopy": {
+        "businessMeaning": "",
+        "known": [],
+        "hypothesis": [],
+        "missing": [],
+        "risk": [],
+        "nextStep": ""
+      },
+      "mediaAssets": [
+        {
+          "assetType": "coverImage|mainImage|videoFirstFrame|supportingImage",
+          "url": "",
+          "sourceEvidenceId": "",
+          "displayRole": "representative|supporting",
+          "caption": "",
+          "traceStatus": "found|missing"
+        }
+      ],
+      "layoutRole": "half|wide",
+      "sourceFacts": {
+        "demand": {
+          "detailFacts": []
+        },
+        "trend": {
+          "detailFacts": []
+        },
+        "visual": {
+          "detailFacts": []
+        },
+        "shelf": {
+          "detailFacts": []
+        }
+      },
+      "signalHints": {
+        "demand": "",
+        "trend": "",
+        "visual": "",
+        "shelf": ""
+      },
+      "crossValidationMethods": [],
+      "referenceFactGroups": [
+        {
+          "sourceStage": "demand|trend|visual|shelf",
+          "sourceLabel": "",
+          "facts": [
+            {
+              "factId": "",
+              "sourceStage": "demand|trend|visual|shelf",
+              "factText": "",
+              "sourceLabel": "",
+              "reasonUsed": "",
+              "traceEvidenceId": ""
+            }
+          ]
+        }
+      ],
+      "viewpoints": [],
+      "sourceThreadIds": [],
+      "qualityStatus": "verified|needs_review|unverified",
+      "traceRefs": {
+        "demandSignalIds": [],
+        "trendSignalIds": [],
+        "visualPromiseIds": [],
+        "shelfSignalIds": [],
+        "evidenceIds": []
+      },
+      "metricGroups": {
+        "contentEngagement": {},
+        "marketCompetition": {},
+        "ownProductPerformance": {},
+        "metricSummary": {}
+      }
+    }
+  ],
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "checks": {},
+    "issues": []
+  }
+}

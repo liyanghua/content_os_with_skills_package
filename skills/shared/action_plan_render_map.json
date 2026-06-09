@@ -1,0 +1,54 @@
+{
+  "version": "0.1.0",
+  "status": {
+    "ready": "可执行",
+    "blocked": "需补证据",
+    "skipped": "暂不执行"
+  },
+  "stage": {
+    "both": "内容与货架共用",
+    "shelf": "货架承接",
+    "content": "内容种草"
+  },
+  "skill": {
+    "title-optimizer": "标题与首屏文案",
+    "main-image-spec": "主图方案",
+    "detail-page-builder": "详情页模块",
+    "video-storyboard": "短视频分镜",
+    "content-script": "内容脚本",
+    "link-fission-planner": "链接分流方案",
+    "new-product-validation": "新品验证方案"
+  },
+  "dimension": {
+    "demand": "需求痛点",
+    "trend": "趋势变化",
+    "visual": "视觉证明",
+    "metric": "关键指标",
+    "shelf": "货架承接"
+  },
+  "qualityStatus": {
+    "supported": "证据充分",
+    "partial": "证据部分覆盖",
+    "missing": "缺少证据"
+  },
+  "severity": {
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "path": {
+    "modify_existing_product": "优化现有商品",
+    "link_fission_test": "链接分流测试",
+    "content_validation": "内容验证",
+    "new_product_validation": "新品验证",
+    "new_product_or_sku_validation": "新品或 SKU 验证"
+  },
+  "gapSource": {
+    "demand": "需求证据",
+    "trend": "趋势证据",
+    "visual": "视觉证明",
+    "metric": "关键指标",
+    "shelf": "货架承接",
+    "unknown": "证据链"
+  }
+}

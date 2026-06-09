@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "main-image-spec",
+  "skillGroup": "execution",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "切出主图 spec：shotList + firstScreen.proofAssetPtr + keyTerms，供货架侧主图工具消费。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "scenario",
+  "executionStage": "shelf",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"}
+  ],
+  "outputs": [
+    {"alias": "brief", "relativePath": "execution/main-image-spec_brief.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBrief"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_main_image_spec_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_main_image_spec_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": true, "source": "opportunity-action-plan"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBrief", "multiplicity": "single", "describes": "main-image-spec scenario-scoped brief (shelf side)"}
+  ],
+  "preconditions": [
+    "execution_blueprint.json present and validated",
+    "scenario.shotList 至少包含 1 个 shot 时该 item 才能 ready"
+  ],
+  "postconditions": [
+    "execution/main-image-spec_brief.json exists",
+    "stats.ready + stats.blocked + stats.skipped == stats.total"
+  ],
+  "fallbackPolicy": [
+    "scenario 缺 shotList 或 proofAssetPtr → item.status=blocked 并写 blockedReasons"
+  ],
+  "guardrails": [
+    "本 skill 不渲染图片、不调图像模型；只输出 spec 与 prompt-ready slice",
+    "不引用品类字面量；shotList 的 description 由 blueprint 透传"
+  ],
+  "tags": ["content-os", "execution", "main-image"],
+  "relatedSkills": ["opportunity-action-plan", "opportunity-execution-blueprint", "opportunity-expression"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "execution", "main-image-spec"], "activationHints": ["after action-plan handoff", "shelf-side scenario only"]},
+    "openclaw": {"toolName": "main-image-spec", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

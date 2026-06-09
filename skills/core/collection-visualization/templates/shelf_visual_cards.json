@@ -1,0 +1,72 @@
+{
+  "taskId": "",
+  "skillName": "collection-visualization",
+  "sourceSkillName": "shelf-market-intelligence",
+  "createdAt": null,
+  "domain": "shelf",
+  "source": {
+    "providerType": "sky_tree_market",
+    "tenantIdPresent": false,
+    "userIdPresent": false
+  },
+  "categoryProfile": {
+    "categoryId": "",
+    "categoryName": ""
+  },
+  "summary": {
+    "interfaceCount": 8,
+    "rawFileCount": 0,
+    "cardCount": 0,
+    "evidenceCandidateCount": 0,
+    "maxCardsPerInterface": 20,
+    "warningCount": 0
+  },
+  "interfaceGroups": [
+    {
+      "interfaceName": "sky_tree.market.monthly_top_goods",
+      "interfaceDisplayName": "月热销商品",
+      "endpoint": "",
+      "status": "success",
+      "period": "",
+      "requestParams": {},
+      "rawFiles": ["shelf/raw/monthly_top_goods.json"],
+      "rawFileCount": 1,
+      "recordCount": 0,
+      "manifestRecordCount": 0,
+      "fileBreakdown": [],
+      "responseMeta": [],
+      "cardCount": 0,
+      "warnings": []
+    }
+  ],
+  "cards": [
+    {
+      "cardId": "",
+      "taskId": "",
+      "domain": "shelf",
+      "interfaceName": "sky_tree.market.monthly_top_goods",
+      "interfaceDisplayName": "月热销商品",
+      "rawFile": "shelf/raw/monthly_top_goods.json",
+      "rawRefs": [
+        {
+          "rawPath": "shelf/raw/monthly_top_goods.json",
+          "recordIndex": 0
+        }
+      ],
+      "entityType": "product",
+      "entityId": "",
+      "title": "",
+      "subtitle": "",
+      "rank": null,
+      "primaryMetrics": [],
+      "secondaryMetrics": [],
+      "dimensions": {},
+      "priceBand": null,
+      "keyword": null,
+      "warnings": [],
+      "evidenceCandidateRefs": []
+    }
+  ],
+  "warnings": [],
+  "dataGaps": []
+}

@@ -1,0 +1,12 @@
+{
+  "enterpriseId": "sky_tree",
+  "enterpriseName": "天空树",
+  "enterpriseIdentity": {
+    "ownBrandNames": ["天空树"],
+    "ownBrandAliases": ["Sky Tree"],
+    "ownShopNames": ["天空树旗舰店", "沐妍假发旗舰店"],
+    "ownShopIds": ["369140217"],
+    "matchPolicy": "exact_or_alias"
+  },
+  "ownedDataRefs": {}
+}

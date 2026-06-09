@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Shelf Visual Dashboard Template</title>
+</head>
+<body>
+  <main>
+    <section data-role="task-summary">
+      taskId / category / interfaceCount / rawFileCount / cardCount / evidenceCandidateCount / warnings
+    </section>
+
+    <section data-role="interface-groups">
+      <article data-role="interface-section">
+        interfaceName / displayName / endpoint / status / period / rawFiles / recordCount / responseMeta / warnings
+        <div data-role="shelf-cards">
+          card title / primary metrics / secondary metrics / dimensions / rawRefs / card warnings
+        </div>
+      </article>
+    </section>
+
+    <section data-role="audit">
+      empty result / missing expected fields / non-200 code / raw file missing / unrecognized schema
+    </section>
+  </main>
+</body>
+</html>

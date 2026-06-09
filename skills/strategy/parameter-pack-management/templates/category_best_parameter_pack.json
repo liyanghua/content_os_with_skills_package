@@ -1,0 +1,23 @@
+{
+  "packId": "",
+  "packType": "categoryBest",
+  "categoryId": "",
+  "categoryName": "",
+  "baseIndustryPackRef": "industry_default_v1",
+  "version": "0.1.0",
+  "dimensionOverrides": {},
+  "factOverrides": {},
+  "thresholdOverrides": {},
+  "gateOverrides": [],
+  "themeClusteringPolicy": {
+    "minEvidenceRefsPerTheme": 1,
+    "strongPatternPriority": [],
+    "splitPreference": [],
+    "fallbackMode": "merge_to_primary"
+  },
+  "evidencePreference": {},
+  "experimentPolicy": {},
+  "applicableScenes": [],
+  "knownFailureModes": [],
+  "learnedFromRuns": []
+}

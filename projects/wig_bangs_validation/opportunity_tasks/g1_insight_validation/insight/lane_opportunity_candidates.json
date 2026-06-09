@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-vector-optimizer",
+  "createdAt": "2026-06-09T02:49:19.299042+00:00",
+  "inputRefs": {
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "laneEvidenceMatrixRef": "insight/lane_evidence_matrix.json",
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json"
+  },
+  "laneOpportunityCandidates": [
+    {
+      "laneCandidateId": "loc_001",
+      "opportunityId": "opportunity_001",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "sourceOpportunityCardId": "opportunity_001",
+      "title": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+      "demandCluster": "发量焦虑/防脱人群、遮白发人群 × 抖音评论区购买入口 × 发缝/头顶问题、脱发/发量少 × 轻薄无边、递针手织 × 自然无感、空气刘海",
+      "scenarioPersona": "发量焦虑/防脱人群、遮白发人群在抖音评论区购买入口下的购买/使用任务",
+      "painJob": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "trendSignal": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+      "visualPromise": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+      "shelfGap": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+      "ownCoverage": {
+        "ownCoveredTerms": [
+          "高颅顶",
+          "遮白发",
+          "裸感",
+          "无边"
+        ],
+        "uncoveredTerms": [
+          "遮发缝"
+        ],
+        "coveredOwnGoodsIds": [
+          "886079113731",
+          "1033187011110",
+          "739107419554",
+          "1009983449772",
+          "720430979715",
+          "1029318423235",
+          "1037565744391",
+          "1034412162105"
+        ],
+        "coverageRatio": 0.8,
+        "verdict": "fully_covered"
+      },
+      "verifiableAction": "用端到端样本做转化验证",
+      "reverseEvidence": [
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "matchedLanes": {
+        "audienceLanes": [
+          {
+            "laneKey": "hair_volume_anxiety_users",
+            "laneType": "audienceLanes",
+            "label": "发量焦虑/防脱人群",
+            "matchedTerms": [
+              "脱发",
+              "发际线",
+              "发缝"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "white_hair_cover_users",
+            "laneType": "audienceLanes",
+            "label": "遮白发人群",
+            "matchedTerms": [
+              "遮白发",
+              "白发",
+              "遮发缝",
+              "妈妈",
+              "中老年",
+              "减龄"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "craftLanes": [
+          {
+            "laneKey": "thin_invisible_edge_craft",
+            "laneType": "craftLanes",
+            "label": "轻薄无边",
+            "matchedTerms": [
+              "轻薄"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00011"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "hand_tied_ventilation_craft",
+            "laneType": "craftLanes",
+            "label": "递针手织",
+            "matchedTerms": [
+              "递针",
+              "手织"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "styleLanes": [
+          {
+            "laneKey": "natural_invisible_style",
+            "laneType": "styleLanes",
+            "label": "自然无感",
+            "matchedTerms": [
+              "自然"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00009"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "air_bangs_style",
+            "laneType": "styleLanes",
+            "label": "空气刘海",
+            "matchedTerms": [
+              "空气刘海",
+              "轻薄刘海",
+              "漫画刘海"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "scenarioLanes": [
+          {
+            "laneKey": "purchase_entry_scene",
+            "laneType": "scenarioLanes",
+            "label": "抖音评论区购买入口",
+            "matchedTerms": [
+              "链接"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00077"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 9
+            },
+            "userEvidenceCount": 9,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          }
+        ],
+        "hairTypeLanes": [
+          {
+            "laneKey": "hair_parting_scalp_issue",
+            "laneType": "hairTypeLanes",
+            "label": "发缝/头顶问题",
+            "matchedTerms": [
+              "头顶"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00036"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "hair_loss_volume_issue",
+            "laneType": "hairTypeLanes",
+            "label": "脱发/发量少",
+            "matchedTerms": [
+              "脱发"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ]
+      },
+      "missingLanes": [],
+      "proxyOnlyLanes": [],
+      "laneSummary": {
+        "matchedLanes": {
+          "audienceLanes": [
+            {
+              "laneKey": "hair_volume_anxiety_users",
+              "label": "发量焦虑/防脱人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "white_hair_cover_users",
+              "label": "遮白发人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "craftLanes": [
+            {
+              "laneKey": "thin_invisible_edge_craft",
+              "label": "轻薄无边",
+              "laneType": "craftLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hand_tied_ventilation_craft",
+              "label": "递针手织",
+              "laneType": "craftLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "styleLanes": [
+            {
+              "laneKey": "natural_invisible_style",
+              "label": "自然无感",
+              "laneType": "styleLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "air_bangs_style",
+              "label": "空气刘海",
+              "laneType": "styleLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "scenarioLanes": [
+            {
+              "laneKey": "purchase_entry_scene",
+              "label": "抖音评论区购买入口",
+              "laneType": "scenarioLanes",
+              "evidenceCount": 9,
+              "proxyOnly": false
+            }
+          ],
+          "hairTypeLanes": [
+            {
+              "laneKey": "hair_parting_scalp_issue",
+              "label": "发缝/头顶问题",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hair_loss_volume_issue",
+              "label": "脱发/发量少",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ]
+        },
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": []
+      },
+      "evidenceRoles": {
+        "userEvidenceCount": 12,
+        "shelfEvidenceCount": 0,
+        "ownEvidenceCount": 0,
+        "proxyEvidenceCount": 0,
+        "supportingEvidenceCount": 12,
+        "proxyOnly": false
+      },
+      "sourceEvidenceRefs": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077"
+      ],
+      "businessReadinessSeed": "validated",
+      "readinessReasons": []
+    },
+    {
+      "laneCandidateId": "loc_002",
+      "opportunityId": "opportunity_002",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "sourceOpportunityCardId": "opportunity_002",
+      "title": "自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证",
+      "demandCluster": "发量焦虑/防脱人群、遮白发人群 × 抖音评论区购买入口 × 发缝/头顶问题、脱发/发量少 × 轻薄无边、递针手织 × 自然无感、空气刘海",
+      "scenarioPersona": "发量焦虑/防脱人群、遮白发人群在抖音评论区购买入口下的购买/使用任务",
+      "painJob": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "trendSignal": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+      "visualPromise": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+      "shelfGap": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+      "ownCoverage": {
+        "ownCoveredTerms": [],
+        "uncoveredTerms": [],
+        "coveredOwnGoodsIds": [],
+        "coverageRatio": 0.0,
+        "verdict": "uncovered"
+      },
+      "verifiableAction": "在趋势上升期做内容裂变验证",
+      "reverseEvidence": [
+        "缺视觉证明",
+        "缺货架承接证据",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "matchedLanes": {
+        "audienceLanes": [
+          {
+            "laneKey": "hair_volume_anxiety_users",
+            "laneType": "audienceLanes",
+            "label": "发量焦虑/防脱人群",
+            "matchedTerms": [
+              "脱发",
+              "发际线",
+              "发缝"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "white_hair_cover_users",
+            "laneType": "audienceLanes",
+            "label": "遮白发人群",
+            "matchedTerms": [
+              "遮白发",
+              "白发",
+              "遮发缝",
+              "妈妈",
+              "中老年",
+              "减龄"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "craftLanes": [
+          {
+            "laneKey": "thin_invisible_edge_craft",
+            "laneType": "craftLanes",
+            "label": "轻薄无边",
+            "matchedTerms": [
+              "轻薄"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00011"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "hand_tied_ventilation_craft",
+            "laneType": "craftLanes",
+            "label": "递针手织",
+            "matchedTerms": [
+              "递针",
+              "手织"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "styleLanes": [
+          {
+            "laneKey": "natural_invisible_style",
+            "laneType": "styleLanes",
+            "label": "自然无感",
+            "matchedTerms": [
+              "自然"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00009"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "air_bangs_style",
+            "laneType": "styleLanes",
+            "label": "空气刘海",
+            "matchedTerms": [
+              "空气刘海",
+              "轻薄刘海",
+              "漫画刘海"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "scenarioLanes": [
+          {
+            "laneKey": "purchase_entry_scene",
+            "laneType": "scenarioLanes",
+            "label": "抖音评论区购买入口",
+            "matchedTerms": [
+              "链接"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00077"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 9
+            },
+            "userEvidenceCount": 9,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          }
+        ],
+        "hairTypeLanes": [
+          {
+            "laneKey": "hair_parting_scalp_issue",
+            "laneType": "hairTypeLanes",
+            "label": "发缝/头顶问题",
+            "matchedTerms": [
+              "头顶"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00036"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "hair_loss_volume_issue",
+            "laneType": "hairTypeLanes",
+            "label": "脱发/发量少",
+            "matchedTerms": [
+              "脱发"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ]
+      },
+      "missingLanes": [],
+      "proxyOnlyLanes": [],
+      "laneSummary": {
+        "matchedLanes": {
+          "audienceLanes": [
+            {
+              "laneKey": "hair_volume_anxiety_users",
+              "label": "发量焦虑/防脱人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "white_hair_cover_users",
+              "label": "遮白发人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "craftLanes": [
+            {
+              "laneKey": "thin_invisible_edge_craft",
+              "label": "轻薄无边",
+              "laneType": "craftLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hand_tied_ventilation_craft",
+              "label": "递针手织",
+              "laneType": "craftLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "styleLanes": [
+            {
+              "laneKey": "natural_invisible_style",
+              "label": "自然无感",
+              "laneType": "styleLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "air_bangs_style",
+              "label": "空气刘海",
+              "laneType": "styleLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "scenarioLanes": [
+            {
+              "laneKey": "purchase_entry_scene",
+              "label": "抖音评论区购买入口",
+              "laneType": "scenarioLanes",
+              "evidenceCount": 9,
+              "proxyOnly": false
+            }
+          ],
+          "hairTypeLanes": [
+            {
+              "laneKey": "hair_parting_scalp_issue",
+              "label": "发缝/头顶问题",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hair_loss_volume_issue",
+              "label": "脱发/发量少",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ]
+        },
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": []
+      },
+      "evidenceRoles": {
+        "userEvidenceCount": 12,
+        "shelfEvidenceCount": 0,
+        "ownEvidenceCount": 0,
+        "proxyEvidenceCount": 0,
+        "supportingEvidenceCount": 12,
+        "proxyOnly": false
+      },
+      "sourceEvidenceRefs": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077"
+      ],
+      "businessReadinessSeed": "candidate_needs_proof",
+      "readinessReasons": []
+    },
+    {
+      "laneCandidateId": "loc_003",
+      "opportunityId": "opportunity_003",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "sourceOpportunityCardId": "opportunity_003",
+      "title": "自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景",
+      "demandCluster": "发量焦虑/防脱人群、遮白发人群 × 抖音评论区购买入口 × 发缝/头顶问题、脱发/发量少 × 轻薄无边、递针手织 × 自然无感、空气刘海",
+      "scenarioPersona": "发量焦虑/防脱人群、遮白发人群在抖音评论区购买入口下的购买/使用任务",
+      "painJob": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "trendSignal": "月环比增速是品类增长的最直接指标。speedType=1商品MoM超过30%说明品类处于快速扩张期。",
+      "visualPromise": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+      "shelfGap": "自有产品卖点未对齐竞品'薄到透明'的核心承诺、缺少主图层面的轻薄工艺可视化展示、无用户评价数据验证自有产品自然感体验",
+      "ownCoverage": {
+        "ownCoveredTerms": [],
+        "uncoveredTerms": [],
+        "coveredOwnGoodsIds": [],
+        "coverageRatio": 0.0,
+        "verdict": "uncovered"
+      },
+      "verifiableAction": "用真人近景内容承接需求场景",
+      "reverseEvidence": [
+        "缺趋势信号",
+        "缺货架承接证据",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "matchedLanes": {
+        "audienceLanes": [
+          {
+            "laneKey": "hair_volume_anxiety_users",
+            "laneType": "audienceLanes",
+            "label": "发量焦虑/防脱人群",
+            "matchedTerms": [
+              "脱发",
+              "发际线",
+              "发缝"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "white_hair_cover_users",
+            "laneType": "audienceLanes",
+            "label": "遮白发人群",
+            "matchedTerms": [
+              "遮白发",
+              "白发",
+              "遮发缝",
+              "妈妈",
+              "中老年",
+              "减龄"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "craftLanes": [
+          {
+            "laneKey": "thin_invisible_edge_craft",
+            "laneType": "craftLanes",
+            "label": "轻薄无边",
+            "matchedTerms": [
+              "轻薄"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00011"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "hand_tied_ventilation_craft",
+            "laneType": "craftLanes",
+            "label": "递针手织",
+            "matchedTerms": [
+              "递针",
+              "手织"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "styleLanes": [
+          {
+            "laneKey": "natural_invisible_style",
+            "laneType": "styleLanes",
+            "label": "自然无感",
+            "matchedTerms": [
+              "自然"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00009"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "air_bangs_style",
+            "laneType": "styleLanes",
+            "label": "空气刘海",
+            "matchedTerms": [
+              "空气刘海",
+              "轻薄刘海",
+              "漫画刘海"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ],
+        "scenarioLanes": [
+          {
+            "laneKey": "purchase_entry_scene",
+            "laneType": "scenarioLanes",
+            "label": "抖音评论区购买入口",
+            "matchedTerms": [
+              "链接"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00077"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 9
+            },
+            "userEvidenceCount": 9,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          }
+        ],
+        "hairTypeLanes": [
+          {
+            "laneKey": "hair_parting_scalp_issue",
+            "laneType": "hairTypeLanes",
+            "label": "发缝/头顶问题",
+            "matchedTerms": [
+              "头顶"
+            ],
+            "supportingEvidenceRefs": [
+              "ev_00036"
+            ],
+            "signalRoles": {
+              "verifiedSignal": 1
+            },
+            "userEvidenceCount": 1,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 0,
+            "proxyOnly": false
+          },
+          {
+            "laneKey": "hair_loss_volume_issue",
+            "laneType": "hairTypeLanes",
+            "label": "脱发/发量少",
+            "matchedTerms": [
+              "脱发"
+            ],
+            "supportingEvidenceRefs": [],
+            "signalRoles": {
+              "supportingSignal": 1
+            },
+            "userEvidenceCount": 0,
+            "shelfEvidenceCount": 0,
+            "ownEvidenceCount": 0,
+            "proxyEvidenceCount": 0,
+            "supportingEvidenceCount": 1,
+            "proxyOnly": false
+          }
+        ]
+      },
+      "missingLanes": [],
+      "proxyOnlyLanes": [],
+      "laneSummary": {
+        "matchedLanes": {
+          "audienceLanes": [
+            {
+              "laneKey": "hair_volume_anxiety_users",
+              "label": "发量焦虑/防脱人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "white_hair_cover_users",
+              "label": "遮白发人群",
+              "laneType": "audienceLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "craftLanes": [
+            {
+              "laneKey": "thin_invisible_edge_craft",
+              "label": "轻薄无边",
+              "laneType": "craftLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hand_tied_ventilation_craft",
+              "label": "递针手织",
+              "laneType": "craftLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "styleLanes": [
+            {
+              "laneKey": "natural_invisible_style",
+              "label": "自然无感",
+              "laneType": "styleLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "air_bangs_style",
+              "label": "空气刘海",
+              "laneType": "styleLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ],
+          "scenarioLanes": [
+            {
+              "laneKey": "purchase_entry_scene",
+              "label": "抖音评论区购买入口",
+              "laneType": "scenarioLanes",
+              "evidenceCount": 9,
+              "proxyOnly": false
+            }
+          ],
+          "hairTypeLanes": [
+            {
+              "laneKey": "hair_parting_scalp_issue",
+              "label": "发缝/头顶问题",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 1,
+              "proxyOnly": false
+            },
+            {
+              "laneKey": "hair_loss_volume_issue",
+              "label": "脱发/发量少",
+              "laneType": "hairTypeLanes",
+              "evidenceCount": 0,
+              "proxyOnly": false
+            }
+          ]
+        },
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": []
+      },
+      "evidenceRoles": {
+        "userEvidenceCount": 12,
+        "shelfEvidenceCount": 0,
+        "ownEvidenceCount": 0,
+        "proxyEvidenceCount": 0,
+        "supportingEvidenceCount": 12,
+        "proxyOnly": false
+      },
+      "sourceEvidenceRefs": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077"
+      ],
+      "businessReadinessSeed": "candidate_needs_proof",
+      "readinessReasons": []
+    }
+  ],
+  "quality": {
+    "laneCandidateCount": 3,
+    "validatedSeedCount": 1,
+    "proxyOnlyCandidateCount": 0,
+    "legacyCandidateCardInput": false,
+    "sourceModes": {
+      "lane_enriched_from_candidate_cards": 3
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "taskId": "",
+  "skillName": "analysis-card-visualization",
+  "createdAt": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "reasoningRef": "reasoning/demand_signals.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "preflight": {
+    "status": "pending|passed|warning|failed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "analysisType": "demand",
+  "styleProfile": {
+    "style": "xiaohongshu",
+    "cardRatio": "4:5",
+    "renderingMode": "html"
+  },
+  "cards": [
+    {
+      "cardId": "",
+      "analysisType": "demand",
+      "sourceSignalId": "",
+      "headline": "",
+      "subheadline": "",
+      "displayCopy": {
+        "headline": "",
+        "summary": "",
+        "insightExplanation": "",
+        "evidenceExplanation": ""
+      },
+      "customer": "",
+      "scenario": "",
+      "painOrJob": "",
+      "desiredOutcome": "",
+      "objections": [],
+      "signalStrength": "hypothesis|weak|medium|strong|unknown",
+      "confidence": "low|medium|high",
+      "qualityStatus": "verified|needs_review|unverified",
+      "supportingEvidenceIds": [],
+      "evidenceBadges": [
+        {
+          "evidenceId": "",
+          "type": "",
+          "usableFor": [],
+          "traceStatus": "found|missing"
+        }
+      ],
+      "evidenceQuotes": [
+        {
+          "evidenceId": "",
+          "quote": "",
+          "sourceType": ""
+        }
+      ],
+      "voiceOfCustomer": [
+        {
+          "quote": "",
+          "evidenceId": "",
+          "sourceLabel": ""
+        }
+      ],
+      "trendDisplay": {
+        "trendName": "",
+        "trendType": "",
+        "businessMeaning": "",
+        "trendDirection": "",
+        "lifecycle": "",
+        "whyThisIsTrend": "",
+        "whyThisIsNotDemand": ""
+      },
+      "trendEvidence": [
+        {
+          "evidenceId": "",
+          "snippet": "",
+          "sourceLabel": ""
+        }
+      ],
+      "visualDisplay": {
+        "promise": "",
+        "businessMeaning": "",
+        "visualElements": [],
+        "proofPattern": "",
+        "whyThisIsVisualPromise": "",
+        "whyThisIsNotDemand": "",
+        "hypothesis": "",
+        "requiredDemandEvidence": []
+      },
+      "visualEvidence": [
+        {
+          "evidenceId": "",
+          "snippet": "",
+          "sourceLabel": ""
+        }
+      ],
+      "mediaAssets": [
+        {
+          "assetId": "",
+          "assetType": "cover|main_image|image|video_first_frame|thumbnail|poster",
+          "url": "",
+          "sourceEvidenceId": "",
+          "displayRole": "primary|supporting",
+          "caption": "",
+          "traceStatus": "found|missing"
+        }
+      ],
+      "shelfDisplay": {
+        "opportunityDirectionRef": "",
+        "businessMeaning": "",
+        "competitorShelfFit": "unknown|weak|medium|strong",
+        "ownShelfFit": "unknown|weak|medium|strong",
+        "priceBandFit": "unknown|weak|medium|strong",
+        "skuFit": "unknown|weak|medium|strong",
+        "mainImageProof": "unknown|weak|medium|strong",
+        "reviewProof": "unknown|weak|medium|strong",
+        "linkStructureFit": "unknown|weak|medium|strong",
+        "ownMarketPerformance": {
+          "hasOwnMarketProof": false,
+          "supportingOwnMarketEvidenceIds": [],
+          "businessMeaning": ""
+        },
+        "competitorComparison": {
+          "trueCompetitorEvidenceIds": [],
+          "competitorBrands": [],
+          "competitorAlreadyCovers": false,
+          "differentiationRequired": false
+        },
+        "competitiveDifferentiation": {
+          "competitorAlreadyCovers": false,
+          "competitorProofLevel": "unknown|weak|medium|strong",
+          "competitorWeaknesses": [],
+          "parityRisk": "unknown|low|medium|high",
+          "differentiationAngles": [],
+          "ownDifferentiationReadiness": "unknown|weak|medium|strong",
+          "requiredShelfChanges": [],
+          "supportingCompetitorEvidenceIds": []
+        }
+      },
+      "shelfEvidence": [
+        {
+          "evidenceId": "",
+          "snippet": "",
+          "sourceLabel": ""
+        }
+      ],
+      "proofGaps": [],
+      "enterpriseGap": [],
+      "shelfGaps": [],
+      "recommendedFixes": [],
+      "missingEvidence": [],
+      "guardrailWarnings": [],
+      "sourceArtifactRefs": {
+        "reasoningRef": "reasoning/demand_signals.json",
+        "evidencePackRef": "evidence/evidence_pack.json"
+      }
+    }
+  ],
+  "evidenceTrace": {
+    "totalEvidenceRefs": 0,
+    "resolvedEvidenceRefs": 0,
+    "missingEvidenceIds": []
+  },
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "checks": {
+      "cardsReadable": false,
+      "headlineLengthPass": false,
+      "subheadlineLengthPass": false,
+      "evidenceRefsValid": false,
+      "evidenceQuotesGrounded": false,
+      "unverifiedSignalsLabeled": false,
+      "noOpportunityScore": false
+    },
+    "issues": []
+  }
+}

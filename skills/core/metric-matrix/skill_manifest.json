@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "metric-matrix",
+  "skillGroup": "core",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "汇总内容互动 / 市场竞品 / 自营运营三类观测指标为可复用的 MetricMatrix；不打分、不下结论。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "matrix", "relativePath": "metrics/metric_matrix.json", "format": "json"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_metric_matrix.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_metric_matrix.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "VisualCardSet", "optional": true, "source": "collection-visualization"},
+    {"contract": "ShelfMarketSnapshot", "optional": true, "source": "shelf-market-intelligence"},
+    {"contract": "ResolvedParameterPack", "optional": true, "source": "parameter-pack-management"}
+  ],
+  "produces": [
+    {"contract": "MetricMatrix", "multiplicity": "single"}
+  ],
+  "preconditions": ["内容侧 / 货架侧观测数据至少其一已就位"],
+  "postconditions": ["metric_matrix.json 写入成功，rows/cols 自洽"],
+  "fallbackPolicy": ["缺某象限时把对应 row 标记为 coverage=partial 并继续"],
+  "guardrails": ["仅做指标归一与对齐，不引入策略权重；不创建 opportunity"],
+  "tags": ["content-os", "metrics", "matrix"],
+  "relatedSkills": ["collection-visualization", "shelf-market-intelligence", "parameter-pack-management", "insight-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "metrics"], "activationHints": ["after evidence-pack"]},
+    "openclaw": {"toolName": "metric-matrix", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

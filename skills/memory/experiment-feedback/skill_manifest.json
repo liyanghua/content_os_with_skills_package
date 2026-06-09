@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "experiment-feedback",
+  "skillGroup": "memory",
+  "stage": "L6.memory",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把商机实验结果转成结果标签、策略反馈信号、记忆候选与未来评分校准输入，闭合判断与业务结果的回路。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "opportunityCard", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity card"},
+    {"alias": "scoreGateResult", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "score gate 结果"},
+    {"alias": "reviewDecision", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "复盘决策，可选"},
+    {"alias": "experimentResult", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "实验结果"},
+    {"alias": "businessMetricSnapshot", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "业务指标快照，可选"}
+  ],
+  "outputs": [
+    {"alias": "experimentFeedback", "relativePath": "memory/experiment_feedback.json", "format": "json"},
+    {"alias": "outcomeLabels", "relativePath": "memory/outcome_labels.json", "format": "json"},
+    {"alias": "strategyFeedbackSignals", "relativePath": "memory/strategy_feedback_signals.json", "format": "json"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "opportunity-card"},
+    {"contract": "ScoreGateResult", "optional": false, "source": "opportunity-score-gate"}
+  ],
+  "produces": [
+    {"contract": "ExperimentFeedback", "multiplicity": "single", "describes": "结果标签 validated/partially_validated/invalidated/inconclusive/blocked_before_test 及策略反馈信号"}
+  ],
+  "preconditions": [
+    "实验/内容测试/货架改动/产品测试已有可测结果"
+  ],
+  "postconditions": [
+    "outcome label 落在合法枚举内",
+    "策略反馈信号可喂给 calibration 与 parameter-pack"
+  ],
+  "fallbackPolicy": [
+    "无结果信号时拒绝运行"
+  ],
+  "guardrails": [
+    "无 outcome 信号不产出",
+    "保留负面与被 gate 的样本"
+  ],
+  "tags": ["content-os", "memory", "feedback", "experiment"],
+  "relatedSkills": ["industry-memory", "enterprise-strategy-calibration", "parameter-pack-management"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "feedback", "experiment"], "activationHints": ["after measurable experiment outcome"]},
+    "openclaw": {"toolName": "experiment-feedback", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

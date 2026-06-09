@@ -1,0 +1,30 @@
+{
+  "packId": "category_50023285_pack_v1",
+  "packType": "categoryBest",
+  "categoryId": "50023285",
+  "categoryName": "刘海片",
+  "baseIndustryPackRef": "industry_default_v1",
+  "version": "0.1.0",
+  "dimensionOverrides": {},
+  "factOverrides": {},
+  "thresholdOverrides": {},
+  "gateOverrides": [],
+  "themeClusteringPolicy": {
+    "minEvidenceRefsPerTheme": 1,
+    "strongPatternPriority": [
+      "full_chain_thread",
+      "demand_shelf_fit",
+      "trend_shelf_commercialization"
+    ],
+    "splitPreference": [
+      "scene",
+      "product_form"
+    ],
+    "fallbackMode": "merge_to_primary"
+  },
+  "evidencePreference": {},
+  "experimentPolicy": {},
+  "applicableScenes": [],
+  "knownFailureModes": [],
+  "learnedFromRuns": []
+}

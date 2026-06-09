@@ -1,0 +1,14 @@
+{
+  "sampleId": "",
+  "datasetScope": "category_general|enterprise_specific",
+  "artifactType": "opportunity_card",
+  "inputContext": {},
+  "expectedOutput": {},
+  "sourceTaskId": "",
+  "sourceArtifactRefs": [],
+  "scoreLabel": null,
+  "gateLabel": null,
+  "humanReviewLabel": null,
+  "experimentOutcome": null,
+  "redactionApplied": true
+}

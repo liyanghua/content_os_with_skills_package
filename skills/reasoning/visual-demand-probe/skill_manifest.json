@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "visual-demand-probe",
+  "skillGroup": "reasoning",
+  "stage": "L2.reasoning",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把封面 / 首图 / 首帧 / 主图 / 视频场景解读为视觉承诺与待证伪的需求假设。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "visualHypotheses", "relativePath": "reasoning/visual_hypotheses.json", "format": "json", "schemaRef": "shared/schemas.md#VisualHypotheses"}
+  ],
+  "scripts": [
+    {"name": "validate", "entry": "scripts/validate_visual_demand_probe.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "CategoryProfile", "optional": false, "source": "categories/<id>/category_profile.json"}
+  ],
+  "produces": [
+    {"contract": "VisualHypotheses", "multiplicity": "single"}
+  ],
+  "preconditions": ["evidence_pack 含视觉素材引用", "category_profile.visualPromiseTaxonomy 可读"],
+  "postconditions": ["visual_hypotheses.json 写入成功"],
+  "fallbackPolicy": ["仅文案无图时降级为 textual hypothesis 并标记 stats.visualMaterialMissing=true"],
+  "guardrails": ["视觉解读必须配 evidence; 不直接出 demand 结论，须由 demand-analysis 复核"],
+  "tags": ["content-os", "reasoning", "visual"],
+  "relatedSkills": ["evidence-pack", "demand-analysis", "analysis-card-visualization", "insight-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "reasoning", "visual"], "activationHints": ["after evidence-pack"]},
+    "openclaw": {"toolName": "visual-demand-probe", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "taskId": "opp-20260528-001",
+  "collectionGoal": "围绕儿童桌垫类目采集多源原始数据，覆盖内容平台热度、用户评论痛点、竞品货架结构、达人内容信号，为后续证据包提供可溯源的事实基础",
+  "sources": [
+    {
+      "sourceType": "content_platform",
+      "sourceId": "xiaohongshu",
+      "query": "儿童桌垫 / 书桌垫 / 学习桌垫",
+      "toolAdapter": "manual_upload",
+      "expectedOutput": "达人笔记摘要、封面截图、互动数据",
+      "status": "ready"
+    },
+    {
+      "sourceType": "content_platform",
+      "sourceId": "douyin",
+      "query": "儿童桌垫 / 书桌垫 测评 / 种草",
+      "toolAdapter": "manual_upload",
+      "expectedOutput": "达人视频摘要、前3秒脚本、评论区热词",
+      "status": "ready"
+    },
+    {
+      "sourceType": "comments",
+      "sourceId": "ecommerce_reviews",
+      "query": "儿童桌垫 差评 / 追评 / 问大家",
+      "toolAdapter": "manual_upload",
+      "expectedOutput": "用户评论文本（正面/负面/追问）",
+      "status": "pending_upload"
+    },
+    {
+      "sourceType": "competitor_products",
+      "sourceId": "competitor_shelf",
+      "query": "儿童桌垫 TOP 商品 主图/标题/价格/月销",
+      "toolAdapter": "manual_upload",
+      "expectedOutput": "竞品截图（主图、详情页、价格带）",
+      "status": "pending_upload"
+    },
+    {
+      "sourceType": "content_platform",
+      "sourceId": "bilibili",
+      "query": "儿童书桌垫 测评 / 开箱",
+      "toolAdapter": "manual_upload",
+      "expectedOutput": "测评视频摘要、弹幕关键词",
+      "status": "optional"
+    },
+    {
+      "sourceType": "enterprise_strategy",
+      "sourceId": "enterprise_context",
+      "query": "本企业产品线 / 供应链 / 内容能力",
+      "toolAdapter": "not_applicable",
+      "expectedOutput": "企业策略配置",
+      "status": "not_planned"
+    }
+  ],
+  "freezeDataset": true,
+  "knownConstraints": [
+    "暂无自动化采集插件，所有数据依赖人工上传",
+    "暂无品类画像文件，需从采集的竞品数据中建立基础画像",
+    "暂无企业策略输入，跳过 enterprise-data-fusion 链路"
+  ]
+}

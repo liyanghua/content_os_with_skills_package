@@ -1,0 +1,16 @@
+{
+  "overallPass": true,
+  "score": 100,
+  "checks": {
+    "sourceQualityPass": true,
+    "threadCountPass": true,
+    "threadRefsPass": true,
+    "evidenceRefsPass": true,
+    "nextStepsValid": true,
+    "coreSynthesisPass": true,
+    "sourceFactsPass": true,
+    "coreViewpointRefsPass": true,
+    "noOpportunityScore": true
+  },
+  "issues": []
+}

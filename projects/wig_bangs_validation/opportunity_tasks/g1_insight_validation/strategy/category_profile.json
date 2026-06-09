@@ -1,0 +1,311 @@
+{
+  "categoryId": "50023285",
+  "categoryName": "刘海片",
+  "industryId": "commerce_default",
+  "contentQueries": [
+    "刘海假发片"
+  ],
+  "shelfTaskId": "shelf_liuhaipian_202604",
+  "opportunityLaneTaxonomy": {
+    "audienceLanes": [
+      {
+        "laneKey": "hair_volume_anxiety_users",
+        "label": "发量焦虑/防脱人群",
+        "terms": [
+          "发量焦虑",
+          "防脱",
+          "脱发",
+          "少发量",
+          "发量少",
+          "发际线",
+          "高额头",
+          "发缝",
+          "显发量"
+        ]
+      },
+      {
+        "laneKey": "white_hair_cover_users",
+        "label": "遮白发人群",
+        "terms": [
+          "遮白发",
+          "白发",
+          "遮发缝",
+          "妈妈",
+          "中老年",
+          "减龄"
+        ]
+      },
+      {
+        "laneKey": "young_style_tryout_users",
+        "label": "年轻风格尝鲜人群",
+        "terms": [
+          "不剪发",
+          "换刘海",
+          "换造型",
+          "风格尝鲜",
+          "空气刘海",
+          "八字刘海",
+          "旅行拍照",
+          "上镜"
+        ]
+      },
+      {
+        "laneKey": "commute_efficiency_users",
+        "label": "通勤效率用户",
+        "terms": [
+          "通勤",
+          "职场",
+          "快速出门",
+          "早八",
+          "三分钟",
+          "油头急救"
+        ]
+      }
+    ],
+    "scenarioLanes": [
+      {
+        "laneKey": "purchase_entry_scene",
+        "label": "抖音评论区购买入口",
+        "terms": [
+          "抖音",
+          "评论区",
+          "购买链接",
+          "哪里买",
+          "链接",
+          "价格",
+          "色号",
+          "下单",
+          "购买入口"
+        ]
+      },
+      {
+        "laneKey": "commute_fast_out_scene",
+        "label": "通勤快速出门",
+        "terms": [
+          "通勤",
+          "快速出门",
+          "早八",
+          "三分钟",
+          "油头急救"
+        ]
+      },
+      {
+        "laneKey": "workplace_scene",
+        "label": "职场",
+        "terms": [
+          "职场",
+          "上班",
+          "通勤",
+          "办公室"
+        ]
+      },
+      {
+        "laneKey": "travel_photo_scene",
+        "label": "旅行拍照",
+        "terms": [
+          "旅行拍照"
+        ]
+      },
+      {
+        "laneKey": "wedding_date_scene",
+        "label": "婚礼约会",
+        "terms": [
+          "婚礼",
+          "约会",
+          "伴娘",
+          "见家长"
+        ]
+      }
+    ],
+    "hairTypeLanes": [
+      {
+        "laneKey": "hair_parting_scalp_issue",
+        "label": "发缝/头顶问题",
+        "terms": [
+          "发缝",
+          "头顶",
+          "发际线",
+          "高额头",
+          "细软塌",
+          "高颅顶"
+        ]
+      },
+      {
+        "laneKey": "white_hair_issue",
+        "label": "白发问题",
+        "terms": [
+          "白发",
+          "遮白发",
+          "遮发缝"
+        ]
+      },
+      {
+        "laneKey": "hair_loss_volume_issue",
+        "label": "脱发/发量少",
+        "terms": [
+          "脱发",
+          "防脱",
+          "发量少",
+          "少发量",
+          "发量焦虑"
+        ]
+      },
+      {
+        "laneKey": "oily_hair_issue",
+        "label": "油头",
+        "terms": [
+          "油头",
+          "出油",
+          "油头急救"
+        ]
+      },
+      {
+        "laneKey": "soft_flat_hair_issue",
+        "label": "细软塌",
+        "terms": [
+          "细软塌",
+          "扁塌",
+          "塌发",
+          "蓬松"
+        ]
+      }
+    ],
+    "craftLanes": [
+      {
+        "laneKey": "thin_invisible_edge_craft",
+        "label": "轻薄无边",
+        "terms": [
+          "轻薄",
+          "无边",
+          "裸感",
+          "薄到透明",
+          "透明",
+          "网底"
+        ]
+      },
+      {
+        "laneKey": "realistic_scalp_craft",
+        "label": "仿真头皮",
+        "terms": [
+          "仿真头皮",
+          "头皮",
+          "真发",
+          "递针",
+          "手织"
+        ]
+      },
+      {
+        "laneKey": "no_hairnet_craft",
+        "label": "免发网",
+        "terms": [
+          "免发网",
+          "无发网",
+          "不用发网"
+        ]
+      },
+      {
+        "laneKey": "hand_tied_ventilation_craft",
+        "label": "递针手织",
+        "terms": [
+          "递针",
+          "手织",
+          "手钩",
+          "植发"
+        ]
+      }
+    ],
+    "styleLanes": [
+      {
+        "laneKey": "natural_invisible_style",
+        "label": "自然无感",
+        "terms": [
+          "自然",
+          "妈生",
+          "裸感",
+          "无感",
+          "看不出",
+          "不假"
+        ]
+      },
+      {
+        "laneKey": "high_scalp_style",
+        "label": "高颅顶",
+        "terms": [
+          "高颅顶",
+          "头包脸",
+          "蓬松",
+          "显发量"
+        ]
+      },
+      {
+        "laneKey": "air_bangs_style",
+        "label": "空气刘海",
+        "terms": [
+          "空气刘海",
+          "轻薄刘海",
+          "漫画刘海"
+        ]
+      },
+      {
+        "laneKey": "curtain_bangs_style",
+        "label": "八字刘海",
+        "terms": [
+          "八字刘海",
+          "法式刘海",
+          "斜刘海"
+        ]
+      }
+    ]
+  },
+  "opportunityThemeTaxonomy": {
+    "themeAnchors": [
+      {
+        "themeKey": "high_scalp_white_hair",
+        "label": "高颅顶遮白发",
+        "terms": [
+          "高颅顶",
+          "遮白发",
+          "遮发缝",
+          "裸感",
+          "无边"
+        ]
+      },
+      {
+        "themeKey": "oil_rescue",
+        "label": "油头急救",
+        "terms": [
+          "油头",
+          "急救",
+          "早八",
+          "快速出门",
+          "三分钟"
+        ]
+      },
+      {
+        "themeKey": "no_cut_style",
+        "label": "不剪发换刘海",
+        "terms": [
+          "不剪发",
+          "换刘海",
+          "换造型",
+          "风格尝鲜"
+        ]
+      }
+    ],
+    "genericStopTerms": [
+      "刘海",
+      "假发",
+      "补发",
+      "自然"
+    ],
+    "mergeSignals": [
+      "共享证据链",
+      "同一商品方向"
+    ],
+    "splitSignals": [
+      "独立使用场景",
+      "独立购买理由"
+    ],
+    "defaultThemeFallback": "merge_to_primary"
+  }
+}

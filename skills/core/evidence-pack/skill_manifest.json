@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "evidence-pack",
+  "skillGroup": "core",
+  "stage": "L1.evidence",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把内容侧候选与货架侧候选合并归一为类目维度 EvidencePack；是整条 opportunity 链路的证据边界。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "evidencePack", "relativePath": "evidence/evidence_pack.json", "format": "json", "schemaRef": "shared/schemas.md#EvidencePack"},
+    {"alias": "evidencePackReportHtml", "relativePath": "evidence/evidence_pack_report.html", "format": "html", "description": "EvidencePack 静态证据浏览器；用于工程分析和证据溯源"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_evidence_pack.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "build-report", "entry": "scripts/build_evidence_pack_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30}
+  ],
+  "consumes": [
+    {"contract": "ContentCategoryCandidates", "optional": true, "source": "content-category-aggregation"},
+    {"contract": "ShelfEvidenceCandidates", "optional": true, "source": "shelf-market-intelligence"}
+  ],
+  "produces": [
+    {"contract": "EvidencePack", "multiplicity": "single"}
+  ],
+  "preconditions": ["内容侧或货架侧候选至少其一已就位"],
+  "postconditions": ["evidence_pack.json 写入成功，evidence_pack.evidenceBlocks 非空"],
+  "fallbackPolicy": ["仅 content-only / shelf-only 时仍可生成；标记 evidence_pack.coverage 为 partial"],
+  "guardrails": ["不打分、不下结论；evidence block 只承担归一与去重"],
+  "tags": ["content-os", "evidence"],
+  "relatedSkills": ["data-collection", "content-category-aggregation", "shelf-market-intelligence", "insight-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "evidence"], "activationHints": ["after collection"]},
+    "openclaw": {"toolName": "evidence-pack", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

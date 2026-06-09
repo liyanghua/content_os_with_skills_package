@@ -1,0 +1,37 @@
+{
+  "taskId": "",
+  "jobGroupId": "",
+  "toolAdapter": "mediacrawler",
+  "jobs": [
+    {
+      "jobId": "",
+      "platform": "xhs",
+      "jobType": "keyword_search",
+      "payload": {
+        "platform": "xhs",
+        "engine": "auto",
+        "site": "",
+        "keywords": "",
+        "entry_url": "",
+        "max_notes": 20,
+        "max_items": 20,
+        "max_comments": 10,
+        "login_type": "qrcode",
+        "sort_type": "popularity_descending",
+        "headless": false
+      },
+      "status": "pending",
+      "createdAt": "",
+      "startedAt": null,
+      "completedAt": null,
+      "lastHeartbeatAt": null,
+      "resultPath": null,
+      "statusPath": "",
+      "logPath": "",
+      "retryCount": 0,
+      "maxRetries": 3,
+      "error": null,
+      "humanReviewRequired": true
+    }
+  ]
+}

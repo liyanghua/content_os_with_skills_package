@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-reasoning-canvas",
+  "skillGroup": "core",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把机会链组合为画布版推理报告，输出 graph 机器版 + 折叠版 markdown/html，提供机会的场景→需求/趋势/视觉→机会→事实→GAP→动作链路。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "reasoningCardJson", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity/reasoning_card_report.json"},
+    {"alias": "candidateCards", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "insight/candidate_opportunity_cards.json"},
+    {"alias": "scoreGate", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/score_gate_result.json"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"},
+    {"alias": "expressions", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "expression/*_expression.json"},
+    {"alias": "evidencePack", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "evidence/evidence_pack.json"},
+    {"alias": "metricMatrix", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "metrics/metric_matrix.json"}
+  ],
+  "outputs": [
+    {"alias": "reasoningCanvasGraph", "relativePath": "opportunity/reasoning_canvas_graph.json", "format": "json", "schemaRef": "shared/schemas.md#ReasoningCanvasGraph"},
+    {"alias": "reasoningCanvasView", "relativePath": "opportunity/reasoning_canvas_view.json", "format": "json", "schemaRef": "shared/schemas.md#ReasoningCanvasView"},
+    {"alias": "reasoningCanvasMd", "relativePath": "opportunity/reasoning_canvas_report.md", "format": "markdown"},
+    {"alias": "reasoningCanvasHtml", "relativePath": "opportunity/reasoning_canvas_report.html", "format": "html"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_reasoning_canvas.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_reasoning_canvas.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ReasoningCardReport", "optional": false, "source": "opportunity-reasoning-report"},
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "insight-report"},
+    {"contract": "ScoreGateResult", "optional": true, "source": "opportunity-score-gate"},
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": false, "source": "opportunity-action-plan"},
+    {"contract": "ExpressionDoc", "optional": true, "source": "opportunity-expression"}
+  ],
+  "produces": [
+    {"contract": "ReasoningCanvasGraph", "multiplicity": "single", "describes": "机会推理图，nodes + edges + adjacencyMap + activePathByOpportunity"},
+    {"contract": "ReasoningCanvasView", "multiplicity": "single", "describes": "静态可点击画布 view model，lanes + cards + detailSections + visibleEdges"},
+    {"contract": "ReasoningCanvasReport", "multiplicity": "single", "describes": "静态可点击 markdown / html 卡片画布报告"}
+  ],
+  "preconditions": [
+    "reasoning_card_report.json 存在（来自 opportunity-reasoning-report build 阶段）",
+    "execution_blueprint.json + opportunity_action_plan.json 存在",
+    "opportunity-expression 可缺失，缺失时 推理链 仅基于 graph activePath 渲染"
+  ],
+  "postconditions": [
+    "reasoning_canvas_graph.json / reasoning_canvas_view.json / .md / .html 写入 opportunity/",
+    "graph 通过 validate_reasoning_canvas 契约校验",
+    "HTML 默认渲染固定链路的可点击卡片画布，每张卡 summary 展示标题和一句话摘要，details 展示结构化字段",
+    "fold 规则保证物理同主行折叠为主行 + details，不丢 sourceRef",
+    "动作卡末尾固定渲染推理链行（来自 expression activePathSummary 或 graph activePath）"
+  ],
+  "fallbackPolicy": [
+    "expression 缺失 -> 推理链 仅按 graph layer 顺序渲染",
+    "metric_matrix 缺失 -> sourceArtifacts 跳过该指针，不阻断 graph 写出"
+  ],
+  "guardrails": [
+    "确定性 builder 不调 LLM",
+    "fold 规则只折叠 (cardType, severity-or-scenario, primaryMessage)，不跨语义合并",
+    "view model 与 HTML 属于表达层，不改写 graph facts、score、gate、GAP 或 action status",
+    "默认 HTML 可见区不得暴露 hook_/shot_/detail_block_/sourceRef/gapId/handoffId 等工程 token",
+    "推理链文本固定走 expression.activePathSummary 或 graph.activePathByOpportunity，不重写业务事实",
+    "graph qualityEval 表示结构有效，不代表业务无阻断"
+  ],
+  "tags": ["content-os", "opportunity-reasoning", "canvas"],
+  "relatedSkills": [
+    "opportunity-reasoning-report",
+    "opportunity-card",
+    "opportunity-score-gate",
+    "opportunity-execution-blueprint",
+    "opportunity-action-plan",
+    "opportunity-expression"
+  ],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {
+      "tags": ["content-os", "opportunity-reasoning", "canvas"],
+      "activationHints": ["after opportunity-reasoning-report", "when user wants graph-form opportunity reasoning view"]
+    },
+    "openclaw": {"toolName": "opportunity-reasoning-canvas", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

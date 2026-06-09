@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "data-collection",
+  "skillGroup": "core",
+  "stage": "L1.collection",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把业务问题翻译成多源采集计划与原始数据 manifest，抽象第三方采集工具。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "manifest", "argName": "--manifest", "required": true, "type": "path", "pathScope": "run-scoped", "description": "raw_data_manifest.json"}
+  ],
+  "outputs": [
+    {"alias": "rawManifest", "relativePath": "collection/raw_data_manifest.json", "format": "json", "schemaRef": "shared/schemas.md#RawDataManifest"}
+  ],
+  "scripts": [
+    {"name": "validate", "entry": "scripts/validate_mediacrawler_manifest.py", "args": ["--manifest", "{manifestPath}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [],
+  "produces": [
+    {"contract": "RawDataManifest", "multiplicity": "single", "describes": "raw data manifest covering content / shelf / search / customer-service sources"}
+  ],
+  "preconditions": ["业务问题已明确", "数据来源清单已确定"],
+  "postconditions": ["raw_data_manifest.json 写入成功", "每条来源都带 collectorType / coverage / freshness"],
+  "fallbackPolicy": ["缺失某条来源时记录在 manifest.gaps[]，不阻塞下游"],
+  "guardrails": ["不产出 insight / opportunity / score；只承担采集计划与 manifest 校验"],
+  "tags": ["content-os", "collection"],
+  "relatedSkills": ["industry-opportunity-brain", "evidence-pack"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "optionalAdapters": [
+      {
+        "adapter": "mediacrawler",
+        "env": ["MEDIACRAWLER_ROOT", "CONTENT_OS_APP_ROOT"],
+        "requiredFor": ["real platform collection"],
+        "notRequiredFor": ["manifest validation", "reasoning", "business brief rendering"]
+      }
+    ],
+    "hermes": {"tags": ["content-os", "collection"], "activationHints": ["new business question"]},
+    "openclaw": {"toolName": "data-collection", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

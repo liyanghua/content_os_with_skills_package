@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "report-taste-adapter",
+  "skillGroup": "core",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "在 insight-report 之后，把内容转成更易读的 markdown 与克制的 HTML 制品，不改判断/不改证据强度。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "tasteMd", "relativePath": "insight/insight_report_taste.md", "format": "markdown"},
+    {"alias": "tasteHtml", "relativePath": "insight/insight_report_artifact.html", "format": "html"}
+  ],
+  "scripts": [
+    {
+      "name": "build",
+      "entry": "scripts/build_report_taste_adapter.py",
+      "args": ["--artifact-root", "{artifactRoot}"]
+    }
+  ],
+  "consumes": [
+    {"contract": "InsightReport", "optional": false, "source": "insight-report"}
+  ],
+  "produces": [
+    {"contract": "InsightReportTaste", "multiplicity": "single"}
+  ],
+  "preconditions": ["insight_report.json 已写入"],
+  "postconditions": ["taste md/html 至少其一写入成功"],
+  "fallbackPolicy": ["evidence 引用缺失时降级为占位提示，不改 evidence 强度"],
+  "guardrails": ["禁止改写判断 / 改 evidence 强度 / 改 opportunity 边界；只做表达层"],
+  "tags": ["content-os", "insight", "taste"],
+  "relatedSkills": ["insight-report", "evidence-pack"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "insight", "taste"], "activationHints": ["after insight-report"]},
+    "openclaw": {"toolName": "report-taste-adapter", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

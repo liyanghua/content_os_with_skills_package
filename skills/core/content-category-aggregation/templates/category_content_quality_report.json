@@ -1,0 +1,18 @@
+{
+  "taskId": "",
+  "skillName": "content-category-aggregation",
+  "createdAt": null,
+  "categoryProfile": {
+    "categoryId": "",
+    "categoryName": ""
+  },
+  "sourceSummary": {
+    "contentCount": 0,
+    "commentCount": 0,
+    "candidateCount": 0
+  },
+  "coverage": "medium",
+  "traceability": "medium",
+  "knownGaps": [],
+  "warnings": []
+}

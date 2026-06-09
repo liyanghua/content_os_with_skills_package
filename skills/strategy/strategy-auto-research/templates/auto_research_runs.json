@@ -1,0 +1,37 @@
+{
+  "taskId": "",
+  "frozenDatasetRef": "",
+  "categoryProfileRef": "",
+  "evalCriteriaRef": "",
+  "runs": [
+    {
+      "runId": "",
+      "parameterSetId": "",
+      "candidateParameterSet": {
+        "dimensionWeights": {},
+        "factWeights": {},
+        "thresholds": {},
+        "gateRules": []
+      },
+      "resultRefs": [],
+      "evalScores": {},
+      "failureModes": [],
+      "winningReasons": [],
+      "knownOverfitRisks": []
+    }
+  ],
+  "comparisonSummary": "",
+  "recommendedParameterPackRef": "strategy/category_best_parameter_pack.json",
+  "recommendedCategoryBestParameterPack": {
+    "packType": "categoryBest",
+    "dimensionOverrides": {},
+    "factOverrides": {},
+    "thresholdOverrides": {},
+    "gateOverrides": [],
+    "learnedFromRuns": []
+  },
+  "runtimePolicy": {
+    "autoResearchRunsAtRuntime": false,
+    "enterpriseOverridesWrittenBackToCategoryPack": false
+  }
+}

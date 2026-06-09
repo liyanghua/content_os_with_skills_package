@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "enterprise-strategy-calibration",
+  "skillGroup": "strategy",
+  "stage": "L3.strategy_overlay",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把品类最优参数包按企业证据与历史结果校准成企业专属权重、阈值、gates 与执行偏好。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "categoryBestPack", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "repo-scoped", "description": "品类最优参数包"},
+    {"alias": "enterpriseEvidencePack", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "tenant-scoped", "description": "企业证据包"},
+    {"alias": "enterpriseCapabilityProfile", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "tenant-scoped", "description": "企业能力画像"},
+    {"alias": "enterpriseConstraintProfile", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "tenant-scoped", "description": "企业约束画像"},
+    {"alias": "historicalExperiment", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "历史实验，可选"},
+    {"alias": "businessGoal", "argName": "(llm-context)", "required": true, "type": "string", "pathScope": "run-scoped", "description": "业务目标"}
+  ],
+  "outputs": [
+    {"alias": "enterpriseStrategy", "relativePath": "strategy/enterprise_opportunity_strategy.json", "format": "json", "schemaRef": "shared/schemas.md#EnterpriseOpportunityStrategy"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "CategoryBestParameterPack", "optional": false, "source": "strategy-auto-research"},
+    {"contract": "EnterpriseEvidencePack", "optional": false, "source": "enterprise-data-fusion"},
+    {"contract": "EnterpriseCapabilityProfile", "optional": false, "source": "enterprise-data-fusion"},
+    {"contract": "EnterpriseConstraintProfile", "optional": false, "source": "enterprise-data-fusion"}
+  ],
+  "produces": [
+    {"contract": "EnterpriseOpportunityStrategy", "multiplicity": "single", "describes": "企业专属商机判断策略，喂给 parameter-pack-management"}
+  ],
+  "preconditions": [
+    "category best pack 与企业证据/能力/约束三件套齐备"
+  ],
+  "postconditions": [
+    "输出含 weightOverrides/thresholdOverrides/gateOverrides/executionPreference/fastValidationPolicy/riskPreference"
+  ],
+  "fallbackPolicy": [
+    "缺历史实验时仍可校准，但 fastValidationPolicy 转保守"
+  ],
+  "guardrails": [
+    "行业有效不等于企业有效",
+    "企业无法证明的承诺应降级或 gate",
+    "不替换品类参数包，只做企业 override"
+  ],
+  "tags": ["content-os", "strategy", "enterprise", "calibration"],
+  "relatedSkills": ["enterprise-data-fusion", "parameter-pack-management", "opportunity-score-gate"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "strategy", "enterprise"], "activationHints": ["enterprise evidence fused", "re-judge opportunities for company"]},
+    "openclaw": {"toolName": "enterprise-strategy-calibration", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "tenant"}
+  }
+}

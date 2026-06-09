@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "opportunity-blueprint",
+  "description": "gapType -> downstream executionSkill impact map. Used by opportunity-action-plan to compute gapImpactGraph and to derive qualityEval.issues/warnings from real handoff facts (instead of hardcoding overallPass). 'blocks' means the skill cannot produce a usable artifact while the gap stands; 'degrades' means the skill can run but quality is materially reduced. '*' applies to every executionSkill registered in ROUTING_TABLE for that opportunity.",
+  "executionSkills": [
+    "title-optimizer",
+    "main-image-spec",
+    "detail-page-builder",
+    "video-storyboard",
+    "content-script",
+    "link-fission-planner",
+    "new-product-validation"
+  ],
+  "rules": {
+    "demand_signal_unresolved": {
+      "blocks":   ["title-optimizer", "main-image-spec", "detail-page-builder", "video-storyboard", "content-script", "link-fission-planner", "new-product-validation"],
+      "degrades": []
+    },
+    "visual_signal_unresolved": {
+      "blocks":   ["main-image-spec", "video-storyboard", "detail-page-builder", "content-script"],
+      "degrades": ["title-optimizer"]
+    },
+    "shelf_signal_unresolved": {
+      "blocks":   ["main-image-spec", "detail-page-builder", "link-fission-planner", "new-product-validation"],
+      "degrades": []
+    },
+    "visual_proof_missing": {
+      "blocks":   ["main-image-spec", "video-storyboard"],
+      "degrades": ["detail-page-builder", "content-script"]
+    },
+    "shelf_sku_missing": {
+      "blocks":   ["detail-page-builder", "link-fission-planner"],
+      "degrades": ["new-product-validation"]
+    },
+    "demand_evidence_coverage_gap": {
+      "blocks":   [],
+      "degrades": ["new-product-validation", "link-fission-planner"]
+    },
+    "side_routing_empty": {
+      "blocks":   ["*"],
+      "degrades": []
+    },
+    "over_split": {
+      "blocks":   [],
+      "degrades": ["*"]
+    },
+    "link_fission_dimensions_insufficient": {
+      "blocks":   ["link-fission-planner"],
+      "degrades": []
+    },
+    "visual_expression_policy_missing": {
+      "blocks":   [],
+      "degrades": ["main-image-spec", "video-storyboard"]
+    },
+    "render_map_missing": {
+      "blocks":   [],
+      "degrades": ["main-image-spec", "video-storyboard", "detail-page-builder"]
+    },
+    "gate_rejected": {
+      "blocks":   ["*"],
+      "degrades": []
+    },
+    "trend_signal_unresolved": {
+      "blocks":   [],
+      "degrades": ["content-script", "link-fission-planner", "new-product-validation"]
+    },
+    "metric_trace_missing": {
+      "blocks":   ["link-fission-planner", "new-product-validation"],
+      "degrades": ["title-optimizer", "detail-page-builder", "video-storyboard", "content-script"]
+    }
+  },
+  "qualityEvalDerivation": {
+    "issue": "handoff is counted when severityHint=high AND mode=blocks AND handoff.status='blocked'",
+    "warning": "handoff is counted when (severityHint=high AND mode=degrades) OR (severityHint=high AND mode=blocks AND handoff.status!='blocked') OR (severityHint=medium AND mode=blocks)",
+    "scoreFormula": "max(0, 100 - 25 * |issues| - 5 * |warnings|)",
+    "overallPass": "|issues| == 0"
+  }
+}

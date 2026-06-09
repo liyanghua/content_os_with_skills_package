@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "parameter-pack-management",
+  "skillGroup": "strategy",
+  "stage": "L3.strategy_overlay",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "版本化管理行业默认包、品类最优包、企业覆盖与运行时 resolved pack，并记录策略 trace。",
+  "owner": "content-os",
+  "version": "0.2.0",
+  "inputs": [
+    {"alias": "industryPack", "argName": "--industry-pack", "required": true, "type": "path", "pathScope": "repo-scoped", "description": "industry_default_parameter_pack.json 行业默认权重/阈值/gates/visualExpressionPolicy"},
+    {"alias": "categoryPack", "argName": "--category-pack", "required": false, "type": "path", "pathScope": "repo-scoped", "description": "categories/<id>/category_best_parameter_pack.json，缺则回退行业默认"},
+    {"alias": "categoryProfile", "argName": "--category-profile", "required": false, "type": "path", "pathScope": "repo-scoped", "description": "categories/<id>/category_profile.json 四套 taxonomy"},
+    {"alias": "enterpriseStrategy", "argName": "--enterprise-strategy", "required": false, "type": "path", "pathScope": "tenant-scoped", "description": "enterprise_opportunity_strategy.json 企业校准后的权重/阈值/gates"},
+    {"alias": "enterpriseProfile", "argName": "--enterprise-profile", "required": false, "type": "path", "pathScope": "tenant-scoped", "description": "企业身份与画像 override"},
+    {"alias": "clientPolicy", "argName": "--client-policy", "required": false, "type": "path", "pathScope": "run-scoped", "description": "client-opportunity-policy 产出的 ClientOpportunityPolicy overlay"},
+    {"alias": "outputDir", "argName": "--output-dir", "required": true, "type": "path", "pathScope": "run-scoped", "description": "resolved pack 与 strategy trace 写出目录"},
+    {"alias": "taskId", "argName": "--task-id", "required": false, "type": "string", "pathScope": "run-scoped", "description": "可选任务标识，写入 trace"}
+  ],
+  "outputs": [
+    {"alias": "resolvedPack", "relativePath": "strategy/resolved_parameter_pack.json", "format": "json", "schemaRef": "shared/schemas.md#ResolvedParameterPack"},
+    {"alias": "strategyTrace", "relativePath": "strategy/analysis_strategy_trace.json", "format": "json", "schemaRef": "shared/schemas.md#AnalysisStrategyTrace"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_resolved_parameter_pack.py", "args": ["--industry-pack", "{industryPackPath}", "--category-pack", "{categoryPackPath}", "--client-policy", "{clientPolicyPath}", "--category-profile", "{categoryProfilePath}", "--output-dir", "{artifactRoot}"], "blocking": true, "timeoutSec": 30}
+  ],
+  "consumes": [
+    {"contract": "IndustryDefaultParameterPack", "optional": false, "source": "parameter-pack-management"},
+    {"contract": "CategoryBestParameterPack", "optional": true, "source": "strategy-auto-research"},
+    {"contract": "CategoryProfile", "optional": true, "source": "onboarding"},
+    {"contract": "ClientOpportunityPolicy", "optional": true, "source": "client-opportunity-policy"},
+    {"contract": "EnterpriseOpportunityStrategy", "optional": true, "source": "enterprise-strategy-calibration"}
+  ],
+  "produces": [
+    {"contract": "ResolvedParameterPack", "multiplicity": "single", "describes": "industry→category→tenant 合并后的运行时策略包，含 policyTrace 与 visualExpressionPolicy"}
+  ],
+  "preconditions": [
+    "industry_default_parameter_pack.json 可解析且含 weights/thresholds/gates",
+    "若提供 client-policy，其 enterpriseId 与当前租户一致"
+  ],
+  "postconditions": [
+    "strategy/resolved_parameter_pack.json 写入成功",
+    "policyTrace 记录每个 leaf 的来源层级（industry/category/tenant）",
+    "visualExpressionPolicy 缺失时 fallbackFlags.visualExpressionPolicyMissing=true"
+  ],
+  "fallbackPolicy": [
+    "category-pack 缺失时所有品类维度回退 industry 默认并标记 trace",
+    "client-policy 缺失时 resolved pack 不含 clientOpportunityPolicy 段，不阻塞"
+  ],
+  "guardrails": [
+    "不直接对单个 opportunity 打分；只产策略包",
+    "脚本本体不写品类语言；所有品类值来自 category/tenant 资产",
+    "changelog 不自动生成，需人工或 wrapper 维护"
+  ],
+  "tags": ["content-os", "strategy", "parameter-pack", "resolver"],
+  "relatedSkills": ["strategy-auto-research", "enterprise-strategy-calibration", "client-opportunity-policy", "opportunity-score-gate"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "strategy", "parameter-pack"], "activationHints": ["client-policy ready", "before score-gate and blueprint"]},
+    "openclaw": {"toolName": "parameter-pack-management", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "detail-page-builder",
+  "skillGroup": "execution",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "切出详情页 4 个模块（detailPageBlocks）的 spec，供货架侧详情页工具消费。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "scenario",
+  "executionStage": "shelf",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"}
+  ],
+  "outputs": [
+    {"alias": "brief", "relativePath": "execution/detail-page-builder_brief.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBrief"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_detail_page_builder_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_detail_page_builder_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": true, "source": "opportunity-action-plan"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBrief", "multiplicity": "single", "describes": "detail-page-builder scenario-scoped brief (shelf side)"}
+  ],
+  "preconditions": [
+    "execution_blueprint.json present and validated",
+    "scenario.detailPageBlocks 至少包含 1 个 detail_block_* 时该 item 才能 ready"
+  ],
+  "postconditions": [
+    "execution/detail-page-builder_brief.json exists",
+    "stats.ready + stats.blocked + stats.skipped == stats.total"
+  ],
+  "fallbackPolicy": [
+    "scenario 缺 detailPageBlocks 或 moduleKey 不在 detail_block_* 命名空间 → item.status=blocked"
+  ],
+  "guardrails": [
+    "本 skill 不写正文、不调 LLM；只做 blueprint detailPageBlocks 的结构化切片",
+    "不引用品类字面量；moduleKey / proofAssetPtr 由 blueprint 透传"
+  ],
+  "tags": ["content-os", "execution", "detail-page"],
+  "relatedSkills": ["opportunity-action-plan", "opportunity-execution-blueprint", "opportunity-expression"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "execution", "detail-page-builder"], "activationHints": ["after action-plan handoff", "shelf-side scenario only"]},
+    "openclaw": {"toolName": "detail-page-builder", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

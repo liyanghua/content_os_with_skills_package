@@ -1,0 +1,20 @@
+{
+  "enterpriseId": "",
+  "enterpriseEvidencePack": {
+    "evidenceBlocks": []
+  },
+  "capabilityProfile": {
+    "ownProducts": [],
+    "priceBands": [],
+    "supplyChainCapabilities": [],
+    "contentCapabilities": [],
+    "fastValidationCapabilities": []
+  },
+  "constraintProfile": {
+    "brandConstraints": [],
+    "riskPreference": "balanced",
+    "blockedClaims": [],
+    "executionConstraints": []
+  },
+  "historicalExperimentSignals": []
+}

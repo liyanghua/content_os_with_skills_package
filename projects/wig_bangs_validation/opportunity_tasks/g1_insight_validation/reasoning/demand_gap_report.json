@@ -1,0 +1,89 @@
+{
+  "taskId": "g1_insight_validation",
+  "generatedFrom": "demand-analysis",
+  "inputRefs": {
+    "evidencePackId": "evidence_pack_50023285_g1_validated",
+    "resolvedPackId": "resolved_enterprise_unknown",
+    "analysisStrategyTraceId": "g1_insight_validation"
+  },
+  "summary": {
+    "totalSignals": 5,
+    "strongSignals": 2,
+    "mediumSignals": 3,
+    "weakSignals": 0,
+    "hypothesisSignals": 0,
+    "unknownSignals": 0
+  },
+  "gaps": [
+    {
+      "gapId": "dg_001",
+      "gapType": "platform_coverage",
+      "severity": "medium",
+      "description": "评论数据仅来自抖音(dy)一个平台，缺少小红书(xhs)和淘宝/天猫评论/问答",
+      "impactOnSignal": "可能遗漏购买决策后期的评价类需求信号",
+      "blocking": false,
+      "suggestedAction": "补充小红书和电商平台评论采集"
+    },
+    {
+      "gapId": "dg_002",
+      "gapType": "evidence_type_missing",
+      "severity": "medium",
+      "description": "缺少商品详情页问答(Q&A)数据",
+      "impactOnSignal": "无法交叉验证颜色/尺寸/佩戴方式等购买决策前的需求",
+      "blocking": false,
+      "suggestedAction": "采集商品详情页QA数据"
+    },
+    {
+      "gapId": "dg_003",
+      "gapType": "evidence_type_missing",
+      "severity": "medium",
+      "description": "缺少电商评论(review)和复购数据",
+      "impactOnSignal": "无法区分一次性购买和持续需求",
+      "blocking": false,
+      "suggestedAction": "采集天猫/淘宝商品评论及复购数据"
+    },
+    {
+      "gapId": "dg_004",
+      "gapType": "evidence_type_missing",
+      "severity": "low",
+      "description": "缺少搜索量趋势数据(淘宝/抖音搜索指数)",
+      "impactOnSignal": "无法验证需求是在增长还是衰退",
+      "blocking": false,
+      "suggestedAction": "采集搜索指数趋势数据"
+    },
+    {
+      "gapId": "dg_005",
+      "gapType": "classification_coverage",
+      "severity": "info",
+      "description": "242条评论中有118条(48%)无法归类(@好友/闲聊/表情/点赞等)",
+      "impactOnSignal": "已从信号计算中排除，不影响核心需求判断",
+      "blocking": false,
+      "suggestedAction": "无需额外操作"
+    }
+  ],
+  "gateStatus": {
+    "noDemandEvidence": "PASS — 242 demandStrength blocks, 5 signals with 121 total supporting evidence IDs",
+    "visualOnlyClaim": "PASS — all signals backed by commentEvidence text, not visual-only"
+  },
+  "preflight": {
+    "evidencePackExists": true,
+    "resolvedParameterPackExists": true,
+    "demandStrengthBlockCount": 242,
+    "commentEvidenceCount": 242,
+    "classificationRiskDetected": false,
+    "noDemandEvidenceGateActive": true,
+    "noDemandEvidenceGateResult": "PASS — 242 demandStrength blocks (all commentEvidence)",
+    "resolvedFactWeightsPopulated": true,
+    "classificationRiskDetails": "All 242 demandStrength blocks are commentEvidence — no non-comment blocks incorrectly tagged"
+  },
+  "qualityEval": {
+    "evidenceRefsValid": true,
+    "demandIsolationPass": true,
+    "businessSpecificityPass": true,
+    "gapsExplicit": true,
+    "strategyConsumed": true,
+    "noOpportunityScore": true,
+    "score": 100,
+    "overallPass": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "shelfSide": {
+    "heroImage": {
+      "mustShow": ["shot_white_background", "shot_size_reference"],
+      "mustAvoid": ["claim_unverified_data"]
+    },
+    "detailPage": {
+      "modules": [
+        "detail_block_selling_proof",
+        "detail_block_material_struct",
+        "detail_block_compatibility",
+        "detail_block_review_proof"
+      ]
+    }
+  },
+  "contentSide": {
+    "audienceFraming": {
+      "scenePresets": ["scene_kid_homework", "scene_office_focus"],
+      "anchorVoices": ["voice_peer_talk", "voice_expert_talk"]
+    }
+  }
+}

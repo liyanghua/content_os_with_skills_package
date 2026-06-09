@@ -1,0 +1,89 @@
+{
+  "taskId": "",
+  "skillName": "opportunity-score-gate",
+  "createdAt": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "opportunityCardsRef": "opportunity/opportunity_cards.json",
+    "opportunityDirectionsRef": "reasoning/opportunity_directions.json",
+    "insightReportRef": "insight/insight_report.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "overlayStatus": {
+    "policyAvailable": false,
+    "enterpriseDataAvailable": false,
+    "clientOverlayAvailable": false
+  },
+  "scoreProfile": {
+    "defaultRankingBasis": "base",
+    "rankingLabel": "通用品类排序",
+    "scoreDisplayMode": "band_with_explanation",
+    "exactScoreVisibility": "trace_only"
+  },
+  "baseScores": [
+    {
+      "opportunityId": "",
+      "dimensionScores": {},
+      "dimensionWeights": {},
+      "weightedScore": 0,
+      "scoreReasons": []
+    }
+  ],
+  "baseGateDecision": {
+    "opportunityId": "",
+    "decision": "evaluate",
+    "triggeredGates": [],
+    "decisionReasons": [],
+    "requiredEvidence": [],
+    "humanReviewRequired": false
+  },
+  "clientAdjustedScores": [],
+  "clientAdjustedGateDecision": null,
+  "rankedOpportunityCards": [
+    {
+      "opportunityId": "",
+      "rank": 1,
+      "title": "",
+      "scoreBand": "medium",
+      "scoreBandLabel": "中",
+      "recommendationLabel": "补证据后验证",
+      "defaultRankingBasis": "base",
+      "baseWeightedScore": 0,
+      "clientAdjustedWeightedScore": null,
+      "baseScoreTrace": {
+        "weightedScore": 0,
+        "dimensionScores": {},
+        "dimensionWeights": {},
+        "decision": "evaluate"
+      },
+      "clientAdjustedScoreTrace": null,
+      "dimensionHighlights": [],
+      "triggeredGates": [],
+      "requiredEvidence": [],
+      "primaryActionPath": "observe",
+      "primaryActionPathLabel": "观察",
+      "clientPolicyHits": [],
+      "rankingReason": "",
+      "traceRefs": {
+        "sourceInsightThreadIds": [],
+        "sourceEvidenceRefs": [],
+        "sourceMetricRefs": []
+      }
+    }
+  ],
+  "displayListRef": "opportunity/opportunity_score_list.html",
+  "scoreExplainability": {
+    "customerDisplay": "主视图展示等级、推荐状态和业务解释，精确分只放追溯区。",
+    "rankingBasis": "通用品类排序",
+    "baseTrackRule": "base track excludes client policy, enterprise fit and noEnterpriseFit.",
+    "clientTrackRule": "client-adjusted track is generated only when client policy or enterprise data exists.",
+    "gateRule": "active gates are not treated as triggered gates unless evidence conditions match."
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 0,
+    "issues": [],
+    "warnings": []
+  }
+}

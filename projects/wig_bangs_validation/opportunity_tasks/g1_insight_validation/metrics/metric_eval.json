@@ -1,0 +1,15 @@
+{
+  "overallPass": true,
+  "score": 100,
+  "checks": {
+    "contentMetricsAvailable": true,
+    "marketMetricsAvailable": true,
+    "ownMetricsAvailable": true,
+    "ownershipConflictsExcluded": true
+  },
+  "issues": [],
+  "warnings": [
+    "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+    "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+  ]
+}

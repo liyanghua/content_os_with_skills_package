@@ -1,0 +1,1213 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-translation",
+  "createdAt": "2026-06-01T12:03:54.460910+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "insightReportRef": "insight/insight_report.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "enterpriseCapabilityProfileRef": null,
+    "enterpriseConstraintProfileRef": null,
+    "enterpriseEvidencePackRef": null,
+    "enterpriseOpportunityStrategyRef": null
+  },
+  "preflight": {
+    "status": "warning",
+    "issues": [],
+    "warnings": [
+      "缺少企业机会策略，使用 KA 默认验证假设，不输出强执行结论。"
+    ]
+  },
+  "enterpriseActionMode": "ka_default_validation",
+  "clientOverlayStatus": {
+    "policyAvailable": true,
+    "enterpriseDataAvailable": true,
+    "clientOverlayAvailable": true
+  },
+  "enterpriseDataStatus": {
+    "available": true,
+    "status": "available",
+    "source": "enterpriseProfile.ownedDataRefs",
+    "availableRefs": [
+      "shelf/raw/own_goods.json",
+      "shelf/raw/own_goods_metrics_nd.json"
+    ]
+  },
+  "executionAssumptions": [
+    "KA 品牌默认具备基础商品、内容、货架和运营协同能力，可支持低成本验证。",
+    "该默认能力不能替代具体 SKU、素材、价格带和历史实验数据，不能直接升级为正式上线动作。"
+  ],
+  "enterpriseGaps": [
+    "缺少企业机会策略，动作保持验证导向。",
+    "缺少企业能力画像，无法证明具体团队、素材和供应链能力。"
+  ],
+  "recommendedValidationMode": "own_product_optimization_probe",
+  "sourceInsightThreadIds": [
+    "thread_006",
+    "thread_001",
+    "thread_002",
+    "thread_003",
+    "thread_004",
+    "thread_005"
+  ],
+  "sourceEvidenceRefs": [
+    "ev_00310",
+    "ev_00311",
+    "ev_00312",
+    "ev_00313",
+    "ev_00314",
+    "ev_00315",
+    "ev_00316",
+    "ev_00317",
+    "ev_00318",
+    "ev_00319",
+    "ev_00111",
+    "ev_00271"
+  ],
+  "opportunityThemes": [
+    {
+      "themeId": "theme_001",
+      "themeKey": "high_scalp_white_hair",
+      "title": "高颅顶遮白发方向具备跨阶段共振",
+      "businessMeaning": "需求、趋势、视觉承诺和货架承接指向同一方向，但进入机会转译前仍要保留企业承接和差异化边界。",
+      "linkedInsightThreadIds": [
+        "thread_006",
+        "thread_003",
+        "thread_004",
+        "thread_001",
+        "thread_002",
+        "thread_005"
+      ],
+      "sourceEvidenceRefs": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077"
+      ],
+      "sourceMetricRefs": [
+        "metrics/metric_matrix.json",
+        "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+      ],
+      "keyTerms": [
+        "高颅顶",
+        "遮白发",
+        "裸感",
+        "无边"
+      ],
+      "crossStagePatterns": [
+        "full_chain_thread",
+        "demand_shelf_fit",
+        "trend_shelf_commercialization",
+        "demand_trend_alignment",
+        "demand_visual_alignment",
+        "visual_shelf_consistency"
+      ],
+      "actionPaths": {
+        "ownProductOptimizationActions": [
+          {
+            "actionId": "own_product_opt_001",
+            "actionType": "ownProductOptimizationAction",
+            "sourceInsightThreadIds": [
+              "thread_006",
+              "thread_003",
+              "thread_004",
+              "thread_001",
+              "thread_002",
+              "thread_005"
+            ],
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json",
+              "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+            ],
+            "sourceEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077"
+            ],
+            "linkedOwnProductRefs": [
+              {
+                "goodsId": "858945669535",
+                "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+                "realAmount": 167.0,
+                "visitors": 11,
+                "realBuyers": 1,
+                "source": "metric_matrix.ownProductPerformance.topGoods"
+              },
+              {
+                "goodsId": "1044643027951",
+                "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+                "realAmount": 151.45,
+                "visitors": 91,
+                "realBuyers": 2,
+                "source": "metric_matrix.ownProductPerformance.topGoods"
+              },
+              {
+                "goodsId": "947014795074",
+                "goodsName": "刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海",
+                "realAmount": 149.0,
+                "visitors": 23,
+                "realBuyers": 1,
+                "source": "metric_matrix.ownProductPerformance.topGoods"
+              }
+            ],
+            "businessRationale": "现有自有商品已覆盖“高颅顶遮白发方向具备跨阶段共振”相关词，且自有商品指标显示有成交基础；优先用现有商品做低成本优化验证，而不是直接开新品。",
+            "executionSteps": [
+              "围绕“免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发”重写首屏卖点，突出“遮发缝、遮白发、高颅顶、裸感”对应的用户利益。",
+              "补一组主图/短视频封面，明确展示“遮发缝、遮白发、高颅顶、裸感”的前后对比或使用证明。",
+              "在标题和详情页增加“遮发缝、遮白发、高颅顶、裸感”等关键词承接。",
+              "补充评价/问大家/买家秀证明，优先回答用户对效果、稳定性、舒适度或材质的顾虑。",
+              "保留当前价格带，先用素材与表达修复验证转化，不先做大幅改价。"
+            ],
+            "validationMetric": "商品点击率、搜索访客、加购率、成交转化率、退款率",
+            "validationWindow": "7-14天",
+            "assumptionLevel": "ka_default",
+            "riskAndGap": [
+              "当前动作基于 KA 默认验证能力；正式放量前仍需企业素材和客服/评价证明。"
+            ]
+          }
+        ],
+        "newProductActions": [],
+        "contentMarketingActions": [
+          {
+            "actionId": "content_marketing_001",
+            "actionType": "contentMarketingAction",
+            "sourceInsightThreadIds": [
+              "thread_006",
+              "thread_003",
+              "thread_004",
+              "thread_001",
+              "thread_002",
+              "thread_005"
+            ],
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json",
+              "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+            ],
+            "sourceEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077"
+            ],
+            "linkedOwnProductRefs": [
+              {
+                "goodsId": "858945669535",
+                "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+                "realAmount": 167.0,
+                "visitors": 11,
+                "realBuyers": 1,
+                "source": "metric_matrix.ownProductPerformance.topGoods"
+              }
+            ],
+            "businessRationale": "该方向有内容互动和视觉承诺信号，适合先用内容验证用户语言和卖点表达。",
+            "executionSteps": [
+              "做 3 条内容脚本：围绕“遮发缝、遮白发、高颅顶、裸感”分别测试前后对比、近景证明和真实使用场景。",
+              "评论区引导用户反馈最在意的是自然度、遮盖力、闷热感还是稳定性。",
+              "用同一视觉素材测试不同标题钩子，区分内容热度和真实购买意图。",
+              "只把评论购买意图、咨询和测试链接点击作为需求验证，不把点赞收藏直接当需求。"
+            ],
+            "validationMetric": "评论购买意图、咨询量、测试链接点击率、收藏转咨询比例",
+            "validationWindow": "7-14天",
+            "assumptionLevel": "ka_default",
+            "riskAndGap": [
+              "视觉和互动只能支持内容验证，不能单独证明真实需求。"
+            ]
+          }
+        ],
+        "shelfRepairActions": [
+          {
+            "actionId": "shelf_repair_001",
+            "actionType": "shelfRepairAction",
+            "sourceInsightThreadIds": [
+              "thread_006",
+              "thread_003",
+              "thread_004",
+              "thread_001",
+              "thread_002",
+              "thread_005"
+            ],
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json",
+              "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+            ],
+            "sourceEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077"
+            ],
+            "linkedOwnProductRefs": [
+              {
+                "goodsId": "858945669535",
+                "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+                "realAmount": 167.0,
+                "visitors": 11,
+                "realBuyers": 1,
+                "source": "metric_matrix.ownProductPerformance.topGoods"
+              },
+              {
+                "goodsId": "1044643027951",
+                "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+                "realAmount": 151.45,
+                "visitors": 91,
+                "realBuyers": 2,
+                "source": "metric_matrix.ownProductPerformance.topGoods"
+              }
+            ],
+            "businessRationale": "洞察显示货架承接方向成立，但自有商品仍需要把视觉承诺转成可审核的货架证明。",
+            "executionSteps": [
+              "主图增加“遮发缝、遮白发、高颅顶、裸感”相关的近景细节、使用场景和前后对比。",
+              "详情页拆出“遮发缝、遮白发、高颅顶、裸感”对应的证明模块。",
+              "将评价证明按核心顾虑和购买理由分组沉淀。",
+              "链接结构上单独承接“遮发缝、遮白发、高颅顶、裸感”相关词，避免与泛品类词混在一起。"
+            ],
+            "validationMetric": "主图点击率、详情停留、咨询率、转化率、评价关键词命中率",
+            "validationWindow": "7-14天",
+            "assumptionLevel": "ka_default",
+            "riskAndGap": [
+              "缺少真实近景证明时，不要把视觉承诺写成确定效果。"
+            ]
+          }
+        ],
+        "clientPolicyMatchedActions": [
+          {
+            "actionId": "client_policy_001_001",
+            "actionType": "clientPolicyMatchedAction",
+            "productDecisionType": "modify_existing_product",
+            "clientPolicyMatched": true,
+            "clientPolicyRuleRefs": [
+              "rule_modify_existing_product"
+            ],
+            "clientPolicySourceRefs": [
+              "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+              "content-os/docs/clients_policy/oppotunity_focus.md"
+            ],
+            "sourceInsightThreadIds": [
+              "thread_006",
+              "thread_003",
+              "thread_004",
+              "thread_001",
+              "thread_002",
+              "thread_005"
+            ],
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json",
+              "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+            ],
+            "sourceEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077"
+            ],
+            "businessRationale": "客户策略命中：有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+            "executionSteps": [
+              "围绕“高颅顶遮白发方向具备跨阶段共振”按客户打法做低成本验证。",
+              "保留通用品类机会判断，不把客户打法当作行业必然结论。"
+            ],
+            "validationMetric": "客户策略动作的点击、咨询、收藏转化和成交验证指标",
+            "validationWindow": "7-14天",
+            "assumptionLevel": "client_policy_overlay",
+            "riskAndGap": [
+              "客户策略只作为叠加判断，不影响通用机会成立与否。"
+            ]
+          },
+          {
+            "actionId": "client_policy_001_002",
+            "actionType": "clientPolicyMatchedAction",
+            "productDecisionType": "new_product_validation",
+            "clientPolicyMatched": true,
+            "clientPolicyRuleRefs": [
+              "rule_new_product_validation"
+            ],
+            "clientPolicySourceRefs": [
+              "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+              "content-os/docs/clients_policy/oppotunity_focus.md"
+            ],
+            "sourceInsightThreadIds": [
+              "thread_006",
+              "thread_003",
+              "thread_004",
+              "thread_001",
+              "thread_002",
+              "thread_005"
+            ],
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json",
+              "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+            ],
+            "sourceEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077"
+            ],
+            "businessRationale": "客户策略命中：发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+            "executionSteps": [
+              "围绕“高颅顶遮白发方向具备跨阶段共振”按客户打法做低成本验证。",
+              "保留通用品类机会判断，不把客户打法当作行业必然结论。"
+            ],
+            "validationMetric": "客户策略动作的点击、咨询、收藏转化和成交验证指标",
+            "validationWindow": "7-14天",
+            "assumptionLevel": "client_policy_overlay",
+            "riskAndGap": [
+              "客户策略只作为叠加判断，不影响通用机会成立与否。"
+            ]
+          },
+          {
+            "actionId": "client_policy_001_003",
+            "actionType": "clientPolicyMatchedAction",
+            "productDecisionType": "link_fission_test",
+            "clientPolicyMatched": true,
+            "clientPolicyRuleRefs": [
+              "rule_link_fission"
+            ],
+            "clientPolicySourceRefs": [
+              "content-os/docs/clients_policy/hot_products.md"
+            ],
+            "sourceInsightThreadIds": [
+              "thread_006",
+              "thread_003",
+              "thread_004",
+              "thread_001",
+              "thread_002",
+              "thread_005"
+            ],
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json",
+              "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+            ],
+            "sourceEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077"
+            ],
+            "businessRationale": "客户策略命中：高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+            "executionSteps": [
+              "围绕“高颅顶遮白发方向具备跨阶段共振”按客户打法做低成本验证。",
+              "保留通用品类机会判断，不把客户打法当作行业必然结论。"
+            ],
+            "validationMetric": "客户策略动作的点击、咨询、收藏转化和成交验证指标",
+            "validationWindow": "7-14天",
+            "assumptionLevel": "client_policy_overlay",
+            "riskAndGap": [
+              "客户策略只作为叠加判断，不影响通用机会成立与否。"
+            ]
+          }
+        ],
+        "doNotDoYet": [
+          {
+            "actionId": "do_not_do_001",
+            "actionType": "doNotDoYet",
+            "sourceInsightThreadIds": [
+              "thread_006",
+              "thread_003",
+              "thread_004",
+              "thread_001",
+              "thread_002",
+              "thread_005"
+            ],
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json",
+              "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+            ],
+            "sourceEvidenceRefs": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077"
+            ],
+            "linkedOwnProductRefs": [
+              {
+                "goodsId": "858945669535",
+                "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+                "realAmount": 167.0,
+                "visitors": 11,
+                "realBuyers": 1,
+                "source": "metric_matrix.ownProductPerformance.topGoods"
+              }
+            ],
+            "businessRationale": "证据链支持进入机会验证，但还不足以跳过验证直接进入正式执行。",
+            "executionSteps": [
+              "不建议直接大规模投放。",
+              "不建议仅凭视觉内容热度开新品量产。",
+              "不建议在缺少近景证明和评价证明时放大“遮发缝、遮白发、高颅顶、裸感”等强承诺表达。"
+            ],
+            "validationMetric": "完成需求、货架、素材和企业能力复核后再进入评分 gate",
+            "validationWindow": "验证完成前",
+            "assumptionLevel": "ka_default",
+            "riskAndGap": [
+              "缺少电商详情页Q&A购买决策数据",
+              "缺少复购率和用户评论数据",
+              "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+              "noDemandEvidence",
+              "weakDataQuality",
+              "visualOnlyClaim"
+            ]
+          }
+        ]
+      },
+      "recommendedPathOrder": [
+        "modify_existing_product",
+        "content_validation",
+        "shelf_repair",
+        "new_product_validation",
+        "link_fission_test"
+      ],
+      "primaryActionPath": "modify_existing_product"
+    }
+  ],
+  "genericTrack": {
+    "genericProductActions": [
+      {
+        "actionId": "own_product_opt_001",
+        "actionType": "ownProductOptimizationAction",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "1044643027951",
+            "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+            "realAmount": 151.45,
+            "visitors": 91,
+            "realBuyers": 2,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "947014795074",
+            "goodsName": "刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海",
+            "realAmount": 149.0,
+            "visitors": 23,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "现有自有商品已覆盖“高颅顶遮白发方向具备跨阶段共振”相关词，且自有商品指标显示有成交基础；优先用现有商品做低成本优化验证，而不是直接开新品。",
+        "executionSteps": [
+          "围绕“免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发”重写首屏卖点，突出“遮发缝、遮白发、高颅顶、裸感”对应的用户利益。",
+          "补一组主图/短视频封面，明确展示“遮发缝、遮白发、高颅顶、裸感”的前后对比或使用证明。",
+          "在标题和详情页增加“遮发缝、遮白发、高颅顶、裸感”等关键词承接。",
+          "补充评价/问大家/买家秀证明，优先回答用户对效果、稳定性、舒适度或材质的顾虑。",
+          "保留当前价格带，先用素材与表达修复验证转化，不先做大幅改价。"
+        ],
+        "validationMetric": "商品点击率、搜索访客、加购率、成交转化率、退款率",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "当前动作基于 KA 默认验证能力；正式放量前仍需企业素材和客服/评价证明。"
+        ]
+      }
+    ],
+    "genericContentActions": [
+      {
+        "actionId": "content_marketing_001",
+        "actionType": "contentMarketingAction",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "该方向有内容互动和视觉承诺信号，适合先用内容验证用户语言和卖点表达。",
+        "executionSteps": [
+          "做 3 条内容脚本：围绕“遮发缝、遮白发、高颅顶、裸感”分别测试前后对比、近景证明和真实使用场景。",
+          "评论区引导用户反馈最在意的是自然度、遮盖力、闷热感还是稳定性。",
+          "用同一视觉素材测试不同标题钩子，区分内容热度和真实购买意图。",
+          "只把评论购买意图、咨询和测试链接点击作为需求验证，不把点赞收藏直接当需求。"
+        ],
+        "validationMetric": "评论购买意图、咨询量、测试链接点击率、收藏转咨询比例",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "视觉和互动只能支持内容验证，不能单独证明真实需求。"
+        ]
+      }
+    ],
+    "genericShelfActions": [
+      {
+        "actionId": "shelf_repair_001",
+        "actionType": "shelfRepairAction",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "1044643027951",
+            "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+            "realAmount": 151.45,
+            "visitors": 91,
+            "realBuyers": 2,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "洞察显示货架承接方向成立，但自有商品仍需要把视觉承诺转成可审核的货架证明。",
+        "executionSteps": [
+          "主图增加“遮发缝、遮白发、高颅顶、裸感”相关的近景细节、使用场景和前后对比。",
+          "详情页拆出“遮发缝、遮白发、高颅顶、裸感”对应的证明模块。",
+          "将评价证明按核心顾虑和购买理由分组沉淀。",
+          "链接结构上单独承接“遮发缝、遮白发、高颅顶、裸感”相关词，避免与泛品类词混在一起。"
+        ],
+        "validationMetric": "主图点击率、详情停留、咨询率、转化率、评价关键词命中率",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "缺少真实近景证明时，不要把视觉承诺写成确定效果。"
+        ]
+      }
+    ],
+    "genericValidationActions": [
+      {
+        "actionId": "do_not_do_001",
+        "actionType": "doNotDoYet",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "证据链支持进入机会验证，但还不足以跳过验证直接进入正式执行。",
+        "executionSteps": [
+          "不建议直接大规模投放。",
+          "不建议仅凭视觉内容热度开新品量产。",
+          "不建议在缺少近景证明和评价证明时放大“遮发缝、遮白发、高颅顶、裸感”等强承诺表达。"
+        ],
+        "validationMetric": "完成需求、货架、素材和企业能力复核后再进入评分 gate",
+        "validationWindow": "验证完成前",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "缺少电商详情页Q&A购买决策数据",
+          "缺少复购率和用户评论数据",
+          "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+          "noDemandEvidence",
+          "weakDataQuality",
+          "visualOnlyClaim"
+        ]
+      }
+    ]
+  },
+  "clientOverlayTrack": {
+    "clientPolicyMatchedActions": [
+      {
+        "actionId": "client_policy_001",
+        "actionType": "clientPolicyMatchedAction",
+        "productDecisionType": "modify_existing_product",
+        "clientPolicyMatched": true,
+        "clientPolicyRuleRefs": [
+          "rule_modify_existing_product"
+        ],
+        "clientPolicySourceRefs": [
+          "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+          "content-os/docs/clients_policy/oppotunity_focus.md"
+        ],
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315"
+        ],
+        "businessRationale": "客户策略命中：有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。",
+        "executionSteps": [
+          "围绕“高颅顶遮白发方向具备跨阶段共振”按客户打法做低成本验证。",
+          "保留通用品类机会判断，不把客户打法当作行业必然结论。"
+        ],
+        "validationMetric": "客户策略动作的点击、咨询、收藏转化和成交验证指标",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "client_policy_overlay",
+        "riskAndGap": [
+          "客户策略只作为叠加判断，不影响通用机会成立与否。"
+        ]
+      },
+      {
+        "actionId": "client_policy_002",
+        "actionType": "clientPolicyMatchedAction",
+        "productDecisionType": "new_product_validation",
+        "clientPolicyMatched": true,
+        "clientPolicyRuleRefs": [
+          "rule_new_product_validation"
+        ],
+        "clientPolicySourceRefs": [
+          "content-os/docs/clients_policy/天空树洞察助手逻辑.md",
+          "content-os/docs/clients_policy/oppotunity_focus.md"
+        ],
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315"
+        ],
+        "businessRationale": "客户策略命中：发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。",
+        "executionSteps": [
+          "围绕“高颅顶遮白发方向具备跨阶段共振”按客户打法做低成本验证。",
+          "保留通用品类机会判断，不把客户打法当作行业必然结论。"
+        ],
+        "validationMetric": "客户策略动作的点击、咨询、收藏转化和成交验证指标",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "client_policy_overlay",
+        "riskAndGap": [
+          "客户策略只作为叠加判断，不影响通用机会成立与否。"
+        ]
+      },
+      {
+        "actionId": "client_policy_003",
+        "actionType": "clientPolicyMatchedAction",
+        "productDecisionType": "link_fission_test",
+        "clientPolicyMatched": true,
+        "clientPolicyRuleRefs": [
+          "rule_link_fission"
+        ],
+        "clientPolicySourceRefs": [
+          "content-os/docs/clients_policy/hot_products.md"
+        ],
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315"
+        ],
+        "businessRationale": "客户策略命中：高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+        "executionSteps": [
+          "围绕“高颅顶遮白发方向具备跨阶段共振”按客户打法做低成本验证。",
+          "保留通用品类机会判断，不把客户打法当作行业必然结论。"
+        ],
+        "validationMetric": "客户策略动作的点击、咨询、收藏转化和成交验证指标",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "client_policy_overlay",
+        "riskAndGap": [
+          "客户策略只作为叠加判断，不影响通用机会成立与否。"
+        ]
+      }
+    ],
+    "clientSpecificContentValidationActions": [
+      {
+        "actionId": "client_policy_003",
+        "actionType": "clientPolicyMatchedAction",
+        "productDecisionType": "link_fission_test",
+        "clientPolicyMatched": true,
+        "clientPolicyRuleRefs": [
+          "rule_link_fission"
+        ],
+        "clientPolicySourceRefs": [
+          "content-os/docs/clients_policy/hot_products.md"
+        ],
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315"
+        ],
+        "businessRationale": "客户策略命中：高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。",
+        "executionSteps": [
+          "围绕“高颅顶遮白发方向具备跨阶段共振”按客户打法做低成本验证。",
+          "保留通用品类机会判断，不把客户打法当作行业必然结论。"
+        ],
+        "validationMetric": "客户策略动作的点击、咨询、收藏转化和成交验证指标",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "client_policy_overlay",
+        "riskAndGap": [
+          "客户策略只作为叠加判断，不影响通用机会成立与否。"
+        ]
+      }
+    ],
+    "ownProductOptimizationActions": [
+      {
+        "actionId": "own_product_opt_001",
+        "actionType": "ownProductOptimizationAction",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "1044643027951",
+            "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+            "realAmount": 151.45,
+            "visitors": 91,
+            "realBuyers": 2,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "947014795074",
+            "goodsName": "刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海",
+            "realAmount": 149.0,
+            "visitors": 23,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "现有自有商品已覆盖“高颅顶遮白发方向具备跨阶段共振”相关词，且自有商品指标显示有成交基础；优先用现有商品做低成本优化验证，而不是直接开新品。",
+        "executionSteps": [
+          "围绕“免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发”重写首屏卖点，突出“遮发缝、遮白发、高颅顶、裸感”对应的用户利益。",
+          "补一组主图/短视频封面，明确展示“遮发缝、遮白发、高颅顶、裸感”的前后对比或使用证明。",
+          "在标题和详情页增加“遮发缝、遮白发、高颅顶、裸感”等关键词承接。",
+          "补充评价/问大家/买家秀证明，优先回答用户对效果、稳定性、舒适度或材质的顾虑。",
+          "保留当前价格带，先用素材与表达修复验证转化，不先做大幅改价。"
+        ],
+        "validationMetric": "商品点击率、搜索访客、加购率、成交转化率、退款率",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "当前动作基于 KA 默认验证能力；正式放量前仍需企业素材和客服/评价证明。"
+        ]
+      }
+    ]
+  },
+  "opportunityActionMix": {
+    "ownProductOptimizationActions": [
+      {
+        "actionId": "own_product_opt_001",
+        "actionType": "ownProductOptimizationAction",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "1044643027951",
+            "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+            "realAmount": 151.45,
+            "visitors": 91,
+            "realBuyers": 2,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "947014795074",
+            "goodsName": "刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海",
+            "realAmount": 149.0,
+            "visitors": 23,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "现有自有商品已覆盖“高颅顶遮白发方向具备跨阶段共振”相关词，且自有商品指标显示有成交基础；优先用现有商品做低成本优化验证，而不是直接开新品。",
+        "executionSteps": [
+          "围绕“免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发”重写首屏卖点，突出“遮发缝、遮白发、高颅顶、裸感”对应的用户利益。",
+          "补一组主图/短视频封面，明确展示“遮发缝、遮白发、高颅顶、裸感”的前后对比或使用证明。",
+          "在标题和详情页增加“遮发缝、遮白发、高颅顶、裸感”等关键词承接。",
+          "补充评价/问大家/买家秀证明，优先回答用户对效果、稳定性、舒适度或材质的顾虑。",
+          "保留当前价格带，先用素材与表达修复验证转化，不先做大幅改价。"
+        ],
+        "validationMetric": "商品点击率、搜索访客、加购率、成交转化率、退款率",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "当前动作基于 KA 默认验证能力；正式放量前仍需企业素材和客服/评价证明。"
+        ]
+      }
+    ],
+    "newProductActions": [],
+    "contentMarketingActions": [
+      {
+        "actionId": "content_marketing_001",
+        "actionType": "contentMarketingAction",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "该方向有内容互动和视觉承诺信号，适合先用内容验证用户语言和卖点表达。",
+        "executionSteps": [
+          "做 3 条内容脚本：围绕“遮发缝、遮白发、高颅顶、裸感”分别测试前后对比、近景证明和真实使用场景。",
+          "评论区引导用户反馈最在意的是自然度、遮盖力、闷热感还是稳定性。",
+          "用同一视觉素材测试不同标题钩子，区分内容热度和真实购买意图。",
+          "只把评论购买意图、咨询和测试链接点击作为需求验证，不把点赞收藏直接当需求。"
+        ],
+        "validationMetric": "评论购买意图、咨询量、测试链接点击率、收藏转咨询比例",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "视觉和互动只能支持内容验证，不能单独证明真实需求。"
+        ]
+      }
+    ],
+    "shelfRepairActions": [
+      {
+        "actionId": "shelf_repair_001",
+        "actionType": "shelfRepairAction",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315",
+          "ev_00316",
+          "ev_00317"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          },
+          {
+            "goodsId": "1044643027951",
+            "goodsName": "假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海",
+            "realAmount": 151.45,
+            "visitors": 91,
+            "realBuyers": 2,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "洞察显示货架承接方向成立，但自有商品仍需要把视觉承诺转成可审核的货架证明。",
+        "executionSteps": [
+          "主图增加“遮发缝、遮白发、高颅顶、裸感”相关的近景细节、使用场景和前后对比。",
+          "详情页拆出“遮发缝、遮白发、高颅顶、裸感”对应的证明模块。",
+          "将评价证明按核心顾虑和购买理由分组沉淀。",
+          "链接结构上单独承接“遮发缝、遮白发、高颅顶、裸感”相关词，避免与泛品类词混在一起。"
+        ],
+        "validationMetric": "主图点击率、详情停留、咨询率、转化率、评价关键词命中率",
+        "validationWindow": "7-14天",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "缺少真实近景证明时，不要把视觉承诺写成确定效果。"
+        ]
+      }
+    ],
+    "capabilityBuildActions": [],
+    "doNotDoYet": [
+      {
+        "actionId": "do_not_do_001",
+        "actionType": "doNotDoYet",
+        "sourceInsightThreadIds": [
+          "thread_006",
+          "thread_001",
+          "thread_002"
+        ],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json",
+          "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "sourceEvidenceRefs": [
+          "ev_00310",
+          "ev_00311",
+          "ev_00312",
+          "ev_00313",
+          "ev_00314",
+          "ev_00315"
+        ],
+        "linkedOwnProductRefs": [
+          {
+            "goodsId": "858945669535",
+            "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+            "realAmount": 167.0,
+            "visitors": 11,
+            "realBuyers": 1,
+            "source": "metric_matrix.ownProductPerformance.topGoods"
+          }
+        ],
+        "businessRationale": "证据链支持进入机会验证，但还不足以跳过验证直接进入正式执行。",
+        "executionSteps": [
+          "不建议直接大规模投放。",
+          "不建议仅凭视觉内容热度开新品量产。",
+          "不建议在缺少近景证明和评价证明时放大“遮发缝、遮白发、高颅顶、裸感”等强承诺表达。"
+        ],
+        "validationMetric": "完成需求、货架、素材和企业能力复核后再进入评分 gate",
+        "validationWindow": "验证完成前",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": [
+          "缺少电商详情页Q&A购买决策数据",
+          "缺少复购率和用户评论数据",
+          "缺少YoY同比数据，无法区分季节性增长和趋势性增长",
+          "noDemandEvidence",
+          "weakDataQuality",
+          "visualOnlyClaim"
+        ]
+      }
+    ]
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": [
+      "缺少企业机会策略，使用 KA 默认验证假设，不输出强执行结论。"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "collection-visualization",
+  "skillGroup": "core",
+  "stage": "L1.collection",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把已校验的采集产物与货架接口响应转成可视卡片数据；不出 insight 与 opportunity。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "contentCards", "relativePath": "visualization/collection_cards.json", "format": "json"},
+    {"alias": "shelfCards", "relativePath": "visualization/shelf_visual_cards.json", "format": "json"}
+  ],
+  "scripts": [
+    {"name": "build_collection", "entry": "scripts/build_collection_visual_cards.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 30},
+    {"name": "build_shelf", "entry": "scripts/build_shelf_visual_cards.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 30}
+  ],
+  "consumes": [
+    {"contract": "RawDataManifest", "optional": false, "source": "data-collection"}
+  ],
+  "produces": [
+    {"contract": "VisualCardSet", "multiplicity": "list", "describes": "review-only visual cards for content / shelf"}
+  ],
+  "preconditions": ["raw_data_manifest 已校验通过"],
+  "postconditions": ["collection_cards.json / shelf_visual_cards.json 至少其一写入成功"],
+  "fallbackPolicy": ["shelf 接口缺响应时降级为 content-only cards 并写 stats.shelfMissing=true"],
+  "guardrails": ["不打分、不排序、不形成 insight；卡片只做评审展示"],
+  "tags": ["content-os", "collection", "visualization"],
+  "relatedSkills": ["data-collection", "evidence-pack"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "collection", "visualization"], "activationHints": ["after data-collection"]},
+    "openclaw": {"toolName": "collection-visualization", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

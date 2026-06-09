@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "project-review-sandbox",
+  "skillGroup": "sandbox",
+  "stage": "L6.sandbox",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "对优先 opportunity cards 跑一场跨需求/产品/内容/货架/执行/风险的多角色项目立项复盘，决定是否实验、修订、观察或阻断。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "opportunityCards", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity cards"},
+    {"alias": "scoreGateResult", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "score gate 结果"},
+    {"alias": "evidencePack", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "evidence pack"},
+    {"alias": "enterpriseStrategy", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "tenant-scoped", "description": "企业策略，可选"}
+  ],
+  "outputs": [
+    {"alias": "reviewSession", "relativePath": "sandbox/project_review_session.json", "format": "json"},
+    {"alias": "events", "relativePath": "sandbox/events.jsonl", "format": "txt"},
+    {"alias": "reviewDecision", "relativePath": "sandbox/review_decision.json", "format": "json"},
+    {"alias": "reviewRiskList", "relativePath": "sandbox/review_risk_list.json", "format": "json"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "opportunity-card"},
+    {"contract": "ScoreGateResult", "optional": false, "source": "opportunity-score-gate"},
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"}
+  ],
+  "produces": [
+    {"contract": "ReviewDecision", "multiplicity": "single", "describes": "approve_experiment / needs_more_evidence / revise_card / block"}
+  ],
+  "preconditions": [
+    "卡片已有 score 与 gate 决策"
+  ],
+  "postconditions": [
+    "决策落在合法枚举内",
+    "风险列表可喂给 experiment-feedback 与 industry-memory"
+  ],
+  "fallbackPolicy": [
+    "无 evidence/score 时拒绝运行"
+  ],
+  "guardrails": [
+    "不在 evidence/card/score 之前运行",
+    "决策需关联角色论点与证据 ref"
+  ],
+  "tags": ["content-os", "sandbox", "project-review"],
+  "relatedSkills": ["opportunity-score-gate", "sandbox-event-stream", "experiment-feedback"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "sandbox", "review"], "activationHints": ["after score-gate", "before experiment commitment"]},
+    "openclaw": {"toolName": "project-review-sandbox", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

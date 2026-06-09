@@ -1,0 +1,36 @@
+{
+  "taskId": "opp-20260528-001",
+  "collectedAt": "2026-05-28T20:43:50.214460",
+  "datasets": [
+    {
+      "datasetId": "user_reviews_pending",
+      "sourceType": "comments",
+      "sourceId": "ecommerce_reviews",
+      "description": "用户评论（淘宝/京东/拼多多）",
+      "fileRef": null,
+      "recordCount": null,
+      "status": "pending_upload",
+      "note": "用户提到已有评论数据，尚未提供文件路径或文本内容"
+    },
+    {
+      "datasetId": "competitor_screenshots_pending",
+      "sourceType": "competitor_products",
+      "sourceId": "competitor_shelf",
+      "description": "竞品商品截图",
+      "fileRef": null,
+      "recordCount": null,
+      "status": "pending_upload",
+      "note": "用户提到已有竞品截图，尚未提供文件路径"
+    },
+    {
+      "datasetId": "koc_video_summaries_pending",
+      "sourceType": "content_platform",
+      "sourceId": "douyin",
+      "description": "达人视频摘要",
+      "fileRef": null,
+      "recordCount": null,
+      "status": "pending_upload",
+      "note": "用户提到已有达人视频摘要，尚未提供文件路径"
+    }
+  ]
+}

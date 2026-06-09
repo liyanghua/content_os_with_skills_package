@@ -1,0 +1,299 @@
+{
+  "taskId": "g1_insight_validation",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
+  },
+  "strategyRef": {
+    "resolvedPackId": "resolved_enterprise_unknown",
+    "categoryProfileRef": "50023285",
+    "enterpriseStrategyRef": null
+  },
+  "preflight": {
+    "status": "passed",
+    "issues": [],
+    "requiredNextSkill": null
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 339,
+    "visualConsistencyCount": 14,
+    "visualEvidenceCount": 24,
+    "classificationRiskCount": 0
+  },
+  "appliedDimensionWeights": {
+    "visualConsistency": 0.08
+  },
+  "appliedFactWeights": {
+    "visualPromise": 0.35,
+    "proofAssetCapability": 0.7
+  },
+  "activeGates": [
+    "visualOnlyClaim",
+    "promiseProofGap"
+  ],
+  "visualPromises": [
+    {
+      "promiseId": "vp_001",
+      "promise": "佩戴后达到自然无感的视觉效果",
+      "businessMeaning": "内容创作者通过教程和试戴对比展示'自然到看不出是假发'的效果，暗示用户可以期待同样效果",
+      "visualElements": [
+        "真人试戴前后对比",
+        "保姆级刘海教程",
+        "打理/修理教程展示自然过渡效果"
+      ],
+      "proofPattern": "before-after try-on demonstration",
+      "supportingEvidenceIds": [
+        "ev_00001",
+        "ev_00067",
+        "ev_00133",
+        "ev_00155",
+        "ev_00161",
+        "ev_00227",
+        "ev_00111",
+        "ev_00158",
+        "ev_00205"
+      ],
+      "counterEvidenceIds": [],
+      "proofGapIds": [],
+      "missingEvidence": [
+        "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
+        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+      ],
+      "appliedRules": [
+        "dimensionWeight.visualConsistency=0.08",
+        "factWeight.visualPromise=0.35",
+        "gate.visualOnlyClaim: active — visual promise cannot be verified demand",
+        "gate.promiseProofGap: active — requires real-user proof before launch action"
+      ],
+      "sourceEvidenceTypes": [
+        "contentEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsVisualPromise": "9条内容展示佩戴后自然效果，标题含'自然''教程''打理'等关键词，构成一致的视觉承诺：刘海片佩戴后可以达到看不出假发的自然感。",
+      "whyThisIsNotDemand": "视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。",
+      "confidence": "medium"
+    },
+    {
+      "promiseId": "vp_002",
+      "promise": "佩戴后实现高颅顶增发量视觉",
+      "businessMeaning": "多款内容展示'告别扁塌''增加发量''高颅顶'效果，暗示产品可解决头发稀少/扁塌问题",
+      "visualElements": [
+        "高颅顶效果展示",
+        "发量对比",
+        "蓬松效果",
+        "扁塌→蓬松变化"
+      ],
+      "proofPattern": "problem-solution visual demonstration",
+      "supportingEvidenceIds": [
+        "ev_00111"
+      ],
+      "counterEvidenceIds": [],
+      "proofGapIds": [],
+      "missingEvidence": [
+        "缺少不同发量/发质用户的普适性验证",
+        "缺少长时段佩戴后的效果持续性证据"
+      ],
+      "appliedRules": [
+        "dimensionWeight.visualConsistency=0.08",
+        "factWeight.visualPromise=0.35",
+        "gate.visualOnlyClaim: active",
+        "gate.promiseProofGap: active — needs real-user proof for volume effect"
+      ],
+      "sourceEvidenceTypes": [
+        "contentEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsVisualPromise": "内容标题和描述集中使用'高颅顶''增发量''蓬松''告别扁塌'等词汇，构成一致的视觉承诺方向。",
+      "whyThisIsNotDemand": "视觉效果展示不等于用户实际购买验证。高颅顶效果可能依赖特定发型/拍摄角度，实际佩戴效果未经验证。",
+      "confidence": "low"
+    },
+    {
+      "promiseId": "vp_003",
+      "promise": "产品工艺达到'薄到透明'的极致轻薄",
+      "businessMeaning": "月销#1天空树'裸感无边'商品以'薄到透明'为核心卖点，反映供给侧对轻薄需求的视觉解决方案",
+      "visualElements": [
+        "薄到透明工艺展示",
+        "裸感无边设计",
+        "夏日清爽佩戴体验"
+      ],
+      "proofPattern": "product craftsmanship visual proof",
+      "supportingEvidenceIds": [
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275"
+      ],
+      "counterEvidenceIds": [],
+      "proofGapIds": [],
+      "missingEvidence": [
+        "缺少真实用户收到产品后的轻薄感受评论",
+        "sellingPoint为商家自述，非第三方验证"
+      ],
+      "appliedRules": [
+        "dimensionWeight.visualConsistency=0.08",
+        "factWeight.proofAssetCapability=0.7",
+        "gate.promiseProofGap: active — sellingPoint is merchant claim, not proof",
+        "Cross-validates with demand signal ds_002: user pain '太厚/不自然'"
+      ],
+      "sourceEvidenceTypes": [
+        "shelfEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsVisualPromise": "月销¥184万的头部商品以'薄到透明'为卖点，说明供给侧已识别并用视觉语言回应用户对轻薄的需求。",
+      "whyThisIsNotDemand": "商家卖点是营销语言，不是用户验证。虽然与评论痛点匹配，但仍需用户实际收到后确认轻薄感受。",
+      "confidence": "medium"
+    },
+    {
+      "promiseId": "vp_004",
+      "promise": "真发材质确保自然质感",
+      "businessMeaning": "多款热销商品强调'全真发''真人发丝'材质，以材质真实性作为自然感的品质保证",
+      "visualElements": [
+        "真人发丝纹理",
+        "全真发材质标签",
+        "发丝质感展示"
+      ],
+      "proofPattern": "material quality visual proof",
+      "supportingEvidenceIds": [
+        "ev_00271",
+        "ev_00272",
+        "ev_00273",
+        "ev_00274",
+        "ev_00275",
+        "ev_00276",
+        "ev_00278",
+        "ev_00279",
+        "ev_00280"
+      ],
+      "counterEvidenceIds": [],
+      "proofGapIds": [],
+      "missingEvidence": [
+        "缺少真伪鉴定证据(是否真为人发)",
+        "缺少真人发丝vs仿真发丝的对比测试数据"
+      ],
+      "appliedRules": [
+        "dimensionWeight.visualConsistency=0.08",
+        "factWeight.proofAssetCapability=0.7",
+        "gate.promiseProofGap: active — '全真发'为商品声称，需第三方验证"
+      ],
+      "sourceEvidenceTypes": [
+        "shelfEvidence"
+      ],
+      "classificationRisk": [],
+      "whyThisIsVisualPromise": "头部商品一致使用'全真发''真人发丝'作为核心卖点，说明材质真实性是品类的视觉承诺基线。",
+      "whyThisIsNotDemand": "材质声称为商家自述，真假无法仅通过货架信息验证。需用户购买后评价确认。",
+      "confidence": "medium"
+    }
+  ],
+  "visualDemandHypotheses": [
+    {
+      "hypothesisId": "vh_001",
+      "hypothesis": "用户购买刘海假发片的核心期望是达到自然无感的佩戴效果",
+      "relatedPromiseIds": [
+        "vp_001",
+        "vp_003"
+      ],
+      "requiredDemandEvidence": [
+        "demand signal ds_002: 50 comments complaining about thickness/unnatural effect",
+        "demand signal ds_001: 47 purchase-intent comments seeking natural-look products"
+      ],
+      "status": "partially_supported"
+    },
+    {
+      "hypothesisId": "vh_002",
+      "hypothesis": "用户希望通过刘海片增加头顶蓬松度和修饰脸型",
+      "relatedPromiseIds": [
+        "vp_002"
+      ],
+      "requiredDemandEvidence": [
+        "demand signal ds_001: purchase-intent comments mentioning 高颅顶/蓬松",
+        "shelf keyword proxy: '头顶' keyword has 58 goods with 1.24M revenue"
+      ],
+      "status": "partially_supported"
+    },
+    {
+      "hypothesisId": "vh_003",
+      "hypothesis": "免发卡/魔术贴设计将成为品类标配",
+      "relatedPromiseIds": [
+        "vp_003"
+      ],
+      "requiredDemandEvidence": [
+        "demand signal ds_004: 12 comments about wearing difficulty",
+        "trend signal ts_003: magic-tape products in speed list with MoM+31.7%"
+      ],
+      "status": "partially_supported"
+    }
+  ],
+  "contentShelfVisualConsistency": [
+    {
+      "theme": "自然/无感",
+      "contentEvidenceCount": 1,
+      "shelfEvidenceCount": 4,
+      "consistency": "high",
+      "note": "内容端和货架端对该主题有一致呈现"
+    },
+    {
+      "theme": "轻薄/透明",
+      "contentEvidenceCount": 0,
+      "shelfEvidenceCount": 4,
+      "consistency": "medium",
+      "note": "内容端提及较少但货架集中"
+    },
+    {
+      "theme": "高颅顶/蓬松",
+      "contentEvidenceCount": 1,
+      "shelfEvidenceCount": 8,
+      "consistency": "high",
+      "note": "内容端和货架端对该主题有一致呈现"
+    },
+    {
+      "theme": "遮白发",
+      "contentEvidenceCount": 0,
+      "shelfEvidenceCount": 8,
+      "consistency": "medium",
+      "note": "内容端提及较少但货架集中"
+    }
+  ],
+  "visualConsistencyReport": [
+    {
+      "reportId": "vcr_001",
+      "dimension": "自然/无感效果",
+      "contentSignal": "1条内容标题含'自然'，多条教程展示自然过渡效果",
+      "shelfSignal": "4款头部商品名称含'自然'，sellingPoint主打自然感",
+      "consistency": "high",
+      "gapNote": "内容创作者和商家共同将'自然感'作为核心视觉承诺，但用户到手反馈(评论区ds_002)显示实际效果与承诺有落差"
+    },
+    {
+      "reportId": "vcr_002",
+      "dimension": "轻薄工艺",
+      "contentSignal": "内容端对轻薄工艺的直接展示较少，主要通过试戴效果间接呈现",
+      "shelfSignal": "月销#1'薄到透明'为核心卖点，多款商品强调轻薄",
+      "consistency": "medium",
+      "gapNote": "供给端强烈承诺轻薄，但内容端缺少专门展示工艺细节的证据"
+    },
+    {
+      "reportId": "vcr_003",
+      "dimension": "高颅顶/蓬松",
+      "contentSignal": "1条内容提及蓬松/增高颅顶",
+      "shelfSignal": "8款商品标题含高颅顶/蓬松/增发量",
+      "consistency": "high",
+      "gapNote": "内容和货架双端一致，蓬松增发量是品类的基础视觉承诺"
+    }
+  ],
+  "qualityEval": {
+    "overallPass": true,
+    "score": 90,
+    "checks": {
+      "evidenceRefsValid": true,
+      "visualEvidenceValid": true,
+      "visualDemandSeparationPass": true,
+      "businessMeaningPass": true,
+      "proofGapsExplicit": true,
+      "strategyConsumed": true,
+      "noOpportunityScore": true
+    },
+    "issues": []
+  }
+}

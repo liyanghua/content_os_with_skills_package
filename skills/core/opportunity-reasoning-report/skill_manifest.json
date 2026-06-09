@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-reasoning-report",
+  "skillGroup": "core",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "把机会链组合为场景/机会/动作三段式业务报告，并保留完整事实/推理/表达溯源图谱。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "candidateCards", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "insight/candidate_opportunity_cards.json"},
+    {"alias": "scoreGate", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/score_gate_result.json"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"},
+    {"alias": "expressions", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "expression/*_expression.json"},
+    {"alias": "socialPersonaSegments", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "insight/social_persona_segments.json"}
+  ],
+  "outputs": [
+    {"alias": "reasoningCardJson", "relativePath": "opportunity/reasoning_card_report.json", "format": "json", "schemaRef": "shared/schemas.md#ReasoningCardReport"},
+    {"alias": "reasoningCardMd", "relativePath": "opportunity/reasoning_card_report.md", "format": "markdown"},
+    {"alias": "reasoningCardHtml", "relativePath": "opportunity/reasoning_card_report.html", "format": "html"},
+    {"alias": "polishedReasoningCardJson", "relativePath": "opportunity/reasoning_card_report_polished.json", "format": "json", "schemaRef": "shared/schemas.md#PolishedReasoningCardReport", "description": "optional polish output; produced only by polish script"},
+    {"alias": "polishedReasoningCardMd", "relativePath": "opportunity/reasoning_card_report_polished.md", "format": "markdown", "description": "optional polish output; produced only by polish script"},
+    {"alias": "polishedReasoningCardHtml", "relativePath": "opportunity/reasoning_card_report_polished.html", "format": "html", "description": "optional polish output; produced only by polish script"},
+    {"alias": "businessBriefJson", "relativePath": "opportunity/business_brief.json", "format": "json", "schemaRef": "shared/schemas.md#BusinessBriefReport", "description": "业务皮 source of truth；只保留业务字段和必要 sourceRefs"},
+    {"alias": "businessBriefMd", "relativePath": "opportunity/business_brief.md", "format": "markdown", "description": "面向运营总监的商机洞察业务简报，展示结论、趋势、机会详情、动作卡、待补材料和评级依据"},
+    {"alias": "businessBriefHtml", "relativePath": "opportunity/business_brief.html", "format": "html", "description": "业务皮 HTML 渲染版，与 md 同源同章节"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_opportunity_reasoning_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_opportunity_reasoning_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
+    {"name": "polish", "entry": "scripts/polish_opportunity_reasoning_report.py", "args": ["--artifact-root", "{artifactRoot}", "--provider", "none"], "blocking": false, "timeoutSec": 30},
+    {"name": "validate-polished", "entry": "scripts/validate_polished_opportunity_reasoning_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10},
+    {"name": "build-business-brief", "entry": "scripts/build_business_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 15},
+    {"name": "validate-business-brief", "entry": "scripts/validate_business_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "insight-report"},
+    {"contract": "ScoreGateResult", "optional": true, "source": "opportunity-score-gate"},
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": false, "source": "opportunity-action-plan"},
+    {"contract": "ExpressionDoc", "optional": true, "source": "opportunity-expression"},
+    {"contract": "SocialPersonaSegments", "optional": true, "source": "social-persona-import"}
+  ],
+  "produces": [
+    {"contract": "ReasoningCardReport", "multiplicity": "single", "describes": "static card graph plus V2 scenario/opportunity/action business presentation"},
+    {"contract": "PolishedReasoningCardReport", "multiplicity": "single", "optional": true, "describes": "LLM/polish-layer wording rewrite derived only from ReasoningCardReport.presentationViewV2"},
+    {"contract": "BusinessBriefReport", "multiplicity": "single", "describes": "final business-facing opportunity brief with one-line conclusions, trend brief, ready/blocked todos and rating basis"}
+  ],
+  "preconditions": [
+    "candidate_opportunity_cards.json, execution_blueprint.json and opportunity_action_plan.json exist",
+    "opportunity-expression may have run; missing expression docs are rendered as pending expression readiness"
+  ],
+  "postconditions": [
+    "reasoning_card_report.json/md/html are written under opportunity/",
+    "card graph contains fact, reasoning and expression layers for each opportunity",
+    "default HTML/Markdown render a concise scenario/opportunity/action presentationViewV2",
+    "default HTML hides technical refs outside folded trace blocks",
+    "default HTML/Markdown translate report enum tokens through shared/opportunity_report_render_map.json and shared/visual_expression_render_map.json",
+    "optional social persona segments are rendered as persona facts and business summary only",
+    "optional polish outputs are separate and never overwrite deterministic report files",
+    "business_brief.json/md/html 与 reasoning_card_report/reasoning_canvas_view 同源同 artifactRoot；业务皮按 conclusion_first 顺序固定章节：核心结论 / 市场趋势 / 机会卡详情 / 可立即行动 / 待补充材料 / 评级依据"
+  ],
+  "fallbackPolicy": [
+    "missing score_gate_result.json -> report still builds from blueprint/action-plan without score metadata",
+    "missing expression docs -> action card states expression draft is pending, without changing handoff status",
+    "missing social_persona_segments.json -> report still builds without persona_fact cards"
+  ],
+  "guardrails": [
+    "确定性 builder 不调 LLM，不改事实、分数、排序、gate 或动作状态",
+    "默认报告只展示场景卡、机会卡、动作卡，需求/趋势/事实/GAP 合并进来源路径",
+    "趋势不能直接生成动作；视觉承诺不能验证需求",
+    "blocked action 必须可反查到 GAP blocks edge",
+    "工程字段只出现在 technical trace 折叠区",
+    "默认可见报告不得暴露 hook_/shot_/detail_block_/signal/gap/handoff 等工程 token",
+    "社媒画像只能进入事实层和表达摘要，不得改变 score、ranking、gate、blueprint、action-plan 或 handoff status",
+    "polish 层只能润色 presentationViewV2，不能新增事实、商品、动作、指标或 GAP",
+    "business_brief 默认渲染只允许业务话术；handoffId / gapId / scenarioRef / signalIds / hook_ / shot_ / detail_block_ 等工程 token 不得出现，全部经 business_label_map.json 翻译；business_brief 不展示动作溯源导图，traceGraph 只留在 canvas view/JSON 溯源中"
+  ],
+  "tags": ["content-os", "opportunity-reasoning", "static-report"],
+  "relatedSkills": [
+    "opportunity-card",
+    "opportunity-score-gate",
+    "opportunity-execution-blueprint",
+    "opportunity-action-plan",
+    "opportunity-expression"
+  ],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {
+      "tags": ["content-os", "opportunity-reasoning", "static-report"],
+      "activationHints": ["after opportunity-action-plan", "after opportunity-expression", "when user asks to inspect opportunity reasoning cards"]
+    },
+    "openclaw": {"toolName": "opportunity-reasoning-report", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

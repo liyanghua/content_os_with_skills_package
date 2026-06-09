@@ -1,0 +1,36 @@
+{
+  "taskId": "category_50023285_douyin_liuhai_jiafa_20260530",
+  "skillName": "evidence-pack",
+  "createdAt": "2026-06-08T11:54:02.819433+00:00",
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片"
+  },
+  "sourceSummary": {
+    "contentCandidateCount": 270,
+    "shelfCandidateCount": 3470,
+    "rawSupplementCount": 0,
+    "candidateCoverageGaps": [],
+    "evidenceBlockCount": 3740
+  },
+  "coverage": "high",
+  "traceability": "high",
+  "byType": {
+    "commentEvidence": 242,
+    "contentEvidence": 14,
+    "engagementEvidence": 19,
+    "enterpriseEvidence": 186,
+    "shelfEvidence": 3279
+  },
+  "knownGaps": [
+    {
+      "gapType": "target_category_keyword_empty",
+      "source": "sky_tree.market.industry_keywords_7d",
+      "endpoint": "/ind-api/data/ads_industry_keywords_7d",
+      "categoryId": "50023285",
+      "categoryName": "刘海片",
+      "message": "目标类目近 7 天关键词接口返回 0 条；如有上级/相邻类目 fallback，仅可作为搜索趋势代理。"
+    }
+  ],
+  "warnings": []
+}

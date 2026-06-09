@@ -1,0 +1,42 @@
+{
+  "evidencePackId": "",
+  "taskId": "",
+  "createdAt": null,
+  "skillName": "evidence-pack",
+  "categoryProfile": {
+    "categoryId": "",
+    "categoryName": "",
+    "contentQueries": [],
+    "shelfTaskId": ""
+  },
+  "sourceManifests": [],
+  "sourceCandidateRefs": [],
+  "evidenceBlocks": [
+    {
+      "evidenceId": "",
+      "type": "contentEvidence",
+      "subType": "",
+      "source": "",
+      "sourceRef": {},
+      "categoryRef": {
+        "categoryId": "",
+        "categoryName": ""
+      },
+      "capturedAt": null,
+      "claim": "",
+      "rawExcerpt": null,
+      "facts": {},
+      "metrics": {},
+      "confidence": "medium",
+      "usableFor": [],
+      "limitations": []
+    }
+  ],
+  "quality": {
+    "coverage": "medium",
+    "traceability": "medium",
+    "evidenceCount": 0,
+    "byType": {},
+    "knownGaps": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "result": [
+      {
+        "category_name": "刘海片",
+        "max_price": "490",
+        "min_price": "230",
+        "sales_revenue": "2096035.62",
+        "business_date": "2026-04-01",
+        "cid": "50023285"
+      },
+      {
+        "category_name": "刘海片",
+        "max_price": null,
+        "min_price": "1140",
+        "sales_revenue": "319513.07",
+        "business_date": "2026-04-01",
+        "cid": "50023285"
+      },
+      {
+        "category_name": "刘海片",
+        "max_price": "35",
+        "min_price": "0",
+        "sales_revenue": "1015871.28",
+        "business_date": "2026-04-01",
+        "cid": "50023285"
+      },
+      {
+        "category_name": "刘海片",
+        "max_price": "230",
+        "min_price": "90",
+        "sales_revenue": "7938467.66",
+        "business_date": "2026-04-01",
+        "cid": "50023285"
+      },
+      {
+        "category_name": "刘海片",
+        "max_price": "1140",
+        "min_price": "490",
+        "sales_revenue": "1700809.98",
+        "business_date": "2026-04-01",
+        "cid": "50023285"
+      },
+      {
+        "category_name": "刘海片",
+        "max_price": "90",
+        "min_price": "35",
+        "sales_revenue": "5551143.91",
+        "business_date": "2026-04-01",
+        "cid": "50023285"
+      }
+    ]
+  }
+}

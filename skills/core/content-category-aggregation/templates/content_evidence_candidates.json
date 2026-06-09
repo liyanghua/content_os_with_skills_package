@@ -1,0 +1,45 @@
+{
+  "taskId": "",
+  "skillName": "content-category-aggregation",
+  "createdAt": null,
+  "categoryProfile": {
+    "categoryId": "",
+    "categoryName": "",
+    "contentQuery": "",
+    "contentKeywords": []
+  },
+  "source": {
+    "provider": "mediacrawler",
+    "platform": "dy",
+    "visualCardsPath": ""
+  },
+  "evidenceCandidates": [
+    {
+      "candidateId": "content_platform_content_001",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "facts": {},
+      "categoryRef": {
+        "categoryId": "",
+        "categoryName": ""
+      },
+      "sourceRef": {
+        "collectionTaskId": "",
+        "platform": "dy",
+        "query": "",
+        "visualCardsPath": "",
+        "cardIndex": 0,
+        "contentId": "",
+        "rawPath": "",
+        "rawLine": null
+      },
+      "confidence": "medium",
+      "limitations": []
+    }
+  ],
+  "quality": {
+    "candidateCount": 0,
+    "byEvidenceType": {},
+    "warnings": []
+  }
+}

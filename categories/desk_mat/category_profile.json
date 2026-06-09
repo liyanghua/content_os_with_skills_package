@@ -1,0 +1,44 @@
+{
+  "categoryId": "desk_mat",
+  "categoryName": "desk_mat",
+  "industryId": "commerce_default",
+  "contentQueries": ["desk mat", "kids desk mat", "anti stain desk pad"],
+  "demandTaxonomy": {
+    "painTypes": ["stains", "glare", "slipping", "odor"],
+    "demandTypes": ["easy clean", "eye comfort", "anti slip", "homework focus"]
+  },
+  "trendTaxonomy": {
+    "trendDimensions": ["wipe clean", "matte surface", "rounded corners", "large size"]
+  },
+  "visualPromiseTaxonomy": {
+    "visualPromiseTypes": ["stain proof", "flat lay", "soft color", "desk organization"],
+    "proofContentPatterns": ["wipe test", "angle glare comparison", "size reference"]
+  },
+  "shelfFitTaxonomy": {
+    "shelfFields": ["size", "material", "surface finish", "price band", "proof image", "reviews"],
+    "skuFitFields": ["size tier", "color", "material grade"]
+  },
+  "opportunityThemeTaxonomy": {
+    "themeAnchors": [
+      {
+        "themeKey": "anti_stain_clean",
+        "label": "anti stain clean",
+        "terms": ["anti stain", "wipe clean", "waterproof"]
+      },
+      {
+        "themeKey": "eye_comfort",
+        "label": "eye comfort",
+        "terms": ["matte", "no glare", "soft color"]
+      }
+    ],
+    "genericStopTerms": ["desk mat", "kids", "study"],
+    "mergeSignals": ["same usage scene", "shared evidence chain"],
+    "splitSignals": ["different proof asset", "different surface material"],
+    "defaultThemeFallback": "merge_to_primary"
+  },
+  "riskGates": ["promiseProofGap", "odorRisk", "surfaceGlareRisk"],
+  "knownFailureModes": [
+    "visual proof shows a clean surface but no wipe test",
+    "content claims eye comfort without glare comparison"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "taskId": "",
+  "skillName": "opportunity-translation",
+  "createdAt": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "insightReportRef": "insight/insight_report.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "enterpriseCapabilityProfileRef": null,
+    "enterpriseConstraintProfileRef": null,
+    "enterpriseEvidencePackRef": null,
+    "enterpriseOpportunityStrategyRef": null
+  },
+  "preflight": {
+    "status": "passed",
+    "issues": [],
+    "warnings": []
+  },
+  "enterpriseActionMode": "ka_default_validation",
+  "clientOverlayStatus": {
+    "policyAvailable": false,
+    "enterpriseDataAvailable": false,
+    "clientOverlayAvailable": false
+  },
+  "enterpriseDataStatus": {
+    "available": false,
+    "status": "missing_or_unavailable",
+    "source": null,
+    "availableRefs": []
+  },
+  "executionAssumptions": [],
+  "enterpriseGaps": [],
+  "recommendedValidationMode": "content_probe",
+  "sourceInsightThreadIds": [],
+  "sourceEvidenceRefs": [],
+  "opportunityThemes": [
+    {
+      "themeId": "",
+      "themeKey": "",
+      "title": "",
+      "businessMeaning": "",
+      "linkedInsightThreadIds": [],
+      "sourceEvidenceRefs": [],
+      "sourceMetricRefs": [],
+      "keyTerms": [],
+      "crossStagePatterns": [],
+      "actionPaths": {
+        "ownProductOptimizationActions": [],
+        "newProductActions": [],
+        "contentMarketingActions": [],
+        "shelfRepairActions": [],
+        "clientPolicyMatchedActions": [],
+        "doNotDoYet": []
+      },
+      "recommendedPathOrder": [],
+      "primaryActionPath": "observe"
+    }
+  ],
+  "genericTrack": {
+    "genericProductActions": [],
+    "genericContentActions": [],
+    "genericShelfActions": [],
+    "genericValidationActions": []
+  },
+  "clientOverlayTrack": {
+    "clientPolicyMatchedActions": [],
+    "clientSpecificContentValidationActions": [],
+    "ownProductOptimizationActions": []
+  },
+  "opportunityActionMix": {
+    "ownProductOptimizationActions": [
+      {
+        "actionId": "",
+        "actionType": "ownProductOptimizationAction",
+        "sourceInsightThreadIds": [],
+        "sourceMetricRefs": [],
+        "sourceEvidenceRefs": [],
+        "linkedOwnProductRefs": [],
+        "businessRationale": "",
+        "executionSteps": [],
+        "validationMetric": "",
+        "validationWindow": "",
+        "assumptionLevel": "ka_default",
+        "riskAndGap": []
+      }
+    ],
+    "newProductActions": [],
+    "contentMarketingActions": [],
+    "shelfRepairActions": [],
+    "capabilityBuildActions": [],
+    "doNotDoYet": []
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 0,
+    "issues": [],
+    "warnings": []
+  }
+}

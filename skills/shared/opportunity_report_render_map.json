@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "0.1.0",
+  "description": "Business presentation map for opportunity-reasoning-report. Default report must render these labels/templates instead of raw execution enum keys.",
+  "status": {
+    "ready": "可执行",
+    "blocked": "需补证据",
+    "skipped": "暂不执行",
+    "ready_with_gaps": "可先推进，但依赖补证据"
+  },
+  "scoreBandLabels": {
+    "high": "优先做",
+    "medium": "中等机会",
+    "low": "先观察"
+  },
+  "qualityStatusLabels": {
+    "supported": "强",
+    "partial": "中",
+    "missing": "弱"
+  },
+  "relationLabels": {
+    "supports": "支持",
+    "blocks": "卡住了",
+    "validates": "证实",
+    "converts_to_action": "催生动作",
+    "degrades": "有风险"
+  },
+  "actionGroups": {
+    "title_first_screen": {
+      "title": "标题与首屏表达优化",
+      "order": 1,
+      "primary": true
+    },
+    "visual_proof_assets": {
+      "title": "补视觉证明素材",
+      "order": 2,
+      "primary": true
+    },
+    "detail_page": {
+      "title": "详情页证明顺序优化",
+      "order": 3,
+      "primary": true
+    },
+    "content_script": {
+      "title": "内容种草脚本",
+      "order": 4,
+      "primary": false
+    },
+    "link_fission": {
+      "title": "链接分流验证",
+      "order": 5,
+      "primary": false
+    },
+    "product_validation_secondary": {
+      "title": "备选改品/新品验证",
+      "order": 6,
+      "primary": false
+    }
+  },
+  "tokenLabels": {
+    "hook_stat_shock": "用数字冲击开场",
+    "hook_question_trap": "用设问制造点击理由",
+    "hook_pain_resonance": "用痛点共鸣承接用户顾虑",
+    "hook_before_after": "用前后对比强化效果感",
+    "hook_persona_callout": "直接点名目标人群",
+    "shot_white_background": "白底整体图",
+    "shot_close_up": "发缝/网底近景",
+    "shot_before_after": "佩戴前后对比",
+    "shot_proof_review": "真实评价/买家秀",
+    "shot_material_macro": "材质细节",
+    "shot_real_use_scene": "真实使用场景",
+    "shot_size_reference": "尺寸/规格参照",
+    "shot_packaging_unbox": "包装与开箱",
+    "shot_step_by_step": "分步骤演示",
+    "shot_failure_alternative": "失败/替代方案对比",
+    "detail_block_selling_proof": "首屏卖点证明",
+    "detail_block_material_struct": "材质结构说明",
+    "detail_block_objection_q": "顾虑回答",
+    "detail_block_review_proof": "评价证明",
+    "detail_block_compatibility": "适配说明",
+    "detail_block_after_sales": "售后承诺",
+    "dim_keyword": "关键词",
+    "dim_price": "价格带",
+    "dim_image": "主图",
+    "dim_audience": "人群",
+    "dim_scene": "场景",
+    "dim_selling_point": "卖点"
+  },
+  "phrases": {
+    "sourcePath": "场景 -> 需求 -> 趋势 -> 竞品/我方事实 -> 差距 -> 动作",
+    "multiEvidenceSupport": "由需求、趋势、视觉证明和货架承接信号共同支撑",
+    "technicalRefHidden": "原始证据编号保留在 JSON 中",
+    "secondaryActionsTitle": "更多备选动作"
+  }
+}

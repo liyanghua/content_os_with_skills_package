@@ -1,0 +1,80 @@
+{
+  "version": "0.1.0",
+  "ruleTypes": [
+    {
+      "key": "productDecision",
+      "description": "产品决策类规则：是否改品、是否上新、是否调整价格带卖点"
+    },
+    {
+      "key": "linkFission",
+      "description": "链接裂变规则：一品多链 / 一品百链方法论的载体"
+    },
+    {
+      "key": "contentValidation",
+      "description": "内容验证规则：在投放前用内容承接验证需求与购买理由"
+    },
+    {
+      "key": "priceBandAdjustment",
+      "description": "价格带调整规则：基于竞争结构与自身定位的价格调整"
+    },
+    {
+      "key": "shelfRepair",
+      "description": "货架修复规则：标题、主图、详情、评价四类货架信号修复"
+    },
+    {
+      "key": "newProductIncubation",
+      "description": "新品孵化规则：从空白赛道到新 SKU 验证的方法论"
+    }
+  ],
+  "recommendedActionTypes": [
+    {
+      "key": "modify_existing_product",
+      "description": "改品：基于自有 SKU 升级卖点、视觉、详情、价格"
+    },
+    {
+      "key": "new_product_validation",
+      "description": "新品验证：先小批量验证，不直接立项量产"
+    },
+    {
+      "key": "link_fission_test",
+      "description": "链接裂变测试：基于已有 SKU 拆分多链接覆盖更多搜索流量"
+    },
+    {
+      "key": "content_validation",
+      "description": "内容验证：在内容平台先验证用户语言与购买意愿"
+    },
+    {
+      "key": "price_band_adjustment",
+      "description": "价格带调整：换价位段、套餐组合或客单升降"
+    },
+    {
+      "key": "shelf_repair",
+      "description": "货架修复：把视觉承诺转换为可证明的货架证据"
+    }
+  ],
+  "ruleTypeActionMatrix": {
+    "productDecision": ["modify_existing_product", "new_product_validation", "price_band_adjustment"],
+    "linkFission": ["link_fission_test"],
+    "contentValidation": ["content_validation"],
+    "priceBandAdjustment": ["price_band_adjustment"],
+    "shelfRepair": ["shelf_repair"],
+    "newProductIncubation": ["new_product_validation"]
+  },
+  "linkFission": {
+    "dimensions": [
+      { "key": "keyword", "label": "词", "description": "搜索关键词与标题表达" },
+      { "key": "price", "label": "价", "description": "价格带、套餐或价位人群" },
+      { "key": "image", "label": "图", "description": "封面、主图角度、细节与视觉信任" },
+      { "key": "audience", "label": "人", "description": "目标人群与使用者身份" },
+      { "key": "scene", "label": "场", "description": "使用场景与内容场景" },
+      { "key": "selling_point", "label": "性", "description": "功能、工艺、效果与卖点" }
+    ],
+    "splitGuardrails": [
+      "真实货号必须分开",
+      "主图、详情要错开，避免重复",
+      "上架时间要错峰",
+      "搜索标题至少 2 个关键词不同",
+      "SKU 命名至少 1-2 个差异化命名"
+    ]
+  }
+}

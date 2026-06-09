@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "0.1.0",
+  "description": "Business render map for opportunity-reasoning-canvas clickable static report.",
+  "laneLabels": {
+    "scenario": "场景卡",
+    "demand": "需求卡",
+    "trend": "趋势卡",
+    "visual_promise": "视觉承诺卡",
+    "opportunity": "机会卡",
+    "user_fact": "用户事实卡",
+    "competitor_fact": "竞品/爆品事实卡",
+    "own_fact": "我方事实卡",
+    "gap": "GAP 卡",
+    "action": "动作卡"
+  },
+  "statusLabels": {
+    "supported": "证据充分",
+    "ready": "可执行",
+    "partial": "证据部分覆盖",
+    "blocked": "需补证据",
+    "skipped": "暂不执行",
+    "missing": "信息缺失"
+  },
+  "scoreBandLabels": {
+    "high": "优先做",
+    "medium": "中等机会",
+    "low": "先观察"
+  },
+  "qualityStatusLabels": {
+    "supported": "强",
+    "partial": "中",
+    "missing": "弱"
+  },
+  "relationLabels": {
+    "supports": "支持",
+    "verifies": "验证",
+    "produces": "转成",
+    "blocks": "阻断",
+    "degrades": "降级",
+    "drives": "驱动",
+    "renders": "渲染",
+    "derives_from": "来自",
+    "fulfills": "满足",
+    "scopes_to": "限定场景"
+  },
+  "actionSkillLabels": {
+    "title-optimizer": "标题与首屏",
+    "main-image-spec": "主图证明",
+    "detail-page-builder": "详情页证明顺序",
+    "video-storyboard": "短视频分镜",
+    "content-script": "内容脚本",
+    "link-fission-planner": "链接分流",
+    "new-product-validation": "新品/改品验证"
+  },
+  "valueLabels": {
+    "growing": "增长中",
+    "declining": "下滑中",
+    "stable": "稳定",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "supported": "证据充分",
+    "partial": "证据部分覆盖",
+    "blocked": "需补证据",
+    "ready": "可执行",
+    "shelf_side": "货架承接路径",
+    "content_side": "内容种草路径",
+    "modify_existing_product": "优化现有商品",
+    "link_fission_test": "链接分流测试",
+    "new_product_validation": "新品验证"
+  },
+  "phrases": {
+    "sourceTraceHidden": "原始来源编号保留在 JSON 中",
+    "defaultSourcePath": "场景 → 需求/趋势/视觉承诺 → 机会 → 事实 → GAP → 动作",
+    "defaultKillCriterion": "短周期指标未改善或关键证明素材仍缺失，则暂停放大。"
+  }
+}

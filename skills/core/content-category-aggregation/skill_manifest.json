@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "content-category-aggregation",
+  "skillGroup": "core",
+  "stage": "L1.evidence",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "按 CategoryProfile 把跨平台/跨日期的内容采集产物聚合为类目维度的证据候选集。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "candidates", "relativePath": "evidence/content_category_candidates.json", "format": "json"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_content_category_candidates.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30}
+  ],
+  "consumes": [
+    {"contract": "RawDataManifest", "optional": false, "source": "data-collection"},
+    {"contract": "CategoryProfile", "optional": false, "source": "categories/<id>/category_profile.json"}
+  ],
+  "produces": [
+    {"contract": "ContentCategoryCandidates", "multiplicity": "single"}
+  ],
+  "preconditions": ["category_profile.json 已就位"],
+  "postconditions": ["content_category_candidates.json 写入成功"],
+  "fallbackPolicy": ["平台缺采集 → 写 stats.platformGaps[]，不阻塞 evidence-pack"],
+  "guardrails": ["不打分、不下结论；类目语义来自 category_profile，禁止脚本内置品类字面量"],
+  "tags": ["content-os", "evidence", "category"],
+  "relatedSkills": ["data-collection", "collection-visualization", "evidence-pack", "shelf-market-intelligence"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "evidence", "category"], "activationHints": ["after data-collection"]},
+    "openclaw": {"toolName": "content-category-aggregation", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

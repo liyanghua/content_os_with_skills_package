@@ -1,0 +1,386 @@
+{
+  "taskId": "g1_insight_validation",
+  "inputRefs": {
+    "evidencePackId": "evidence_pack_50023285_g1_validated",
+    "resolvedPackId": "resolved_enterprise_unknown",
+    "analysisStrategyTraceId": "g1_insight_validation"
+  },
+  "strategyRef": {
+    "resolvedPackId": "resolved_enterprise_unknown",
+    "categoryProfileRef": "50023285",
+    "enterpriseStrategyRef": null
+  },
+  "preflight": {
+    "evidencePackExists": true,
+    "resolvedParameterPackExists": true,
+    "demandStrengthBlockCount": 242,
+    "commentEvidenceCount": 242,
+    "classificationRiskDetected": false,
+    "noDemandEvidenceGateActive": true,
+    "noDemandEvidenceGateResult": "PASS — 242 demandStrength blocks (all commentEvidence)",
+    "resolvedFactWeightsPopulated": true,
+    "classificationRiskDetails": "All 242 demandStrength blocks are commentEvidence — no non-comment blocks incorrectly tagged"
+  },
+  "evidenceCoverage": {
+    "totalBlocks": 339,
+    "commentEvidence": 242,
+    "engagementEvidence": 19,
+    "shelfEvidence": 46,
+    "contentEvidence": 14,
+    "riskEvidence": 3,
+    "demandStrengthBlocks": 242,
+    "commentsClassified": 124,
+    "commentsUnclassified": 118,
+    "classificationRate": "51%"
+  },
+  "appliedFactWeights": {
+    "explicitPain": 1.0,
+    "purchaseIntent": 1.0,
+    "commentRepetition": 0.8,
+    "transactionEvidence": 0.9,
+    "reviewProof": 0.7,
+    "contentEngagement": 0.4
+  },
+  "activeGates": [
+    "weakDataQuality",
+    "visualOnlyClaim",
+    "noShelfFit",
+    "noEnterpriseFit",
+    "complianceRisk",
+    "promiseProofGap"
+  ],
+  "demandSignals": [
+    {
+      "signalId": "ds_001",
+      "customer": "女性用户，有刘海假发购买意愿，活跃于抖音内容评论区",
+      "scenario": "在抖音浏览刘海假发片内容后，主动询问购买链接、价格、渠道，或直接表示想买",
+      "painOrJob": "想购买到自然轻薄的刘海假发片，但找不到合适的品牌/款式/购买入口",
+      "desiredOutcome": "找到适合自己发色和脸型的刘海片，能顺利下单购买",
+      "objections": [
+        "颜色选择有限(ev_00009: 仅摩卡色和自然色)",
+        "价格偏高60元一片(ev_00049: 一片卖到60很暴利)",
+        "到手与博主效果不符(ev_00007: 到手后特别厚, ev_00011: 像村姑)"
+      ],
+      "strength": "strong",
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00009",
+        "ev_00011",
+        "ev_00016",
+        "ev_00017",
+        "ev_00034",
+        "ev_00035",
+        "ev_00036",
+        "ev_00038",
+        "ev_00043",
+        "ev_00051",
+        "ev_00077",
+        "ev_00080",
+        "ev_00091",
+        "ev_00096",
+        "ev_00097",
+        "ev_00117",
+        "ev_00119",
+        "ev_00121",
+        "ev_00138",
+        "ev_00146",
+        "ev_00153",
+        "ev_00168",
+        "ev_00175",
+        "ev_00179",
+        "ev_00182",
+        "ev_00185",
+        "ev_00190",
+        "ev_00191",
+        "ev_00195",
+        "ev_00201",
+        "ev_00210",
+        "ev_00216",
+        "ev_00221",
+        "ev_00233",
+        "ev_00234",
+        "ev_00235",
+        "ev_00237",
+        "ev_00241",
+        "ev_00242",
+        "ev_00243",
+        "ev_00244",
+        "ev_00247",
+        "ev_00248",
+        "ev_00260",
+        "ev_00268",
+        "ev_00270"
+      ],
+      "counterEvidenceIds": [
+        "ev_00307",
+        "ev_00308",
+        "ev_00309"
+      ],
+      "missingEvidence": [
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据"
+      ],
+      "appliedRules": [
+        "factWeight.purchaseIntent=1.0",
+        "factWeight.explicitPain=1.0",
+        "factWeight.transactionEvidence=0.9",
+        "gate.noDemandEvidence: PASS — 47 purchase-intent comments across multiple contents",
+        "gate.visualOnlyClaim: N/A (text-based purchase signal)",
+        "shelf cross-validation: top-10 monthly revenue ¥4,696,318; top seller sellingPoint='主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、...'"
+      ],
+      "sourceEvidenceTypes": [
+        "commentEvidence"
+      ],
+      "classificationRisk": false,
+      "whyThisIsDemand": "用户主动询问购买渠道和表达购买意愿是显式需求信号。47条评论跨越多个不同内容，非单一评论区回声。货架月销¥4,696,318验证需求有实际交易支撑。",
+      "confidence": "high"
+    },
+    {
+      "signalId": "ds_002",
+      "customer": "女性用户，已购买或使用过刘海假发片",
+      "scenario": "佩戴刘海假发片后发现太厚、假感明显、效果不如博主展示",
+      "painOrJob": "现有刘海假发片太厚、不自然、像条形码，洗后变形，戴上去一眼看出是假的",
+      "desiredOutcome": "薄到透明、自然过渡、看不出是假发的刘海片",
+      "objections": [
+        "博主修剪后效果与到手差距大(ev_00007)",
+        "修剪导致变短变厚(ev_00011)"
+      ],
+      "strength": "strong",
+      "supportingEvidenceIds": [
+        "ev_00005",
+        "ev_00007",
+        "ev_00011",
+        "ev_00025",
+        "ev_00026",
+        "ev_00035",
+        "ev_00036",
+        "ev_00039",
+        "ev_00041",
+        "ev_00042",
+        "ev_00048",
+        "ev_00056",
+        "ev_00058",
+        "ev_00059",
+        "ev_00061",
+        "ev_00064",
+        "ev_00066",
+        "ev_00069",
+        "ev_00070",
+        "ev_00071",
+        "ev_00073",
+        "ev_00078",
+        "ev_00080",
+        "ev_00091",
+        "ev_00100",
+        "ev_00101",
+        "ev_00110",
+        "ev_00131",
+        "ev_00139",
+        "ev_00145",
+        "ev_00147",
+        "ev_00166",
+        "ev_00172",
+        "ev_00176",
+        "ev_00181",
+        "ev_00189",
+        "ev_00194",
+        "ev_00201",
+        "ev_00203",
+        "ev_00216",
+        "ev_00224",
+        "ev_00229",
+        "ev_00235",
+        "ev_00236",
+        "ev_00244",
+        "ev_00245",
+        "ev_00248",
+        "ev_00255",
+        "ev_00257",
+        "ev_00258"
+      ],
+      "counterEvidenceIds": [],
+      "missingEvidence": [
+        "缺少退货/差评数据中厚度相关的占比",
+        "缺少不同品牌之间的厚度对比"
+      ],
+      "appliedRules": [
+        "factWeight.explicitPain=1.0",
+        "factWeight.commentRepetition=0.8",
+        "gate.noDemandEvidence: PASS — 50 repeated pain comments",
+        "gate.visualOnlyClaim: N/A (text-based pain expression)",
+        "shelf cross-validation: #1 seller sellingPoint='薄到透明' directly addresses this pain"
+      ],
+      "sourceEvidenceTypes": [
+        "commentEvidence"
+      ],
+      "classificationRisk": false,
+      "whyThisIsDemand": "用户在评论区反复表达'太厚/不自然/假'是显式痛点。50条评论是该类别最大信号集群。货架#1卖家天空树以'薄到透明'为卖点直接针对此痛点，供给端验证需求真实存在。",
+      "confidence": "high"
+    },
+    {
+      "signalId": "ds_003",
+      "customer": "女性用户，发色特殊（染发/浅棕/深棕）",
+      "scenario": "购买刘海假发片时无法找到与自己发色匹配的色号",
+      "painOrJob": "商品颜色选项有限（仅摩卡色/自然色），没有浅棕、深棕等选项",
+      "desiredOutcome": "更多色号选择或与自身发色完全匹配的刘海片",
+      "objections": [],
+      "strength": "medium",
+      "supportingEvidenceIds": [
+        "ev_00005",
+        "ev_00009",
+        "ev_00014",
+        "ev_00016",
+        "ev_00042",
+        "ev_00124",
+        "ev_00138",
+        "ev_00168",
+        "ev_00223",
+        "ev_00259"
+      ],
+      "counterEvidenceIds": [],
+      "missingEvidence": [
+        "缺少退货原因中颜色不匹配的比例",
+        "缺少各品牌色号SKU覆盖度对比"
+      ],
+      "appliedRules": [
+        "factWeight.explicitPain=1.0",
+        "factWeight.commentRepetition=0.8",
+        "gate.visualOnlyClaim: N/A",
+        "strength=medium: 10 comments (repeated concern) but no transaction cross-validation on color-specific demand"
+      ],
+      "sourceEvidenceTypes": [
+        "commentEvidence"
+      ],
+      "classificationRisk": false,
+      "whyThisIsDemand": "用户明确表达对色号覆盖不足的诉求，如'想要浅棕色但链接只有摩卡色和自然色'。属于SKU覆盖缺口，可能代表细分但真实的购买障碍。",
+      "confidence": "medium"
+    },
+    {
+      "signalId": "ds_004",
+      "customer": "新手用户或手残党，首次使用刘海假发片",
+      "scenario": "收到刘海假发片后不知道怎么佩戴、固定、造型，或睡觉后变形",
+      "painOrJob": "佩戴方法不直观，齐刘海不知道如何叠加；睡觉后变形；手残党无法自主造型",
+      "desiredOutcome": "简单佩戴即可固定的刘海片，或更清晰的佩戴教程",
+      "objections": [
+        "上学戴会不会发际线后移(ev_00177)"
+      ],
+      "strength": "medium",
+      "supportingEvidenceIds": [
+        "ev_00008",
+        "ev_00010",
+        "ev_00017",
+        "ev_00025",
+        "ev_00055",
+        "ev_00081",
+        "ev_00096",
+        "ev_00139",
+        "ev_00173",
+        "ev_00204",
+        "ev_00212",
+        "ev_00269"
+      ],
+      "counterEvidenceIds": [],
+      "missingEvidence": [
+        "缺少客服咨询中佩戴相关问题的占比",
+        "缺少退货原因中佩戴困难的占比"
+      ],
+      "appliedRules": [
+        "factWeight.commentRepetition=0.8",
+        "gate.visualOnlyClaim: N/A",
+        "strength=medium: 12 comments combined across how-to and deformation sub-categories"
+      ],
+      "sourceEvidenceTypes": [
+        "commentEvidence"
+      ],
+      "classificationRisk": false,
+      "whyThisIsDemand": "佩戴不便和洗后变形是影响使用满意度的实际痛点。虽然单类评论数不多，但合并后达到medium水平，且货架卖家'免发卡/一贴即戴'卖点间接验证了这个使用门槛需求。",
+      "confidence": "medium"
+    },
+    {
+      "signalId": "ds_005",
+      "customer": "尚未购买刘海假发片但主动寻求推荐的女性用户",
+      "scenario": "在评论区主动询问'有没有推荐'、'这个和XX哪个好'，表达购买决策前的信息需求",
+      "painOrJob": "市面上刘海假发片品牌多，不知道该选哪个",
+      "desiredOutcome": "获得可靠的品牌/款式推荐，降低购买决策风险",
+      "objections": [],
+      "strength": "medium",
+      "supportingEvidenceIds": [
+        "ev_00084",
+        "ev_00216"
+      ],
+      "counterEvidenceIds": [],
+      "missingEvidence": [
+        "缺少搜索结果数据验证推荐需求的规模",
+        "样本量较小"
+      ],
+      "appliedRules": [
+        "factWeight.purchaseIntent=1.0",
+        "gate.visualOnlyClaim: N/A",
+        "strength=medium: 2 comments expressing active purchase-decision search"
+      ],
+      "sourceEvidenceTypes": [
+        "commentEvidence"
+      ],
+      "classificationRisk": false,
+      "whyThisIsDemand": "求推荐是购买决策前的显式搜索行为。虽然评论数量较少，但每条评论都表达了明确的购买意向和信息需求。",
+      "confidence": "low"
+    }
+  ],
+  "demandGapReport": [
+    {
+      "gapId": "dg_001",
+      "gapType": "platform_coverage",
+      "severity": "medium",
+      "description": "评论数据仅来自抖音(dy)一个平台，缺少小红书(xhs)和淘宝/天猫评论/问答",
+      "impactOnSignal": "可能遗漏购买决策后期的评价类需求信号",
+      "blocking": false,
+      "suggestedAction": "补充小红书和电商平台评论采集"
+    },
+    {
+      "gapId": "dg_002",
+      "gapType": "evidence_type_missing",
+      "severity": "medium",
+      "description": "缺少商品详情页问答(Q&A)数据",
+      "impactOnSignal": "无法交叉验证颜色/尺寸/佩戴方式等购买决策前的需求",
+      "blocking": false,
+      "suggestedAction": "采集商品详情页QA数据"
+    },
+    {
+      "gapId": "dg_003",
+      "gapType": "evidence_type_missing",
+      "severity": "medium",
+      "description": "缺少电商评论(review)和复购数据",
+      "impactOnSignal": "无法区分一次性购买和持续需求",
+      "blocking": false,
+      "suggestedAction": "采集天猫/淘宝商品评论及复购数据"
+    },
+    {
+      "gapId": "dg_004",
+      "gapType": "evidence_type_missing",
+      "severity": "low",
+      "description": "缺少搜索量趋势数据(淘宝/抖音搜索指数)",
+      "impactOnSignal": "无法验证需求是在增长还是衰退",
+      "blocking": false,
+      "suggestedAction": "采集搜索指数趋势数据"
+    },
+    {
+      "gapId": "dg_005",
+      "gapType": "classification_coverage",
+      "severity": "info",
+      "description": "242条评论中有118条(48%)无法归类(@好友/闲聊/表情/点赞等)",
+      "impactOnSignal": "已从信号计算中排除，不影响核心需求判断",
+      "blocking": false,
+      "suggestedAction": "无需额外操作"
+    }
+  ],
+  "qualityEval": {
+    "evidenceRefsValid": true,
+    "demandIsolationPass": true,
+    "businessSpecificityPass": true,
+    "gapsExplicit": true,
+    "strategyConsumed": true,
+    "noOpportunityScore": true,
+    "score": 100,
+    "overallPass": true
+  }
+}

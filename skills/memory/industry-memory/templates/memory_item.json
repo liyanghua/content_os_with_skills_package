@@ -1,0 +1,13 @@
+{
+  "memoryId": "",
+  "memoryType": "evidence_pattern",
+  "categoryId": "",
+  "sceneId": null,
+  "claim": "",
+  "evidenceRefs": [],
+  "strategyRefs": [],
+  "outcome": null,
+  "validityWindow": null,
+  "confidence": "medium",
+  "createdAt": ""
+}

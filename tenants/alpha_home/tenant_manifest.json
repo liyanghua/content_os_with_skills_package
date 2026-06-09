@@ -1,0 +1,61 @@
+{
+  "tenantId": "alpha_home",
+  "tenantName": "Alpha Home",
+  "version": "0.1.0",
+  "rawDocs": [
+    {
+      "alias": "strategy",
+      "path": "raw_docs/strategy.md",
+      "description": "Tenant strategy for desk accessories"
+    },
+    {
+      "alias": "link_method",
+      "path": "raw_docs/link_method.md",
+      "description": "Config-driven link split method"
+    },
+    {
+      "alias": "visual",
+      "path": "raw_docs/visual.md",
+      "description": "Visual proof policy"
+    }
+  ],
+  "policyRuleBindings": [
+    {
+      "ruleId": "rule_modify_existing_product",
+      "ruleType": "productDecision",
+      "recommendedActionType": "modify_existing_product",
+      "trigger": "Use existing desk mat SKUs first when shelf proof and customer pain are aligned.",
+      "extractFrom": ["strategy"],
+      "matchKeywords": ["existing SKU", "proof", "reviews"]
+    },
+    {
+      "ruleId": "rule_link_fission",
+      "ruleType": "linkFission",
+      "recommendedActionType": "link_fission_test",
+      "methodName": "surface proof link split",
+      "trigger": "surface proof link split",
+      "extractFrom": ["link_method"],
+      "matchKeywords": ["keyword", "price", "image", "audience", "scene", "selling point"]
+    },
+    {
+      "ruleId": "rule_content_validation",
+      "ruleType": "contentValidation",
+      "recommendedActionType": "content_validation",
+      "trigger": "Validate the cleaning scene and homework scene before changing product claims.",
+      "extractFrom": ["visual"],
+      "matchKeywords": ["cleaning scene", "homework scene", "visual proof"]
+    }
+  ],
+  "visualTaxonomyBindings": [
+    {"label": "wipe test", "extractFrom": "visual", "matchKeyword": "wipe test"},
+    {"label": "homework scene", "extractFrom": "visual", "matchKeyword": "homework scene"}
+  ],
+  "guardrailsExtra": [
+    "Do not claim eye-protection unless glare comparison evidence exists."
+  ],
+  "requiredConclusions": ["proof asset", "shelf repair", "content validation"],
+  "inferenceTasks": ["title repair", "main image proof", "link split"],
+  "categoryRefs": ["desk_mat"],
+  "visualExpressionOverrideRef": "overrides/visual_expression_override.json",
+  "enterpriseProfileRef": "overrides/enterprise_profile.json"
+}

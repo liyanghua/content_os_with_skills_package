@@ -1,0 +1,13 @@
+{
+  "tenantId": "tenant_a",
+  "tenantName": "Tenant A (smoke fixture)",
+  "version": "0.1.0",
+  "rawDocs": [],
+  "policyRuleBindings": [],
+  "visualTaxonomyBindings": [],
+  "guardrailsExtra": [],
+  "requiredConclusions": [],
+  "inferenceTasks": [],
+  "categoryRefs": ["smoke_category"],
+  "_note": "Minimal manifest used by content_os/scripts/run_smoke.sh to verify cross-tenant invariants. Real tenants live under content_os/tenants/<id>/."
+}

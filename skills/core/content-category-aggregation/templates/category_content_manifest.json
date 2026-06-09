@@ -1,0 +1,29 @@
+{
+  "taskId": "",
+  "skillName": "content-category-aggregation",
+  "createdAt": null,
+  "categoryProfile": {
+    "categoryId": "",
+    "categoryName": "",
+    "contentQuery": "",
+    "contentKeywords": [],
+    "shelfCategoryName": ""
+  },
+  "sourceCollections": [
+    {
+      "collectionTaskId": "",
+      "platform": "dy",
+      "query": "",
+      "contentFile": "",
+      "commentFile": "",
+      "visualCardsPath": "",
+      "contentCount": 0,
+      "commentCount": 0
+    }
+  ],
+  "aggregationRules": {
+    "matchType": "explicit_category_profile",
+    "doNotInferCategory": true
+  },
+  "warnings": []
+}

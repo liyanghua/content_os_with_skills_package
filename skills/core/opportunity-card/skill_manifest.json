@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-card",
+  "skillGroup": "core",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把候选 opportunity 卡片渲染为评审可读的卡片视图，兼容 legacy opportunity-translation 输出。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "cardsJson", "relativePath": "opportunity/opportunity_cards.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityCardView"},
+    {"alias": "cardsHtml", "relativePath": "opportunity/opportunity_cards.html", "format": "html"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_opportunity_cards.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_opportunity_card.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "insight-report"}
+  ],
+  "produces": [
+    {"contract": "OpportunityCardView", "multiplicity": "single"}
+  ],
+  "preconditions": ["candidate_opportunity_cards.json 已写入"],
+  "postconditions": ["opportunity_cards.html 写入成功"],
+  "fallbackPolicy": ["legacy opportunity_directions.json 存在时也可渲染"],
+  "guardrails": ["validator 内置 \"竞品天空树\" 哨兵，禁止企业字面量泄漏到产物；只做渲染，不调整 score / band"],
+  "tags": ["content-os", "opportunity-card"],
+  "relatedSkills": ["insight-report", "opportunity-score-gate"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "opportunity-card"], "activationHints": ["after insight-report"]},
+    "openclaw": {"toolName": "opportunity-card", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

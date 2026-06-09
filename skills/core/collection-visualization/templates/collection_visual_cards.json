@@ -1,0 +1,80 @@
+{
+  "taskId": "",
+  "skillName": "collection-visualization",
+  "createdAt": null,
+  "source": {
+    "platform": "dy",
+    "platformLabel": "抖音",
+    "collector": "mediacrawler",
+    "query": "",
+    "keywords": [],
+    "contentCount": 0,
+    "commentCount": 0,
+    "contentIdKey": "aweme_id",
+    "commentJoinKey": "aweme_id",
+    "outputRoot": ""
+  },
+  "cards": [
+    {
+      "id": "",
+      "platform": "dy",
+      "platformLabel": "抖音",
+      "title": "",
+      "desc": "",
+      "createdAt": null,
+      "sourceKeyword": "",
+      "author": {
+        "userId": "",
+        "secUid": "",
+        "shortUserId": null,
+        "userUniqueId": null,
+        "nickname": "",
+        "avatar": "",
+        "signature": null
+      },
+      "metrics": {
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "media": {
+        "coverUrl": "",
+        "videoUrl": "",
+        "musicUrl": "",
+        "noteDownloadUrl": ""
+      },
+      "links": {
+        "awemeUrl": ""
+      },
+      "comments": [
+        {
+          "commentId": "",
+          "content": "",
+          "createdAt": null,
+          "ipLocation": "",
+          "author": {
+            "userId": "",
+            "secUid": "",
+            "shortUserId": "",
+            "userUniqueId": "",
+            "nickname": "",
+            "avatar": "",
+            "signature": null
+          },
+          "likeCount": 0,
+          "subCommentCount": 0,
+          "parentCommentId": "0",
+          "pictures": ""
+        }
+      ],
+      "rawRefs": {
+        "contentFile": "search_contents_*.jsonl",
+        "commentFile": "search_comments_*.jsonl",
+        "joinKey": "aweme_id"
+      }
+    }
+  ],
+  "dataGaps": [],
+  "warnings": []
+}

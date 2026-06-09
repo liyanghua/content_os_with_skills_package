@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "description": "通用视觉规则模板：tenant 在 visualTaxonomyBindings 里给 label + matchKeyword，client-opportunity-policy 会从对应 raw doc 中抽取 sourceExcerpt 后写入 client_opportunity_policy.visualDemandRules[]",
+  "exampleBindings": [
+    {
+      "label": "<视觉规则展示名 1>",
+      "extractFrom": "<rawDocs.alias>",
+      "matchKeyword": "<匹配关键词，用于在文档中定位摘录>"
+    }
+  ],
+  "schema": {
+    "label": "视觉规则的展示名，跨语言可读",
+    "extractFrom": "rawDocs.alias，单值",
+    "matchKeyword": "在 raw doc 中定位 sourceExcerpt 的关键词",
+    "sourceExcerpt": "由脚本在执行时填写，不应在 manifest 中预填"
+  },
+  "guardrails": [
+    "视觉规则只用于表达视觉承诺与表达方式，不证明真实需求",
+    "视觉规则不得直接生成最终落地视觉素材",
+    "视觉规则需要与 visual_expression_policy（行业默认 / 品类覆盖 / 企业覆盖）配合使用",
+    "tenant 没有视觉策略文档时整段省略，client-opportunity-policy 会写空数组并标记 visualTaxonomyMissing"
+  ]
+}

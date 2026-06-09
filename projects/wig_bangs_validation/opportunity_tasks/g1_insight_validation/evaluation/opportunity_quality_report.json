@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-vector-optimizer",
+  "createdAt": "2026-06-09T02:49:19.301277+00:00",
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "opportunityVectorMatrixRef": "insight/opportunity_vector_matrix.json",
+    "laneEvidenceMatrixRef": "insight/lane_evidence_matrix.json",
+    "laneOpportunityCandidatesRef": "insight/lane_opportunity_candidates.json"
+  },
+  "baseline": {
+    "opportunityCount": 3,
+    "visibleOpportunityCount": 3,
+    "duplicateOpportunityRate": 0.6667,
+    "ownCoverageFalseOpportunityCount": 1
+  },
+  "current": {
+    "visibleOpportunityCount": 1,
+    "duplicateOpportunityRate": 0.0,
+    "duplicateVariantCount": 2,
+    "ownCoverageFalseOpportunityCount": 1,
+    "laneCoverageRate": 0.942,
+    "reverseEvidenceAttachedRate": 1.0,
+    "laneCandidateCount": 3,
+    "proxyOnlyCandidateCount": 0,
+    "validatedLaneCoverageRate": 0.3333,
+    "duplicateByLaneOverlapRate": 0.6667
+  },
+  "improvements": {
+    "duplicateOpportunityRateDelta": -0.6667,
+    "visibleOpportunityDelta": -2,
+    "reverseEvidenceNowVisible": 1.0
+  },
+  "diagnostics": {
+    "laneCandidateSourceModes": {
+      "lane_enriched_from_candidate_cards": 3
+    },
+    "validatedOpportunityIds": [
+      "opportunity_001"
+    ],
+    "duplicateVariantIds": [
+      "opportunity_002",
+      "opportunity_003"
+    ],
+    "reverseEvidence": [
+      {
+        "opportunityId": "opportunity_001",
+        "items": [
+          "自有已覆盖：高颅顶、遮白发、裸感、无边",
+          "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+          "缺少电商详情页Q&A购买决策数据",
+          "缺少复购率和用户评论数据",
+          "缺少YoY同比数据",
+          "部分speedType=3商品MoM数据缺失"
+        ]
+      },
+      {
+        "opportunityId": "opportunity_002",
+        "items": [
+          "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+          "缺视觉证明",
+          "缺货架承接证据",
+          "缺少电商详情页Q&A购买决策数据",
+          "缺少复购率和用户评论数据",
+          "缺少YoY同比数据",
+          "部分speedType=3商品MoM数据缺失"
+        ]
+      },
+      {
+        "opportunityId": "opportunity_003",
+        "items": [
+          "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+          "缺趋势信号",
+          "缺货架承接证据",
+          "缺少电商详情页Q&A购买决策数据",
+          "缺少复购率和用户评论数据",
+          "缺少YoY同比数据",
+          "部分speedType=3商品MoM数据缺失"
+        ]
+      }
+    ]
+  }
+}

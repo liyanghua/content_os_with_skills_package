@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "content-script",
+  "skillGroup": "execution",
+  "stage": "L5.execution",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "切出内容脚本 spec：hookCopy + keyTerms + proofAssetPtrs，供内容侧文案/口播工具消费。",
+  "owner": "content-os",
+  "version": "1.0.0",
+  "skillScope": "scenario",
+  "executionStage": "content",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
+    {"alias": "blueprint", "argName": "(implicit)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "blueprints/execution_blueprint.json"},
+    {"alias": "actionPlan", "argName": "(implicit)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity/opportunity_action_plan.json"}
+  ],
+  "outputs": [
+    {"alias": "brief", "relativePath": "execution/content-script_brief.json", "format": "json", "schemaRef": "shared/schemas.md#ExecutionBrief"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_content_script_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_content_script_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "ExecutionBlueprint", "optional": false, "source": "opportunity-execution-blueprint"},
+    {"contract": "OpportunityActionPlan", "optional": true, "source": "opportunity-action-plan"}
+  ],
+  "produces": [
+    {"contract": "ExecutionBrief", "multiplicity": "single", "describes": "content-script scenario-scoped brief (content side)"}
+  ],
+  "preconditions": [
+    "execution_blueprint.json present and validated",
+    "scenario.contentVariants 至少包含 1 个 hookCopy"
+  ],
+  "postconditions": [
+    "execution/content-script_brief.json exists",
+    "stats.ready + stats.blocked + stats.skipped == stats.total"
+  ],
+  "fallbackPolicy": [
+    "scenario 缺 contentVariants 或 hookCopy → item.status=blocked"
+  ],
+  "guardrails": [
+    "本 skill 不写文案正文、不调 LLM；只做 blueprint contentVariants 的结构化切片",
+    "不引用品类字面量；hookCopy / keyTerms 由 blueprint 透传"
+  ],
+  "tags": ["content-os", "execution", "content-script"],
+  "relatedSkills": ["opportunity-action-plan", "opportunity-execution-blueprint", "opportunity-expression"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "execution", "content-script"], "activationHints": ["after action-plan handoff", "content-side scenario only"]},
+    "openclaw": {"toolName": "content-script", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

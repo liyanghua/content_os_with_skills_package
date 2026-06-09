@@ -1,0 +1,59 @@
+{
+  "taskId": "",
+  "collectionGoal": "",
+  "sources": [
+    {
+      "sourceType": "content_platform",
+      "sourceId": "xhs_keyword_search_primary",
+      "platform": "xhs",
+      "toolAdapter": "mediacrawler",
+      "jobType": "keyword_search",
+      "query": "",
+      "keywords": [],
+      "maxNotes": 20,
+      "maxComments": 10,
+      "sortType": "popularity_descending",
+      "loginType": "qrcode",
+      "headless": false,
+      "requiresSession": true,
+      "humanReviewRequired": true,
+      "expectedOutput": {
+        "format": "jsonl",
+        "outputRoot": "${MEDIACRAWLER_ROOT}/data/xhs/jsonl",
+        "contentPattern": "search_contents_*.jsonl",
+        "commentPattern": "search_comments_*.jsonl",
+        "loader": "mediacrawler_loader"
+      }
+    },
+    {
+      "sourceType": "content_platform",
+      "sourceId": "dy_keyword_search_primary",
+      "platform": "dy",
+      "toolAdapter": "mediacrawler",
+      "jobType": "keyword_search",
+      "query": "",
+      "keywords": [],
+      "maxNotes": 20,
+      "maxComments": 10,
+      "sortType": "popularity_descending",
+      "loginType": "qrcode",
+      "headless": false,
+      "requiresSession": true,
+      "humanReviewRequired": true,
+      "expectedOutput": {
+        "format": "jsonl",
+        "outputRoot": "${MEDIACRAWLER_ROOT}/data/douyin/jsonl",
+        "contentPattern": "search_contents_*.jsonl",
+        "commentPattern": "search_comments_*.jsonl",
+        "loader": "mediacrawler_loader"
+      }
+    }
+  ],
+  "freezeDataset": true,
+  "knownConstraints": [
+    "MediaCrawler current automated path is xhs/dy keyword_search and is optional in the standalone skills package.",
+    "Set MEDIACRAWLER_ROOT before real collection; otherwise keep sources pending_upload / data-gap.",
+    "QR-code login or imported login state may be required before execution.",
+    "Do not advance to evidence-pack completed state until raw output files exist."
+  ]
+}

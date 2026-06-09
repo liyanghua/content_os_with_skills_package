@@ -1,0 +1,161 @@
+{
+  "taskId": "shelf_liuhaipian_202604",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-05-30T00:00:00+08:00",
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片",
+    "tenantId": "008385"
+  },
+  "overallStatus": "complete",
+  "executionSummary": {
+    "totalTools": 8,
+    "executed": 8,
+    "pending": 0,
+    "failed": 0
+  },
+  "completedTools": [
+    {
+      "toolName": "sky_tree.market.monthly_top_goods",
+      "endpoint": "/ind-api/data/ads_ind_trade_category_goods_m",
+      "status": "success",
+      "recordCount": 300,
+      "rawPath": "shelf/raw/monthly_top_goods.json",
+      "notes": "Full 300 records retrieved for 刘海片 2026-04."
+    },
+    {
+      "toolName": "sky_tree.market.price_band_summary",
+      "endpoint": "/ind-api/data/ads_price_range_rank_m",
+      "status": "success",
+      "recordCount": 6,
+      "rawPath": "shelf/raw/price_band_summary.json",
+      "notes": "6 price bands returned: [0-35], [35-90], [90-230], [230-490], [490-1140], [1140+]."
+    },
+    {
+      "toolName": "sky_tree.market.price_band_goods",
+      "endpoint": "/ind-api/data/ads_goods_price_range_rank_m_cust_price",
+      "status": "success",
+      "recordCount": 1485,
+      "fileCount": 30,
+      "rawPath": "shelf/raw/price_band_goods_*.json",
+      "notes": "6 bands × 5 keywords = 30 calls. 1485 total records. 1140+ band used max_price=99999 workaround (API requires non-null max_price)."
+    },
+    {
+      "toolName": "sky_tree.self.goods_list",
+      "endpoint": "/self-api/data/goods/get_goods",
+      "status": "success",
+      "recordCount": 46,
+      "rawPath": "shelf/raw/own_goods.json",
+      "notes": "46 own goods in 刘海片 (c_id=50023285) for shop 369140217 (沐妍假发旗舰店)."
+    },
+    {
+      "toolName": "sky_tree.self.goods_metrics_nd",
+      "endpoint": "/self-api/data/goods/ads_fact_item_summary_nd",
+      "status": "success",
+      "recordCount": 140,
+      "rawPath": "shelf/raw/own_goods_metrics_nd.json",
+      "notes": "140 metric records for 46 goods across 2026-05-10 to 2026-05-13 (approx 3 days × 46 goods)."
+    },
+    {
+      "toolName": "sky_tree.market.monthly_speed_goods",
+      "endpoint": "/ind-api/data/ads_ind_sycm_speed_category_goods_m",
+      "status": "success",
+      "recordCount": 300,
+      "rawPath": "shelf/raw/monthly_speed_goods.json",
+      "notes": "300 records (totalNum=355). Includes MoM/YoY growth, speed_type (1=暴涨,2=高增,3=潜力,4=微涨,5=持平,6=下降)."
+    },
+    {
+      "toolName": "sky_tree.market.weekly_top_goods",
+      "endpoint": "/ind-api/data/ads_ind_trade_category_goods_w",
+      "status": "success",
+      "recordCount": 300,
+      "rawPath": "shelf/raw/weekly_top_goods.json",
+      "notes": "300 weekly top goods for week 2026-05-04."
+    },
+    {
+      "toolName": "sky_tree.market.weekly_speed_goods",
+      "endpoint": "/ind-api/data/ads_ind_category_speed_goods_w",
+      "status": "success",
+      "recordCount": 300,
+      "rawPath": "shelf/raw/weekly_speed_goods.json",
+      "notes": "300 weekly fast-growing goods for week 2026-05-04."
+    }
+  ],
+  "toolGaps": [],
+  "dataQualityIssues": [
+    {
+      "toolName": "sky_tree.market.price_band_goods",
+      "issue": "1140+ open-ended price band",
+      "description": "The API requires max_price parameter; cannot pass null for open-ended bands. Used max_price=99999 as workaround.",
+      "severity": "low",
+      "workaround": "Passed max_price=99999 to approximate open-ended band."
+    },
+    {
+      "toolName": "sky_tree.market.price_band_goods",
+      "issue": "Keyword field contains multiple comma-separated tags",
+      "description": "Each product record has a keywords field with newline-comma separated tags (e.g., '头顶,白发,女'). Aggregation by primary keyword may misattribute products.",
+      "severity": "medium",
+      "workaround": "Used last tag in comma-separated list as primary keyword for aggregation. Downstream skills should handle multi-tag matching."
+    },
+    {
+      "toolName": "sky_tree.self.goods_metrics_nd",
+      "issue": "Multi-day records per goods",
+      "description": "140 metric records for 46 goods suggests ~3 data points per goods across the date range. Individual day vs aggregated granularity unclear.",
+      "severity": "low",
+      "workaround": "Preserved raw data; downstream analysis should aggregate by goods_id if needed."
+    }
+  ],
+  "missingDataDimensions": [],
+  "availableDimensions": [
+    {
+      "dimension": "market hot goods",
+      "status": "available",
+      "source": "sky_tree.market.monthly_top_goods + weekly_top_goods",
+      "recordCount": "300 + 300"
+    },
+    {
+      "dimension": "growth structure",
+      "status": "available",
+      "source": "sky_tree.market.monthly_speed_goods + weekly_speed_goods",
+      "recordCount": "300 + 300"
+    },
+    {
+      "dimension": "price-band structure",
+      "status": "available",
+      "source": "price_band_summary + price_band_goods",
+      "recordCount": "6 bands + 1485 goods"
+    },
+    {
+      "dimension": "keyword × price-band shelf demand proxy",
+      "status": "available",
+      "source": "price_band_goods (5 keywords × 6 bands)",
+      "recordCount": 1485,
+      "limitation": "Demand proxy only"
+    },
+    {
+      "dimension": "selling-point structure",
+      "status": "available",
+      "source": "monthly_top_goods + monthly_speed_goods (selling_point field)",
+      "recordCount": "300 + 300"
+    },
+    {
+      "dimension": "product form structure",
+      "status": "available",
+      "source": "monthly_top_goods + speed_goods (goods_keywords, selling_point)",
+      "recordCount": "derived from goods data"
+    },
+    {
+      "dimension": "own-product fit proxy",
+      "status": "available",
+      "source": "own_goods + own_goods_metrics_nd",
+      "recordCount": "46 goods + 140 metrics"
+    }
+  ],
+  "recommendedNextSteps": [
+    "1. ✅ All 8 Sky Tree tools executed. No remaining data collection gaps.",
+    "2. Forward shelf_evidence_candidates.json (69 candidates) to evidence-pack skill for normalization.",
+    "3. After evidence-pack, proceed to shelf-fit-analysis for own-product fit reasoning.",
+    "4. Optional: enrich with content platform collection results for cross-source evidence."
+  ],
+  "recommendedNextSkill": "evidence-pack"
+}

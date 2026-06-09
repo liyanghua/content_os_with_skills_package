@@ -1,0 +1,2315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shelf Visual Dashboard</title>
+  <style>
+    :root { color-scheme: light; --bg:#f6f7fb; --card:#fff; --text:#172033; --muted:#667085; --line:#e6e9f0; --accent:#3957d8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:32px; background:linear-gradient(135deg,#172033,#3047a8); color:white; }
+    header h1 { margin:0 0 10px; font-size:30px; }
+    header p { margin:0; color:#dce4ff; }
+    main { padding:24px; max-width:1440px; margin:0 auto; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:-42px; }
+    .summary div,.meta-grid div { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:0 8px 24px rgba(24,32,51,.06); }
+    b { display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .interface-section { margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; }
+    .section-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; border-bottom:1px solid var(--line); padding-bottom:16px; }
+    .section-head h2 { margin:4px 0 0; }
+    .eyebrow { margin:0; color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.02em; }
+    .section-stats { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .section-stats span { background:#eef2ff; color:#263fa3; border-radius:999px; padding:6px 10px; font-size:12px; }
+    .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0; }
+    .raw-files { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    code { background:#f1f3f8; border:1px solid var(--line); padding:4px 7px; border-radius:8px; font-size:12px; }
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+    .card { display:grid; grid-template-columns:88px 1fr; gap:12px; border:1px solid var(--line); border-radius:18px; padding:12px; background:#fcfdff; }
+    .thumb img,.image-placeholder { width:88px; height:88px; object-fit:cover; border-radius:14px; background:#eef1f7; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; }
+    .card h3 { margin:4px 0; font-size:15px; line-height:1.35; }
+    .subtitle,.text,.raw,.warn { margin:6px 0; color:var(--muted); font-size:12px; line-height:1.45; }
+    .metrics { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+    .metrics span { border:1px solid var(--line); border-radius:10px; padding:6px 8px; font-size:12px; background:white; }
+    .primary span { border-color:#cdd6ff; }
+    footer { color:var(--muted); padding:24px 0; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>货架接口可视化检查</h1>
+    <p>taskId: shelf_liuhaipian_202604 · category: 刘海片 / 50023285</p>
+  </header>
+  <main>
+    <section class="summary">
+      <div><b>接口数</b><span>8</span></div>
+      <div><b>raw 文件数</b><span>37</span></div>
+      <div><b>卡片数</b><span>146</span></div>
+      <div><b>候选证据数</b><span>69</span></div>
+      <div><b>warnings</b><span>0</span></div>
+    </section>
+    
+        <section class="interface-section" id="sky_tree.market.monthly_top_goods">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.market.monthly_top_goods</p>
+              <h2>月热销商品</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 300</span>
+              <span>cards 20</span>
+              <span>raw files 1</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/ind-api/data/ads_ind_trade_category_goods_m</span></div>
+            <div><b>period</b><span>month:2026-04-01</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/monthly_top_goods.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2206835006101/O1CN01kRsKRc1uwJRB1BXeV_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>1</span><span><b>sales_revenue</b>1841891</span><span><b>num_total</b>9238</span><span><b>unit_price</b>199.38</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.087100</span><span><b>last_month_rank</b>1</span><span><b>num_payers_interval</b>1万 ~ 2.5万</span><span><b>num_visitors_interval</b>25万 ~ 50万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#0</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208973678317/O1CN01RQuXdp2BJFB5kj69p_!!4611686018427381485-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片</h3>
+                <p class="subtitle">君知否假发旗舰店 · 君知否 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>2</span><span><b>sales_revenue</b>930146</span><span><b>num_total</b>13012</span><span><b>unit_price</b>71.48</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.044000</span><span><b>last_month_rank</b>2</span><span><b>num_payers_interval</b>1万 ~ 2.5万</span><span><b>num_visitors_interval</b>10万 ~ 25万</span></div>
+                <p class="text"><b>卖点/说明</b> 韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#1</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2206835006101/O1CN01Ae6tK01uwJW6FtyqO_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>3</span><span><b>sales_revenue</b>168986</span><span><b>num_total</b>1011</span><span><b>unit_price</b>167.15</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.008000</span><span><b>last_month_rank</b>3</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>25万 ~ 50万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘免发卡’、‘一贴即戴’的便捷性，直击补发产品佩戴繁琐的痛点；强调‘全真发’材质，满足用户对自然真实感的需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#2</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2214019726996/O1CN01fFEYDe21YE0JkCESr_!!4611686018427387540-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>假刘海真发发片轻薄胎毛刘海自然前额头顶补发假发片发际线假发贴</h3>
+                <p class="subtitle">乐甜旗舰店 · 乐甜 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>4</span><span><b>sales_revenue</b>356572</span><span><b>num_total</b>1626</span><span><b>unit_price</b>219.29</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.016900</span><span><b>last_month_rank</b>7</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>100万 ~ 250万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“极度轻薄、透气、自然感”。文案“薄到会呼吸，凉感一整天！”精准直击夏季佩戴假发闷热的痛点，满足用户追求发际线自然过渡及头顶补发的隐形需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#3</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206835006101/O1CN01PRvDFv1uwJWhpILQS_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>5</span><span><b>sales_revenue</b>243472</span><span><b>num_total</b>1396</span><span><b>unit_price</b>174.41</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.011500</span><span><b>last_month_rank</b>801</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>5万 ~ 7.5万</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、无边网设计、轻薄透气、修颜法式刘海、高颅顶蓬松效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#4</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/3077160943/O1CN01Ewuumc1Ipwc3xodih_!!4611686018427387887-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>假刘海假发女片头顶补发真发全真人发法式自然可扎马尾增发量蓬松</h3>
+                <p class="subtitle">千姬旗舰店 · CHIC CHANGE/千姬 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>6</span><span><b>sales_revenue</b>191702</span><span><b>num_total</b>188</span><span><b>unit_price</b>1019.69</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.009100</span><span><b>last_month_rank</b>5</span><span><b>num_payers_interval</b>250 ~ 500</span><span><b>num_visitors_interval</b>5万 ~ 7.5万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打第8代隐形无边工艺，解决传统假发片易漏边、易翘边的痛点，实现仿真发般的自然呼吸感与增发效果，强调“法式、自然、可扎马尾”。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#5</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2217775323153/O1CN01qg8cIv1ZA7uVUAgS7_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片</h3>
+                <p class="subtitle">悦町假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>7</span><span><b>sales_revenue</b>311343</span><span><b>num_total</b>4248</span><span><b>unit_price</b>73.29</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.014700</span><span><b>last_month_rank</b>9</span><span><b>num_payers_interval</b>5000 ~ 7500</span><span><b>num_visitors_interval</b>25万 ~ 50万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘无边设计’与‘蓬松高颅顶’，精准直击头型扁平、发量稀少、遮盖白发、伪装八字刘海等补发痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#6</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2217775323153/O1CN012AUD221ZA7uQ9grbu_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片</h3>
+                <p class="subtitle">悦町假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>8</span><span><b>sales_revenue</b>324881</span><span><b>num_total</b>1946</span><span><b>unit_price</b>166.95</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.015400</span><span><b>last_month_rank</b>4</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>10万 ~ 25万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“头顶全覆盖”与“超乎想象的逼真”，强调真发材质、无痕补发、告别白发与头顶稀疏，通过高颅顶效果提升颜值。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#7</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2206835006101/O1CN01Co0dQc1uwJWoUcYgz_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>9</span><span><b>sales_revenue</b>156797</span><span><b>num_total</b>827</span><span><b>unit_price</b>189.60</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.007400</span><span><b>last_month_rank</b>551</span><span><b>num_payers_interval</b>1000 ~ 2500</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打【无需发卡】的魔术贴固定技术，解决发缝宽、发量稀疏及白发困扰，强调“空气感蓬松”与“超强遮盖”的即时效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#8</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2217775323153/O1CN01UtqkaD1ZA7rxJ00Zz_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>刘海假发女片头顶补发蓬松真发遮白发高颅顶增发量轻薄无痕假刘海</h3>
+                <p class="subtitle">悦町假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>10</span><span><b>sales_revenue</b>170528</span><span><b>num_total</b>1372</span><span><b>unit_price</b>124.29</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.008100</span><span><b>last_month_rank</b>6</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>10万 ~ 25万</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、修颜法式刘海、高颅顶增发量、轻薄无痕水滴网设计。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#9</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/1874293256/O1CN01XJDR1i1ZvIZ1Pu9B7_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>瑞贝卡假发片胎毛刘海假发女自然隐形遮发际线修饰前额头顶补发片</h3>
+                <p class="subtitle">rebecca瑞贝卡假发旗舰店 · rebecca/瑞贝卡 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>11</span><span><b>sales_revenue</b>128520</span><span><b>num_total</b>306</span><span><b>unit_price</b>420.00</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.006100</span><span><b>last_month_rank</b>10</span><span><b>num_payers_interval</b>500 ~ 750</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“真实隐形”与“修饰脸型”，通过“小巧轻薄”的物理属性解决“发际线高、前额发量稀疏”带来的显老痛点，达到“修颜减龄”的视觉效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#10</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2206835006101/O1CN01cBHRv21uwJTDZNhrm_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>12</span><span><b>sales_revenue</b>173851</span><span><b>num_total</b>2629</span><span><b>unit_price</b>66.13</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.008200</span><span><b>last_month_rank</b>13</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、法式氛围感刘海、轻薄透感不闷汗、T型设计（修饰高颅顶/遮盖白发）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#11</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/1874293256/O1CN01oskfKv1ZvIgHiwJyu_!!4611686018427384328-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>瑞贝卡八字刘海假发片女蓬松自然假刘海高颅顶修饰脸型头顶补发片</h3>
+                <p class="subtitle">rebecca瑞贝卡假发旗舰店 · rebecca/瑞贝卡 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>13</span><span><b>sales_revenue</b>78409</span><span><b>num_total</b>187</span><span><b>unit_price</b>419.30</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.003700</span><span><b>last_month_rank</b>11</span><span><b>num_payers_interval</b>250 ~ 500</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span></div>
+                <p class="text"><b>卖点/说明</b> 修颜八字刘海，主打清新减龄与修饰脸型；通过‘高颅顶’细节和‘凉感瑞士网’材质解决假发佩戴的闷热与穿帮痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#12</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2208086957773/O1CN01e26r1327I5bwGqndR_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>刘海假发女片头顶补发增发量蓬松真发全真人发遮白发假发片假刘海</h3>
+                <p class="subtitle">hhfashion旗舰店 · HHfashion · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>14</span><span><b>sales_revenue</b>227816</span><span><b>num_total</b>3703</span><span><b>unit_price</b>61.52</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.010800</span><span><b>last_month_rank</b>14</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、修饰脸型减龄、如原生发般的八字侧颜刘海、佩戴简单（手残党无失误）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#13</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2211612554612/O1CN01v2E2qN1jwLmWFLuz9_!!4611686018427385204-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>八字刘海递针假发女片头顶遮白发全真发自然蓬松高颅顶无痕补发片</h3>
+                <p class="subtitle">怡泽旗舰店 · 怡泽 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>15</span><span><b>sales_revenue</b>111419</span><span><b>num_total</b>401</span><span><b>unit_price</b>277.85</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.005300</span><span><b>last_month_rank</b>19</span><span><b>num_payers_interval</b>750 ~ 1000</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“递针网、无痕补发、逼真遮白发”。直击高颅顶塑形与头顶遮白的痛点，强调比植发更真实的使用效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#14</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206431179493/O1CN01DoGmcY2JzqupN4tNR_!!4611686018427384549-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>不用戴发网假发女片头顶补发遮白发增发量蓬松整顶层次锁骨假发片</h3>
+                <p class="subtitle">elegantmuses旗舰店 · ELEGANT MUSES · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>16</span><span><b>sales_revenue</b>114604</span><span><b>num_total</b>701</span><span><b>unit_price</b>163.49</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.005400</span><span><b>last_month_rank</b>17</span><span><b>num_payers_interval</b>1000 ~ 2500</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“轻盈高层次”与“无需戴发网”的便利性。针对发量稀疏、白发困扰或追求锁骨发层次感的女性，强调补发增发的同时保持蓬松自然、透气无感的佩戴体验。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#15</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2208086957773/O1CN01Il3xTF27I5iEvxfRT_!!4611686018427387597-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>漫画刘海假发女片头顶自然全覆盖蓬松高颅顶轻薄无痕齐刘海补发片</h3>
+                <p class="subtitle">hhfashion旗舰店 · HHfashion · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>17</span><span><b>sales_revenue</b>188955</span><span><b>num_total</b>2907</span><span><b>unit_price</b>65.00</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.008900</span><span><b>last_month_rank</b>16</span><span><b>num_payers_interval</b>2500 ~ 5000</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 漫画刘海假发片：主打“撕漫感”、“高颅顶”与“修饰脸型”，强调无痕补发与遮盖大额头的容貌痛点解决能力。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#16</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2206835006101/O1CN013ZhGey1uwJTDuuTXO_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>天空树假发女片头顶补发高颅顶增发量遮白发蓬松全真发无边假发片</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>18</span><span><b>sales_revenue</b>165231</span><span><b>num_total</b>1043</span><span><b>unit_price</b>158.42</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.007800</span><span><b>last_month_rank</b>8</span><span><b>num_payers_interval</b>1000 ~ 2500</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、福袋网高颅顶设计、无边隐形补发、瞬间增加发量并修饰脸型。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#17</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/1874293256/O1CN016CF5TP1ZvId1IjW9x_!!4611686018427384328-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>瑞贝卡假发女中分刘海补发片全真发增发量头顶补发块遮白发假发片</h3>
+                <p class="subtitle">rebecca瑞贝卡假发旗舰店 · rebecca/瑞贝卡 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>19</span><span><b>sales_revenue</b>130580</span><span><b>num_total</b>105</span><span><b>unit_price</b>1243.62</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.006200</span><span><b>last_month_rank</b>12</span><span><b>num_payers_interval</b>250 ~ 500</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span></div>
+                <p class="text"><b>卖点/说明</b> 主打瑞贝卡（Rebecca）大牌假发片，强调“全真发”、“轻薄透气”、“裸感佩戴”与“妈生感”蓬松效果。通过360°覆盖彻底解决头顶发量稀少、遮盖白发的问题。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#18</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2217775323153/O1CN01XtG7Zy1ZA7ssXMJxy_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月热销商品 · product</div>
+                <h3>假发女片头顶全真发增量蓬松遮白发高颅顶蓬松羊毛卷短卷发补发片</h3>
+                <p class="subtitle">悦町假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>20</span><span><b>sales_revenue</b>161768</span><span><b>num_total</b>632</span><span><b>unit_price</b>255.96</span></div>
+                <div class="metrics secondary"><span><b>sales_ratio</b>0.007700</span><span><b>last_month_rank</b>18</span><span><b>num_payers_interval</b>1000 ~ 2500</span><span><b>num_visitors_interval</b>7.5万 ~ 10万</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发丝、增加发量、蓬松羊毛卷效果、高颅顶减龄美学、修饰脸型遮盖白发。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_top_goods.json#19</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="interface-section" id="sky_tree.market.monthly_speed_goods">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.market.monthly_speed_goods</p>
+              <h2>月增速商品</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 300</span>
+              <span>cards 20</span>
+              <span>raw files 1</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/ind-api/data/ads_ind_sycm_speed_category_goods_m</span></div>
+            <div><b>period</b><span>month:2026-04-01</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/monthly_speed_goods.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206835006101/O1CN01PRvDFv1uwJWhpILQS_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>5</span><span><b>speed_type</b>1</span><span><b>sales_revenue_month_month</b>91.7867</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>243472.3000</span><span><b>last_month_rank</b>801</span><span><b>num_total</b>1396</span><span><b>unit_price</b>174.41</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、无边网设计、轻薄透气、修颜法式刘海、高颅顶蓬松效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#0</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2206835006101/O1CN01Co0dQc1uwJWoUcYgz_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>9</span><span><b>speed_type</b>1</span><span><b>sales_revenue_month_month</b>31.6524</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>156797.0000</span><span><b>last_month_rank</b>551</span><span><b>num_total</b>827</span><span><b>unit_price</b>189.60</span></div>
+                <p class="text"><b>卖点/说明</b> 主打【无需发卡】的魔术贴固定技术，解决发缝宽、发量稀疏及白发困扰，强调“空气感蓬松”与“超强遮盖”的即时效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#1</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2206835006101/O1CN01HXU0yT1uwJWahBqoF_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>刘海假发女片头顶补发真发增发量遮白发高颅顶自然前额无痕补发片</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>29</span><span><b>speed_type</b>2</span><span><b>sales_revenue_month_month</b>6.4523</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>85343.7800</span><span><b>last_month_rank</b>280</span><span><b>num_total</b>482</span><span><b>unit_price</b>177.06</span></div>
+                <p class="text"><b>卖点/说明</b> 真发材质补发片，主打“修饰发际线、增加发量、自然无痕”三大核心诉求，解决高颅顶、遮白发问题。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#2</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2218574462655/O1CN01Nbamin1VU2g8XqN8T_!!4611686018427387583-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>刘海假发女片头顶补发蓬松高颅顶真发遮白发自然前额空气八字刘海</h3>
+                <p class="subtitle">柯颜假发旗舰店 · 柯颜（钮扣拉链） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>71</span><span><b>speed_type</b>2</span><span><b>sales_revenue_month_month</b>9.2941</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>89705.0000</span><span><b>last_month_rank</b>336</span><span><b>num_total</b>875</span><span><b>unit_price</b>102.52</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“隐形无边”的仿真空气感，解决刘海修剪失误、发际线高、额头宽及遮盖白发等痛点，强调“扎发不穿帮”的高兼容性。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#3</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206835006101/O1CN01ugVsEU1uwJWkby9fG_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>大面积遮白发假发女片头顶增发量蓬松高颅顶全真发前额无痕补发片</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>73</span><span><b>speed_type</b>3</span><span><b>sales_revenue_month_month</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>44426.6900</span><span><b>last_month_rank</b>687</span><span><b>num_total</b>82</span><span><b>unit_price</b>541.78</span></div>
+                <p class="text"><b>卖点/说明</b> 大面积无痕遮白发、增加发量与头顶蓬松度（高颅顶效果）。主打“遮白发/遮发缝”及“不翘边/显脸小”的即时美化方案。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#4</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208973678317/O1CN01yuEVKE2BJFCzD0SY6_!!4611686018427381485-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>君知否胎毛刘海假发女片头顶补发真发前额鬓角遮发缝发际线假发贴</h3>
+                <p class="subtitle">君知否假发旗舰店 · 君知否 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>23</span><span><b>speed_type</b>3</span><span><b>sales_revenue_month_month</b>2.0061</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>122812.0000</span><span><b>last_month_rank</b>108</span><span><b>num_total</b>618</span><span><b>unit_price</b>198.72</span></div>
+                <p class="text"><b>卖点/说明</b> T型胎毛发际线补发，解决遮前额、宽发缝、后脑勺扁平三大痛点，主打“胎毛绒毛感”与“融肤级”自然度。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#5</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2211612554612/O1CN01Niaqlg1jwLn7lZ8Rz_!!4611686018427385204-2-item_pic.png" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>【极窄长条发缝贴】无需发卡假发女片头顶仿真发遮白发魔术贴补发</h3>
+                <p class="subtitle">怡泽旗舰店 · 怡泽 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>94</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>18160.0000</span><span><b>last_month_rank</b>595</span><span><b>num_total</b>100</span><span><b>unit_price</b>199.00</span></div>
+                <p class="text"><b>卖点/说明</b> 主打【极窄长条】设计，无需发卡即可固定，解决头顶发缝宽、露白发问题，强调“魔术贴”补发的便捷性与仿真感。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#6</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/1874293256/O1CN01b9cwm91ZvIcxMDv28_!!4611686018427384328-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>瑞贝卡假发女头顶补发块自然蓬松无痕遮白发全真发全手织补发片女</h3>
+                <p class="subtitle">rebecca瑞贝卡假发旗舰店 · rebecca/瑞贝卡 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>33</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>18832.0000</span><span><b>last_month_rank</b>31</span><span><b>num_total</b>20</span><span><b>unit_price</b>946.78</span></div>
+                <p class="text"><b>卖点/说明</b> 全手织立体补发块，主打‘立体蝶形网’专利感技术，解决发量稀少、遮盖白发、修饰脸型等痛点，强调自然无痕、可扎可散的真实佩戴效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#7</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2218827768264/O1CN011pUFvy2Auy8QBTe11_!!4611686018427380168-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>假发片女头顶真发增发量蓬松高颅顶前额无痕遮白发自然八字刘海片</h3>
+                <p class="subtitle">清岚假发旗舰店 · 清岚 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>108</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>20822.0000</span><span><b>last_month_rank</b>530</span><span><b>num_total</b>211</span><span><b>unit_price</b>122.37</span></div>
+                <p class="text"><b>卖点/说明</b> 核心卖点为“薄到透光”的极致轻薄感，主打夏季清爽、无痕遮白发及补发量，契合消费者对补发产品“轻薄不闷热”及“真实无痕”的核心购买动机。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#8</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2211835144348/O1CN01IvCDSg1hzREbLwCWs_!!2211835144348.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>透气假发片增发量MONO网女大面积蓬松自然高颅顶全真发头顶补发片</h3>
+                <p class="subtitle">真我旗舰店 · 真我（美妆） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>142</span><span><b>speed_type</b>3</span><span><b>sales_revenue_month_month</b>2.1318</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>46394.0000</span><span><b>last_month_rank</b>553</span><span><b>num_total</b>22</span><span><b>unit_price</b>2108.82</span></div>
+                <p class="text"><b>卖点/说明</b> MONO网轻薄透气、全真发自然无痕、大面积补发增发量，解决头顶稀疏或高颅顶审美需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#9</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2208843094910/O1CN01sehT0g1m8pnxreOZh_!!4611686018427386750-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>轻薄无边佳丽仟丝假发女片头顶增发量蓬松真发高颅顶刘海假发片</h3>
+                <p class="subtitle">佳丽仟丝假发旗舰店 · 佳丽仟丝 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>40</span><span><b>speed_type</b>3</span><span><b>sales_revenue_month_month</b>0.1722</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>86627.8900</span><span><b>last_month_rank</b>42</span><span><b>num_total</b>610</span><span><b>unit_price</b>142.01</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“视觉高颅顶”与“仿生无痕”效果。核心文案强调轻薄修颜、裸感透肤、纯欲氛围感，直接解决发量少、额头平、颅顶塌的容貌焦虑。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#10</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2211557355677/O1CN01tdwNvW1ro7apv6xOa_!!4611686018427383965-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>双递针假发女片头顶补发真发前额无痕蓬松遮白发增发量轻薄假发片</h3>
+                <p class="subtitle">姬娜假发旗舰店 · 姬娜（美妆） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>134</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>18986.0000</span><span><b>last_month_rank</b>549</span><span><b>num_total</b>57</span><span><b>unit_price</b>413.00</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“真实无痕”与“高覆盖率”。通过“99%遮盖率”和“还原妈生感头顶”文案，切中女性对脱发、白发、发缝宽的焦虑，强调双递针工艺带来的逼真皮肤效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#11</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/3054825462/O1CN013CL82c1qDeGpzes60_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>瑞贝卡假发片女全真发蓬松小卷补发片遮盖白发蓬松颅顶头顶补发块</h3>
+                <p class="subtitle">rebecca瑞贝卡专卖店 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>43</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>last_month_rank</b>99</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“高颅顶、蓬松、自然遮白发”的即时美学效果。文案聚焦“蓬松小卷”、“减龄修颜”，直击中年女性发量稀疏或白发困扰，提供“快速变美”的低门槛解决方案。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#12</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/1874293256/O1CN01ex7G3Z1ZvIgfVd4zi_!!4611686018427384328-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>瑞贝卡全真发升级V边设计中分刘海补发片全手织大面头顶补发块</h3>
+                <p class="subtitle">rebecca瑞贝卡假发旗舰店 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>128</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>last_month_rank</b>415</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发升级/V边设计中分刘海补发片，核心解决“头顶脱发、发缝宽、低颅顶”三大痛点，主打“仿生无痕”与“全手织工艺”。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#13</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2208973678317/O1CN01fYv8hJ2BJF9MkzvNs_!!4611686018427381485-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>三七分斜刘海假发女片头顶补发仿真发蓬松高颅顶遮发缝无痕假刘海</h3>
+                <p class="subtitle">君知否假发旗舰店 · 君知否 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>28</span><span><b>speed_type</b>3</span><span><b>sales_revenue_month_month</b>0.4333</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>123094.4000</span><span><b>last_month_rank</b>60</span><span><b>num_total</b>2152</span><span><b>unit_price</b>57.20</span></div>
+                <p class="text"><b>卖点/说明</b> 修颜三七刘海、高颅顶蓬松、仿真发、无痕遮发缝、3秒提升颜值。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#14</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2279266509/O1CN01hEKqrM1xxAomeXhbJ_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>sleek曝顶染全真人发高颅顶补发片网红同款挑染布丁头出片神器</h3>
+                <p class="subtitle">sleek假发旗舰店 · SLEEK · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>78</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>11368.0000</span><span><b>last_month_rank</b>165</span><span><b>num_total</b>29</span><span><b>unit_price</b>392.00</span></div>
+                <p class="text"><b>卖点/说明</b> 网红同款“曝顶染”效果，实现高颅顶视觉差与免漂发的个性跳色补发方案。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#15</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/699397257/O1CN01QEN6zL23TlNCbUSVn_!!4611686018427384969-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>漫画刘海假发片女头顶真发全覆盖无痕遮白发增发量齐厚假刘海补发</h3>
+                <p class="subtitle">月儿假发旗舰店 · 月儿 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>139</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>17787.0000</span><span><b>last_month_rank</b>417</span><span><b>num_total</b>105</span><span><b>unit_price</b>166.98</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘二次元漫画刘海’与‘自然无痕’。解决头顶发量少、遮盖白发、改变发型风格的需求，强调‘真实真发’与‘减龄修颜’效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#16</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/3065402402/O1CN01fJ8CKf1TcAQmolaJC_!!4611686018427384866-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>无需发卡假发女片头顶真发遮白发增发量发缝魔术贴无痕刘海假发片</h3>
+                <p class="subtitle">黛姿旗舰店 · 黛姿 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>126</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>10743.0000</span><span><b>last_month_rank</b>337</span><span><b>num_total</b>104</span><span><b>unit_price</b>128.46</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“魔术贴/一贴即用”的极简便捷增发方案，解决发缝宽、白发多、刘海塌的痛点，强调“无痕”与“肤色网底”的自然感。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#17</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/828262888/O1CN01PjvXbH1XCky3yKi5z_!!4611686018427382248-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>双递假发片女真发刘海头顶补发片遮白发全真发前额无痕胎毛刘海片</h3>
+                <p class="subtitle">阿芙洛蒂旗舰店 · Aphrodite/阿芙洛蒂 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>192</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>5382.0000</span><span><b>last_month_rank</b>969</span><span><b>num_total</b>9</span><span><b>unit_price</b>598.00</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘无痕双递’技术与‘全真发’材质，针对发际线后移、发量稀疏及遮盖白发的需求，提供‘轻盈佩戴、自然蓬松’的即时美感解决方案。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#18</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2989393175/O1CN01DVNvgS1ZKCTRtH3Sx_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">月增速商品 · product</div>
+                <h3>假发片真发一片式轻薄卷发遮白发蓬松增发量自然无痕刘海补发片女</h3>
+                <p class="subtitle">艾丝珍发丝专卖店 · I&#x27;s a wig/艾丝 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>125</span><span><b>speed_type</b>3</span></div>
+                <div class="metrics secondary"><span><b>sales_revenue</b>22628.0000</span><span><b>last_month_rank</b>133</span><span><b>num_total</b>149</span><span><b>unit_price</b>156.56</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“全手织、轻薄、夏季款”，针对女性遮白发和蓬松增发量需求，强调自然无痕的真发质感。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/monthly_speed_goods.json#19</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="interface-section" id="sky_tree.market.weekly_top_goods">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.market.weekly_top_goods</p>
+              <h2>周热销商品</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 300</span>
+              <span>cards 20</span>
+              <span>raw files 1</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/ind-api/data/ads_ind_trade_category_goods_w</span></div>
+            <div><b>period</b><span>week:2026-05-04</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/weekly_top_goods.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2206835006101/O1CN01kRsKRc1uwJRB1BXeV_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>1</span><span><b>last_week_rank</b>1</span><span><b>num_visitors_interval</b>5万 ~ 7.5万</span><span><b>num_payers_interval</b>2500 ~ 5000</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2025-02</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#0</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208973678317/O1CN01RQuXdp2BJFB5kj69p_!!4611686018427381485-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 君知否 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>2</span><span><b>last_week_rank</b>2</span><span><b>num_visitors_interval</b>5万 ~ 7.5万</span><span><b>num_payers_interval</b>2500 ~ 5000</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2023-08</span></div>
+                <p class="text"><b>卖点/说明</b> 韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#1</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206835006101/O1CN01PRvDFv1uwJWhpILQS_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>3</span><span><b>last_week_rank</b>3</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span><span><b>num_payers_interval</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2026-03</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、无边网设计、轻薄透气、修颜法式刘海、高颅顶蓬松效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#2</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2214019726996/O1CN01fFEYDe21YE0JkCESr_!!4611686018427387540-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>假刘海真发发片轻薄胎毛刘海自然前额头顶补发假发片发际线假发贴</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 乐甜 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>4</span><span><b>last_week_rank</b>4</span><span><b>num_visitors_interval</b>100万 ~ 250万</span><span><b>num_payers_interval</b>750 ~ 1000</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2025-03</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“极度轻薄、透气、自然感”。文案“薄到会呼吸，凉感一整天！”精准直击夏季佩戴假发闷热的痛点，满足用户追求发际线自然过渡及头顶补发的隐形需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#3</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/3077160943/O1CN01Ewuumc1Ipwc3xodih_!!4611686018427387887-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>假刘海假发女片头顶补发真发全真人发法式自然可扎马尾增发量蓬松</h3>
+                <p class="subtitle">沐妍假发旗舰店 · CHIC CHANGE/千姬 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>5</span><span><b>last_week_rank</b>6</span><span><b>num_visitors_interval</b>7500 ~ 1万</span><span><b>num_payers_interval</b>100 ~ 250</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2018-03</span></div>
+                <p class="text"><b>卖点/说明</b> 主打第8代隐形无边工艺，解决传统假发片易漏边、易翘边的痛点，实现仿真发般的自然呼吸感与增发效果，强调“法式、自然、可扎马尾”。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#4</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2206835006101/O1CN01Ae6tK01uwJW6FtyqO_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>6</span><span><b>last_week_rank</b>5</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span><span><b>num_payers_interval</b>500 ~ 750</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2026-01</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘免发卡’、‘一贴即戴’的便捷性，直击补发产品佩戴繁琐的痛点；强调‘全真发’材质，满足用户对自然真实感的需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#5</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2217775323153/O1CN012AUD221ZA7uQ9grbu_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>7</span><span><b>last_week_rank</b>8</span><span><b>num_visitors_interval</b>5万 ~ 7.5万</span><span><b>num_payers_interval</b>500 ~ 750</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2025-12</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“头顶全覆盖”与“超乎想象的逼真”，强调真发材质、无痕补发、告别白发与头顶稀疏，通过高颅顶效果提升颜值。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#6</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2217775323153/O1CN01qg8cIv1ZA7uVUAgS7_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>8</span><span><b>last_week_rank</b>7</span><span><b>num_visitors_interval</b>5万 ~ 7.5万</span><span><b>num_payers_interval</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2026-01</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘无边设计’与‘蓬松高颅顶’，精准直击头型扁平、发量稀少、遮盖白发、伪装八字刘海等补发痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#7</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/1874293256/O1CN01XJDR1i1ZvIZ1Pu9B7_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>瑞贝卡假发片胎毛刘海假发女自然隐形遮发际线修饰前额头顶补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · rebecca/瑞贝卡 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>9</span><span><b>last_week_rank</b>11</span><span><b>num_visitors_interval</b>7500 ~ 1万</span><span><b>num_payers_interval</b>100 ~ 250</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2024-07</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“真实隐形”与“修饰脸型”，通过“小巧轻薄”的物理属性解决“发际线高、前额发量稀疏”带来的显老痛点，达到“修颜减龄”的视觉效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#8</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2211612554612/O1CN01v2E2qN1jwLmWFLuz9_!!4611686018427385204-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>八字刘海递针假发女片头顶遮白发全真发自然蓬松高颅顶无痕补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 怡泽 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>10</span><span><b>last_week_rank</b>14</span><span><b>num_visitors_interval</b>7500 ~ 1万</span><span><b>num_payers_interval</b>100 ~ 250</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2026-01</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“递针网、无痕补发、逼真遮白发”。直击高颅顶塑形与头顶遮白的痛点，强调比植发更真实的使用效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#9</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2208086957773/O1CN01e26r1327I5bwGqndR_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>刘海假发女片头顶补发增发量蓬松真发全真人发遮白发假发片假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店 · HHfashion · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>11</span><span><b>last_week_rank</b>10</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span><span><b>num_payers_interval</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2024-01</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、修饰脸型减龄、如原生发般的八字侧颜刘海、佩戴简单（手残党无失误）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#10</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2206835006101/O1CN013ZhGey1uwJTDuuTXO_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>天空树假发女片头顶补发高颅顶增发量遮白发蓬松全真发无边假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>12</span><span><b>last_week_rank</b>15</span><span><b>num_visitors_interval</b>7500 ~ 1万</span><span><b>num_payers_interval</b>250 ~ 500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2023-05</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、福袋网高颅顶设计、无边隐形补发、瞬间增加发量并修饰脸型。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#11</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2217775323153/O1CN01UtqkaD1ZA7rxJ00Zz_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>刘海假发女片头顶补发蓬松真发遮白发高颅顶增发量轻薄无痕假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>13</span><span><b>last_week_rank</b>12</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span><span><b>num_payers_interval</b>500 ~ 750</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2024-07</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、修颜法式刘海、高颅顶增发量、轻薄无痕水滴网设计。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#12</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2217775323153/O1CN01VTWeot1ZA7vfl1yxf_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>刘海假发女片头顶补发增发量真发遮白发蓬松高颅顶无痕轻薄假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>14</span><span><b>last_week_rank</b>18</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span><span><b>num_payers_interval</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2025-02</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“法式刘海”造型，强调“轻薄内网”、“修颜减龄”、“增加发量”及“高颅顶”解决额头宽、白发及发量稀疏的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#13</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2206835006101/O1CN01cBHRv21uwJTDZNhrm_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>15</span><span><b>last_week_rank</b>16</span><span><b>num_visitors_interval</b>7500 ~ 1万</span><span><b>num_payers_interval</b>750 ~ 1000</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2023-10</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、法式氛围感刘海、轻薄透感不闷汗、T型设计（修饰高颅顶/遮盖白发）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#14</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/1874293256/O1CN016CF5TP1ZvId1IjW9x_!!4611686018427384328-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>瑞贝卡假发女中分刘海补发片全真发增发量头顶补发块遮白发假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · rebecca/瑞贝卡 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>16</span><span><b>last_week_rank</b>13</span><span><b>num_visitors_interval</b>2500 ~ 5000</span><span><b>num_payers_interval</b>50 ~ 100</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2025-03</span></div>
+                <p class="text"><b>卖点/说明</b> 主打瑞贝卡（Rebecca）大牌假发片，强调“全真发”、“轻薄透气”、“裸感佩戴”与“妈生感”蓬松效果。通过360°覆盖彻底解决头顶发量稀少、遮盖白发的问题。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#15</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2206835006101/O1CN01Co0dQc1uwJWoUcYgz_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>17</span><span><b>last_week_rank</b>9</span><span><b>num_visitors_interval</b>5000 ~ 7500</span><span><b>num_payers_interval</b>250 ~ 500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2026-03</span></div>
+                <p class="text"><b>卖点/说明</b> 主打【无需发卡】的魔术贴固定技术，解决发缝宽、发量稀疏及白发困扰，强调“空气感蓬松”与“超强遮盖”的即时效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#16</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2208086957773/O1CN01Il3xTF27I5iEvxfRT_!!4611686018427387597-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>漫画刘海假发女片头顶自然全覆盖蓬松高颅顶轻薄无痕齐刘海补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · HHfashion · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>18</span><span><b>last_week_rank</b>17</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span><span><b>num_payers_interval</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2025-10</span></div>
+                <p class="text"><b>卖点/说明</b> 漫画刘海假发片：主打“撕漫感”、“高颅顶”与“修饰脸型”，强调无痕补发与遮盖大额头的容貌痛点解决能力。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#17</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/1874293256/O1CN01oskfKv1ZvIgHiwJyu_!!4611686018427384328-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>瑞贝卡八字刘海假发片女蓬松自然假刘海高颅顶修饰脸型头顶补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · rebecca/瑞贝卡 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>19</span><span><b>last_week_rank</b>20</span><span><b>num_visitors_interval</b>2500 ~ 5000</span><span><b>num_payers_interval</b>50 ~ 100</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2024-05</span></div>
+                <p class="text"><b>卖点/说明</b> 修颜八字刘海，主打清新减龄与修饰脸型；通过‘高颅顶’细节和‘凉感瑞士网’材质解决假发佩戴的闷热与穿帮痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#18</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208973678317/O1CN01yuEVKE2BJFCzD0SY6_!!4611686018427381485-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周热销商品 · product</div>
+                <h3>君知否胎毛刘海假发女片头顶补发真发前额鬓角遮发缝发际线假发贴</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 君知否 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>20</span><span><b>last_week_rank</b>22</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span><span><b>num_payers_interval</b>250 ~ 500</span></div>
+                <div class="metrics secondary"><span><b>first_sale_date</b>2026-03</span></div>
+                <p class="text"><b>卖点/说明</b> T型胎毛发际线补发，解决遮前额、宽发缝、后脑勺扁平三大痛点，主打“胎毛绒毛感”与“融肤级”自然度。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_top_goods.json#19</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="interface-section" id="sky_tree.market.weekly_speed_goods">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.market.weekly_speed_goods</p>
+              <h2>周增速商品</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 300</span>
+              <span>cards 20</span>
+              <span>raw files 1</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/ind-api/data/ads_ind_category_speed_goods_w</span></div>
+            <div><b>period</b><span>week:2026-05-04</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/weekly_speed_goods.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/1030340733/O1CN01Jbcjla1HHlS7iAfgx_!!4611686018427379837-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>【裸感无边】八字刘海假发女片头顶遮白发隐形增发量高颅顶假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 黛萌（美妆） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>1</span><span><b>last_week_rank</b>40</span><span><b>num_visitors_interval</b>100万 ~ 250万</span><span><b>num_payers_interval</b>500 ~ 750</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>1</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘真无边’与‘裸感’，通过视觉对比直击假发佩戴不自然、有厚重感的痛点，强调隐形、增发量且提升高颅顶的效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#0</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2218899899199/O1CN01wstCCS2HpCW8wZQfl_!!2218899899199.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>八字刘海假发片女自然前额头顶补发真发轻薄空气蓬松假刘海遮白发</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>2</span><span><b>last_week_rank</b>161</span><span><b>num_visitors_interval</b>2.5万 ~ 5万</span><span><b>num_payers_interval</b>250 ~ 500</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 羽感法式刘海、不用弄醒/打理发根（免醒发）、真人质感蚕丝蛋白发丝、无痕修颜遮挡发际线/白发。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#1</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206793283260/O1CN01n3X6tR1Zx8CEcgWH1_!!2206793283260.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>真人假发女发缝遮盖神器轻薄透气自然无痕前额补发胎毛刘海假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · GIA/吉娅 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>3</span><span><b>num_visitors_interval</b>250 ~ 500</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>1</span></div>
+                <p class="text"><b>卖点/说明</b> 主打针针计较的“发缝遮盖”与“补发量”神器。文案直击：加长发网、全覆盖、遮白发、补发量、遮秃发。解决女性中年危机中的发际线后移及头发稀疏痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#2</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2215977344900/O1CN01G65KnD1m4Fo1qJAjG_!!4611686018427387780-2-item_pic.png" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>不用戴发卡魔术贴假发蓬松自然增发量八字刘海假发女片头顶补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 景怡假发 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>4</span><span><b>num_visitors_interval</b>250 ~ 500</span><span><b>num_payers_interval</b>6</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“真实透气”与“超薄隐形”。通过“会呼吸”的文案建立产品差异化，解决用户戴假发闷热、不自然的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#3</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208973678317/O1CN01nLf1cp2BJF0VyT8Wn_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>真发公主切刘海假发女网红全真发齐刘海姬发假刘海自然前额假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 君知否 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>5</span><span><b>num_visitors_interval</b>750 ~ 1000</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质（高品质体验）、甜酷公主切造型（即造‘二次元’或‘姬发式’网红美感）、打破沉闷（解决发型单调痛点）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#4</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2219039804038/O1CN01dniLE81fhSP22RuRL_!!2219039804038.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>狗啃刘海假发仿真假刘海女自然前额假发片日常碎头帘眉上刘海新款</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 无品牌 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>6</span><span><b>num_visitors_interval</b>1000 ~ 2500</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 仿真自然、减龄修饰脸型、佩戴便捷（通过真假对比展示）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#5</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2212430086028/O1CN01BTQle11uOscLaYiVy_!!4611686018427387788-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>【云感高颅顶】同秀刘海假发女片头顶补发片遮白发增发蓬松假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 同秀假发 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>7</span><span><b>num_visitors_interval</b>500 ~ 750</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘隐形手织’与‘原生感’。通过‘高颅顶’、‘遮白发’、‘增发量’三大刚需切入，解决女性头顶稀疏、发际线局促的容貌焦虑。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#6</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2211313833495/O1CN013dXzgK1bglDxCbkvq_!!2211313833495.png" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>夏季全真人发丝头顶假发遮白发增发量蓬松轻薄自然无痕卷发补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 金凯丽 JINKAILI · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>8</span><span><b>num_visitors_interval</b>750 ~ 1000</span><span><b>num_payers_interval</b>6</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 全真人发、轻薄透气、手织款时尚羊毛卷，解决头顶遮白发与增发量需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#7</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/4012974676/O1CN01P6LGzM1kPf36HMhml_!!4012974676.png" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>法式刘海假发女自然前额全真发公主切隐形无痕轻薄假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 闪格 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>9</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发丝、隐形无痕、张元英同款漫画刘海/公主切，主打快速改变发型且不显突兀的即时变美方案。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#8</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206835006101/O1CN01l3xjkd1uwJUQdjDJr_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>韩系鱼骨麻花辫磁吸假发发箍仿真发隐形无痕高颅顶懒人神器一体式</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>10</span><span><b>num_visitors_interval</b>250 ~ 500</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“告别扁塌”与“高颅顶”神器，强调磁吸扣+魔术贴的便捷穿戴方式，解决懒人美发痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#9</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2215502114393/O1CN012944oI1iK2xre5OPH_!!2215502114393.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>新款发箍假发女片头顶补发片前额自然遮头顶神器增发量蓬松高颅顶</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 金凯丽 JINKAILI · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>11</span><span><b>last_week_rank</b>428</span><span><b>num_visitors_interval</b>1万 ~ 2.5万</span><span><b>num_payers_interval</b>50 ~ 100</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 遮头顶白发、瞬间增加发量、蓬松高颅顶效果。通过发箍式设计降低佩戴难度（补发神器）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#10</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2688090678/O1CN01Q9sFs21GsZdgQKCTP_!!4611686018427380278-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>【前额加宽】假刘海假发片女头顶真发轻薄发际线自然前额胎毛刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 小七 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>12</span><span><b>num_visitors_interval</b>1000 ~ 2500</span><span><b>num_payers_interval</b>5</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“效果堪比植发”的功能性效果，即刻解决发际线后移、额头宽、发量稀疏等痛点，强调自然无痕的效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#11</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2208095423619/O1CN01YjknjA1cbYPnzyjus_!!4611686018427382915-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>【无需发卡】刘海假发女片头顶遮白发增发量发缝贴自然轻薄假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>13</span><span><b>num_visitors_interval</b>500 ~ 750</span><span><b>num_payers_interval</b>5</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“无需BB夹”的创新粘贴式佩戴方式，解决传统假发夹子拉扯头皮、不服帖的痛点；模拟真实头皮发缝，实现视觉上的无痕增发。针对“发量稀疏、发缝宽、有白发”的痛点提供即时解决方案。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#12</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2206835006101/O1CN01Gkx9l91uwJTQf3ngJ_!!4611686018427386517-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>无需发卡假发女片头顶全真发刘海发缝贴增发遮白发蓬松无痕魔术贴</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>14</span><span><b>num_visitors_interval</b>1000 ~ 2500</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“赖床救星”——无痕垫发根、增发量、遮白发，三步搞定高颅顶，解决发量稀疏且需快速变美的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#13</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2207644631805/O1CN01i5LkHy1PCjp7ELUAu_!!2207644631805.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>网格双面胶高粘度强力固定墙面无痕不留胶防水胶布网纹布基胶带</h3>
+                <p class="subtitle">沐妍假发旗舰店 · Other/其他 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>15</span><span><b>num_visitors_interval</b>2500 ~ 5000</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“加厚”、“超强粘性”与“无痕布基材质”。通过“加厚款太粘了”这种极具口语化和冲击力的主标题，配合“不后悔”的情绪引导，直接击中装修、修补场景下对胶带粘性不足、残留溢胶的抗拒痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#14</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2211707951359/O1CN01WyG1zl1LuTEcZyVpI_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>假发片女头顶补发片遮白发仿真人发高颅顶透气无痕逼真增发量发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>16</span><span><b>num_visitors_interval</b>100 ~ 250</span><span><b>num_payers_interval</b>4</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 大面积遮白发、增加发量、仿真人发质。直击头顶稀疏和白发痛点，主打“隐形增发”与“减龄”逻辑。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#15</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2211612554612/O1CN01p0mn1v1jwLn5DdkWb_!!4611686018427385204-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>刘海假发女片头顶遮白发自然前额蓬松颅顶真发增量无痕轻薄补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 怡泽 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>17</span><span><b>last_week_rank</b>97</span><span><b>num_visitors_interval</b>5000 ~ 7500</span><span><b>num_payers_interval</b>100 ~ 250</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>1</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“真实+隐形+透气”，通过“四面无边”和“一片就够”解决针对前额/发缝稀疏、白发困扰等容貌焦虑，强调“薄、轻、透”的物理特性。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#16</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2217457114779/O1CN01tkfxxc1lApsinQZTU_!!2217457114779.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>八字刘海假发片女头顶仿真发遮盖白发轻薄自然前额胎毛刘海补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 后颜 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>18</span><span><b>num_visitors_interval</b>250 ~ 500</span><span><b>num_payers_interval</b>9</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“妈生感”自然仿真效果，解决“头顶扁平”和“前额发际线尴尬”的问题，通过3秒打造高颅顶的卖点，直击变美效率和效果的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#17</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2217775323153/O1CN01DEr24t1ZA7pu9V3bM_!!4611686018427385873-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>递针假发女片头顶真发遮白发增发量蓬松高颅顶轻薄无痕刘海补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店 · 悦町（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>19</span><span><b>num_visitors_interval</b>750 ~ 1000</span><span><b>num_payers_interval</b>10 ~ 50</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>1</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“递针工艺”实现高度仿真头皮效果，解决头顶发量稀少、遮盖白发、拯救扁平颅顶及打造无痕刘海的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#18</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/717129403/O1CN01oVC5TE2JKd33iSwhH_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">周增速商品 · product</div>
+                <h3>假发片女头顶真发全真人发中老年女士妈妈女短发遮白发自然卷补发</h3>
+                <p class="subtitle">沐妍假发旗舰店 · Hair Soul · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>20</span><span><b>num_visitors_interval</b>250 ~ 500</span><span><b>num_payers_interval</b>4</span></div>
+                <div class="metrics secondary"><span><b>is_top300</b>0</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“手工烫发”、“蓬松自然”与“补发量”，直接切中中老年女性（妈妈辈）头顶稀疏、白发困扰、发型扁塌的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/weekly_speed_goods.json#19</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="interface-section" id="sky_tree.market.price_band_summary">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.market.price_band_summary</p>
+              <h2>价格带概览</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 6</span>
+              <span>cards 6</span>
+              <span>raw files 1</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/ind-api/data/ads_price_range_rank_m</span></div>
+            <div><b>period</b><span>month:2026-04-01</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/price_band_summary.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><div class="image-placeholder">无图</div></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带概览 · priceBand</div>
+                <h3>价格带 0-35</h3>
+                <p class="subtitle">刘海片</p>
+                <div class="metrics primary"><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>sales_revenue</b>1015871.28</span></div>
+                <div class="metrics secondary"><span><b>business_date</b>2026-04-01</span><span><b>category_name</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_summary.json#0</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><div class="image-placeholder">无图</div></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带概览 · priceBand</div>
+                <h3>价格带 90-230</h3>
+                <p class="subtitle">刘海片</p>
+                <div class="metrics primary"><span><b>min_price</b>90</span><span><b>max_price</b>230</span><span><b>sales_revenue</b>7938467.66</span></div>
+                <div class="metrics secondary"><span><b>business_date</b>2026-04-01</span><span><b>category_name</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_summary.json#1</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><div class="image-placeholder">无图</div></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带概览 · priceBand</div>
+                <h3>价格带 490-1140</h3>
+                <p class="subtitle">刘海片</p>
+                <div class="metrics primary"><span><b>min_price</b>490</span><span><b>max_price</b>1140</span><span><b>sales_revenue</b>1700809.98</span></div>
+                <div class="metrics secondary"><span><b>business_date</b>2026-04-01</span><span><b>category_name</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_summary.json#2</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><div class="image-placeholder">无图</div></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带概览 · priceBand</div>
+                <h3>价格带 1140-以上</h3>
+                <p class="subtitle">刘海片</p>
+                <div class="metrics primary"><span><b>min_price</b>1140</span><span><b>sales_revenue</b>319513.07</span></div>
+                <div class="metrics secondary"><span><b>business_date</b>2026-04-01</span><span><b>category_name</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_summary.json#3</p>
+                <p class="warn"><b>warnings</b> missing_field:max_price</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><div class="image-placeholder">无图</div></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带概览 · priceBand</div>
+                <h3>价格带 230-490</h3>
+                <p class="subtitle">刘海片</p>
+                <div class="metrics primary"><span><b>min_price</b>230</span><span><b>max_price</b>490</span><span><b>sales_revenue</b>2096035.62</span></div>
+                <div class="metrics secondary"><span><b>business_date</b>2026-04-01</span><span><b>category_name</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_summary.json#4</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><div class="image-placeholder">无图</div></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带概览 · priceBand</div>
+                <h3>价格带 35-90</h3>
+                <p class="subtitle">刘海片</p>
+                <div class="metrics primary"><span><b>min_price</b>35</span><span><b>max_price</b>90</span><span><b>sales_revenue</b>5551143.91</span></div>
+                <div class="metrics secondary"><span><b>business_date</b>2026-04-01</span><span><b>category_name</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_summary.json#5</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="interface-section" id="sky_tree.market.price_band_goods">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.market.price_band_goods</p>
+              <h2>价格带商品</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 1485</span>
+              <span>cards 20</span>
+              <span>raw files 30</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/ind-api/data/ads_goods_price_range_rank_m_cust_price</span></div>
+            <div><b>period</b><span>month:2026-04-01</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/price_band_goods_0_35_头顶.json</code><code>shelf/raw/price_band_goods_0_35_白发.json</code><code>shelf/raw/price_band_goods_0_35_真发.json</code><code>shelf/raw/price_band_goods_0_35_自然.json</code><code>shelf/raw/price_band_goods_0_35_轻薄.json</code><code>shelf/raw/price_band_goods_1140_inf_头顶.json</code><code>shelf/raw/price_band_goods_1140_inf_白发.json</code><code>shelf/raw/price_band_goods_1140_inf_真发.json</code><code>shelf/raw/price_band_goods_1140_inf_自然.json</code><code>shelf/raw/price_band_goods_1140_inf_轻薄.json</code><code>shelf/raw/price_band_goods_230_490_头顶.json</code><code>shelf/raw/price_band_goods_230_490_白发.json</code><code>shelf/raw/price_band_goods_230_490_真发.json</code><code>shelf/raw/price_band_goods_230_490_自然.json</code><code>shelf/raw/price_band_goods_230_490_轻薄.json</code><code>shelf/raw/price_band_goods_35_90_头顶.json</code><code>shelf/raw/price_band_goods_35_90_白发.json</code><code>shelf/raw/price_band_goods_35_90_真发.json</code><code>shelf/raw/price_band_goods_35_90_自然.json</code><code>shelf/raw/price_band_goods_35_90_轻薄.json</code><code>shelf/raw/price_band_goods_490_1140_头顶.json</code><code>shelf/raw/price_band_goods_490_1140_白发.json</code><code>shelf/raw/price_band_goods_490_1140_真发.json</code><code>shelf/raw/price_band_goods_490_1140_自然.json</code><code>shelf/raw/price_band_goods_490_1140_轻薄.json</code><code>shelf/raw/price_band_goods_90_230_头顶.json</code><code>shelf/raw/price_band_goods_90_230_白发.json</code><code>shelf/raw/price_band_goods_90_230_真发.json</code><code>shelf/raw/price_band_goods_90_230_自然.json</code><code>shelf/raw/price_band_goods_90_230_轻薄.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208095423619/O1CN01yt7zC11cbYTHa47Tj_!!4611686018427382915-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发全真发千禧古早斜刘海自然前额假刘海无痕轻薄头顶假发片</h3>
+                <p class="subtitle">lsn洛丝娜旗舰店 · LSN/洛丝娜 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>2</span><span><b>sales_revenue</b>70439.11</span><span><b>pay_buyers</b>2500 ~ 5000</span><span><b>visitors</b>7.5万 ~ 10万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>女
+自然
+头顶</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>26.04</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发丝、古早斜刘海、千禧辣妹风，主打“无痕、轻薄、自然”的即时美颜效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#0</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2644836126/O1CN01gIqtO11v7lHMW7NZp_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发女片头顶遮白发际线稀少神器仿真发自然无痕胎毛刘海发贴</h3>
+                <p class="subtitle">桔子町假发旗舰店 · 桔子町 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>34</span><span><b>sales_revenue</b>30584.00</span><span><b>pay_buyers</b>1000 ~ 2500</span><span><b>visitors</b>1万 ~ 2.5万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+女
+空气</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>31.49</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“原生质感”与“韩系法式风格”，精准通过“轻薄软”的功能描述直击无痛佩戴、自然无痕、修饰脸型的消费痛点，针对头顶稀疏或修饰发际线需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#1</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2218391704783/O1CN016AKSz51lCfSpFX1iM_!!2218391704783.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片</h3>
+                <p class="subtitle">小红帽家居百货 · 无品牌（无注册商标） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>45</span><span><b>sales_revenue</b>19994.00</span><span><b>pay_buyers</b>250 ~ 500</span><span><b>visitors</b>2.5万 ~ 5万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>白发
+头顶
+女</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>6.50</span></div>
+                <p class="text"><b>卖点/说明</b> 主打韩式“八字刘海”风格，强调“免醒发”（即戴即用）、“全真发”材质以及“云朵感”轻盈无痕的佩戴效果，核心购买动机是解决发量稀疏、发际线高、额头宽大等容貌焦虑，同时提升高颅顶修饰脸型的美感。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#2</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2201411518865/O1CN01tzfc0s2FMECZqlAOk_!!2201411518865.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>八字刘海假发片女自然前额头顶补发真发轻薄空气蓬松假刘海遮白发</h3>
+                <p class="subtitle">玖玖名家 · 无品牌（无注册商标） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>25</span><span><b>sales_revenue</b>16239.00</span><span><b>pay_buyers</b>1000 ~ 2500</span><span><b>visitors</b>10万 ~ 25万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>女
+头顶
+新款</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>4.90</span></div>
+                <p class="text"><b>卖点/说明</b> 韩式“小千代”风格八字刘海，主打“免醒发”即戴即美、云朵般蓬松感、真发材质、自然修饰脸型。解决前额发量稀疏、发际线高及修饰颧骨的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#3</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2208869491110/O1CN01n1y3nD1K4QkFfZ1PP_!!4611686018427380134-2-item_pic.png" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>假发发箍刘海一体真发头顶遮白发中老年女前额高颅顶可水洗刘海片</h3>
+                <p class="subtitle">顶雅假发旗舰店 · 顶雅 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>19</span><span><b>sales_revenue</b>14472.00</span><span><b>pay_buyers</b>500 ~ 750</span><span><b>visitors</b>25万 ~ 50万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>白发
+女
+新款</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>25.29</span></div>
+                <p class="text"><b>卖点/说明</b> 修颜减龄、全真发丝钩织、一体式发箍设计，针对中老年女性解决头顶遮白发、高颅顶及前额稀疏问题。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#4</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2644836126/O1CN013JQBEt1v7lO4ozviJ_!!4611686018427387678-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发女头顶补发增发量前额自然隐形蓬松高颅顶真发无痕假刘海</h3>
+                <p class="subtitle">桔子町假发旗舰店 · 桔子町 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>11</span><span><b>sales_revenue</b>10210.00</span><span><b>pay_buyers</b>500 ~ 750</span><span><b>visitors</b>2.5万 ~ 5万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+高
+女</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>33.92</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“拿到手直接戴”的极致便利性，强调“高颅顶、自然无痕、蓬松补发”的功能性，解决女性头顶发量稀疏或扁塌的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#5</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2644836126/O1CN01rradwd1v7lIYbsD9q_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发女片头顶遮白发际线稀少神器仿真发自然无痕胎毛刘海发贴</h3>
+                <p class="subtitle">桔子町假发旗舰店 · 桔子町 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>18</span><span><b>sales_revenue</b>9512.00</span><span><b>pay_buyers</b>250 ~ 500</span><span><b>visitors</b>1万 ~ 2.5万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>贴
+胎毛
+前额</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>32.80</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“影视级无痕胎毛刘海”，强调免打理、轻松佩戴、自然衔接发际线，解决发际线高、额头宽、遮白发等痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#6</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2208869491110/O1CN01AUKxbN1K4QbibxmTJ_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>胎毛八字刘海假发女片头顶仿真自然前额补发鬓角无痕发际线假发贴</h3>
+                <p class="subtitle">顶雅假发旗舰店 · 顶雅 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>12</span><span><b>sales_revenue</b>8552.00</span><span><b>pay_buyers</b>500 ~ 750</span><span><b>visitors</b>7.5万 ~ 10万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+女
+前额</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>26.23</span></div>
+                <p class="text"><b>卖点/说明</b> 主打夏季“超轻、超薄、透气”的胎毛刘海假发片，解决发际线高、前额发量稀少及夏季佩戴假发闷热的痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#7</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2217720236325/O1CN01mavYvN1wauCZ58UfA_!!4611686018427382053-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>二次元斜刘海假发片全真发M刘海日系古早小底同款前额自然假发片</h3>
+                <p class="subtitle">碧莉丝假发旗舰店 · 碧莉丝（饰品） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>39</span><span><b>sales_revenue</b>5904.00</span><span><b>pay_buyers</b>250 ~ 500</span><span><b>visitors</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>小
+日式
+头顶</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>28.80</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质（高逼真度）、二次元日系斜刘海造型（修饰脸型）、小底自然同款（易佩戴无痕）。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#8</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208095423619/O1CN01ZpfoSf1cbYRQeFanJ_!!4611686018427382915-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发有村架纯同款斜刘海全真发古早假刘海自然前额头顶假发片</h3>
+                <p class="subtitle">lsn洛丝娜旗舰店 · LSN/洛丝娜 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>32</span><span><b>sales_revenue</b>5536.00</span><span><b>pay_buyers</b>100 ~ 250</span><span><b>visitors</b>2500 ~ 5000</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>纯
+古
+头顶</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>29.15</span></div>
+                <p class="text"><b>卖点/说明</b> 主打‘秃头少女的救星’，强调1秒速成有村架纯同款日系斜刘海，解决额头高、发量稀疏、发际线后移的容貌焦虑。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#9</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2216953705335/O1CN01w8803J1pHU7xox5Ah_!!2216953705335.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>假发片真发遮头顶白发刘海蓬松增发量中老年妈妈发箍款补发一片式</h3>
+                <p class="subtitle">apple的故事 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>66</span><span><b>sales_revenue</b>3999.00</span><span><b>pay_buyers</b>100 ~ 250</span><span><b>visitors</b>7500 ~ 1万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+白发
+女</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>32.25</span></div>
+                <p class="text"><b>卖点/说明</b> 真发材质、遮盖白发、增加发量、发箍款一片式佩戴方便，专为中老年女性解决“秃、白、塌”痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#10</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2218391704783/O1CN01RLmXpl1lCfT3CdUM4_!!2218391704783.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片</h3>
+                <p class="subtitle">小红帽家居百货 · 无品牌（无注册商标） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>23</span><span><b>sales_revenue</b>3588.00</span><span><b>pay_buyers</b>750 ~ 1000</span><span><b>visitors</b>7.5万 ~ 10万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+白发
+女</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>6.90</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“补发如植发”的高度自然效果，强调高颅顶、遮白发、轻薄透气且扎发不穿帮的功能属性，解决女性脱发、发际线高或发量少的容貌焦虑。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#11</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2644668451/O1CN01K19nGb2CIbo7itNYt_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>假发片迷你垫发片垫高头顶发片两边蓬松器真发垫发根自然假发贴片</h3>
+                <p class="subtitle">isawig艾丝假发旗舰店 · I&#x27;s a wig/艾丝 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>61</span><span><b>sales_revenue</b>2958.00</span><span><b>pay_buyers</b>100 ~ 250</span><span><b>visitors</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+蓬松
+白发</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>32.20</span></div>
+                <p class="text"><b>卖点/说明</b> 迷你隐形垫发片，主打“高颅顶、增加发量、蓬松无痕”。通过“一对手装”强调高性价比与成对使用的便利性。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#12</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i1/2206686436035/O1CN01G9sKjb1uS5Mg2BoAn_!!4611686018427386563-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发全真发古早日系斜刘海自然前额假刘海轻薄无痕头顶假发片</h3>
+                <p class="subtitle">天真假发旗舰店 · 天真 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>60</span><span><b>sales_revenue</b>2892.00</span><span><b>pay_buyers</b>100 ~ 250</span><span><b>visitors</b>2500 ~ 5000</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>女
+自然
+头顶</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>28.92</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质、日系斜刘海造型、轻薄无痕修饰脸型、自然衔接。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#13</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2206835006101/O1CN01qXDNTU1uwJOYmZEYs_!!0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发女片头顶补发千禧古早斜刘海全真人发自然前额无痕假刘海</h3>
+                <p class="subtitle">天空树旗舰店 · 天空树 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>33</span><span><b>sales_revenue</b>2874.00</span><span><b>pay_buyers</b>100 ~ 250</span><span><b>visitors</b>2500 ~ 5000</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>天空
+头顶
+女</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>27.90</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“千禧古早味”与“漫画感”斜刘海，解决前额发量稀少、额头宽大及发际线过高的问题，强调自然无痕与即时减龄效果。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#14</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/2831633370/O1CN01z187VW1alVs5MpecD_!!4611686018427382746-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>法式刘海假发女片头顶自然无痕全真发前额遮发际线神器刘海假发片</h3>
+                <p class="subtitle">johluality假发旗舰店 · Joh Luality · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>73</span><span><b>sales_revenue</b>2506.00</span><span><b>pay_buyers</b>100 ~ 250</span><span><b>visitors</b>2.5万 ~ 5万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>女
+头顶
+自然</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>28.80</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“法式刘海、自然无痕、拯救发际线/油刘海”。通过“逆袭少女颜”和“拒绝油刘海”等文案，精准切中用户对额头修饰和发质清爽的需求。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#15</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i3/3887969289/O1CN01E5i82t2IUQ8AdYnRr_!!3887969289.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海片假发片女自然前额刘海补发片头顶遮白发增发量蓬松假发片</h3>
+                <p class="subtitle">淇优日用百货工厂店 · 无品牌 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>102</span><span><b>sales_revenue</b>2120.00</span><span><b>pay_buyers</b>250 ~ 500</span><span><b>visitors</b>2.5万 ~ 5万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>女
+头顶
+白发</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>10.19</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“修颜”与“减龄”双重功效。通过八字刘海和法式刘海两种造型展示，针对肉肉脸、方圆脸等脸型缺陷提供即时修饰方案，购买动机是快速改变发型形象、遮盖高发际线或增加头顶蓬松感。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#16</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i2/2208973678317/O1CN01hmAjXl2BJFBdGjCX7_!!4611686018427381485-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>真发漫画刘海假发女自然前额发际线头帘无痕轻薄空气齐刘海假发片</h3>
+                <p class="subtitle">君知否假发旗舰店 · 君知否 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>260</span><span><b>sales_revenue</b>2093.00</span><span><b>pay_buyers</b>50 ~ 100</span><span><b>visitors</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+空气
+高</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>33.76</span></div>
+                <p class="text"><b>卖点/说明</b> 主打明星同款（田曦薇）与“二次元/漫画感”美学，强调修饰脸型、轻薄无痕、减龄效果，通过“真发制作”提升品质信任感。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#17</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2208869491110/O1CN01A4ErbH1K4QfpvPnTv_!!4611686018427380134-0-item_pic.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>黑钻发箍刘海一体女整顶补发遮白发蓬松增发量自然前额头顶假发片</h3>
+                <p class="subtitle">顶雅假发旗舰店 · 顶雅 · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>84</span><span><b>sales_revenue</b>2067.00</span><span><b>pay_buyers</b>50 ~ 100</span><span><b>visitors</b>1000 ~ 2500</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>白发
+头顶
+女</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>33.78</span></div>
+                <p class="text"><b>卖点/说明</b> 主打“遮盖全头、修饰脸型、显年轻”三大功能合一。文案直击痛点：针对大脸“再小三圈”，针对年龄“再小十岁”，利用发箍与刘海一体化设计，解决前额发量稀少及白发问题。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#18</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/bao/uploaded/i4/2215913339827/O1CN01hc5fwa2MSpDnYHB4p_!!2215913339827.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">价格带商品 · product</div>
+                <h3>刘海假发女片头顶全真发轻薄夏自然前额遮白发哑光法式刘海补发片</h3>
+                <p class="subtitle">映宝假发优选 · 无品牌（无注册商标） · 刘海片</p>
+                <div class="metrics primary"><span><b>rank</b>76</span><span><b>sales_revenue</b>2064.00</span><span><b>pay_buyers</b>100 ~ 250</span><span><b>visitors</b>7500 ~ 1万</span></div>
+                <div class="metrics secondary"><span><b>keywords</b>头顶
+白发
+女</span><span><b>min_price</b>0</span><span><b>max_price</b>35</span><span><b>unit_price</b>25.80</span></div>
+                <p class="text"><b>卖点/说明</b> 全真发材质（高逼真度）、轻薄透气（夏日刚需）、法式刘海（修饰脸型视觉减龄）、T型设计（无缝对接发缝）、针对前额遮白发/补发。通过“全真发”大字报直击材质痛点。</p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/price_band_goods_0_35_头顶.json#19</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="interface-section" id="sky_tree.self.goods_list">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.self.goods_list</p>
+              <h2>自有商品列表</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 46</span>
+              <span>cards 20</span>
+              <span>raw files 1</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/self-api/data/goods/get_goods</span></div>
+            <div><b>period</b><span>current</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/own_goods.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01mCaPCK1kle9Zt4mbD_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>1</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#0</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01KqiATh1kle9aIJ31q_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>不用戴发网假发女片头顶增发量自然蓬松高颅顶大波浪长卷发假发套</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>2</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#1</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/imgextra/i1/2218822444724/O1CN01FmFWDr1kle9H1pYho_!!4611686018427381428-0-item_pic.jpg_.webp" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>刘海假发女片头顶真发遮白发补发增发量蓬松高颅顶轻薄无痕补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>3</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#2</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN015u3Zu81kle9ZaIbQU_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>法式刘海假发女自然前额发片头顶补发蓬松真发高颅顶假刘海假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>4</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#3</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01si1oK91kle9ZaJLAQ_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>不用戴发网假发女片头顶大面积遮头顶白发补发自然时尚新款大波浪</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>5</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#4</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01Qh7hll1kle9a0cM5X_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>假发女片头顶全真发补发蓬松增发量遮白发高颅顶一片式递针补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>6</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#5</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01IO3nc31kle9ZaICUx_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>刘海假发女片头顶遮白发真发补发片增发量轻薄无痕蓬松高颅顶神器</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>7</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#6</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01fk7lb01kle9aRAvVK_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>假发女片头顶不用戴发网补发蓬松增发量遮白发高颅顶轻薄感水波纹</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>8</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#7</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://img.alicdn.com/imgextra/i4/2218822444724/O1CN01UtqrzC1kle8tfazTU_!!4611686018427381428-0-item_pic.jpg_.webp" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>刘海假发女片头顶补发增发量蓬松高颅顶真发自然前额无边假发刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>9</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#8</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01s7nbKm1kle9Zz54f8_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>10</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#9</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN012HIRDP1kle9VEaALY_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>假发片女头顶遮白发增发量蓬松高颅顶神器真发轻薄无痕自然假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>11</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#10</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN018M88Ex1kle9aAXRbB_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>无需发卡假发女片头顶真发无痕魔术发缝贴增发量齐刘海头顶假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>12</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#11</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01HFXoMF1kle9ZgPaGd_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>无需发卡假发女片头顶补发增发量蓬松高颅顶真发遮白发发缝魔术贴</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>13</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#12</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01rmhIzD1kle9aAZ7XA_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>免戴发网假发女片头顶补发蓬松遮白发自然减龄高颅顶增发量长直发</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>14</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#13</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01DOCg4P1kle9ZxMzJ7_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>假发女片头顶补发增发量蓬松高颅顶真发轻薄无痕遮白发刘海补发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>15</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#14</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01fBx2gi1kle9bQOZ8v_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>16</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#15</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01idHmtT1kle9aIIRd0_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>假发片女头顶增发量遮白发自然无痕蓬松高颅顶轻薄款假刘海发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>17</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#16</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01Ht4IgK1kle9fIbo02_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>刘海假发女片头顶补发增发量真发自然蓬松高颅顶遮白发轻薄假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>18</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#17</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01IvxCEE1kle9fiKSqb_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>假发女片头顶全真发补发高颅顶自然蓬松增发量遮白发轻薄无痕发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>19</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#18</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01YSXGZ81kle9a60rP5_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品列表 · ownProduct</div>
+                <h3>胎毛刘海假发女片全真发自然前额裸感无痕鬓角补发增发量发际线贴</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>rw</b>20</span><span><b>product_level_2</b>S</span></div>
+                <div class="metrics secondary"><span><b>shop_name</b>沐妍假发旗舰店</span><span><b>one_level</b>美发护发/假发</span><span><b>two_level</b>假发</span><span><b>three_level</b>刘海片</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods.json#19</p>
+                <p class="warn"><b>warnings</b> missing_field:diagnosis_grade</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+        <section class="interface-section" id="sky_tree.self.goods_metrics_nd">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">sky_tree.self.goods_metrics_nd</p>
+              <h2>自有商品多日指标</h2>
+            </div>
+            <div class="section-stats">
+              <span>records 140</span>
+              <span>cards 20</span>
+              <span>raw files 1</span>
+            </div>
+          </div>
+          <div class="meta-grid">
+            <div><b>endpoint</b><span>/self-api/data/goods/ads_fact_item_summary_nd</span></div>
+            <div><b>period</b><span>nd:2026-05-10_to_2026-05-13</span></div>
+            <div><b>status</b><span>success</span></div>
+            <div><b>warnings</b><span>无</span></div>
+          </div>
+          <div class="raw-files"><code>shelf/raw/own_goods_metrics_nd.json</code></div>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01mCaPCK1kle9Zt4mbD_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>167.00</span><span><b>visitors</b>1</span><span><b>actual_conversion</b>1.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>167.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#0</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01fBx2gi1kle9bQOZ8v_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>假发女片头顶法式刘海补发增发量真发遮白发蓬松高颅顶轻薄假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>10.86</span><span><b>visitors</b>22</span><span><b>actual_conversion</b>0.0909</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>87.55</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>239.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#1</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01s7nbKm1kle9Zz54f8_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>21.29</span><span><b>visitors</b>7</span><span><b>actual_conversion</b>0.1429</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>149.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#2</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN018M88Ex1kle9aAXRbB_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>无需发卡假发女片头顶真发无痕魔术发缝贴增发量齐刘海头顶假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>11.92</span><span><b>visitors</b>12</span><span><b>actual_conversion</b>0.0833</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>143.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#3</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01KqiATh1kle9aIJ31q_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>不用戴发网假发女片头顶增发量自然蓬松高颅顶大波浪长卷发假发套</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>17.78</span><span><b>visitors</b>8</span><span><b>actual_conversion</b>0.1250</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>142.20</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#4</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN012HIRDP1kle9VEaALY_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>假发片女头顶遮白发增发量蓬松高颅顶神器真发轻薄无痕自然假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>142.00</span><span><b>visitors</b>2</span><span><b>actual_conversion</b>0.5000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>142.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>284.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#5</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01Htwqva1kle9a5zvC7_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>魔术贴假发女片头顶补发蓬松增发量自然无痕高颅顶假刘海假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>67.10</span><span><b>uv_value</b>33.55</span><span><b>visitors</b>2</span><span><b>actual_conversion</b>0.5000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>67.10</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#6</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01qhVxdo1kle9Zt4a7W_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>【无需发卡】假发女片头顶轻薄无痕隐形增发量高颅顶假刘海发缝贴</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>57.80</span><span><b>uv_value</b>7.23</span><span><b>visitors</b>8</span><span><b>actual_conversion</b>0.1250</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>57.80</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#7</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01HFXoMF1kle9ZgPaGd_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>无需发卡假发女片头顶补发增发量蓬松高颅顶真发遮白发发缝魔术贴</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.88</span><span><b>visitors</b>90</span><span><b>actual_conversion</b>0.0111</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>74.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>79.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#8</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN017bZPd91kle9aRArLd_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>八字刘海假发女片头顶补发蓬松高颅顶仿真人发遮白发假发片假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>0</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#9</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01idHmtT1kle9aIIRd0_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>假发片女头顶增发量遮白发自然无痕蓬松高颅顶轻薄款假刘海发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>5</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#10</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01vSZ4HI1kle9fYUipk_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>假发女片头顶补发增发量蓬松颅顶遮白发自然前额仿真发无痕假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>1</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#11</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN017bZPd91kle9aRArLd_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>八字刘海假发女片头顶补发蓬松高颅顶仿真人发遮白发假发片假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>0</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#12</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01idHmtT1kle9aIIRd0_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>假发片女头顶增发量遮白发自然无痕蓬松高颅顶轻薄款假刘海发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>1</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#13</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN017bZPd91kle9aRArLd_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>八字刘海假发女片头顶补发蓬松高颅顶仿真人发遮白发假发片假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>1</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#14</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01idHmtT1kle9aIIRd0_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>假发片女头顶增发量遮白发自然无痕蓬松高颅顶轻薄款假刘海发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>3</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#15</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN017bZPd91kle9aRArLd_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>八字刘海假发女片头顶补发蓬松高颅顶仿真人发遮白发假发片假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>1</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#16</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01idHmtT1kle9aIIRd0_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>假发片女头顶增发量遮白发自然无痕蓬松高颅顶轻薄款假刘海发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>10</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#17</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01AdhGZv1kle9Zhdjqq_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>无需发卡假发女片头顶轻薄无痕隐形高颅顶假刘海魔术发缝贴假刘海</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>6</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#18</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div class="thumb"><img src="https://gw.alicdn.com/imgextra/O1CN01Htwqva1kle9a5zvC7_!!2218822444724-0-picasso.jpg" alt="" loading="lazy"/></div>
+              <div class="card-body">
+                <div class="eyebrow">自有商品多日指标 · ownProductMetric</div>
+                <h3>魔术贴假发女片头顶补发蓬松增发量自然无痕高颅顶假刘海假发片</h3>
+                <p class="subtitle">沐妍假发旗舰店</p>
+                <div class="metrics primary"><span><b>old_buyer_pay_money</b>0.00</span><span><b>uv_value</b>0.00</span><span><b>visitors</b>3</span><span><b>actual_conversion</b>0.0000</span></div>
+                <div class="metrics secondary"><span><b>order_refund</b>0.00</span><span><b>pay_sales</b>0.00</span><span><b>order_pay</b>0.00</span><span><b>created</b>2026-05-30 11:00:18</span></div>
+                <p class="text"><b>卖点/说明</b> </p>
+                <p class="raw"><b>rawRefs</b> shelf/raw/own_goods_metrics_nd.json#19</p>
+                <p class="warn"><b>warnings</b> 无</p>
+              </div>
+            </article>
+            </div>
+        </section>
+        
+    <footer>该页面只用于接口返回结果检查；不包含业务判断、推荐动作或 EvidencePack 归一化结果。</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1311 @@
+{
+  "taskId": "shelf_liuhaipian_202604",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-05-30T00:00:00+08:00",
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片",
+    "tenantId": "008385"
+  },
+  "sourceRefs": {
+    "rawShelfManifest": "shelf/raw_shelf_manifest.json",
+    "collectionPlan": "shelf/shelf_collection_plan.json"
+  },
+  "competition": {
+    "topGoodsByRevenue": [
+      {
+        "rank": 1,
+        "goodsId": "886079113731",
+        "goodsName": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+        "shopName": "天空树旗舰店",
+        "brandName": "天空树",
+        "unitPrice": 199.38,
+        "salesRevenue": 1841891.0,
+        "salesRatio": 0.0871,
+        "speedType": "5",
+        "sellingPoint": "主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。",
+        "gmsi": "0.4000"
+      },
+      {
+        "rank": 2,
+        "goodsId": "734691003235",
+        "goodsName": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+        "shopName": "君知否假发旗舰店",
+        "brandName": "君知否",
+        "unitPrice": 71.48,
+        "salesRevenue": 930146.0,
+        "salesRatio": 0.044,
+        "speedType": "5",
+        "sellingPoint": "韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。",
+        "gmsi": "0.4041"
+      },
+      {
+        "rank": 3,
+        "goodsId": "898147663136",
+        "goodsName": "假刘海真发发片轻薄胎毛刘海自然前额头顶补发假发片发际线假发贴",
+        "shopName": "乐甜旗舰店",
+        "brandName": "乐甜",
+        "unitPrice": 219.29,
+        "salesRevenue": 356572.0,
+        "salesRatio": 0.0169,
+        "speedType": "3",
+        "sellingPoint": "主打“极度轻薄、透气、自然感”。文案“薄到会呼吸，凉感一整天！”精准直击夏季佩戴假发闷热的痛点，满足用户追求发际线自然过渡及头顶补发的隐形需求。",
+        "gmsi": "0.5042"
+      },
+      {
+        "rank": 4,
+        "goodsId": "1005961990846",
+        "goodsName": "刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片",
+        "shopName": "悦町假发旗舰店",
+        "brandName": "悦町（饰品）",
+        "unitPrice": 166.95,
+        "salesRevenue": 324881.0,
+        "salesRatio": 0.0154,
+        "speedType": "6",
+        "sellingPoint": "主打“头顶全覆盖”与“超乎想象的逼真”，强调真发材质、无痕补发、告别白发与头顶稀疏，通过高颅顶效果提升颜值。",
+        "gmsi": "0.3906"
+      },
+      {
+        "rank": 5,
+        "goodsId": "1009388372430",
+        "goodsName": "悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片",
+        "shopName": "悦町假发旗舰店",
+        "brandName": "悦町（饰品）",
+        "unitPrice": 73.29,
+        "salesRevenue": 311343.0,
+        "salesRatio": 0.0147,
+        "speedType": "4",
+        "sellingPoint": "主打‘无边设计’与‘蓬松高颅顶’，精准直击头型扁平、发量稀少、遮盖白发、伪装八字刘海等补发痛点。",
+        "gmsi": "0.4705"
+      },
+      {
+        "rank": 6,
+        "goodsId": "1033187011110",
+        "goodsName": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+        "shopName": "天空树旗舰店",
+        "brandName": "天空树",
+        "unitPrice": 174.41,
+        "salesRevenue": 243472.0,
+        "salesRatio": 0.0115,
+        "speedType": "1",
+        "sellingPoint": "全真发材质、无边网设计、轻薄透气、修颜法式刘海、高颅顶蓬松效果。",
+        "gmsi": "0.9946"
+      },
+      {
+        "rank": 7,
+        "goodsId": "760958601142",
+        "goodsName": "刘海假发女片头顶补发增发量蓬松真发全真人发遮白发假发片假刘海",
+        "shopName": "hhfashion旗舰店",
+        "brandName": "HHfashion",
+        "unitPrice": 61.52,
+        "salesRevenue": 227816.0,
+        "salesRatio": 0.0108,
+        "speedType": "5",
+        "sellingPoint": "全真发材质、修饰脸型减龄、如原生发般的八字侧颜刘海、佩戴简单（手残党无失误）。",
+        "gmsi": "0.3943"
+      },
+      {
+        "rank": 8,
+        "goodsId": "566822442443",
+        "goodsName": "假刘海假发女片头顶补发真发全真人发法式自然可扎马尾增发量蓬松",
+        "shopName": "千姬旗舰店",
+        "brandName": "CHIC CHANGE/千姬",
+        "unitPrice": 1019.69,
+        "salesRevenue": 191702.0,
+        "salesRatio": 0.0091,
+        "speedType": "6",
+        "sellingPoint": "主打第8代隐形无边工艺，解决传统假发片易漏边、易翘边的痛点，实现仿真发般的自然呼吸感与增发效果，强调“法式、自然、可扎马尾”。",
+        "gmsi": "0.3933"
+      },
+      {
+        "rank": 9,
+        "goodsId": "982532513706",
+        "goodsName": "漫画刘海假发女片头顶自然全覆盖蓬松高颅顶轻薄无痕齐刘海补发片",
+        "shopName": "hhfashion旗舰店",
+        "brandName": "HHfashion",
+        "unitPrice": 65.0,
+        "salesRevenue": 188955.0,
+        "salesRatio": 0.0089,
+        "speedType": "6",
+        "sellingPoint": "漫画刘海假发片：主打“撕漫感”、“高颅顶”与“修饰脸型”，强调无痕补发与遮盖大额头的容貌痛点解决能力。",
+        "gmsi": "0.3786"
+      },
+      {
+        "rank": 10,
+        "goodsId": "889370554320",
+        "goodsName": "刘海假发女片头顶补发增发量真发遮白发蓬松高颅顶无痕轻薄假刘海",
+        "shopName": "悦町假发旗舰店",
+        "brandName": "悦町（饰品）",
+        "unitPrice": 89.29,
+        "salesRevenue": 182247.0,
+        "salesRatio": 0.0086,
+        "speedType": "4",
+        "sellingPoint": "主打“法式刘海”造型，强调“轻薄内网”、“修颜减龄”、“增加发量”及“高颅顶”解决额头宽、白发及发量稀疏的痛点。",
+        "gmsi": "0.4199"
+      }
+    ],
+    "fastGrowingGoods": [
+      {
+        "goodsId": "1033187011110",
+        "goodsName": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+        "shopName": "天空树旗舰店",
+        "brandName": "天空树",
+        "speedType": "1",
+        "salesRevenueMoM": "91.7867",
+        "salesRevenueYoY": "",
+        "salesRevenue": 243472.3,
+        "unitPrice": 174.41,
+        "rank": "5",
+        "sellingPoint": "全真发材质、无边网设计、轻薄透气、修颜法式刘海、高颅顶蓬松效果。",
+        "goodsKeywords": [
+          "头顶",
+          "女",
+          "白发"
+        ]
+      },
+      {
+        "goodsId": "1034412162105",
+        "goodsName": "【新款长条发缝贴】无需发卡假发女片头顶全真发遮白发魔术贴补发",
+        "shopName": "天空树旗舰店",
+        "brandName": "天空树",
+        "speedType": "1",
+        "salesRevenueMoM": "31.6524",
+        "salesRevenueYoY": "",
+        "salesRevenue": 156797.0,
+        "unitPrice": 189.6,
+        "rank": "9",
+        "sellingPoint": "主打【无需发卡】的魔术贴固定技术，解决发缝宽、发量稀疏及白发困扰，强调“空气感蓬松”与“超强遮盖”的即时效果。",
+        "goodsKeywords": [
+          "头顶",
+          "天空",
+          "白发"
+        ]
+      },
+      {
+        "goodsId": "1024911460022",
+        "goodsName": "刘海假发女片头顶补发蓬松高颅顶真发遮白发自然前额空气八字刘海",
+        "shopName": "柯颜假发旗舰店",
+        "brandName": "柯颜（钮扣拉链）",
+        "speedType": "2",
+        "salesRevenueMoM": "9.2941",
+        "salesRevenueYoY": "",
+        "salesRevenue": 89705.0,
+        "unitPrice": 102.52,
+        "rank": "71",
+        "sellingPoint": "主打“隐形无边”的仿真空气感，解决刘海修剪失误、发际线高、额头宽及遮盖白发等痛点，强调“扎发不穿帮”的高兼容性。",
+        "goodsKeywords": [
+          "空气",
+          "女",
+          "法式"
+        ]
+      },
+      {
+        "goodsId": "1029318423235",
+        "goodsName": "刘海假发女片头顶补发真发增发量遮白发高颅顶自然前额无痕补发片",
+        "shopName": "天空树旗舰店",
+        "brandName": "天空树",
+        "speedType": "2",
+        "salesRevenueMoM": "6.4523",
+        "salesRevenueYoY": "",
+        "salesRevenue": 85343.78,
+        "unitPrice": 177.06,
+        "rank": "29",
+        "sellingPoint": "真发材质补发片，主打“修饰发际线、增加发量、自然无痕”三大核心诉求，解决高颅顶、遮白发问题。",
+        "goodsKeywords": [
+          "头顶",
+          "女",
+          "白发"
+        ]
+      },
+      {
+        "goodsId": "1030691508800",
+        "goodsName": "胎毛八字刘海假发女片头顶补发增发量蓬松高颅顶全手织发丝加长款",
+        "shopName": "hhfashion旗舰店",
+        "brandName": "HHfashion",
+        "speedType": "3",
+        "salesRevenueMoM": "2.3898",
+        "salesRevenueYoY": null,
+        "salesRevenue": 39900.96,
+        "unitPrice": 125.08,
+        "rank": "215",
+        "sellingPoint": "“妈生胎毛刘海”：主打全手织工艺带来的极致真实感，解决发际线高、颅顶塌陷痛点，强调扎发也自然的隐形效果。",
+        "goodsKeywords": [
+          "胎毛",
+          "八字",
+          "头顶"
+        ]
+      },
+      {
+        "goodsId": "1032433486309",
+        "goodsName": "透气假发片增发量MONO网女大面积蓬松自然高颅顶全真发头顶补发片",
+        "shopName": "真我旗舰店",
+        "brandName": "真我（美妆）",
+        "speedType": "3",
+        "salesRevenueMoM": "2.1318",
+        "salesRevenueYoY": "",
+        "salesRevenue": 46394.0,
+        "unitPrice": 2108.82,
+        "rank": "142",
+        "sellingPoint": "MONO网轻薄透气、全真发自然无痕、大面积补发增发量，解决头顶稀疏或高颅顶审美需求。",
+        "goodsKeywords": [
+          "八字",
+          "高",
+          "自然"
+        ]
+      },
+      {
+        "goodsId": "1035661348880",
+        "goodsName": "君知否胎毛刘海假发女片头顶补发真发前额鬓角遮发缝发际线假发贴",
+        "shopName": "君知否假发旗舰店",
+        "brandName": "君知否",
+        "speedType": "3",
+        "salesRevenueMoM": "2.0061",
+        "salesRevenueYoY": "",
+        "salesRevenue": 122812.0,
+        "unitPrice": 198.72,
+        "rank": "23",
+        "sellingPoint": "T型胎毛发际线补发，解决遮前额、宽发缝、后脑勺扁平三大痛点，主打“胎毛绒毛感”与“融肤级”自然度。",
+        "goodsKeywords": [
+          "型",
+          "升级",
+          "头顶"
+        ]
+      },
+      {
+        "goodsId": "817064816846",
+        "goodsName": "瑞贝卡假发片胎毛刘海假发女自然隐形遮发际线修饰前额头顶补发片",
+        "shopName": "rebecca瑞贝卡假发旗舰店",
+        "brandName": "rebecca/瑞贝卡",
+        "speedType": "4",
+        "salesRevenueMoM": "0.9952",
+        "salesRevenueYoY": "1.2703",
+        "salesRevenue": 128520.0,
+        "unitPrice": 420.0,
+        "rank": "11",
+        "sellingPoint": "主打“真实隐形”与“修饰脸型”，通过“小巧轻薄”的物理属性解决“发际线高、前额发量稀疏”带来的显老痛点，达到“修颜减龄”的视觉效果。",
+        "goodsKeywords": [
+          "官方",
+          "头顶",
+          "白发"
+        ]
+      },
+      {
+        "goodsId": "665014995356",
+        "goodsName": "双递针假发片女头顶补发片真发蓬松遮白仿真轻薄透气刘海法式八字",
+        "shopName": "梧桐雨假发授权企业店",
+        "brandName": "梧桐雨",
+        "speedType": "4",
+        "salesRevenueMoM": "0.7444",
+        "salesRevenueYoY": "-0.2904",
+        "salesRevenue": 111468.07,
+        "unitPrice": 1359.37,
+        "rank": "44",
+        "sellingPoint": "主打“双递针”工艺带来的极致逼真发缝与轻盈透气性，解决头顶发量稀少、遮盖白发、扁平塌缩的痛点。",
+        "goodsKeywords": [
+          "头顶",
+          "双",
+          "轻薄"
+        ]
+      },
+      {
+        "goodsId": "675480919327",
+        "goodsName": "瑞家瑞士网八字刘海假发夏薄款女真发发片头顶遮白发高颅顶假发片",
+        "shopName": "瑞家假发旗舰店",
+        "brandName": "瑞家",
+        "speedType": "4",
+        "salesRevenueMoM": "0.7082",
+        "salesRevenueYoY": "0.6404",
+        "salesRevenue": 117142.0,
+        "unitPrice": 741.41,
+        "rank": "27",
+        "sellingPoint": "高颅顶（增高4cm）、360°全无边（自然无痕）、掌心瑞士网（透气轻薄）、隐形遮白发。",
+        "goodsKeywords": [
+          "头顶",
+          "八字",
+          "高"
+        ]
+      }
+    ],
+    "stableWinners": [
+      {
+        "goodsId": "886079113731",
+        "goodsName": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+        "speedType": "5",
+        "rank": "1",
+        "salesRevenue": 1841891.0
+      },
+      {
+        "goodsId": "734691003235",
+        "goodsName": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+        "speedType": "5",
+        "rank": "2",
+        "salesRevenue": 930146.0
+      },
+      {
+        "goodsId": "1009983449772",
+        "goodsName": "无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴",
+        "speedType": "5",
+        "rank": "3",
+        "salesRevenue": 168986.0
+      },
+      {
+        "goodsId": "1009388372430",
+        "goodsName": "悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片",
+        "speedType": "4",
+        "rank": "7",
+        "salesRevenue": 311343.0
+      },
+      {
+        "goodsId": "739107419554",
+        "goodsName": "天空树法式刘海假发女片头顶补发全真发高颅顶增发量遮白发假刘海",
+        "speedType": "4",
+        "rank": "12",
+        "salesRevenue": 173851.0
+      },
+      {
+        "goodsId": "760958601142",
+        "goodsName": "刘海假发女片头顶补发增发量蓬松真发全真人发遮白发假发片假刘海",
+        "speedType": "5",
+        "rank": "14",
+        "salesRevenue": 227816.0
+      },
+      {
+        "goodsId": "1010191908596",
+        "goodsName": "八字刘海递针假发女片头顶遮白发全真发自然蓬松高颅顶无痕补发片",
+        "speedType": "4",
+        "rank": "15",
+        "salesRevenue": 111419.0
+      },
+      {
+        "goodsId": "937501336114",
+        "goodsName": "不用戴发网假发女片头顶补发遮白发增发量蓬松整顶层次锁骨假发片",
+        "speedType": "4",
+        "rank": "16",
+        "salesRevenue": 114604.0
+      }
+    ],
+    "emergingGoods": [],
+    "brandConcentration": [
+      {
+        "brandName": "天空树",
+        "totalRevenue": 3430046.0,
+        "goodsCount": 31
+      },
+      {
+        "brandName": "君知否",
+        "totalRevenue": 2348401.0,
+        "goodsCount": 27
+      },
+      {
+        "brandName": "悦町（饰品）",
+        "totalRevenue": 1391342.0,
+        "goodsCount": 12
+      },
+      {
+        "brandName": "HHfashion",
+        "totalRevenue": 828493.0,
+        "goodsCount": 9
+      },
+      {
+        "brandName": "rebecca/瑞贝卡",
+        "totalRevenue": 566151.0,
+        "goodsCount": 14
+      },
+      {
+        "brandName": "乐甜",
+        "totalRevenue": 442008.0,
+        "goodsCount": 4
+      },
+      {
+        "brandName": "怡泽",
+        "totalRevenue": 333960.0,
+        "goodsCount": 8
+      },
+      {
+        "brandName": "ELEGANT MUSES",
+        "totalRevenue": 318135.0,
+        "goodsCount": 7
+      },
+      {
+        "brandName": "佳丽仟丝",
+        "totalRevenue": 310076.0,
+        "goodsCount": 6
+      },
+      {
+        "brandName": "CHIC CHANGE/千姬",
+        "totalRevenue": 213626.0,
+        "goodsCount": 2
+      }
+    ],
+    "sellingPointClusters": [
+      {
+        "sellingPoint": "主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。",
+        "sourceGoodsId": "886079113731"
+      },
+      {
+        "sellingPoint": "韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。",
+        "sourceGoodsId": "734691003235"
+      },
+      {
+        "sellingPoint": "主打“极度轻薄、透气、自然感”。文案“薄到会呼吸，凉感一整天！”精准直击夏季佩戴假发闷热的痛点，满足用户追求发际线自然过渡及头顶补发的隐形需求。",
+        "sourceGoodsId": "898147663136"
+      },
+      {
+        "sellingPoint": "主打“头顶全覆盖”与“超乎想象的逼真”，强调真发材质、无痕补发、告别白发与头顶稀疏，通过高颅顶效果提升颜值。",
+        "sourceGoodsId": "1005961990846"
+      },
+      {
+        "sellingPoint": "主打‘无边设计’与‘蓬松高颅顶’，精准直击头型扁平、发量稀少、遮盖白发、伪装八字刘海等补发痛点。",
+        "sourceGoodsId": "1009388372430"
+      },
+      {
+        "sellingPoint": "全真发材质、无边网设计、轻薄透气、修颜法式刘海、高颅顶蓬松效果。",
+        "sourceGoodsId": "1033187011110"
+      },
+      {
+        "sellingPoint": "全真发材质、修饰脸型减龄、如原生发般的八字侧颜刘海、佩戴简单（手残党无失误）。",
+        "sourceGoodsId": "760958601142"
+      },
+      {
+        "sellingPoint": "主打第8代隐形无边工艺，解决传统假发片易漏边、易翘边的痛点，实现仿真发般的自然呼吸感与增发效果，强调“法式、自然、可扎马尾”。",
+        "sourceGoodsId": "566822442443"
+      },
+      {
+        "sellingPoint": "漫画刘海假发片：主打“撕漫感”、“高颅顶”与“修饰脸型”，强调无痕补发与遮盖大额头的容貌痛点解决能力。",
+        "sourceGoodsId": "982532513706"
+      },
+      {
+        "sellingPoint": "主打“法式刘海”造型，强调“轻薄内网”、“修颜减龄”、“增加发量”及“高颅顶”解决额头宽、白发及发量稀疏的痛点。",
+        "sourceGoodsId": "889370554320"
+      }
+    ],
+    "keywordClusters": []
+  },
+  "priceBands": {
+    "bands": [
+      {
+        "minPrice": 90.0,
+        "maxPrice": 230.0,
+        "salesRevenue": 7938467.66,
+        "revenueShare": 42.63
+      },
+      {
+        "minPrice": 35.0,
+        "maxPrice": 90.0,
+        "salesRevenue": 5551143.91,
+        "revenueShare": 29.81
+      },
+      {
+        "minPrice": 230.0,
+        "maxPrice": 490.0,
+        "salesRevenue": 2096035.62,
+        "revenueShare": 11.26
+      },
+      {
+        "minPrice": 490.0,
+        "maxPrice": 1140.0,
+        "salesRevenue": 1700809.98,
+        "revenueShare": 9.13
+      },
+      {
+        "minPrice": 0.0,
+        "maxPrice": 35.0,
+        "salesRevenue": 1015871.28,
+        "revenueShare": 5.46
+      },
+      {
+        "minPrice": 1140.0,
+        "maxPrice": null,
+        "salesRevenue": 319513.07,
+        "revenueShare": 1.72
+      }
+    ],
+    "revenueByBand": [
+      {
+        "minPrice": 90.0,
+        "maxPrice": 230.0,
+        "revenue": 7938467.66,
+        "share": 42.63
+      },
+      {
+        "minPrice": 35.0,
+        "maxPrice": 90.0,
+        "revenue": 5551143.91,
+        "share": 29.81
+      },
+      {
+        "minPrice": 230.0,
+        "maxPrice": 490.0,
+        "revenue": 2096035.62,
+        "share": 11.26
+      },
+      {
+        "minPrice": 490.0,
+        "maxPrice": 1140.0,
+        "revenue": 1700809.98,
+        "share": 9.13
+      },
+      {
+        "minPrice": 0.0,
+        "maxPrice": 35.0,
+        "revenue": 1015871.28,
+        "share": 5.46
+      },
+      {
+        "minPrice": 1140.0,
+        "maxPrice": null,
+        "revenue": 319513.07,
+        "share": 1.72
+      }
+    ],
+    "topGoodsByBand": [],
+    "keywordByBand": [
+      {
+        "keyword": "头顶,白发,女",
+        "minPrice": 90.0,
+        "maxPrice": 230.0,
+        "goodsCount": 264,
+        "revenue": 6359279.15
+      },
+      {
+        "keyword": "头顶,白发,女",
+        "minPrice": 90.0,
+        "maxPrice": 230.0,
+        "goodsCount": 160,
+        "revenue": 5378588.39
+      },
+      {
+        "keyword": "头顶,型,升级",
+        "minPrice": 35.0,
+        "maxPrice": 90.0,
+        "goodsCount": 180,
+        "revenue": 4166355.6
+      },
+      {
+        "keyword": "头顶,白发,女",
+        "minPrice": 90.0,
+        "maxPrice": 230.0,
+        "goodsCount": 104,
+        "revenue": 3829702.04
+      },
+      {
+        "keyword": "头顶,型,升级",
+        "minPrice": 35.0,
+        "maxPrice": 90.0,
+        "goodsCount": 117,
+        "revenue": 3034015.85
+      },
+      {
+        "keyword": "头顶,卷发,白发",
+        "minPrice": 230.0,
+        "maxPrice": 490.0,
+        "goodsCount": 214,
+        "revenue": 2109729.15
+      },
+      {
+        "keyword": "头顶,卷发,白发",
+        "minPrice": 230.0,
+        "maxPrice": 490.0,
+        "goodsCount": 153,
+        "revenue": 1700838.05
+      },
+      {
+        "keyword": "头顶,发,女",
+        "minPrice": 490.0,
+        "maxPrice": 1140.0,
+        "goodsCount": 141,
+        "revenue": 1660539.88
+      },
+      {
+        "keyword": "头顶,女,自然",
+        "minPrice": 35.0,
+        "maxPrice": 90.0,
+        "goodsCount": 56,
+        "revenue": 1125410.69
+      },
+      {
+        "keyword": "头顶,八字,高",
+        "minPrice": 490.0,
+        "maxPrice": 1140.0,
+        "goodsCount": 82,
+        "revenue": 1000609.69
+      },
+      {
+        "keyword": "头顶,白发,女",
+        "minPrice": 35.0,
+        "maxPrice": 90.0,
+        "goodsCount": 68,
+        "revenue": 864043.64
+      },
+      {
+        "keyword": "头顶,发,女",
+        "minPrice": 490.0,
+        "maxPrice": 1140.0,
+        "goodsCount": 66,
+        "revenue": 842879.19
+      },
+      {
+        "keyword": "头顶,卷发,白发",
+        "minPrice": 230.0,
+        "maxPrice": 490.0,
+        "goodsCount": 86,
+        "revenue": 827345.0
+      },
+      {
+        "keyword": "女,自然,头顶",
+        "minPrice": 0.0,
+        "maxPrice": 35.0,
+        "goodsCount": 82,
+        "revenue": 449426.23
+      },
+      {
+        "keyword": "官方,头顶,发",
+        "minPrice": 1140.0,
+        "maxPrice": 99999.0,
+        "goodsCount": 16,
+        "revenue": 400621.07
+      },
+      {
+        "keyword": "女,自然,头顶",
+        "minPrice": 0.0,
+        "maxPrice": 35.0,
+        "goodsCount": 57,
+        "revenue": 370822.23
+      },
+      {
+        "keyword": "头顶,女,轻薄",
+        "minPrice": 90.0,
+        "maxPrice": 230.0,
+        "goodsCount": 15,
+        "revenue": 321958.15
+      },
+      {
+        "keyword": "女,自然,头顶",
+        "minPrice": 0.0,
+        "maxPrice": 35.0,
+        "goodsCount": 48,
+        "revenue": 244508.11
+      },
+      {
+        "keyword": "头顶,双,轻薄",
+        "minPrice": 1140.0,
+        "maxPrice": 99999.0,
+        "goodsCount": 6,
+        "revenue": 172602.07
+      },
+      {
+        "keyword": "头顶,轻薄,发",
+        "minPrice": 490.0,
+        "maxPrice": 1140.0,
+        "goodsCount": 15,
+        "revenue": 160265.0
+      }
+    ],
+    "coverageGaps": [
+      "1140+ open-ended band required max_price=99999 workaround"
+    ]
+  },
+  "keywordPriceDemandProxy": {
+    "keywords": [
+      "头顶",
+      "白发",
+      "自然",
+      "轻薄",
+      "真发"
+    ],
+    "signals": [
+      {
+        "keyword": "头顶",
+        "priceBand": "90.0-230.0",
+        "goodsCount": 264,
+        "revenue": 6359279.15
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "230.0-490.0",
+        "goodsCount": 214,
+        "revenue": 2109729.15
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "35.0-90.0",
+        "goodsCount": 180,
+        "revenue": 4166355.6
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "90.0-230.0",
+        "goodsCount": 160,
+        "revenue": 5378588.39
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "230.0-490.0",
+        "goodsCount": 153,
+        "revenue": 1700838.05
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "490.0-1140.0",
+        "goodsCount": 141,
+        "revenue": 1660539.88
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "35.0-90.0",
+        "goodsCount": 117,
+        "revenue": 3034015.85
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "90.0-230.0",
+        "goodsCount": 104,
+        "revenue": 3829702.04
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "230.0-490.0",
+        "goodsCount": 86,
+        "revenue": 827345.0
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "490.0-1140.0",
+        "goodsCount": 82,
+        "revenue": 1000609.69
+      },
+      {
+        "keyword": "女",
+        "priceBand": "0.0-35.0",
+        "goodsCount": 82,
+        "revenue": 449426.23
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "35.0-90.0",
+        "goodsCount": 68,
+        "revenue": 864043.64
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "490.0-1140.0",
+        "goodsCount": 66,
+        "revenue": 842879.19
+      },
+      {
+        "keyword": "女",
+        "priceBand": "0.0-35.0",
+        "goodsCount": 57,
+        "revenue": 370822.23
+      },
+      {
+        "keyword": "头顶",
+        "priceBand": "35.0-90.0",
+        "goodsCount": 56,
+        "revenue": 1125410.69
+      }
+    ],
+    "limitations": [
+      "Shelf data is a demand proxy, not final verified user demand.",
+      "Keywords field contains multiple comma-separated tags per product."
+    ]
+  },
+  "ownProductFitProxy": {
+    "ownProducts": [
+      {
+        "goodsId": "858945669535",
+        "goodsName": "免发网假发女片头顶补发蓬松遮白发高颅顶增发神器刘海长直发",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "1007497424887",
+        "goodsName": "不用戴发网假发女片头顶增发量自然蓬松高颅顶大波浪长卷发假发套",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "1041004727308",
+        "goodsName": "刘海假发女片头顶真发遮白发补发增发量蓬松高颅顶轻薄无痕补发片",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "1043262497869",
+        "goodsName": "法式刘海假发女自然前额发片头顶补发蓬松真发高颅顶假刘海假发片",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "858793395631",
+        "goodsName": "不用戴发网假发女片头顶大面积遮头顶白发补发自然时尚新款大波浪",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "858333044254",
+        "goodsName": "假发女片头顶全真发补发蓬松增发量遮白发高颅顶一片式递针补发片",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "869501366841",
+        "goodsName": "刘海假发女片头顶遮白发真发补发片增发量轻薄无痕蓬松高颅顶神器",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "865489563355",
+        "goodsName": "假发女片头顶不用戴发网补发蓬松增发量遮白发高颅顶轻薄感水波纹",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "1030115163196",
+        "goodsName": "刘海假发女片头顶补发增发量蓬松高颅顶真发自然前额无边假发刘海",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      },
+      {
+        "goodsId": "947014795074",
+        "goodsName": "刘海假发女片头顶补发增发量自然前额仿真发蓬松高颅顶法式假刘海",
+        "productLevel": "S",
+        "newOldFlag": "老品",
+        "threeLevel": "刘海片",
+        "diagnosisGrade": null,
+        "shopId": "369140217"
+      }
+    ],
+    "matchedPriceBands": [],
+    "matchedKeywords": [],
+    "trafficGaps": [],
+    "conversionGaps": [],
+    "refundOrExperienceRisks": [
+      {
+        "goodsId": "1044643027951",
+        "refundPercent": "0.3663",
+        "payPercent": "0.0909"
+      },
+      {
+        "goodsId": "870267359369",
+        "refundPercent": "0.5000",
+        "payPercent": "0.5000"
+      },
+      {
+        "goodsId": "1039197002996",
+        "refundPercent": "0.9367",
+        "payPercent": "0.0111"
+      }
+    ]
+  },
+  "ownProductMetrics": {
+    "observationWindow": "2026-05-10 to 2026-05-13",
+    "totalRecords": 140,
+    "sample": [
+      {
+        "goodsId": "858945669535",
+        "statistDate": "2026-05-13",
+        "visitors": "1",
+        "searchVisitors": "0",
+        "realAmount": "167.00",
+        "realBuyers": "1",
+        "payPercent": "1.0000",
+        "refundPercent": "0.0000",
+        "avgStayTime": "15.70"
+      },
+      {
+        "goodsId": "1044643027951",
+        "statistDate": "2026-05-11",
+        "visitors": "22",
+        "searchVisitors": "0",
+        "realAmount": "151.45",
+        "realBuyers": "2",
+        "payPercent": "0.0909",
+        "refundPercent": "0.3663",
+        "avgStayTime": "12.71"
+      },
+      {
+        "goodsId": "947014795074",
+        "statistDate": "2026-05-12",
+        "visitors": "7",
+        "searchVisitors": "1",
+        "realAmount": "149.00",
+        "realBuyers": "1",
+        "payPercent": "0.1429",
+        "refundPercent": "0.0000",
+        "avgStayTime": "5.44"
+      },
+      {
+        "goodsId": "923352679353",
+        "statistDate": "2026-05-12",
+        "visitors": "12",
+        "searchVisitors": "5",
+        "realAmount": "143.00",
+        "realBuyers": "1",
+        "payPercent": "0.0833",
+        "refundPercent": "0.0000",
+        "avgStayTime": "47.63"
+      },
+      {
+        "goodsId": "1007497424887",
+        "statistDate": "2026-05-13",
+        "visitors": "8",
+        "searchVisitors": "0",
+        "realAmount": "142.20",
+        "realBuyers": "1",
+        "payPercent": "0.1250",
+        "refundPercent": "0.0000",
+        "avgStayTime": "8.00"
+      },
+      {
+        "goodsId": "870267359369",
+        "statistDate": "2026-05-11",
+        "visitors": "2",
+        "searchVisitors": "0",
+        "realAmount": "142.00",
+        "realBuyers": "1",
+        "payPercent": "0.5000",
+        "refundPercent": "0.5000",
+        "avgStayTime": "17.37"
+      },
+      {
+        "goodsId": "923831010665",
+        "statistDate": "2026-05-12",
+        "visitors": "2",
+        "searchVisitors": "0",
+        "realAmount": "67.10",
+        "realBuyers": "1",
+        "payPercent": "0.5000",
+        "refundPercent": "0.0000",
+        "avgStayTime": "4.23"
+      },
+      {
+        "goodsId": "922552513830",
+        "statistDate": "2026-05-10",
+        "visitors": "8",
+        "searchVisitors": "0",
+        "realAmount": "57.80",
+        "realBuyers": "1",
+        "payPercent": "0.1250",
+        "refundPercent": "0.0000",
+        "avgStayTime": "16.08"
+      },
+      {
+        "goodsId": "1039197002996",
+        "statistDate": "2026-05-12",
+        "visitors": "90",
+        "searchVisitors": "17",
+        "realAmount": "5.00",
+        "realBuyers": "1",
+        "payPercent": "0.0111",
+        "refundPercent": "0.9367",
+        "avgStayTime": "14.51"
+      },
+      {
+        "goodsId": "878289933542",
+        "statistDate": "2026-05-11",
+        "visitors": "0",
+        "searchVisitors": "0",
+        "realAmount": "0.00",
+        "realBuyers": "0",
+        "payPercent": "0.0000",
+        "refundPercent": "0.0000",
+        "avgStayTime": "0.00"
+      }
+    ]
+  },
+  "dataGaps": [],
+  "weekly": {
+    "topGoods": [
+      {
+        "rank": 1,
+        "goodsId": "886079113731",
+        "goodsName": "【裸感无边】假发女片头顶增发量蓬松真发高颅顶遮白发刘海补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "天空树",
+        "buyersInterval": "2500 ~ 5000",
+        "visitorsInterval": "5万 ~ 7.5万",
+        "lastWeekRank": "1",
+        "sellingPoint": "主打“薄到透明”的极致呼吸感与“夏日清爽”的无感佩戴体验，解决假发片闷热、厚重、不自然的痛点。",
+        "goodsKeywords": [
+          "头顶",
+          "白发",
+          "天空"
+        ]
+      },
+      {
+        "rank": 2,
+        "goodsId": "734691003235",
+        "goodsName": "八字刘海假发女片头顶补发真发轻薄空气假刘海高颅顶遮白发假发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "君知否",
+        "buyersInterval": "2500 ~ 5000",
+        "visitorsInterval": "5万 ~ 7.5万",
+        "lastWeekRank": "2",
+        "sellingPoint": "韩系胎毛八字刘海，主打“真人发丝”、“T型设计”、“隐形补发”与“高颅顶神器”，解决发际线高、额头宽、白发遮盖及修饰脸型的痛点。",
+        "goodsKeywords": [
+          "头顶",
+          "女",
+          "八字"
+        ]
+      },
+      {
+        "rank": 3,
+        "goodsId": "1033187011110",
+        "goodsName": "刘海假发女片头顶自然真发蓬松增发量无痕轻薄高颅顶遮白发补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "天空树",
+        "buyersInterval": "1000 ~ 2500",
+        "visitorsInterval": "2.5万 ~ 5万",
+        "lastWeekRank": "3",
+        "sellingPoint": "全真发材质、无边网设计、轻薄透气、修颜法式刘海、高颅顶蓬松效果。",
+        "goodsKeywords": [
+          "头顶",
+          "白发",
+          "天空"
+        ]
+      },
+      {
+        "rank": 4,
+        "goodsId": "898147663136",
+        "goodsName": "假刘海真发发片轻薄胎毛刘海自然前额头顶补发假发片发际线假发贴",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "乐甜",
+        "buyersInterval": "750 ~ 1000",
+        "visitorsInterval": "100万 ~ 250万",
+        "lastWeekRank": "4",
+        "sellingPoint": "主打“极度轻薄、透气、自然感”。文案“薄到会呼吸，凉感一整天！”精准直击夏季佩戴假发闷热的痛点，满足用户追求发际线自然过渡及头顶补发的隐形需求。",
+        "goodsKeywords": [
+          "头顶",
+          "甜",
+          "白发"
+        ]
+      },
+      {
+        "rank": 5,
+        "goodsId": "566822442443",
+        "goodsName": "假刘海假发女片头顶补发真发全真人发法式自然可扎马尾增发量蓬松",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "CHIC CHANGE/千姬",
+        "buyersInterval": "100 ~ 250",
+        "visitorsInterval": "7500 ~ 1万",
+        "lastWeekRank": "6",
+        "sellingPoint": "主打第8代隐形无边工艺，解决传统假发片易漏边、易翘边的痛点，实现仿真发般的自然呼吸感与增发效果，强调“法式、自然、可扎马尾”。",
+        "goodsKeywords": [
+          "头顶",
+          "女",
+          "发"
+        ]
+      },
+      {
+        "rank": 6,
+        "goodsId": "1009983449772",
+        "goodsName": "无需发卡假发女片头顶补发增发量真发遮白发蓬松高颅顶发缝魔术贴",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "天空树",
+        "buyersInterval": "500 ~ 750",
+        "visitorsInterval": "2.5万 ~ 5万",
+        "lastWeekRank": "5",
+        "sellingPoint": "主打‘免发卡’、‘一贴即戴’的便捷性，直击补发产品佩戴繁琐的痛点；强调‘全真发’材质，满足用户对自然真实感的需求。",
+        "goodsKeywords": [
+          "头顶",
+          "白发",
+          "女"
+        ]
+      },
+      {
+        "rank": 7,
+        "goodsId": "1005961990846",
+        "goodsName": "刘海假发女片头顶增发量真发遮白发蓬松高颅顶自然前额无痕补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "悦町（饰品）",
+        "buyersInterval": "500 ~ 750",
+        "visitorsInterval": "5万 ~ 7.5万",
+        "lastWeekRank": "8",
+        "sellingPoint": "主打“头顶全覆盖”与“超乎想象的逼真”，强调真发材质、无痕补发、告别白发与头顶稀疏，通过高颅顶效果提升颜值。",
+        "goodsKeywords": [
+          "头顶",
+          "白发",
+          "女"
+        ]
+      },
+      {
+        "rank": 8,
+        "goodsId": "1009388372430",
+        "goodsName": "悦町假发八字刘海假发女片头顶增发量遮白发蓬松高颅顶无痕补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "悦町（饰品）",
+        "buyersInterval": "1000 ~ 2500",
+        "visitorsInterval": "5万 ~ 7.5万",
+        "lastWeekRank": "7",
+        "sellingPoint": "主打‘无边设计’与‘蓬松高颅顶’，精准直击头型扁平、发量稀少、遮盖白发、伪装八字刘海等补发痛点。",
+        "goodsKeywords": [
+          "头顶",
+          "女",
+          "高"
+        ]
+      },
+      {
+        "rank": 9,
+        "goodsId": "817064816846",
+        "goodsName": "瑞贝卡假发片胎毛刘海假发女自然隐形遮发际线修饰前额头顶补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "rebecca/瑞贝卡",
+        "buyersInterval": "100 ~ 250",
+        "visitorsInterval": "7500 ~ 1万",
+        "lastWeekRank": "11",
+        "sellingPoint": "主打“真实隐形”与“修饰脸型”，通过“小巧轻薄”的物理属性解决“发际线高、前额发量稀疏”带来的显老痛点，达到“修颜减龄”的视觉效果。",
+        "goodsKeywords": [
+          "官方",
+          "头顶",
+          "白发"
+        ]
+      },
+      {
+        "rank": 10,
+        "goodsId": "1010191908596",
+        "goodsName": "八字刘海递针假发女片头顶遮白发全真发自然蓬松高颅顶无痕补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "怡泽",
+        "buyersInterval": "100 ~ 250",
+        "visitorsInterval": "7500 ~ 1万",
+        "lastWeekRank": "14",
+        "sellingPoint": "主打“递针网、无痕补发、逼真遮白发”。直击高颅顶塑形与头顶遮白的痛点，强调比植发更真实的使用效果。",
+        "goodsKeywords": [
+          "头顶",
+          "白发",
+          "女"
+        ]
+      }
+    ],
+    "speedGoods": [
+      {
+        "rank": 1,
+        "goodsId": "1047574752203",
+        "goodsName": "【裸感无边】八字刘海假发女片头顶遮白发隐形增发量高颅顶假发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "黛萌（美妆）",
+        "lastWeekRank": "40",
+        "buyersInterval": "500 ~ 750",
+        "visitorsInterval": "100万 ~ 250万"
+      },
+      {
+        "rank": 2,
+        "goodsId": "1000349884703",
+        "goodsName": "八字刘海假发片女自然前额头顶补发真发轻薄空气蓬松假刘海遮白发",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": null,
+        "lastWeekRank": "161",
+        "buyersInterval": "250 ~ 500",
+        "visitorsInterval": "2.5万 ~ 5万"
+      },
+      {
+        "rank": 3,
+        "goodsId": "865357014593",
+        "goodsName": "真人假发女发缝遮盖神器轻薄透气自然无痕前额补发胎毛刘海假发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "GIA/吉娅",
+        "lastWeekRank": null,
+        "buyersInterval": "10 ~ 50",
+        "visitorsInterval": "250 ~ 500"
+      },
+      {
+        "rank": 4,
+        "goodsId": "936350197204",
+        "goodsName": "不用戴发卡魔术贴假发蓬松自然增发量八字刘海假发女片头顶补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "景怡假发",
+        "lastWeekRank": null,
+        "buyersInterval": "6",
+        "visitorsInterval": "250 ~ 500"
+      },
+      {
+        "rank": 5,
+        "goodsId": "769763994823",
+        "goodsName": "真发公主切刘海假发女网红全真发齐刘海姬发假刘海自然前额假发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "君知否",
+        "lastWeekRank": null,
+        "buyersInterval": "10 ~ 50",
+        "visitorsInterval": "750 ~ 1000"
+      },
+      {
+        "rank": 6,
+        "goodsId": "975811500151",
+        "goodsName": "狗啃刘海假发仿真假刘海女自然前额假发片日常碎头帘眉上刘海新款",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "无品牌",
+        "lastWeekRank": null,
+        "buyersInterval": "10 ~ 50",
+        "visitorsInterval": "1000 ~ 2500"
+      },
+      {
+        "rank": 7,
+        "goodsId": "1040602210198",
+        "goodsName": "【云感高颅顶】同秀刘海假发女片头顶补发片遮白发增发蓬松假发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "同秀假发",
+        "lastWeekRank": null,
+        "buyersInterval": "10 ~ 50",
+        "visitorsInterval": "500 ~ 750"
+      },
+      {
+        "rank": 8,
+        "goodsId": "817949338502",
+        "goodsName": "夏季全真人发丝头顶假发遮白发增发量蓬松轻薄自然无痕卷发补发片",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "金凯丽 JINKAILI",
+        "lastWeekRank": null,
+        "buyersInterval": "6",
+        "visitorsInterval": "750 ~ 1000"
+      },
+      {
+        "rank": 9,
+        "goodsId": "726252192594",
+        "goodsName": "法式刘海假发女自然前额全真发公主切隐形无痕轻薄假刘海",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "闪格",
+        "lastWeekRank": null,
+        "buyersInterval": "10 ~ 50",
+        "visitorsInterval": "1万 ~ 2.5万"
+      },
+      {
+        "rank": 10,
+        "goodsId": "979056503580",
+        "goodsName": "韩系鱼骨麻花辫磁吸假发发箍仿真发隐形无痕高颅顶懒人神器一体式",
+        "shopName": "沐妍假发旗舰店",
+        "brandName": "天空树",
+        "lastWeekRank": null,
+        "buyersInterval": "10 ~ 50",
+        "visitorsInterval": "250 ~ 500"
+      }
+    ]
+  }
+}

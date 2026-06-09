@@ -1,0 +1,14 @@
+{
+  "sessionId": "",
+  "taskId": "",
+  "roles": [],
+  "seedOpportunityRefs": [],
+  "discussionTraceRef": "sandbox/events.jsonl",
+  "revisedOpportunityCardRefs": [],
+  "consensusReport": {
+    "agreedPoints": [],
+    "openDisagreements": [],
+    "requiredEvidence": [],
+    "recommendedNextStep": ""
+  }
+}

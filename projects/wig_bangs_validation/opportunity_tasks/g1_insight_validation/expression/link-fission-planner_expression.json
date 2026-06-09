@@ -1,0 +1,586 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "link-fission-planner",
+  "skillScope": "opportunity",
+  "executionStage": "shelf",
+  "createdAt": "2026-06-07T14:31:09.009577+00:00",
+  "sourceRefs": {
+    "briefRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/execution/link-fission-planner_brief.json",
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "actionPlanRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json",
+    "demandSignalsRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+    "visualHypothesesRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+    "shelfFitRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+    "candidateCardRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+    "resolvedPackRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+    "templatesRef": "/Users/yichen/Desktop/OntologyBrain/content_os/skills/core/opportunity-expression/templates/prompt_templates.json"
+  },
+  "stats": {
+    "ready": 1,
+    "blocked": 2,
+    "skipped": 0,
+    "total": 3,
+    "ptrTotal": 7,
+    "ptrResolved": 7,
+    "ptrFieldUnresolved": 0,
+    "ptrRefUnknown": 0,
+    "ptrEmpty": 0
+  },
+  "opportunitySlices": [
+    {
+      "opportunityId": "opportunity_001",
+      "stats": {
+        "ready": 1,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_001__opportunity_level__link-fission-planner",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioId": null,
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001",
+          "stage": "shelf",
+          "priorityHint": "P1",
+          "status": "ready",
+          "blockedReasons": [],
+          "resolvedSlots": {
+            "linkFissionHints": {
+              "fissionRuleRef": "rule_link_fission",
+              "recommendedDimensions": [
+                {
+                  "dimensionKey": "dim_keyword",
+                  "splitExamplesPtr": {
+                    "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                    "sourceRef": "rule_link_fission",
+                    "value": [
+                      "不同模特",
+                      "不同角度",
+                      "不同主图",
+                      "不同价位",
+                      "不同人群",
+                      "不同卖点",
+                      "不同场景"
+                    ],
+                    "resolveStatus": "ok",
+                    "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                    "resolvedKey": null
+                  }
+                },
+                {
+                  "dimensionKey": "dim_price",
+                  "splitExamplesPtr": {
+                    "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                    "sourceRef": "rule_link_fission",
+                    "value": [
+                      "不同模特",
+                      "不同角度",
+                      "不同主图",
+                      "不同价位",
+                      "不同人群",
+                      "不同卖点",
+                      "不同场景"
+                    ],
+                    "resolveStatus": "ok",
+                    "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                    "resolvedKey": null
+                  }
+                },
+                {
+                  "dimensionKey": "dim_image",
+                  "splitExamplesPtr": {
+                    "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                    "sourceRef": "rule_link_fission",
+                    "value": [
+                      "不同模特",
+                      "不同角度",
+                      "不同主图",
+                      "不同价位",
+                      "不同人群",
+                      "不同卖点",
+                      "不同场景"
+                    ],
+                    "resolveStatus": "ok",
+                    "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                    "resolvedKey": null
+                  }
+                },
+                {
+                  "dimensionKey": "dim_audience",
+                  "splitExamplesPtr": {
+                    "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                    "sourceRef": "rule_link_fission",
+                    "value": [
+                      "不同模特",
+                      "不同角度",
+                      "不同主图",
+                      "不同价位",
+                      "不同人群",
+                      "不同卖点",
+                      "不同场景"
+                    ],
+                    "resolveStatus": "ok",
+                    "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                    "resolvedKey": null
+                  }
+                },
+                {
+                  "dimensionKey": "dim_scene",
+                  "splitExamplesPtr": {
+                    "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                    "sourceRef": "rule_link_fission",
+                    "value": [
+                      "不同模特",
+                      "不同角度",
+                      "不同主图",
+                      "不同价位",
+                      "不同人群",
+                      "不同卖点",
+                      "不同场景"
+                    ],
+                    "resolveStatus": "ok",
+                    "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                    "resolvedKey": null
+                  }
+                },
+                {
+                  "dimensionKey": "dim_selling_point",
+                  "splitExamplesPtr": {
+                    "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                    "sourceRef": "rule_link_fission",
+                    "value": [
+                      "不同模特",
+                      "不同角度",
+                      "不同主图",
+                      "不同价位",
+                      "不同人群",
+                      "不同卖点",
+                      "不同场景"
+                    ],
+                    "resolveStatus": "ok",
+                    "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                    "resolvedKey": null
+                  }
+                }
+              ],
+              "guardrailsPtr": {
+                "sourceField": "client_opportunity_policy.linkSplitMethod.guardrails",
+                "sourceRef": "rule_link_fission",
+                "value": [
+                  "同款产品 + 不同主图",
+                  "**图**：不同角度主图，如灯光、细节、性能、材质、文案。",
+                  "真实货号必须分开。",
+                  "主图、详情要错开，避免重复。",
+                  "上架时间要错峰，建议隔几天。",
+                  "搜索标题要不同，细分产品至少 2 个关键词不同。",
+                  "SKU 命名要不同，至少有 1-2 个差异化命名。"
+                ],
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                "resolvedKey": null
+              }
+            }
+          },
+          "draftPrompt": {
+            "system": "You are a deterministic link-fission planning assistant. For every dimension in recommendedDimensions, emit one fission plan row keyed by dimensionKey. Hard constraints: row count equals dimension count; every row cites the resolved splitExamples value; guardrails are echoed verbatim into a closing constraints section. Output JSON only with keys: fissionPlan[], guardrails[].",
+            "user": "Resolved slots:\n- linkFissionHints.recommendedDimensions: [{\"dimensionKey\": \"dim_keyword\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_price\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_image\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_audience\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_scene\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_selling_point\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}]\n- linkFissionHints.guardrailsPtr: [\"同款产品 + 不同主图\", \"**图**：不同角度主图，如灯光、细节、性能、材质、文案。\", \"真实货号必须分开。\", \"主图、详情要错开，避免重复。\", \"上架时间要错峰，建议隔几天。\", \"搜索标题要不同，细分产品至少 2 个关键词不同。\", \"SKU 命名要不同，至少有 1-2 个差异化命名。\"]\n- linkFissionHints.fissionRuleRef: rule_link_fission\n\nProduce the fission plan now."
+          },
+          "ptrTrace": [
+            {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+              "sourceRef": "rule_link_fission",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+              "sourceRef": "rule_link_fission",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+              "sourceRef": "rule_link_fission",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+              "sourceRef": "rule_link_fission",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+              "sourceRef": "rule_link_fission",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+              "sourceRef": "rule_link_fission",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+              "resolvedKey": null
+            },
+            {
+              "sourceField": "client_opportunity_policy.linkSplitMethod.guardrails",
+              "sourceRef": "rule_link_fission",
+              "sourceRefs": null,
+              "resolveStatus": "ok",
+              "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+              "resolvedKey": null
+            }
+          ],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "stats": {
+        "ready": 0,
+        "blocked": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_002__opportunity_level__link-fission-planner",
+          "opportunityId": "opportunity_002",
+          "blueprintId": "blueprint_opportunity_002",
+          "scenarioId": null,
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002",
+          "stage": "shelf",
+          "priorityHint": "P1",
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks link-fission-planner"
+          ],
+          "resolvedSlots": {},
+          "draftPrompt": {
+            "system": "",
+            "user": ""
+          },
+          "ptrTrace": [],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "stats": {
+        "ready": 0,
+        "blocked": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+          "opportunityId": "opportunity_003",
+          "blueprintId": "blueprint_opportunity_003",
+          "scenarioId": null,
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003",
+          "stage": "shelf",
+          "priorityHint": "P1",
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks link-fission-planner"
+          ],
+          "resolvedSlots": {},
+          "draftPrompt": {
+            "system": "",
+            "user": ""
+          },
+          "ptrTrace": [],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+          "mainImageSlotPlanRef": null,
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "handoffId": "opportunity_001__opportunity_level__link-fission-planner",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioId": null,
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001",
+      "stage": "shelf",
+      "priorityHint": "P1",
+      "status": "ready",
+      "blockedReasons": [],
+      "resolvedSlots": {
+        "linkFissionHints": {
+          "fissionRuleRef": "rule_link_fission",
+          "recommendedDimensions": [
+            {
+              "dimensionKey": "dim_keyword",
+              "splitExamplesPtr": {
+                "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                "sourceRef": "rule_link_fission",
+                "value": [
+                  "不同模特",
+                  "不同角度",
+                  "不同主图",
+                  "不同价位",
+                  "不同人群",
+                  "不同卖点",
+                  "不同场景"
+                ],
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                "resolvedKey": null
+              }
+            },
+            {
+              "dimensionKey": "dim_price",
+              "splitExamplesPtr": {
+                "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                "sourceRef": "rule_link_fission",
+                "value": [
+                  "不同模特",
+                  "不同角度",
+                  "不同主图",
+                  "不同价位",
+                  "不同人群",
+                  "不同卖点",
+                  "不同场景"
+                ],
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                "resolvedKey": null
+              }
+            },
+            {
+              "dimensionKey": "dim_image",
+              "splitExamplesPtr": {
+                "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                "sourceRef": "rule_link_fission",
+                "value": [
+                  "不同模特",
+                  "不同角度",
+                  "不同主图",
+                  "不同价位",
+                  "不同人群",
+                  "不同卖点",
+                  "不同场景"
+                ],
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                "resolvedKey": null
+              }
+            },
+            {
+              "dimensionKey": "dim_audience",
+              "splitExamplesPtr": {
+                "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                "sourceRef": "rule_link_fission",
+                "value": [
+                  "不同模特",
+                  "不同角度",
+                  "不同主图",
+                  "不同价位",
+                  "不同人群",
+                  "不同卖点",
+                  "不同场景"
+                ],
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                "resolvedKey": null
+              }
+            },
+            {
+              "dimensionKey": "dim_scene",
+              "splitExamplesPtr": {
+                "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                "sourceRef": "rule_link_fission",
+                "value": [
+                  "不同模特",
+                  "不同角度",
+                  "不同主图",
+                  "不同价位",
+                  "不同人群",
+                  "不同卖点",
+                  "不同场景"
+                ],
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                "resolvedKey": null
+              }
+            },
+            {
+              "dimensionKey": "dim_selling_point",
+              "splitExamplesPtr": {
+                "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+                "sourceRef": "rule_link_fission",
+                "value": [
+                  "不同模特",
+                  "不同角度",
+                  "不同主图",
+                  "不同价位",
+                  "不同人群",
+                  "不同卖点",
+                  "不同场景"
+                ],
+                "resolveStatus": "ok",
+                "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+                "resolvedKey": null
+              }
+            }
+          ],
+          "guardrailsPtr": {
+            "sourceField": "client_opportunity_policy.linkSplitMethod.guardrails",
+            "sourceRef": "rule_link_fission",
+            "value": [
+              "同款产品 + 不同主图",
+              "**图**：不同角度主图，如灯光、细节、性能、材质、文案。",
+              "真实货号必须分开。",
+              "主图、详情要错开，避免重复。",
+              "上架时间要错峰，建议隔几天。",
+              "搜索标题要不同，细分产品至少 2 个关键词不同。",
+              "SKU 命名要不同，至少有 1-2 个差异化命名。"
+            ],
+            "resolveStatus": "ok",
+            "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+            "resolvedKey": null
+          }
+        }
+      },
+      "draftPrompt": {
+        "system": "You are a deterministic link-fission planning assistant. For every dimension in recommendedDimensions, emit one fission plan row keyed by dimensionKey. Hard constraints: row count equals dimension count; every row cites the resolved splitExamples value; guardrails are echoed verbatim into a closing constraints section. Output JSON only with keys: fissionPlan[], guardrails[].",
+        "user": "Resolved slots:\n- linkFissionHints.recommendedDimensions: [{\"dimensionKey\": \"dim_keyword\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_price\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_image\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_audience\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_scene\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}, {\"dimensionKey\": \"dim_selling_point\", \"splitExamplesPtr\": {\"resolveStatus\": \"ok\", \"resolvedFrom\": \"projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json\", \"resolvedKey\": null, \"sourceField\": \"client_opportunity_policy.linkSplitMethod.splitPaths\", \"sourceRef\": \"rule_link_fission\", \"value\": [\"不同模特\", \"不同角度\", \"不同主图\", \"不同价位\", \"不同人群\", \"不同卖点\", \"不同场景\"]}}]\n- linkFissionHints.guardrailsPtr: [\"同款产品 + 不同主图\", \"**图**：不同角度主图，如灯光、细节、性能、材质、文案。\", \"真实货号必须分开。\", \"主图、详情要错开，避免重复。\", \"上架时间要错峰，建议隔几天。\", \"搜索标题要不同，细分产品至少 2 个关键词不同。\", \"SKU 命名要不同，至少有 1-2 个差异化命名。\"]\n- linkFissionHints.fissionRuleRef: rule_link_fission\n\nProduce the fission plan now."
+      },
+      "ptrTrace": [
+        {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+          "sourceRef": "rule_link_fission",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+          "sourceRef": "rule_link_fission",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+          "sourceRef": "rule_link_fission",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+          "sourceRef": "rule_link_fission",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+          "sourceRef": "rule_link_fission",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.splitPaths",
+          "sourceRef": "rule_link_fission",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+          "resolvedKey": null
+        },
+        {
+          "sourceField": "client_opportunity_policy.linkSplitMethod.guardrails",
+          "sourceRef": "rule_link_fission",
+          "sourceRefs": null,
+          "resolveStatus": "ok",
+          "resolvedFrom": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+          "resolvedKey": null
+        }
+      ],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_002__opportunity_level__link-fission-planner",
+      "opportunityId": "opportunity_002",
+      "blueprintId": "blueprint_opportunity_002",
+      "scenarioId": null,
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002",
+      "stage": "shelf",
+      "priorityHint": "P1",
+      "status": "blocked",
+      "blockedReasons": [
+        "high-severity gap shelf_signal_unresolved blocks link-fission-planner"
+      ],
+      "resolvedSlots": {},
+      "draftPrompt": {
+        "system": "",
+        "user": ""
+      },
+      "ptrTrace": [],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/scenarios/opportunity_002_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_002 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    },
+    {
+      "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+      "opportunityId": "opportunity_003",
+      "blueprintId": "blueprint_opportunity_003",
+      "scenarioId": null,
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003",
+      "stage": "shelf",
+      "priorityHint": "P1",
+      "status": "blocked",
+      "blockedReasons": [
+        "high-severity gap shelf_signal_unresolved blocks link-fission-planner"
+      ],
+      "resolvedSlots": {},
+      "draftPrompt": {
+        "system": "",
+        "user": ""
+      },
+      "ptrTrace": [],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/scenarios/opportunity_003_content_side/targetItemSelection",
+      "mainImageSlotPlanRef": null,
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_003 ← 需求卡 ds_001 ← 视觉承诺 vp_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    }
+  ]
+}

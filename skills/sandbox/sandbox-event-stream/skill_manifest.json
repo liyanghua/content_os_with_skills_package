@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "sandbox-event-stream",
+  "skillGroup": "sandbox",
+  "stage": "L6.sandbox",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把商机生成或项目复盘沙盘表达为可重放的阶段级事件流，用于可观测、提问与复盘后记忆抽取。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "sandboxSession", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "沙盘会话原始记录"},
+    {"alias": "roleOpinions", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "各角色论点"},
+    {"alias": "opportunityCards", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "opportunity cards，可选"},
+    {"alias": "reviewDecision", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "复盘决策，可选"}
+  ],
+  "outputs": [
+    {"alias": "events", "relativePath": "sandbox/events.jsonl", "format": "txt"},
+    {"alias": "sseReplayLog", "relativePath": "sandbox/sse_replay_log.json", "format": "json"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "SandboxSession", "optional": false, "source": "opportunity-sandbox-generation"}
+  ],
+  "produces": [
+    {"contract": "SandboxEventStream", "multiplicity": "single", "describes": "append-only 事件流，含 seed_generated/roles_created/discussion_started/argument_raised/risk_challenged/consensus_updated/report_generated/decision_finalized"}
+  ],
+  "preconditions": [
+    "存在沙盘会话需要可观测/可重放/可抽取"
+  ],
+  "postconditions": [
+    "事件流仅追加",
+    "事件中含证据/假设标记，保留异议"
+  ],
+  "fallbackPolicy": [
+    "缺角色论点时仍能记录会话粗粒度阶段"
+  ],
+  "guardrails": [
+    "不替代业务判断层",
+    "事件用 ref 而非内嵌大产物",
+    "保留挑战与异议"
+  ],
+  "tags": ["content-os", "sandbox", "event-stream"],
+  "relatedSkills": ["opportunity-sandbox-generation", "project-review-sandbox", "industry-memory"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "sandbox", "events"], "activationHints": ["sandbox session needs replay or memory extraction"]},
+    "openclaw": {"toolName": "sandbox-event-stream", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

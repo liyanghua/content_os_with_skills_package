@@ -1,0 +1,131 @@
+{
+  "packId": "industry_default_v1",
+  "packType": "industryDefault",
+  "industryId": "commerce_default",
+  "version": "0.1.0",
+  "dimensionWeights": {
+    "demandStrength": 0.18,
+    "trendStrength": 0.12,
+    "contentPotential": 0.12,
+    "shelfFit": 0.12,
+    "ownProductFit": 0.12,
+    "competitionGap": 0.1,
+    "visualConsistency": 0.08,
+    "dataQuality": 0.08,
+    "executionFeasibility": 0.08,
+    "riskGate": 0
+  },
+  "factWeights": {
+    "explicitPain": 1.0,
+    "purchaseIntent": 1.0,
+    "commentRepetition": 0.8,
+    "contentEngagement": 0.4,
+    "visualPromise": 0.35,
+    "transactionEvidence": 0.9,
+    "reviewProof": 0.7,
+    "ownProductCoverage": 0.8,
+    "priceBandCapability": 0.7,
+    "proofAssetCapability": 0.7
+  },
+  "thresholds": {},
+  "gateRules": [
+    "noDemandEvidence",
+    "weakDataQuality",
+    "visualOnlyClaim",
+    "noShelfFit",
+    "noEnterpriseFit",
+    "complianceRisk",
+    "promiseProofGap"
+  ],
+  "fallbackPolicy": {
+    "missingCategoryPack": "use_industry_default_and_mark_fallback",
+    "missingEnterpriseStrategy": "mark_enterprise_unknown"
+  },
+  "scenarioPolicy": {
+    "shelf_side": {
+      "languageRegister": "register_pro_zh_cn",
+      "hookPatterns": ["hook_stat_shock", "hook_question_trap"],
+      "mustAvoidPhrases": ["claim_misleading_compare", "claim_medical_promise", "claim_permanent_effect"]
+    },
+    "content_side": {
+      "languageRegister": "register_casual_zh_cn",
+      "hookPatterns": ["hook_pain_resonance", "hook_before_after"],
+      "mustAvoidPhrases": ["claim_medical_promise", "claim_permanent_effect"]
+    }
+  },
+  "visualExpressionPolicy": {
+    "shelfSide": {
+      "heroImage": {
+        "whiteBackground": true,
+        "productOccupancyMin": 0.5,
+        "headlineCharLimit": 8,
+        "mustShow": ["shot_white_background", "shot_close_up"],
+        "mustAvoid": ["claim_misleading_compare"]
+      },
+      "skuVariants": {
+        "minSkuCount": 3,
+        "differentiationDimensions": ["dim_keyword", "dim_price", "dim_image", "dim_audience", "dim_scene", "dim_selling_point"]
+      },
+      "video": {
+        "maxSeconds": 30,
+        "mustShow": ["shot_real_use_scene", "shot_close_up"],
+        "captionPolicy": "caption_platform_compliant"
+      },
+      "detailPage": {
+        "modules": [
+          "detail_block_selling_proof",
+          "detail_block_material_struct",
+          "detail_block_objection_q",
+          "detail_block_review_proof"
+        ],
+        "blockOrderPolicy": "fixed"
+      },
+      "compliance": {
+        "regulatedClaims": ["claim_medical_promise", "claim_permanent_effect"],
+        "forbiddenPhrasesRef": "shared/visual_expression_render_map.json#claim"
+      }
+    },
+    "contentSide": {
+      "videoStoryboard": {
+        "maxSeconds": 30,
+        "hookFrameSeconds": 3,
+        "painPointFrameSeconds": [0, 3],
+        "mustShow": ["frame_pain_point_open", "frame_promise_proof"],
+        "mustAvoid": ["claim_medical_promise"]
+      },
+      "script": {
+        "hookPattern": "hook_pain_resonance",
+        "languageRegister": "register_casual_zh_cn",
+        "mustAvoid": ["claim_medical_promise", "claim_permanent_effect"]
+      },
+      "audienceFraming": {
+        "anchorVoices": ["voice_self_talk", "voice_peer_talk"],
+        "scenePresets": ["scene_morning_rush", "scene_office_focus"]
+      }
+    }
+  },
+  "mainImageSlots": {
+    "count": 6,
+    "template": [
+      "hero_proof",
+      "before_after",
+      "scene_use",
+      "material_macro",
+      "size_compatibility",
+      "social_proof_review"
+    ]
+  },
+  "detailPageSlots": {
+    "count": 8,
+    "template": [
+      "selling_proof",
+      "before_after",
+      "material_structure",
+      "scene_use",
+      "size_compatibility",
+      "objection_answer",
+      "review_proof",
+      "ops_promise"
+    ]
+  }
+}

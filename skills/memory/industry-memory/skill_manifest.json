@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "industry-memory",
+  "skillGroup": "memory",
+  "stage": "L6.memory",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "从证据、卡片、评分、复盘与实验结果中抽取可复用的品类知识、证据模式、成败案例与策略演进记录。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "evidencePack", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "evidence pack"},
+    {"alias": "opportunityCards", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "opportunity cards"},
+    {"alias": "scoreGateResult", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "run-scoped", "description": "score gate 结果"},
+    {"alias": "reviewDecision", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "复盘决策，可选"},
+    {"alias": "experimentResult", "argName": "(llm-context)", "required": false, "type": "json", "pathScope": "run-scoped", "description": "实验结果，可选"},
+    {"alias": "categoryProfile", "argName": "(llm-context)", "required": true, "type": "json", "pathScope": "repo-scoped", "description": "品类画像"}
+  ],
+  "outputs": [
+    {"alias": "memoryItems", "relativePath": "memory/memory_items.jsonl", "format": "txt", "schemaRef": "shared/memory_schema.md"},
+    {"alias": "evidencePatterns", "relativePath": "memory/evidence_patterns.json", "format": "json"},
+    {"alias": "strategyEvolutionRecords", "relativePath": "memory/strategy_evolution_records.json", "format": "json"}
+  ],
+  "scripts": [],
+  "consumes": [
+    {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "CandidateOpportunityCards", "optional": false, "source": "opportunity-card"},
+    {"contract": "ScoreGateResult", "optional": false, "source": "opportunity-score-gate"},
+    {"contract": "CategoryProfile", "optional": false, "source": "onboarding"}
+  ],
+  "produces": [
+    {"contract": "IndustryMemoryItem", "multiplicity": "list", "describes": "可复用判断材料：category_knowledge/success_case/failure_case/evidence_pattern/strategy_evolution/risk_pattern"}
+  ],
+  "preconditions": [
+    "已有复盘、实验反馈或重复出现的证据模式"
+  ],
+  "postconditions": [
+    "每条 memory 引用 artifact ref 或 evidence ref"
+  ],
+  "fallbackPolicy": [
+    "缺实验结果时仍可抽取证据模式与品类知识"
+  ],
+  "guardrails": [
+    "memory 必须引用 artifact/evidence ref",
+    "不存原始私有数据或临时会话进度"
+  ],
+  "tags": ["content-os", "memory"],
+  "relatedSkills": ["project-review-sandbox", "experiment-feedback", "training-dataset-builder"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "memory"], "activationHints": ["after review or experiment feedback"]},
+    "openclaw": {"toolName": "industry-memory", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "opportunity-translation",
+  "skillGroup": "reasoning",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "Legacy：把 insight 翻译为 product / content / shelf / experiment 行动方向，作为 candidate_opportunity_cards 的兼容入口。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "deprecation": {"status": "legacy", "replacedBy": "insight-report (candidate cards) + opportunity-execution-blueprint (handoff)"},
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "directions", "relativePath": "insight/opportunity_directions.json", "format": "json"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_opportunity_directions.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 30},
+    {"name": "validate", "entry": "scripts/validate_opportunity_translation.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "InsightReport", "optional": false, "source": "insight-report"}
+  ],
+  "produces": [
+    {"contract": "OpportunityDirections", "multiplicity": "single"}
+  ],
+  "preconditions": ["insight_report.json 已写入"],
+  "postconditions": ["opportunity_directions.json 写入成功"],
+  "fallbackPolicy": ["主链不再依赖此产物；缺失不阻塞 score-gate"],
+  "guardrails": ["仅作兼容；不打分、不下排序；新链路应直连 candidate_opportunity_cards"],
+  "tags": ["content-os", "legacy", "translation"],
+  "relatedSkills": ["insight-report", "opportunity-card"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "legacy"], "activationHints": ["only when explicitly requested for legacy view"]},
+    "openclaw": {"toolName": "opportunity-translation", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

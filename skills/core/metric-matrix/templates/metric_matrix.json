@@ -1,0 +1,57 @@
+{
+  "taskId": "",
+  "skillName": "metric-matrix",
+  "createdAt": "",
+  "inputRefs": {
+    "artifactRoot": "",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "preflight": {
+    "status": "pending|passed|warning|failed",
+    "issues": [],
+    "warnings": []
+  },
+  "sourceDiscovery": {},
+  "contentEngagement": {
+    "summary": {},
+    "metrics": [],
+    "topContent": []
+  },
+  "marketCompetition": {
+    "ownMarketPerformance": {
+      "qualityStatus": "verified|needs_review",
+      "topRevenueGoods": [],
+      "topGrowthGoods": []
+    },
+    "trueCompetitors": {
+      "qualityStatus": "verified|needs_review",
+      "topRevenueGoods": [],
+      "topGrowthGoods": []
+    },
+    "priceBands": [],
+    "ownershipResolution": {
+      "identitySource": "",
+      "ownershipUnknown": false,
+      "counts": {},
+      "ownershipConflicts": [],
+      "warnings": []
+    }
+  },
+  "ownProductPerformance": {
+    "summary": {},
+    "metrics": [],
+    "topGoods": [],
+    "dailyTrend": {},
+    "dataQuality": {}
+  },
+  "dataQuality": {
+    "warnings": []
+  },
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "checks": {},
+    "issues": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "opportunity-blueprint",
+  "description": "gapType -> human-readable label registry for opportunity-blueprint reasoning chain. Reasoning artifacts (execution_blueprint.json, opportunity_action_plan.json) only carry gapType + neutral pointers; downstream renderers (action-plan markdown, opportunity-expression) MUST resolve labels via this table.",
+  "labels": {
+    "demand_signal_unresolved": {
+      "zh": "需求信号未能绑定到候选机会卡证据链",
+      "en": "Demand signal cannot be bound to candidate opportunity card evidence chain",
+      "severityHint": "high"
+    },
+    "visual_signal_unresolved": {
+      "zh": "视觉承诺信号未能绑定到候选机会卡证据链",
+      "en": "Visual promise signal cannot be bound to candidate opportunity card evidence chain",
+      "severityHint": "high"
+    },
+    "shelf_signal_unresolved": {
+      "zh": "货架适配信号未能绑定到候选机会卡证据链",
+      "en": "Shelf-fit signal cannot be bound to candidate opportunity card evidence chain",
+      "severityHint": "high"
+    },
+    "visual_proof_missing": {
+      "zh": "视觉承诺缺少可验证的证据素材",
+      "en": "Visual promise is missing verifiable proof asset",
+      "severityHint": "high",
+      "evidenceTaskZh": "补拍真人试戴前后对比、近景材质/网底、真实评价或买家秀证明。"
+    },
+    "shelf_sku_missing": {
+      "zh": "缺少自有 SKU 承接该需求方向",
+      "en": "No owned SKU fits the demand direction",
+      "severityHint": "high"
+    },
+    "demand_evidence_coverage_gap": {
+      "zh": "需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断",
+      "en": "Demand evidence coverage is insufficient (single-platform / missing repurchase, etc.); data quality degraded but non-blocking",
+      "severityHint": "medium",
+      "evidenceTaskZh": "补充不同平台、不同证据类型的用户原话或交易验证。"
+    },
+    "side_routing_empty": {
+      "zh": "shelf-side 与 content-side 路由均未命中，仅产 fallback 场景",
+      "en": "Both shelf-side and content-side routing failed; only fallback scenario emitted",
+      "severityHint": "high"
+    },
+    "over_split": {
+      "zh": "切片数量超过 side 上限，已截断",
+      "en": "Slice count exceeded per-side cap and was truncated",
+      "severityHint": "medium"
+    },
+    "link_fission_dimensions_insufficient": {
+      "zh": "链路裂变可用维度不足 2 个",
+      "en": "Fewer than two link-fission dimensions available",
+      "severityHint": "medium"
+    },
+    "visual_expression_policy_missing": {
+      "zh": "三层 visualExpressionPolicy 全空，shotList 走默认序列",
+      "en": "All three layers of visualExpressionPolicy are empty; shotList falls back to defaults",
+      "severityHint": "medium"
+    },
+    "render_map_missing": {
+      "zh": "命中的枚举键不在 render-map 允许集（行业/品类/租户全空）",
+      "en": "Enum key not present in render-map allow-set (industry / category / tenant)",
+      "severityHint": "medium"
+    },
+    "gate_rejected": {
+      "zh": "score-gate 已拒绝该机会，仅记录 gap 不再生成 scenario",
+      "en": "Opportunity rejected by score-gate; gap recorded without further scenario emission",
+      "severityHint": "high"
+    },
+    "trend_signal_unresolved": {
+      "zh": "趋势信号未能绑定到候选机会卡证据链",
+      "en": "Trend signal cannot be bound to candidate opportunity card evidence chain",
+      "severityHint": "medium"
+    },
+    "metric_trace_missing": {
+      "zh": "指标矩阵未能溯源到任一指标组（contentEngagement / marketCompetition / ownProductPerformance / dataQuality）",
+      "en": "Metric matrix has no resolvable group (contentEngagement / marketCompetition / ownProductPerformance / dataQuality)",
+      "severityHint": "medium"
+    }
+  }
+}

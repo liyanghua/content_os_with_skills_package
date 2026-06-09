@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>机会评分列表</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #172026;
+      --muted: #63707c;
+      --line: #dfe5ea;
+      --green: #0f7a4f;
+      --amber: #946200;
+      --red: #b42318;
+      --blue: #2454a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    main {
+      width: min(1180px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+    header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .meta div, .score-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+    }
+    .meta div {
+      padding: 12px;
+    }
+    .meta span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .meta strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 16px;
+    }
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .score-card {
+      position: relative;
+      padding: 22px;
+      min-width: 0;
+    }
+    .rank {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+    .path-title {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    p, ul {
+      margin: 0;
+      color: #2d3943;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .status-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .band, .recommendation {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      background: #eef2f6;
+    }
+    .band.high { color: var(--green); background: #e8f5ef; }
+    .band.medium { color: var(--amber); background: #fff4d8; }
+    .band.low { color: #5b6270; background: #edf0f3; }
+    .band.blocked { color: var(--red); background: #fdeceb; }
+    .dimensions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .dim {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      min-width: 0;
+      background: #fbfcfd;
+    }
+    .dim strong, .dim span {
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .dim span {
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .dim p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    details {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      color: var(--muted);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #394552;
+    }
+    @media (max-width: 820px) {
+      main { width: min(100vw - 24px, 720px); padding-top: 22px; }
+      h1 { font-size: 28px; }
+      .meta, .list, .dimensions { grid-template-columns: 1fr; }
+      .score-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>机会评分列表</h1>
+      <div class="meta">
+        <div><span>默认排序口径</span><strong>客户适配排序</strong></div>
+        <div><span>机会数量</span><strong>3</strong></div>
+        <div><span>客户策略状态</span><strong>available</strong></div>
+        <div><span>企业数据状态</span><strong>available</strong></div>
+      </div>
+    </header>
+    <section class="list">
+      <article class="score-card"><div class="rank">#1</div><h2>自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证</h2><div class="status-row"><span class="band medium">中</span><span class="recommendation">补证明后验证</span></div><section><h3>为什么排在这里</h3><p>自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证 已有候选机会证据链，但当前触发 promiseProofGap，需要先补齐关键证明。</p></section><section><h3>关键维度</h3><div class="dimensions"><div class="dim"><strong>需求</strong><span>强</span><p>存在明确用户痛点和购买意图证据。</p></div><div class="dim"><strong>内容</strong><span>强</span><p>内容互动指标可支持低成本内容验证。</p></div><div class="dim"><strong>趋势</strong><span>强</span><p>趋势与增长事实指向该机会方向。</p></div><div class="dim"><strong>货架</strong><span>强</span><p>货架事实显示该方向存在商品化承接。</p></div><div class="dim"><strong>执行可行性</strong><span>强</span><p>候选机会已有初步验证路径，可进入 score-gate 排序。</p></div><div class="dim"><strong>视觉</strong><span>中</span><p>视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。</p></div><div class="dim"><strong>数据质量</strong><span>中</span><p>综合报告质量与指标矩阵质量决定该机会是否适合进入评分。</p></div></div></section><section><h3>Gate 提示</h3><p>promiseProofGap</p></section><section><h3>需要补什么证据</h3><ul><li>需要继续确认差异化角度和同质化风险。</li><li>发现 449 条品牌与店铺归属冲突，已从强聚合中排除。</li><li>发现 7 条自有商品指标日期异常，已从趋势聚合中排除。</li><li>仍需确认具体 SKU、主图、评价与价格带承接。</li><li>缺少 enterprise capability/constraint/evidence 输入。</li><li>缺少企业约束画像。</li></ul></section><section><h3>推荐动作</h3><h3 class="path-title">推荐动作路径</h3><p>改品优化</p></section><section><h3>客户策略命中</h3><ul><li>有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。</li><li>发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。</li><li>高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。</li><li>视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。</li></ul></section><details class="trace"><summary>查看评分追溯</summary><ul><li>通用精确分：0.7745</li><li>客户适配精确分：0.7148</li><li>维度权重：demandStrength:0.2045、trendStrength:0.1364、contentPotential:0.1364、shelfFit:0.1364、competitionGap:0.1136、visualConsistency:0.0909、dataQuality:0.0909、executionFeasibility:0.0909</li><li>证据引用：ev_00008、ev_00009、ev_00011、ev_00016、ev_00017、ev_00034、ev_00035、ev_00036、ev_00038、ev_00043、ev_00051、ev_00077</li></ul></details></article><article class="score-card"><div class="rank">#2</div><h2>自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证</h2><div class="status-row"><span class="band medium">中</span><span class="recommendation">补证明后验证</span></div><section><h3>为什么排在这里</h3><p>自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证 已有候选机会证据链，但当前触发 promiseProofGap，需要先补齐关键证明。</p></section><section><h3>关键维度</h3><div class="dimensions"><div class="dim"><strong>需求</strong><span>强</span><p>存在明确用户痛点和购买意图证据。</p></div><div class="dim"><strong>内容</strong><span>强</span><p>内容互动指标可支持低成本内容验证。</p></div><div class="dim"><strong>趋势</strong><span>强</span><p>趋势与增长事实指向该机会方向。</p></div><div class="dim"><strong>执行可行性</strong><span>强</span><p>候选机会已有初步验证路径，可进入 score-gate 排序。</p></div><div class="dim"><strong>数据质量</strong><span>中</span><p>综合报告质量与指标矩阵质量决定该机会是否适合进入评分。</p></div><div class="dim"><strong>自有商品</strong><span>中</span><p>已发现自有商品和经营指标，可进入企业适配判断。</p></div><div class="dim"><strong>客户策略</strong><span>中</span><p>已发现客户策略规则，可用于客户适配排序和后续动作方案。</p></div></div></section><section><h3>Gate 提示</h3><p>promiseProofGap</p></section><section><h3>需要补什么证据</h3><ul><li>缺少该机会的视觉承诺或证明素材证据。</li><li>缺少该机会的货架承接、竞品或自有商品证据。</li><li>缺少真实竞品对比证据。</li><li>发现 449 条品牌与店铺归属冲突，已从强聚合中排除。</li><li>发现 7 条自有商品指标日期异常，已从趋势聚合中排除。</li><li>仍需确认具体 SKU、主图、评价与价格带承接。</li></ul></section><section><h3>推荐动作</h3><h3 class="path-title">推荐动作路径</h3><p>改品优化</p></section><section><h3>客户策略命中</h3><ul><li>有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。</li><li>发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。</li><li>高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。</li><li>视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。</li></ul></section><details class="trace"><summary>查看评分追溯</summary><ul><li>通用精确分：0.693</li><li>客户适配精确分：0.6595</li><li>维度权重：demandStrength:0.2045、trendStrength:0.1364、contentPotential:0.1364、shelfFit:0.1364、competitionGap:0.1136、visualConsistency:0.0909、dataQuality:0.0909、executionFeasibility:0.0909</li><li>证据引用：ev_00008、ev_00009、ev_00011、ev_00016、ev_00017、ev_00034、ev_00035、ev_00036、ev_00038、ev_00043、ev_00051、ev_00077</li></ul></details></article><article class="score-card"><div class="rank">#3</div><h2>自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景</h2><div class="status-row"><span class="band medium">中</span><span class="recommendation">补证明后验证</span></div><section><h3>为什么排在这里</h3><p>自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景 已有候选机会证据链，但当前触发 promiseProofGap，需要先补齐关键证明。</p></section><section><h3>关键维度</h3><div class="dimensions"><div class="dim"><strong>需求</strong><span>强</span><p>存在明确用户痛点和购买意图证据。</p></div><div class="dim"><strong>内容</strong><span>强</span><p>内容互动指标可支持低成本内容验证。</p></div><div class="dim"><strong>执行可行性</strong><span>强</span><p>候选机会已有初步验证路径，可进入 score-gate 排序。</p></div><div class="dim"><strong>视觉</strong><span>中</span><p>视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。</p></div><div class="dim"><strong>数据质量</strong><span>中</span><p>综合报告质量与指标矩阵质量决定该机会是否适合进入评分。</p></div><div class="dim"><strong>自有商品</strong><span>中</span><p>已发现自有商品和经营指标，可进入企业适配判断。</p></div><div class="dim"><strong>客户策略</strong><span>中</span><p>已发现客户策略规则，可用于客户适配排序和后续动作方案。</p></div></div></section><section><h3>Gate 提示</h3><p>promiseProofGap</p></section><section><h3>需要补什么证据</h3><ul><li>缺少该机会的趋势或增长证据。</li><li>缺少该机会的货架承接、竞品或自有商品证据。</li><li>缺少真实竞品对比证据。</li><li>发现 449 条品牌与店铺归属冲突，已从强聚合中排除。</li><li>发现 7 条自有商品指标日期异常，已从趋势聚合中排除。</li><li>仍需确认具体 SKU、主图、评价与价格带承接。</li></ul></section><section><h3>推荐动作</h3><h3 class="path-title">推荐动作路径</h3><p>改品优化</p></section><section><h3>客户策略命中</h3><ul><li>有自有商品承接时优先改品，围绕痛点升级卖点、主图、详情、评价和价格带。</li><li>发现增长赛道、需求空白、竞争空白或风格工艺趋势时，先做新品/新 SKU 验证。</li><li>高潜方向可以按词、价、图、人、场、性拆分链接，做一品百链接裂变测试。</li><li>视觉表达需要先对应人群、场景和购买理由，图片只证明视觉承诺，不能单独证明真实需求。</li></ul></section><details class="trace"><summary>查看评分追溯</summary><ul><li>通用精确分：0.6793</li><li>客户适配精确分：0.6503</li><li>维度权重：demandStrength:0.2045、trendStrength:0.1364、contentPotential:0.1364、shelfFit:0.1364、competitionGap:0.1136、visualConsistency:0.0909、dataQuality:0.0909、executionFeasibility:0.0909</li><li>证据引用：ev_00008、ev_00009、ev_00011、ev_00016、ev_00017、ev_00034、ev_00035、ev_00036、ev_00038、ev_00043、ev_00051、ev_00077</li></ul></details></article>
+    </section>
+  </main>
+</body>
+</html>

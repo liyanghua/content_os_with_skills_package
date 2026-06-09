@@ -1,0 +1,39 @@
+# Local OS and editor noise
+.DS_Store
+.cursor/
+.vscode/
+.idea/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv*/
+
+# JavaScript dependencies and build outputs
+node_modules/
+.next/
+out/
+dist/
+
+# Runtime and temporary outputs
+tmp/
+*.log
+data/*.sqlite
+data/*.db
+
+# Credentials and local-only setup files
+.env
+.env.*
+key_config.md
+user_pass.md
+clone_code.sh
+
+# The inner Content OS app repository is optional and intentionally excluded.
+content-os/
+
+# Optional third-party skill clones should be installed separately.
+external_skills/

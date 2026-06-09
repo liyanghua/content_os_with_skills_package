@@ -1,0 +1,18 @@
+{
+  "feedbackId": "",
+  "taskId": "",
+  "opportunityId": "",
+  "experimentRef": "",
+  "outcomeLabel": "inconclusive",
+  "metricSnapshot": {},
+  "strategyFeedbackSignals": [
+    {
+      "target": "demandStrength",
+      "signal": "",
+      "direction": "increase|decrease|keep|unknown",
+      "reason": ""
+    }
+  ],
+  "memoryCandidateRefs": [],
+  "trainingSampleCandidate": true
+}

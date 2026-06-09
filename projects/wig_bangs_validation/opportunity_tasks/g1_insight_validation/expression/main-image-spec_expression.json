@@ -1,0 +1,110 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "main-image-spec",
+  "skillScope": "scenario",
+  "executionStage": "shelf",
+  "createdAt": "2026-06-07T14:31:08.982942+00:00",
+  "sourceRefs": {
+    "briefRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/execution/main-image-spec_brief.json",
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "actionPlanRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json",
+    "demandSignalsRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/demand_signals.json",
+    "visualHypothesesRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/visual_hypotheses.json",
+    "shelfFitRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/reasoning/shelf_fit_report.json",
+    "candidateCardRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/candidate_opportunity_cards.json",
+    "resolvedPackRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json",
+    "templatesRef": "/Users/yichen/Desktop/OntologyBrain/content_os/skills/core/opportunity-expression/templates/prompt_templates.json"
+  },
+  "stats": {
+    "ready": 0,
+    "blocked": 1,
+    "skipped": 0,
+    "total": 1,
+    "ptrTotal": 0,
+    "ptrResolved": 0,
+    "ptrFieldUnresolved": 0,
+    "ptrRefUnknown": 0,
+    "ptrEmpty": 0
+  },
+  "opportunitySlices": [
+    {
+      "opportunityId": "opportunity_001",
+      "stats": {
+        "ready": 0,
+        "blocked": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "items": [
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__main-image-spec",
+          "opportunityId": "opportunity_001",
+          "blueprintId": "blueprint_opportunity_001",
+          "scenarioId": "opportunity_001_shelf_side",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "stage": "shelf",
+          "priorityHint": "P1",
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_proof_missing blocks main-image-spec"
+          ],
+          "resolvedSlots": {},
+          "draftPrompt": {
+            "system": "",
+            "user": ""
+          },
+          "ptrTrace": [],
+          "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+          "mainImageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/mainImageSlotPlan",
+          "detailPageSlotPlanRef": null,
+          "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+        }
+      ]
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "stats": {
+        "ready": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "items": []
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "stats": {
+        "ready": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "total": 0
+      },
+      "items": []
+    }
+  ],
+  "items": [
+    {
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__main-image-spec",
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scenarioId": "opportunity_001_shelf_side",
+      "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+      "stage": "shelf",
+      "priorityHint": "P1",
+      "status": "blocked",
+      "blockedReasons": [
+        "high-severity gap visual_proof_missing blocks main-image-spec"
+      ],
+      "resolvedSlots": {},
+      "draftPrompt": {
+        "system": "",
+        "user": ""
+      },
+      "ptrTrace": [],
+      "targetItemRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/targetItemSelection",
+      "mainImageSlotPlanRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/scenarios/opportunity_001_shelf_side/mainImageSlotPlan",
+      "detailPageSlotPlanRef": null,
+      "activePathSummary": "机会卡 opportunity_001 ← 需求卡 ds_001 ← 趋势卡 ts_001 ← 视觉承诺 vp_001 ← 货架适配 sf_001 ← 我方事实 (天空树 #886079113731 月销 ¥184万)"
+    }
+  ]
+}

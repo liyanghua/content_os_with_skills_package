@@ -1,0 +1,34 @@
+{
+  "packId": "category_desk_mat_pack_v1",
+  "packType": "categoryBest",
+  "categoryId": "desk_mat",
+  "categoryName": "desk_mat",
+  "baseIndustryPackRef": "industry_default_v1",
+  "version": "0.1.0",
+  "dimensionOverrides": {
+    "visualConsistency": "+0.03",
+    "shelfFit": "+0.02"
+  },
+  "factOverrides": {
+    "wipeTestProof": "+0.25",
+    "sizeReferenceProof": "+0.15"
+  },
+  "thresholdOverrides": {},
+  "categoryGates": ["promiseProofGap", "surfaceGlareRisk"],
+  "themeClusteringPolicy": {
+    "minEvidenceRefsPerTheme": 1,
+    "strongPatternPriority": ["full_chain_thread", "demand_shelf_fit"],
+    "splitPreference": ["scene", "material"],
+    "fallbackMode": "merge_to_primary"
+  },
+  "evidencePreference": {
+    "prefer": ["reviewProof", "wipeTestProof", "sizeReferenceProof"],
+    "doNotOverweight": ["contentEngagement", "visualPromise"]
+  },
+  "applicableScenes": ["opportunity_discovery", "content_strategy", "shelf_repair"],
+  "knownFailureModes": [
+    "visual promise strong but no cleaning proof",
+    "surface material claim lacks close-up evidence"
+  ],
+  "learnedFromRuns": []
+}

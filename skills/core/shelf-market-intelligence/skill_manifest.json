@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "shelf-market-intelligence",
+  "skillGroup": "core",
+  "stage": "L1.collection",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "采集货架平台市场与自营接口数据，输出全量 shelf evidence candidates 与市场快照，不产 insight。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "shelfManifest", "relativePath": "shelf/raw_shelf_manifest.json", "format": "json"},
+    {"alias": "shelfCandidates", "relativePath": "shelf/shelf_evidence_candidates.json", "format": "json"},
+    {"alias": "shelfSnapshot", "relativePath": "shelf/shelf_market_snapshot.json", "format": "json"}
+  ],
+  "scripts": [
+    {"name": "run-collection", "entry": "scripts/run_shelf_collection.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 300},
+    {"name": "build-candidates", "entry": "scripts/build_shelf_evidence_candidates.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60}
+  ],
+  "consumes": [],
+  "produces": [
+    {"contract": "ShelfEvidenceCandidates", "multiplicity": "single"},
+    {"contract": "ShelfMarketSnapshot", "multiplicity": "single"}
+  ],
+  "preconditions": ["货架接口凭据可用", "目标类目已确定"],
+  "postconditions": ["shelf_evidence_candidates 覆盖 raw_shelf_manifest 中已采集货架记录，shelf_market_snapshot 至少其一写入成功"],
+  "fallbackPolicy": ["接口失败时降级为 cached snapshot 并标记 stats.fromCache=true"],
+  "guardrails": ["不出 insight / opportunity / score；shelf_evidence_candidates 不抽样、不降噪；不在脚本里写企业 ID，凭据走运行时注入"],
+  "tags": ["content-os", "shelf", "market-intelligence"],
+  "relatedSkills": ["data-collection", "collection-visualization", "evidence-pack", "shelf-fit-analysis"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "shelf", "market-intelligence"], "activationHints": ["new shelf-side question"]},
+    "openclaw": {"toolName": "shelf-market-intelligence", "permissions": {"fs": ["read", "write"], "net": ["allow"]}, "workingDirScope": "run"}
+  }
+}

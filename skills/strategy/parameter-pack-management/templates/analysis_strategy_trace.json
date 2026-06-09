@@ -1,0 +1,41 @@
+{
+  "taskId": "",
+  "resolvedPackId": "",
+  "strategyRefs": {
+    "baseIndustryPackRef": "",
+    "categoryPackRef": "",
+    "enterpriseStrategyRef": null,
+    "enterpriseProfileRef": null,
+    "clientOpportunityPolicyRef": null
+  },
+  "fallbackFlags": {
+    "categoryStrategyFallback": false,
+    "enterpriseStrategyMissing": false,
+    "enterpriseProfileMissing": false,
+    "clientPolicyMissing": false,
+    "evidenceMappingFallback": false
+  },
+  "appliedOverrides": [
+    {
+      "source": "industryDefault|categoryBest|enterpriseStrategy",
+      "target": "dimensionWeights|factWeights|thresholds|activeGates",
+      "field": "",
+      "before": null,
+      "after": null,
+      "reason": "",
+      "evidenceRefs": []
+    }
+  ],
+  "activeGates": [],
+  "missingStrategyInputs": [],
+  "reasoningConsumers": [
+    "demand-analysis",
+    "trend-insight",
+    "visual-demand-probe",
+    "shelf-fit-analysis"
+  ],
+  "downstreamConsumers": [
+    "insight-report",
+    "opportunity-score-gate"
+  ]
+}

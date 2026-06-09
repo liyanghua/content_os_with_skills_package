@@ -1,0 +1,28 @@
+{
+  "enterpriseId": "sky_tree",
+  "enterpriseName": "天空树",
+  "version": "0.1.0",
+  "enterpriseIdentity": {
+    "ownBrandNames": [
+      "天空树"
+    ],
+    "ownBrandAliases": [
+      "Sky Tree"
+    ],
+    "ownShopNames": [
+      "天空树旗舰店",
+      "沐妍假发旗舰店"
+    ],
+    "ownShopIds": [
+      "369140217"
+    ],
+    "matchPolicy": "exact_or_alias"
+  },
+  "ownedDataRefs": {
+    "ownGoodsRef": "shelf/raw/own_goods.json",
+    "ownGoodsMetricsRef": "shelf/raw/own_goods_metrics_nd.json"
+  },
+  "notes": [
+    "天空树 is the own brand for g1_insight_validation; market list entries matching this identity are own market performance, not competitors."
+  ]
+}

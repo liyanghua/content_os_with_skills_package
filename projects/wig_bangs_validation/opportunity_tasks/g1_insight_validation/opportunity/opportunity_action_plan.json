@@ -1,0 +1,3510 @@
+{
+  "taskId": "g1_insight_validation",
+  "skillName": "opportunity-action-plan",
+  "createdAt": "2026-06-07T14:22:00.672285+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "scoreGateRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/score_gate_result.json",
+    "blueprintRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+    "resolvedParameterPackRef": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/strategy/resolved_parameter_pack.json"
+  },
+  "opportunityCount": 3,
+  "handoffTallies": {
+    "ready": 9,
+    "blocked": 10,
+    "skipped": 0
+  },
+  "opportunityHandoffs": [
+    {
+      "opportunityId": "opportunity_001",
+      "blueprintId": "blueprint_opportunity_001",
+      "scoreBand": "medium",
+      "recommendedPath": "modify_existing_product",
+      "gateDecision": {
+        "base": "evaluate",
+        "clientAdjusted": "evaluate"
+      },
+      "sideRouting": {
+        "shelfSide": true,
+        "contentSide": true
+      },
+      "sourceTrace": {
+        "scoreGateRef": "opportunity/score_gate_result.json#opportunity_001",
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/0",
+        "candidateCardRef": "insight/candidate_opportunity_cards.json#opportunity_001",
+        "demandSignalsRef": "reasoning/demand_signals.json",
+        "visualHypothesesRef": "reasoning/visual_hypotheses.json",
+        "shelfFitRef": "reasoning/shelf_fit_report.json",
+        "trendSignalsRef": "reasoning/trend_signals.json",
+        "metricMatrixRef": "metrics/metric_matrix.json",
+        "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+        "resolvedPackRef": "strategy/resolved_parameter_pack.json",
+        "primarySignals": {
+          "demandSignalId": "ds_001",
+          "visualPromiseId": "vp_001",
+          "shelfFitSignalId": "sf_001"
+        },
+        "signalResolution": {
+          "demand": {
+            "selectedId": "ds_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "ds_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "trend": {
+            "selectedId": "ts_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "ts_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "visual": {
+            "selectedId": "vp_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "vp_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "shelf": {
+            "selectedId": "sf_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "sf_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          }
+        },
+        "metricResolution": {
+          "matchMode": "metric_support",
+          "sourceMetricRefs": [
+            "metrics/metric_matrix.json"
+          ],
+          "metricGroups": [
+            "contentEngagement",
+            "marketCompetition",
+            "ownProductPerformance",
+            "dataQuality"
+          ],
+          "warnings": [
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+          ],
+          "unresolvedGroups": []
+        },
+        "fiveDimensionTrace": {
+          "demand": {
+            "signalIds": [
+              "ds_001"
+            ],
+            "evidenceIds": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077",
+              "ev_00080",
+              "ev_00091",
+              "ev_00096",
+              "ev_00097",
+              "ev_00117",
+              "ev_00119",
+              "ev_00121",
+              "ev_00138",
+              "ev_00146",
+              "ev_00153",
+              "ev_00168",
+              "ev_00175",
+              "ev_00179",
+              "ev_00182",
+              "ev_00185",
+              "ev_00190",
+              "ev_00191",
+              "ev_00195",
+              "ev_00201",
+              "ev_00210",
+              "ev_00216",
+              "ev_00221",
+              "ev_00233",
+              "ev_00234",
+              "ev_00235",
+              "ev_00237",
+              "ev_00241",
+              "ev_00242",
+              "ev_00243",
+              "ev_00244",
+              "ev_00247",
+              "ev_00248",
+              "ev_00260",
+              "ev_00268",
+              "ev_00270"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/demandStrength"
+            ],
+            "qualityStatus": "supported"
+          },
+          "trend": {
+            "signalIds": [
+              "ts_001"
+            ],
+            "evidenceIds": [
+              "ev_00310",
+              "ev_00311",
+              "ev_00312",
+              "ev_00313",
+              "ev_00314",
+              "ev_00315",
+              "ev_00316",
+              "ev_00317",
+              "ev_00318",
+              "ev_00319"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/trendStrength"
+            ],
+            "qualityStatus": "supported"
+          },
+          "visual": {
+            "promiseIds": [
+              "vp_001"
+            ],
+            "evidenceIds": [
+              "ev_00001",
+              "ev_00067",
+              "ev_00133",
+              "ev_00155",
+              "ev_00161",
+              "ev_00227",
+              "ev_00111",
+              "ev_00158",
+              "ev_00205"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/visualConsistency"
+            ],
+            "missingEvidenceRefs": [
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/0",
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/1"
+            ],
+            "qualityStatus": "partial"
+          },
+          "metric": {
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json"
+            ],
+            "metricGroups": [
+              "contentEngagement",
+              "marketCompetition",
+              "ownProductPerformance",
+              "dataQuality"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/dataQuality",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/contentPotential",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/competitionGap",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/executionFeasibility"
+            ],
+            "warnings": [
+              "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+              "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+            ],
+            "qualityStatus": "partial"
+          },
+          "shelf": {
+            "signalIds": [
+              "sf_001"
+            ],
+            "evidenceIds": [
+              "ev_00271",
+              "ev_00272",
+              "ev_00273",
+              "ev_00274",
+              "ev_00275",
+              "ev_00281",
+              "ev_00282",
+              "ev_00283",
+              "ev_00284",
+              "ev_00285",
+              "ev_00286",
+              "ev_00276",
+              "ev_00277",
+              "ev_00278",
+              "ev_00280"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_001/baseDimensionFacts/shelfFit"
+            ],
+            "ownershipRefs": [
+              "insight/candidate_opportunity_cards.json#candidateOpportunityCards/opportunity_001/metricSupport/marketCompetition/ownershipResolution"
+            ],
+            "qualityStatus": "supported"
+          }
+        }
+      },
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/0",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_001/sourceTrace/fiveDimensionTrace",
+      "traceCoverageRollup": {
+        "title-optimizer": {
+          "requiredDimensions": [
+            "demand"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "main-image-spec": {
+          "requiredDimensions": [
+            "demand",
+            "visual",
+            "shelf"
+          ],
+          "contextDimensions": []
+        },
+        "detail-page-builder": {
+          "requiredDimensions": [
+            "demand",
+            "visual",
+            "shelf"
+          ],
+          "contextDimensions": [
+            "metric"
+          ]
+        },
+        "video-storyboard": {
+          "requiredDimensions": [
+            "demand",
+            "visual"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "content-script": {
+          "requiredDimensions": [
+            "demand",
+            "visual"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "link-fission-planner": {
+          "requiredDimensions": [
+            "demand",
+            "shelf",
+            "metric"
+          ],
+          "contextDimensions": [
+            "trend"
+          ]
+        },
+        "new-product-validation": {
+          "requiredDimensions": [
+            "demand",
+            "shelf",
+            "metric"
+          ],
+          "contextDimensions": [
+            "trend",
+            "visual"
+          ]
+        }
+      },
+      "executionHandoffs": [
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__title-optimizer",
+          "executionSkill": "title-optimizer",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')].scenarios[?(@.scenarioId=='opportunity_001_shelf_side')]",
+            "requires": [
+              "scenario.firstScreen.headlinePtr",
+              "scenario.firstScreen.sublinePtr"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "counterEvidenceRefs": [
+            {
+              "stage": "demand",
+              "type": "shelf_gap",
+              "evidenceIds": [
+                "ev_00307",
+                "ev_00308",
+                "ev_00309"
+              ],
+              "text": "需求侧存在自有货架转化弱项：Own product goods_id=858945669535 shows refund_rate=0.0000 a…"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_001_content_side__title-optimizer",
+          "executionSkill": "title-optimizer",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')].scenarios[?(@.scenarioId=='opportunity_001_content_side')]",
+            "requires": [
+              "scenario.firstScreen.headlinePtr",
+              "scenario.firstScreen.sublinePtr"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "counterEvidenceRefs": [
+            {
+              "stage": "demand",
+              "type": "shelf_gap",
+              "evidenceIds": [
+                "ev_00307",
+                "ev_00308",
+                "ev_00309"
+              ],
+              "text": "需求侧存在自有货架转化弱项：Own product goods_id=858945669535 shows refund_rate=0.0000 a…"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__main-image-spec",
+          "executionSkill": "main-image-spec",
+          "executionStage": "shelf",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')].scenarios[?(@.scenarioId=='opportunity_001_shelf_side')]",
+            "requires": [
+              "scenario.shotList[*]",
+              "scenario.firstScreen.proofAssetPtr"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_proof_missing blocks main-image-spec"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual",
+              "shelf"
+            ],
+            "contextDimensions": []
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_proof_missing",
+              "mode": "blocks",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder",
+          "executionSkill": "detail-page-builder",
+          "executionStage": "shelf",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')].scenarios[?(@.scenarioId=='opportunity_001_shelf_side')]",
+            "requires": [
+              "scenario.detailPageBlocks[*]"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual",
+              "shelf"
+            ],
+            "contextDimensions": [
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_proof_missing",
+              "mode": "degrades",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__video-storyboard",
+          "executionSkill": "video-storyboard",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')].scenarios[?(@.scenarioId=='opportunity_001_shelf_side')]",
+            "requires": [
+              "scenario.shotList[*]",
+              "scenario.renderEnums.hookPatterns[*]"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_proof_missing blocks video-storyboard"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_proof_missing",
+              "mode": "blocks",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_001_content_side__video-storyboard",
+          "executionSkill": "video-storyboard",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')].scenarios[?(@.scenarioId=='opportunity_001_content_side')]",
+            "requires": [
+              "scenario.shotList[*]",
+              "scenario.renderEnums.hookPatterns[*]"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_proof_missing blocks video-storyboard"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_proof_missing",
+              "mode": "blocks",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_001_content_side__content-script",
+          "executionSkill": "content-script",
+          "executionStage": "content",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')].scenarios[?(@.scenarioId=='opportunity_001_content_side')]",
+            "requires": [
+              "scenario.contentVariants[*]"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "counterEvidenceRefs": [
+            {
+              "stage": "demand",
+              "type": "shelf_gap",
+              "evidenceIds": [
+                "ev_00307",
+                "ev_00308",
+                "ev_00309"
+              ],
+              "text": "需求侧存在自有货架转化弱项：Own product goods_id=858945669535 shows refund_rate=0.0000 a…"
+            }
+          ],
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_proof_missing",
+              "mode": "degrades",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_level__link-fission-planner",
+          "executionSkill": "link-fission-planner",
+          "executionStage": "shelf",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001",
+          "sliceKey": null,
+          "inputs": {
+            "blueprintPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')]",
+            "requires": [
+              "opportunity.linkFissionHints.recommendedDimensions[*]"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "demand_evidence_coverage_gap",
+              "mode": "degrades",
+              "severity": "medium"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_001__opportunity_level__new-product-validation",
+          "executionSkill": "new-product-validation",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_001",
+          "sliceKey": null,
+          "inputs": {
+            "blueprintPtr": "$.blueprints[?(@.opportunityId=='opportunity_001')]",
+            "requires": [
+              "opportunity.newProductHypothesis"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend",
+              "visual"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "high_scalp_white_hair",
+            "label": "高颅顶遮白发",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "demand_evidence_coverage_gap",
+              "mode": "degrades",
+              "severity": "medium"
+            }
+          ]
+        }
+      ],
+      "materialGapsCount": 5,
+      "themeProvenance": {
+        "themeKey": "high_scalp_white_hair",
+        "label": "高颅顶遮白发"
+      }
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "blueprintId": "blueprint_opportunity_002",
+      "scoreBand": "medium",
+      "recommendedPath": "modify_existing_product",
+      "gateDecision": {
+        "base": "evaluate",
+        "clientAdjusted": "evaluate"
+      },
+      "sideRouting": {
+        "shelfSide": false,
+        "contentSide": true
+      },
+      "sourceTrace": {
+        "scoreGateRef": "opportunity/score_gate_result.json#opportunity_002",
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/1",
+        "candidateCardRef": "insight/candidate_opportunity_cards.json#opportunity_002",
+        "demandSignalsRef": "reasoning/demand_signals.json",
+        "visualHypothesesRef": "reasoning/visual_hypotheses.json",
+        "shelfFitRef": "reasoning/shelf_fit_report.json",
+        "trendSignalsRef": "reasoning/trend_signals.json",
+        "metricMatrixRef": "metrics/metric_matrix.json",
+        "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+        "resolvedPackRef": "strategy/resolved_parameter_pack.json",
+        "primarySignals": {
+          "demandSignalId": "ds_001",
+          "visualPromiseId": null,
+          "shelfFitSignalId": null
+        },
+        "signalResolution": {
+          "demand": {
+            "selectedId": "ds_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "ds_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "trend": {
+            "selectedId": "ts_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "ts_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "visual": {
+            "selectedId": null,
+            "matchMode": "unresolved",
+            "expectedIds": [],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "shelf": {
+            "selectedId": null,
+            "matchMode": "unresolved",
+            "expectedIds": [],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          }
+        },
+        "metricResolution": {
+          "matchMode": "metric_support",
+          "sourceMetricRefs": [
+            "metrics/metric_matrix.json"
+          ],
+          "metricGroups": [
+            "contentEngagement",
+            "marketCompetition",
+            "ownProductPerformance",
+            "dataQuality"
+          ],
+          "warnings": [
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+          ],
+          "unresolvedGroups": []
+        },
+        "fiveDimensionTrace": {
+          "demand": {
+            "signalIds": [
+              "ds_001"
+            ],
+            "evidenceIds": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077",
+              "ev_00080",
+              "ev_00091",
+              "ev_00096",
+              "ev_00097",
+              "ev_00117",
+              "ev_00119",
+              "ev_00121",
+              "ev_00138",
+              "ev_00146",
+              "ev_00153",
+              "ev_00168",
+              "ev_00175",
+              "ev_00179",
+              "ev_00182",
+              "ev_00185",
+              "ev_00190",
+              "ev_00191",
+              "ev_00195",
+              "ev_00201",
+              "ev_00210",
+              "ev_00216",
+              "ev_00221",
+              "ev_00233",
+              "ev_00234",
+              "ev_00235",
+              "ev_00237",
+              "ev_00241",
+              "ev_00242",
+              "ev_00243",
+              "ev_00244",
+              "ev_00247",
+              "ev_00248",
+              "ev_00260",
+              "ev_00268",
+              "ev_00270"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/demandStrength"
+            ],
+            "qualityStatus": "supported"
+          },
+          "trend": {
+            "signalIds": [
+              "ts_001"
+            ],
+            "evidenceIds": [
+              "ev_00310",
+              "ev_00311",
+              "ev_00312",
+              "ev_00313",
+              "ev_00314",
+              "ev_00315",
+              "ev_00316",
+              "ev_00317",
+              "ev_00318",
+              "ev_00319"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/trendStrength"
+            ],
+            "qualityStatus": "supported"
+          },
+          "visual": {
+            "promiseIds": [],
+            "evidenceIds": [],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/visualConsistency"
+            ],
+            "missingEvidenceRefs": [],
+            "qualityStatus": "missing"
+          },
+          "metric": {
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json"
+            ],
+            "metricGroups": [
+              "contentEngagement",
+              "marketCompetition",
+              "ownProductPerformance",
+              "dataQuality"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/dataQuality",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/contentPotential",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/competitionGap",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/executionFeasibility"
+            ],
+            "warnings": [
+              "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+              "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+            ],
+            "qualityStatus": "partial"
+          },
+          "shelf": {
+            "signalIds": [],
+            "evidenceIds": [],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_002/baseDimensionFacts/shelfFit"
+            ],
+            "ownershipRefs": [
+              "insight/candidate_opportunity_cards.json#candidateOpportunityCards/opportunity_002/metricSupport/marketCompetition/ownershipResolution"
+            ],
+            "qualityStatus": "missing"
+          }
+        }
+      },
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/1",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_002/sourceTrace/fiveDimensionTrace",
+      "traceCoverageRollup": {
+        "title-optimizer": {
+          "requiredDimensions": [
+            "demand"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "video-storyboard": {
+          "requiredDimensions": [
+            "demand",
+            "visual"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "content-script": {
+          "requiredDimensions": [
+            "demand",
+            "visual"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "link-fission-planner": {
+          "requiredDimensions": [
+            "demand",
+            "shelf",
+            "metric"
+          ],
+          "contextDimensions": [
+            "trend"
+          ]
+        },
+        "new-product-validation": {
+          "requiredDimensions": [
+            "demand",
+            "shelf",
+            "metric"
+          ],
+          "contextDimensions": [
+            "trend",
+            "visual"
+          ]
+        }
+      },
+      "executionHandoffs": [
+        {
+          "handoffId": "opportunity_002__opportunity_002_content_side__title-optimizer",
+          "executionSkill": "title-optimizer",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_002')].scenarios[?(@.scenarioId=='opportunity_002_content_side')]",
+            "requires": [
+              "scenario.firstScreen.headlinePtr",
+              "scenario.firstScreen.sublinePtr"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_d461361d",
+            "label": "想购买到轻薄的片但找不到合适的品牌…",
+            "weight": 0
+          },
+          "counterEvidenceRefs": [
+            {
+              "stage": "demand",
+              "type": "shelf_gap",
+              "evidenceIds": [
+                "ev_00307",
+                "ev_00308",
+                "ev_00309"
+              ],
+              "text": "需求侧存在自有货架转化弱项：Own product goods_id=858945669535 shows refund_rate=0.0000 a…"
+            }
+          ],
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+              "gapType": "visual_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "visual_hypotheses.visualPromises",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for visual: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_signal_unresolved",
+              "mode": "degrades",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_002__opportunity_002_content_side__video-storyboard",
+          "executionSkill": "video-storyboard",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_002')].scenarios[?(@.scenarioId=='opportunity_002_content_side')]",
+            "requires": [
+              "scenario.shotList[*]",
+              "scenario.renderEnums.hookPatterns[*]"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_signal_unresolved blocks video-storyboard"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_d461361d",
+            "label": "想购买到轻薄的片但找不到合适的品牌…",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+              "gapType": "visual_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "visual_hypotheses.visualPromises",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for visual: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_signal_unresolved",
+              "mode": "blocks",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_002__opportunity_002_content_side__content-script",
+          "executionSkill": "content-script",
+          "executionStage": "content",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_002')].scenarios[?(@.scenarioId=='opportunity_002_content_side')]",
+            "requires": [
+              "scenario.contentVariants[*]"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_signal_unresolved blocks content-script"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_d461361d",
+            "label": "想购买到轻薄的片但找不到合适的品牌…",
+            "weight": 0
+          },
+          "counterEvidenceRefs": [
+            {
+              "stage": "demand",
+              "type": "shelf_gap",
+              "evidenceIds": [
+                "ev_00307",
+                "ev_00308",
+                "ev_00309"
+              ],
+              "text": "需求侧存在自有货架转化弱项：Own product goods_id=858945669535 shows refund_rate=0.0000 a…"
+            }
+          ],
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+              "gapType": "visual_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "visual_hypotheses.visualPromises",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for visual: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_signal_unresolved",
+              "mode": "blocks",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_002__opportunity_level__link-fission-planner",
+          "executionSkill": "link-fission-planner",
+          "executionStage": "shelf",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002",
+          "sliceKey": null,
+          "inputs": {
+            "blueprintPtr": "$.blueprints[?(@.opportunityId=='opportunity_002')]",
+            "requires": [
+              "opportunity.linkFissionHints.recommendedDimensions[*]"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks link-fission-planner"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_d461361d",
+            "label": "想购买到轻薄的片但找不到合适的品牌…",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+              "gapType": "shelf_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "shelf_signal_unresolved",
+              "mode": "blocks",
+              "severity": "high"
+            },
+            {
+              "gapType": "demand_evidence_coverage_gap",
+              "mode": "degrades",
+              "severity": "medium"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_002__opportunity_level__new-product-validation",
+          "executionSkill": "new-product-validation",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_002",
+          "sliceKey": null,
+          "inputs": {
+            "blueprintPtr": "$.blueprints[?(@.opportunityId=='opportunity_002')]",
+            "requires": [
+              "opportunity.newProductHypothesis"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks new-product-validation"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend",
+              "visual"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_d461361d",
+            "label": "想购买到轻薄的片但找不到合适的品牌…",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+              "gapType": "shelf_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "shelf_signal_unresolved",
+              "mode": "blocks",
+              "severity": "high"
+            },
+            {
+              "gapType": "demand_evidence_coverage_gap",
+              "mode": "degrades",
+              "severity": "medium"
+            }
+          ]
+        }
+      ],
+      "materialGapsCount": 5,
+      "themeProvenance": {
+        "themeKey": "emergent_d461361d",
+        "label": "想购买到轻薄的片但找不到合适的品牌…"
+      }
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "blueprintId": "blueprint_opportunity_003",
+      "scoreBand": "medium",
+      "recommendedPath": "modify_existing_product",
+      "gateDecision": {
+        "base": "evaluate",
+        "clientAdjusted": "evaluate"
+      },
+      "sideRouting": {
+        "shelfSide": false,
+        "contentSide": true
+      },
+      "sourceTrace": {
+        "scoreGateRef": "opportunity/score_gate_result.json#opportunity_003",
+        "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/2",
+        "candidateCardRef": "insight/candidate_opportunity_cards.json#opportunity_003",
+        "demandSignalsRef": "reasoning/demand_signals.json",
+        "visualHypothesesRef": "reasoning/visual_hypotheses.json",
+        "shelfFitRef": "reasoning/shelf_fit_report.json",
+        "trendSignalsRef": "reasoning/trend_signals.json",
+        "metricMatrixRef": "metrics/metric_matrix.json",
+        "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+        "resolvedPackRef": "strategy/resolved_parameter_pack.json",
+        "primarySignals": {
+          "demandSignalId": "ds_001",
+          "visualPromiseId": "vp_001",
+          "shelfFitSignalId": null
+        },
+        "signalResolution": {
+          "demand": {
+            "selectedId": "ds_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "ds_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "trend": {
+            "selectedId": null,
+            "matchMode": "unresolved",
+            "expectedIds": [],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "visual": {
+            "selectedId": "vp_001",
+            "matchMode": "signal_id",
+            "expectedIds": [
+              "vp_001"
+            ],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          },
+          "shelf": {
+            "selectedId": null,
+            "matchMode": "unresolved",
+            "expectedIds": [],
+            "evidenceOverlap": [],
+            "unresolvedIds": []
+          }
+        },
+        "metricResolution": {
+          "matchMode": "metric_support",
+          "sourceMetricRefs": [
+            "metrics/metric_matrix.json"
+          ],
+          "metricGroups": [
+            "contentEngagement",
+            "marketCompetition",
+            "ownProductPerformance",
+            "dataQuality"
+          ],
+          "warnings": [
+            "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+            "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+          ],
+          "unresolvedGroups": []
+        },
+        "fiveDimensionTrace": {
+          "demand": {
+            "signalIds": [
+              "ds_001"
+            ],
+            "evidenceIds": [
+              "ev_00008",
+              "ev_00009",
+              "ev_00011",
+              "ev_00016",
+              "ev_00017",
+              "ev_00034",
+              "ev_00035",
+              "ev_00036",
+              "ev_00038",
+              "ev_00043",
+              "ev_00051",
+              "ev_00077",
+              "ev_00080",
+              "ev_00091",
+              "ev_00096",
+              "ev_00097",
+              "ev_00117",
+              "ev_00119",
+              "ev_00121",
+              "ev_00138",
+              "ev_00146",
+              "ev_00153",
+              "ev_00168",
+              "ev_00175",
+              "ev_00179",
+              "ev_00182",
+              "ev_00185",
+              "ev_00190",
+              "ev_00191",
+              "ev_00195",
+              "ev_00201",
+              "ev_00210",
+              "ev_00216",
+              "ev_00221",
+              "ev_00233",
+              "ev_00234",
+              "ev_00235",
+              "ev_00237",
+              "ev_00241",
+              "ev_00242",
+              "ev_00243",
+              "ev_00244",
+              "ev_00247",
+              "ev_00248",
+              "ev_00260",
+              "ev_00268",
+              "ev_00270"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/demandStrength"
+            ],
+            "qualityStatus": "supported"
+          },
+          "trend": {
+            "signalIds": [],
+            "evidenceIds": [],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/trendStrength"
+            ],
+            "qualityStatus": "missing"
+          },
+          "visual": {
+            "promiseIds": [
+              "vp_001"
+            ],
+            "evidenceIds": [
+              "ev_00001",
+              "ev_00067",
+              "ev_00133",
+              "ev_00155",
+              "ev_00161",
+              "ev_00227",
+              "ev_00111",
+              "ev_00158",
+              "ev_00205"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/visualConsistency"
+            ],
+            "missingEvidenceRefs": [
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/0",
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/1"
+            ],
+            "qualityStatus": "partial"
+          },
+          "metric": {
+            "sourceMetricRefs": [
+              "metrics/metric_matrix.json"
+            ],
+            "metricGroups": [
+              "contentEngagement",
+              "marketCompetition",
+              "ownProductPerformance",
+              "dataQuality"
+            ],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/dataQuality",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/contentPotential",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/competitionGap",
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/executionFeasibility"
+            ],
+            "warnings": [
+              "发现 449 条品牌与店铺归属冲突，已从强聚合中排除。",
+              "发现 7 条自有商品指标日期异常，已从趋势聚合中排除。"
+            ],
+            "qualityStatus": "partial"
+          },
+          "shelf": {
+            "signalIds": [],
+            "evidenceIds": [],
+            "dimensionFactRefs": [
+              "insight/opportunity_evaluation_matrix.json#opportunityEvaluations/opportunity_003/baseDimensionFacts/shelfFit"
+            ],
+            "ownershipRefs": [
+              "insight/candidate_opportunity_cards.json#candidateOpportunityCards/opportunity_003/metricSupport/marketCompetition/ownershipResolution"
+            ],
+            "qualityStatus": "missing"
+          }
+        }
+      },
+      "scoreSnapshotRef": "opportunity/score_gate_result.json#rankedOpportunityCards/2",
+      "fiveDimensionTraceRef": "blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_003/sourceTrace/fiveDimensionTrace",
+      "traceCoverageRollup": {
+        "title-optimizer": {
+          "requiredDimensions": [
+            "demand"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "video-storyboard": {
+          "requiredDimensions": [
+            "demand",
+            "visual"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "content-script": {
+          "requiredDimensions": [
+            "demand",
+            "visual"
+          ],
+          "contextDimensions": [
+            "trend",
+            "metric"
+          ]
+        },
+        "link-fission-planner": {
+          "requiredDimensions": [
+            "demand",
+            "shelf",
+            "metric"
+          ],
+          "contextDimensions": [
+            "trend"
+          ]
+        },
+        "new-product-validation": {
+          "requiredDimensions": [
+            "demand",
+            "shelf",
+            "metric"
+          ],
+          "contextDimensions": [
+            "trend",
+            "visual"
+          ]
+        }
+      },
+      "executionHandoffs": [
+        {
+          "handoffId": "opportunity_003__opportunity_003_content_side__title-optimizer",
+          "executionSkill": "title-optimizer",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_003')].scenarios[?(@.scenarioId=='opportunity_003_content_side')]",
+            "requires": [
+              "scenario.firstScreen.headlinePtr",
+              "scenario.firstScreen.sublinePtr"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_deae9237",
+            "label": "视觉承诺可服务真实需求但仍需需求证…",
+            "weight": 0
+          },
+          "counterEvidenceRefs": [
+            {
+              "stage": "demand",
+              "type": "shelf_gap",
+              "evidenceIds": [
+                "ev_00307",
+                "ev_00308",
+                "ev_00309"
+              ],
+              "text": "需求侧存在自有货架转化弱项：Own product goods_id=858945669535 shows refund_rate=0.0000 a…"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_003__opportunity_003_content_side__video-storyboard",
+          "executionSkill": "video-storyboard",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_003')].scenarios[?(@.scenarioId=='opportunity_003_content_side')]",
+            "requires": [
+              "scenario.shotList[*]",
+              "scenario.renderEnums.hookPatterns[*]"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap visual_proof_missing blocks video-storyboard"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_deae9237",
+            "label": "视觉承诺可服务真实需求但仍需需求证…",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_003__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_proof_missing",
+              "mode": "blocks",
+              "severity": "high"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_003__opportunity_003_content_side__content-script",
+          "executionSkill": "content-script",
+          "executionStage": "content",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side",
+          "sliceKey": null,
+          "inputs": {
+            "scenarioPtr": "$.blueprints[?(@.opportunityId=='opportunity_003')].scenarios[?(@.scenarioId=='opportunity_003_content_side')]",
+            "requires": [
+              "scenario.contentVariants[*]"
+            ]
+          },
+          "status": "ready",
+          "blockedReasons": [],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "visual"
+            ],
+            "contextDimensions": [
+              "trend",
+              "metric"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_deae9237",
+            "label": "视觉承诺可服务真实需求但仍需需求证…",
+            "weight": 0
+          },
+          "counterEvidenceRefs": [
+            {
+              "stage": "demand",
+              "type": "shelf_gap",
+              "evidenceIds": [
+                "ev_00307",
+                "ev_00308",
+                "ev_00309"
+              ],
+              "text": "需求侧存在自有货架转化弱项：Own product goods_id=858945669535 shows refund_rate=0.0000 a…"
+            }
+          ],
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_003__visual_proof_missing__b096b385",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+              "gapType": "visual_proof_missing",
+              "sourceRef": "vp_001",
+              "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+              "severity": "high",
+              "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+            },
+            {
+              "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+              "gapType": "trend_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "trend_signals.trendSignals",
+              "severity": "medium",
+              "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "visual_proof_missing",
+              "mode": "degrades",
+              "severity": "high"
+            },
+            {
+              "gapType": "trend_signal_unresolved",
+              "mode": "degrades",
+              "severity": "medium"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+          "executionSkill": "link-fission-planner",
+          "executionStage": "shelf",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003",
+          "sliceKey": null,
+          "inputs": {
+            "blueprintPtr": "$.blueprints[?(@.opportunityId=='opportunity_003')]",
+            "requires": [
+              "opportunity.linkFissionHints.recommendedDimensions[*]"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks link-fission-planner"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_deae9237",
+            "label": "视觉承诺可服务真实需求但仍需需求证…",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+              "gapType": "shelf_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            },
+            {
+              "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+              "gapType": "trend_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "trend_signals.trendSignals",
+              "severity": "medium",
+              "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "shelf_signal_unresolved",
+              "mode": "blocks",
+              "severity": "high"
+            },
+            {
+              "gapType": "trend_signal_unresolved",
+              "mode": "degrades",
+              "severity": "medium"
+            },
+            {
+              "gapType": "demand_evidence_coverage_gap",
+              "mode": "degrades",
+              "severity": "medium"
+            }
+          ]
+        },
+        {
+          "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+          "executionSkill": "new-product-validation",
+          "executionStage": "both",
+          "scenarioRef": "blueprints/execution_blueprint.json#blueprint_opportunity_003",
+          "sliceKey": null,
+          "inputs": {
+            "blueprintPtr": "$.blueprints[?(@.opportunityId=='opportunity_003')]",
+            "requires": [
+              "opportunity.newProductHypothesis"
+            ]
+          },
+          "status": "blocked",
+          "blockedReasons": [
+            "high-severity gap shelf_signal_unresolved blocks new-product-validation"
+          ],
+          "priorityHint": "P1",
+          "traceCoverage": {
+            "requiredDimensions": [
+              "demand",
+              "shelf",
+              "metric"
+            ],
+            "contextDimensions": [
+              "trend",
+              "visual"
+            ]
+          },
+          "themeRoutingHint": {
+            "themeKey": "emergent_deae9237",
+            "label": "视觉承诺可服务真实需求但仍需需求证…",
+            "weight": 0
+          },
+          "materialGapRefs": [
+            {
+              "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+              "gapType": "shelf_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+              "severity": "high",
+              "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+            },
+            {
+              "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+              "gapType": "trend_signal_unresolved",
+              "sourceRef": null,
+              "missingFieldPath": "trend_signals.trendSignals",
+              "severity": "medium",
+              "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_001",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_002",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            },
+            {
+              "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+              "gapType": "demand_evidence_coverage_gap",
+              "sourceRef": "dg_003",
+              "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+              "severity": "medium",
+              "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+            }
+          ],
+          "gapImpacts": [
+            {
+              "gapType": "shelf_signal_unresolved",
+              "mode": "blocks",
+              "severity": "high"
+            },
+            {
+              "gapType": "trend_signal_unresolved",
+              "mode": "degrades",
+              "severity": "medium"
+            },
+            {
+              "gapType": "demand_evidence_coverage_gap",
+              "mode": "degrades",
+              "severity": "medium"
+            }
+          ]
+        }
+      ],
+      "materialGapsCount": 7,
+      "themeProvenance": {
+        "themeKey": "emergent_deae9237",
+        "label": "视觉承诺可服务真实需求但仍需需求证…"
+      }
+    }
+  ],
+  "materialGapsRollup": [
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "sourceRef": "vp_001",
+      "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "high",
+      "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "sourceRef": "vp_001",
+      "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "high",
+      "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+      "gapType": "visual_signal_unresolved",
+      "sourceRef": null,
+      "missingFieldPath": "visual_hypotheses.visualPromises",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "high",
+      "severitySource": "stage signal unresolved for visual: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+      "gapType": "shelf_signal_unresolved",
+      "sourceRef": null,
+      "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "high",
+      "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+      "gapType": "shelf_signal_unresolved",
+      "sourceRef": null,
+      "missingFieldPath": "shelf_fit_report.shelfFitSignals",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "high",
+      "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "sourceRef": "vp_001",
+      "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "high",
+      "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "sourceRef": "vp_001",
+      "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "high",
+      "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_001",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_002",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_003",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_001",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_002",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_003",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+      "gapType": "trend_signal_unresolved",
+      "sourceRef": null,
+      "missingFieldPath": "trend_signals.trendSignals",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_001",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_002",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "sourceRef": "dg_003",
+      "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "expectedSignalIds": [],
+      "evidenceOverlap": [],
+      "severity": "medium",
+      "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -> degrade-only"
+    }
+  ],
+  "gapImpactGraph": [
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_content_side__video-storyboard",
+      "executionSkill": "video-storyboard",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_content_side__video-storyboard",
+      "executionSkill": "video-storyboard",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__main-image-spec",
+      "executionSkill": "main-image-spec",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__main-image-spec",
+      "executionSkill": "main-image-spec",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__video-storyboard",
+      "executionSkill": "video-storyboard",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__video-storyboard",
+      "executionSkill": "video-storyboard",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+      "gapType": "visual_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises",
+      "severity": "high",
+      "handoffId": "opportunity_002__opportunity_002_content_side__content-script",
+      "executionSkill": "content-script",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+      "gapType": "visual_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises",
+      "severity": "high",
+      "handoffId": "opportunity_002__opportunity_002_content_side__video-storyboard",
+      "executionSkill": "video-storyboard",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+      "gapType": "shelf_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "shelf_fit_report.shelfFitSignals",
+      "severity": "high",
+      "handoffId": "opportunity_002__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+      "gapType": "shelf_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "shelf_fit_report.shelfFitSignals",
+      "severity": "high",
+      "handoffId": "opportunity_002__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "severity": "high",
+      "handoffId": "opportunity_003__opportunity_003_content_side__video-storyboard",
+      "executionSkill": "video-storyboard",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "severity": "high",
+      "handoffId": "opportunity_003__opportunity_003_content_side__video-storyboard",
+      "executionSkill": "video-storyboard",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+      "gapType": "shelf_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "shelf_fit_report.shelfFitSignals",
+      "severity": "high",
+      "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+      "gapType": "shelf_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "shelf_fit_report.shelfFitSignals",
+      "severity": "high",
+      "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "blocks",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_content_side__content-script",
+      "executionSkill": "content-script",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_content_side__content-script",
+      "executionSkill": "content-script",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder",
+      "executionSkill": "detail-page-builder",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "severity": "high",
+      "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder",
+      "executionSkill": "detail-page-builder",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+      "gapType": "visual_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises",
+      "severity": "high",
+      "handoffId": "opportunity_002__opportunity_002_content_side__title-optimizer",
+      "executionSkill": "title-optimizer",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__visual_proof_missing__b096b385",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
+      "severity": "high",
+      "handoffId": "opportunity_003__opportunity_003_content_side__content-script",
+      "executionSkill": "content-script",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+      "gapType": "visual_proof_missing",
+      "gapSourceRef": "vp_001",
+      "gapMissingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
+      "severity": "high",
+      "handoffId": "opportunity_003__opportunity_003_content_side__content-script",
+      "executionSkill": "content-script",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_001",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "severity": "medium",
+      "handoffId": "opportunity_001__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_002",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "severity": "medium",
+      "handoffId": "opportunity_001__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_003",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "severity": "medium",
+      "handoffId": "opportunity_001__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_001",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "severity": "medium",
+      "handoffId": "opportunity_001__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_002",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "severity": "medium",
+      "handoffId": "opportunity_001__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_003",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "severity": "medium",
+      "handoffId": "opportunity_001__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_001",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "severity": "medium",
+      "handoffId": "opportunity_002__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_002",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "severity": "medium",
+      "handoffId": "opportunity_002__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_003",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "severity": "medium",
+      "handoffId": "opportunity_002__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_001",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "severity": "medium",
+      "handoffId": "opportunity_002__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_002",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "severity": "medium",
+      "handoffId": "opportunity_002__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_003",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "severity": "medium",
+      "handoffId": "opportunity_002__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+      "gapType": "trend_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "trend_signals.trendSignals",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_003_content_side__content-script",
+      "executionSkill": "content-script",
+      "mode": "degrades",
+      "handoffStatus": "ready"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+      "gapType": "trend_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "trend_signals.trendSignals",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_001",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_002",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_003",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__link-fission-planner",
+      "executionSkill": "link-fission-planner",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+      "gapType": "trend_signal_unresolved",
+      "gapSourceRef": null,
+      "gapMissingFieldPath": "trend_signals.trendSignals",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_001",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_001]",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_002",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_002]",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+      "gapType": "demand_evidence_coverage_gap",
+      "gapSourceRef": "dg_003",
+      "gapMissingFieldPath": "demand_signals.demandGapReport[dg_003]",
+      "severity": "medium",
+      "handoffId": "opportunity_003__opportunity_level__new-product-validation",
+      "executionSkill": "new-product-validation",
+      "mode": "degrades",
+      "handoffStatus": "blocked"
+    }
+  ],
+  "handoffGapIndex": {
+    "opportunity_001__opportunity_001_shelf_side__main-image-spec": [
+      {
+        "gapId": "opportunity_001__visual_proof_missing__b096b385",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      }
+    ],
+    "opportunity_001__opportunity_001_shelf_side__video-storyboard": [
+      {
+        "gapId": "opportunity_001__visual_proof_missing__b096b385",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      }
+    ],
+    "opportunity_001__opportunity_001_content_side__video-storyboard": [
+      {
+        "gapId": "opportunity_001__visual_proof_missing__b096b385",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      }
+    ],
+    "opportunity_001__opportunity_001_shelf_side__detail-page-builder": [
+      {
+        "gapId": "opportunity_001__visual_proof_missing__b096b385",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_001__opportunity_001_content_side__content-script": [
+      {
+        "gapId": "opportunity_001__visual_proof_missing__b096b385",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_002__opportunity_002_content_side__video-storyboard": [
+      {
+        "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+        "gapType": "visual_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "high",
+        "mode": "blocks"
+      }
+    ],
+    "opportunity_002__opportunity_002_content_side__content-script": [
+      {
+        "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+        "gapType": "visual_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "high",
+        "mode": "blocks"
+      }
+    ],
+    "opportunity_002__opportunity_002_content_side__title-optimizer": [
+      {
+        "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+        "gapType": "visual_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "high",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_002__opportunity_level__link-fission-planner": [
+      {
+        "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+        "gapType": "shelf_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_001",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_002",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_003",
+        "severity": "medium",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_002__opportunity_level__new-product-validation": [
+      {
+        "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+        "gapType": "shelf_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_001",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_002",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_003",
+        "severity": "medium",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_003__opportunity_level__link-fission-planner": [
+      {
+        "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+        "gapType": "shelf_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+        "gapType": "trend_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_001",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_002",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_003",
+        "severity": "medium",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_003__opportunity_level__new-product-validation": [
+      {
+        "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+        "gapType": "shelf_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+        "gapType": "trend_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_001",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_002",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_003",
+        "severity": "medium",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_003__opportunity_003_content_side__video-storyboard": [
+      {
+        "gapId": "opportunity_003__visual_proof_missing__b096b385",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      },
+      {
+        "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "blocks"
+      }
+    ],
+    "opportunity_003__opportunity_003_content_side__content-script": [
+      {
+        "gapId": "opportunity_003__visual_proof_missing__b096b385",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+        "gapType": "visual_proof_missing",
+        "gapSourceRef": "vp_001",
+        "severity": "high",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+        "gapType": "trend_signal_unresolved",
+        "gapSourceRef": null,
+        "severity": "medium",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_001__opportunity_level__link-fission-planner": [
+      {
+        "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_001",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_002",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_003",
+        "severity": "medium",
+        "mode": "degrades"
+      }
+    ],
+    "opportunity_001__opportunity_level__new-product-validation": [
+      {
+        "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_001",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_002",
+        "severity": "medium",
+        "mode": "degrades"
+      },
+      {
+        "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+        "gapType": "demand_evidence_coverage_gap",
+        "gapSourceRef": "dg_003",
+        "severity": "medium",
+        "mode": "degrades"
+      }
+    ]
+  },
+  "handoffGapIndexByOpportunity": {
+    "opportunity_001": {
+      "opportunity_001::main-image-spec": [
+        {
+          "gapId": "opportunity_001__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__main-image-spec"
+        },
+        {
+          "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__main-image-spec"
+        }
+      ],
+      "opportunity_001::video-storyboard": [
+        {
+          "gapId": "opportunity_001__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__video-storyboard"
+        },
+        {
+          "gapId": "opportunity_001__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_001__opportunity_001_content_side__video-storyboard"
+        },
+        {
+          "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__video-storyboard"
+        },
+        {
+          "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_001__opportunity_001_content_side__video-storyboard"
+        }
+      ],
+      "opportunity_001::detail-page-builder": [
+        {
+          "gapId": "opportunity_001__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder"
+        },
+        {
+          "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_001_shelf_side__detail-page-builder"
+        }
+      ],
+      "opportunity_001::content-script": [
+        {
+          "gapId": "opportunity_001__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_001_content_side__content-script"
+        },
+        {
+          "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_001_content_side__content-script"
+        }
+      ],
+      "opportunity_001::link-fission-planner": [
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_001",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_002",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_003",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_level__link-fission-planner"
+        }
+      ],
+      "opportunity_001::new-product-validation": [
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_001",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_002",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_003",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_001__opportunity_level__new-product-validation"
+        }
+      ]
+    },
+    "opportunity_002": {
+      "opportunity_002::video-storyboard": [
+        {
+          "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+          "gapType": "visual_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_002__opportunity_002_content_side__video-storyboard"
+        }
+      ],
+      "opportunity_002::content-script": [
+        {
+          "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+          "gapType": "visual_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_002__opportunity_002_content_side__content-script"
+        }
+      ],
+      "opportunity_002::title-optimizer": [
+        {
+          "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
+          "gapType": "visual_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "high",
+          "mode": "degrades",
+          "handoffId": "opportunity_002__opportunity_002_content_side__title-optimizer"
+        }
+      ],
+      "opportunity_002::link-fission-planner": [
+        {
+          "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+          "gapType": "shelf_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_002__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_001",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_002__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_002",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_002__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_003",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_002__opportunity_level__link-fission-planner"
+        }
+      ],
+      "opportunity_002::new-product-validation": [
+        {
+          "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
+          "gapType": "shelf_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_002__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_001",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_002__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_002",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_002__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_003",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_002__opportunity_level__new-product-validation"
+        }
+      ]
+    },
+    "opportunity_003": {
+      "opportunity_003::link-fission-planner": [
+        {
+          "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+          "gapType": "shelf_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_003__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+          "gapType": "trend_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_001",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_002",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__link-fission-planner"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_003",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__link-fission-planner"
+        }
+      ],
+      "opportunity_003::new-product-validation": [
+        {
+          "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
+          "gapType": "shelf_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_003__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+          "gapType": "trend_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_001",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_002",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__new-product-validation"
+        },
+        {
+          "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
+          "gapType": "demand_evidence_coverage_gap",
+          "gapSourceRef": "dg_003",
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_level__new-product-validation"
+        }
+      ],
+      "opportunity_003::video-storyboard": [
+        {
+          "gapId": "opportunity_003__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_003__opportunity_003_content_side__video-storyboard"
+        },
+        {
+          "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "blocks",
+          "handoffId": "opportunity_003__opportunity_003_content_side__video-storyboard"
+        }
+      ],
+      "opportunity_003::content-script": [
+        {
+          "gapId": "opportunity_003__visual_proof_missing__b096b385",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_003_content_side__content-script"
+        },
+        {
+          "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
+          "gapType": "visual_proof_missing",
+          "gapSourceRef": "vp_001",
+          "severity": "high",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_003_content_side__content-script"
+        },
+        {
+          "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
+          "gapType": "trend_signal_unresolved",
+          "gapSourceRef": null,
+          "severity": "medium",
+          "mode": "degrades",
+          "handoffId": "opportunity_003__opportunity_003_content_side__content-script"
+        }
+      ]
+    }
+  },
+  "qualityEval": {
+    "overallPass": false,
+    "score": 0,
+    "warningCount": 4,
+    "issueCount": 10,
+    "issues": [
+      "opportunity_001__opportunity_001_content_side__video-storyboard blocked by high-severity gap visual_proof_missing",
+      "opportunity_001__opportunity_001_shelf_side__main-image-spec blocked by high-severity gap visual_proof_missing",
+      "opportunity_001__opportunity_001_shelf_side__video-storyboard blocked by high-severity gap visual_proof_missing",
+      "opportunity_002__opportunity_002_content_side__content-script blocked by high-severity gap visual_signal_unresolved",
+      "opportunity_002__opportunity_002_content_side__video-storyboard blocked by high-severity gap visual_signal_unresolved",
+      "opportunity_002__opportunity_level__link-fission-planner blocked by high-severity gap shelf_signal_unresolved",
+      "opportunity_002__opportunity_level__new-product-validation blocked by high-severity gap shelf_signal_unresolved",
+      "opportunity_003__opportunity_003_content_side__video-storyboard blocked by high-severity gap visual_proof_missing",
+      "opportunity_003__opportunity_level__link-fission-planner blocked by high-severity gap shelf_signal_unresolved",
+      "opportunity_003__opportunity_level__new-product-validation blocked by high-severity gap shelf_signal_unresolved"
+    ],
+    "warnings": [
+      "opportunity_001__opportunity_001_content_side__content-script affected by high-severity gap visual_proof_missing (mode=degrades, status=ready)",
+      "opportunity_001__opportunity_001_shelf_side__detail-page-builder affected by high-severity gap visual_proof_missing (mode=degrades, status=ready)",
+      "opportunity_002__opportunity_002_content_side__title-optimizer affected by high-severity gap visual_signal_unresolved (mode=degrades, status=ready)",
+      "opportunity_003__opportunity_003_content_side__content-script affected by high-severity gap visual_proof_missing (mode=degrades, status=ready)"
+    ],
+    "derivation": "b1_superset"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "taskId": "shelf_wig_category_202604",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-05-29T00:00:00+08:00",
+  "categoryProfile": {
+    "categoryId": "50023285",
+    "categoryName": "刘海片",
+    "tenantId": "008385"
+  },
+  "source": {
+    "provider": "sky_tree_market_insight",
+    "userId": "1992156223758704642"
+  },
+  "evidenceCandidates": [
+    {
+      "candidateId": "shelf_monthly_top_goods_monthly_top_goods_0001",
+      "evidenceType": "shelfEvidence",
+      "subType": "monthly_top_goods",
+      "claim": "Goods string is observed in shelf market data.",
+      "facts": {
+        "goodsId": "string",
+        "goodsName": "string",
+        "shopName": "string",
+        "brandName": "string",
+        "rank": 1,
+        "salesRevenue": 0,
+        "unitPrice": 0,
+        "sellingPoint": "string"
+      },
+      "sourceRef": {
+        "toolName": "sky_tree.market.monthly_top_goods",
+        "endpoint": "ads_ind_trade_category_goods_m",
+        "rawPath": "shelf/raw/monthly_top_goods.json",
+        "recordIndex": 0,
+        "requestParams": {},
+        "categoryId": "50023285"
+      },
+      "confidence": "medium",
+      "limitations": ["Shelf data is a commerce proxy and must not be treated as verified user demand."]
+    }
+  ],
+  "quality": {
+    "coverageMode": "full_raw_manifest",
+    "candidateCount": 1,
+    "candidateCoverage": {
+      "sky_tree.market.monthly_top_goods": {
+        "status": "mapped",
+        "rawRecordCount": 1,
+        "loadedRawRecordCount": 1,
+        "candidateCount": 1,
+        "missingCandidateCount": 0,
+        "rawFileCount": 1
+      }
+    },
+    "dataGaps": [],
+    "warnings": ["Template only shows one example candidate; real output must expand all raw manifest records."]
+  }
+}
