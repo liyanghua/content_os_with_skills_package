@@ -245,6 +245,49 @@ def signal_role(block: dict[str, Any]) -> str:
     return "supportingSignal"
 
 
+def persona_text(segment: dict[str, Any]) -> str:
+    return clean_text(" ".join([
+        str(segment.get("name") or ""),
+        recursive_text(segment.get("coreNeeds")),
+        recursive_text(segment.get("scenes")),
+        recursive_text(segment.get("purchaseBarriers")),
+        recursive_text(segment.get("keywords")),
+        recursive_text(segment.get("sampledUsers")),
+    ]))
+
+
+def persona_lane_tags(segment: dict[str, Any], taxonomy: dict[str, Any]) -> list[dict[str, Any]]:
+    tags: list[dict[str, Any]] = []
+    texts_by_group = {
+        "audienceLanes": " ".join(str(item) for item in as_list(segment.get("coreNeeds")) + as_list(segment.get("keywords"))),
+        "hairTypeLanes": " ".join(str(item) for item in as_list(segment.get("coreNeeds")) + as_list(segment.get("purchaseBarriers"))),
+        "scenarioLanes": " ".join(str(item) for item in as_list(segment.get("scenes"))),
+        "styleLanes": " ".join(str(item) for item in as_list(segment.get("keywords")) + as_list(segment.get("coreNeeds"))),
+        "craftLanes": " ".join(str(item) for item in as_list(segment.get("keywords"))),
+    }
+    fallback_text = persona_text(segment)
+    for group in LANE_GROUPS:
+        text = clean_text(texts_by_group.get(group)) or fallback_text
+        if not text:
+            continue
+        for lane in as_list(taxonomy.get(group)):
+            if not isinstance(lane, dict):
+                continue
+            matched = [str(term) for term in as_list(lane.get("terms")) if str(term) and str(term) in text]
+            if not matched:
+                continue
+            signal = "scenarioPreference" if group == "scenarioLanes" else "audienceLaneSupport"
+            tags.append({
+                "laneType": group,
+                "laneKey": lane.get("laneKey"),
+                "label": lane.get("label"),
+                "matchedTerms": ordered_unique(matched),
+                "matchSource": "socialPersonaSegments",
+                "signalRole": signal,
+            })
+    return tags
+
+
 def typed_evidence_role(block: dict[str, Any]) -> str:
     evidence_type = str(block.get("type") or "")
     if signal_role(block) == "proxySignal":
@@ -293,7 +336,10 @@ def finalize_role_counts(counts: dict[str, int | bool]) -> dict[str, int | bool]
 
 def build_lane_evidence_matrix(artifact_root: Path, evidence_pack: dict[str, Any], taxonomy: dict[str, Any]) -> dict[str, Any]:
     blocks = [block for block in as_list(evidence_pack.get("evidenceBlocks")) if isinstance(block, dict)]
+    persona_doc = load_optional(artifact_root / "insight/social_persona_segments.json")
+    persona_segments = [item for item in as_list(persona_doc.get("segments")) if isinstance(item, dict)]
     tagged: list[dict[str, Any]] = []
+    persona_evidence: list[dict[str, Any]] = []
     lane_stats: dict[str, dict[str, Any]] = {}
     for block in blocks:
         text = block_text(block)
@@ -344,6 +390,41 @@ def build_lane_evidence_matrix(artifact_root: Path, evidence_pack: dict[str, Any
             "laneTags": tags,
             "textSample": text[:180],
         })
+    for segment in persona_segments:
+        tags = persona_lane_tags(segment, taxonomy)
+        if not tags:
+            continue
+        persona_id = str(segment.get("personaId") or f"persona_{len(persona_evidence) + 1:03d}")
+        persona_evidence.append({
+            "personaId": persona_id,
+            "name": segment.get("name"),
+            "confidence": segment.get("confidence"),
+            "sampleUserCount": as_dict(segment.get("quality")).get("sampleUserCount"),
+            "sampledHistoryNoteCount": as_dict(segment.get("quality")).get("sampledHistoryNoteCount"),
+            "evidenceRoles": ["audienceLaneSupport", "scenarioPreference", "contentExpressionPreference"],
+            "laneTags": tags,
+            "textSample": persona_text(segment)[:180],
+        })
+        for tag in tags:
+            key = str(tag.get("laneKey") or "")
+            if not key:
+                continue
+            stats = lane_stats.setdefault(key, {
+                "laneKey": tag.get("laneKey"),
+                "label": tag.get("label"),
+                "laneType": tag.get("laneType"),
+                "evidenceCount": 0,
+                "evidenceTypes": Counter(),
+                "signalRoles": Counter(),
+                "typedRoles": Counter(),
+                "supportingEvidenceRefs": [],
+                "personaSupportRefs": [],
+            })
+            stats["evidenceCount"] += 1
+            stats["evidenceTypes"]["personaEvidence"] += 1
+            stats["signalRoles"][str(tag.get("signalRole") or "personaSignal")] += 1
+            stats["typedRoles"]["supportingEvidenceCount"] += 1
+            stats.setdefault("personaSupportRefs", []).append(persona_id)
     stat_rows: list[dict[str, Any]] = []
     multi_source_count = 0
     proxy_only_count = 0
@@ -364,7 +445,16 @@ def build_lane_evidence_matrix(artifact_root: Path, evidence_pack: dict[str, Any
             "signalRoles": signal_roles,
             **role_counts,
             "supportingEvidenceRefs": ordered_unique(stats.get("supportingEvidenceRefs") or [])[:40],
+            "personaSupportRefs": ordered_unique(stats.get("personaSupportRefs") or [])[:20],
         })
+    persona_backed_audience = sum(
+        1 for row in stat_rows
+        if row.get("laneType") == "audienceLanes" and as_list(row.get("personaSupportRefs"))
+    )
+    persona_backed_scenario = sum(
+        1 for row in stat_rows
+        if row.get("laneType") == "scenarioLanes" and as_list(row.get("personaSupportRefs"))
+    )
     return {
         "schemaVersion": SCHEMA_VERSION,
         "taskId": artifact_root.name,
@@ -375,11 +465,16 @@ def build_lane_evidence_matrix(artifact_root: Path, evidence_pack: dict[str, Any
             "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json",
         },
         "taggedEvidence": tagged,
+        "personaEvidence": persona_evidence,
         "laneStats": sorted(stat_rows, key=lambda row: (-int(row["evidenceCount"]), str(row["laneKey"]))),
         "quality": {
             "evidenceCount": len(blocks),
             "taggedEvidenceCount": len(tagged),
             "laneCoverageRate": round(len(tagged) / len(blocks), 4) if blocks else 0.0,
+            "socialPersonaSegmentCount": len(persona_segments),
+            "personaBackedAudienceLaneCount": persona_backed_audience,
+            "personaBackedScenarioLaneCount": persona_backed_scenario,
+            "personaDataGapCount": len(as_list(as_dict(persona_doc.get("quality")).get("dataGaps"))),
             "multiSourceLaneCount": multi_source_count,
             "proxyOnlyLaneCount": proxy_only_count,
             "userEvidenceLaneCount": sum(1 for row in stat_rows if int(row.get("userEvidenceCount") or 0) > 0),
@@ -643,6 +738,77 @@ def collect_lane_aggregates(
     return matched, finalize_role_counts(counts), source_refs
 
 
+def persona_lane_support(lane_matrix: dict[str, Any]) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
+    matched: dict[str, list[dict[str, Any]]] = {group: [] for group in LANE_GROUPS}
+    refs: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    for item in as_list(lane_matrix.get("personaEvidence")):
+        if not isinstance(item, dict):
+            continue
+        persona_id = str(item.get("personaId") or "")
+        persona_ref = f"insight/social_persona_segments.json#segments/{persona_id}" if persona_id else "insight/social_persona_segments.json"
+        refs.append(persona_ref)
+        for tag in as_list(item.get("laneTags")):
+            if not isinstance(tag, dict):
+                continue
+            lane_type = str(tag.get("laneType") or "")
+            lane_key = str(tag.get("laneKey") or "")
+            if lane_type not in matched or not lane_key:
+                continue
+            dedupe_key = (lane_type, lane_key)
+            if dedupe_key in seen:
+                continue
+            seen.add(dedupe_key)
+            signal = str(tag.get("signalRole") or "audienceLaneSupport")
+            matched[lane_type].append({
+                "laneKey": lane_key,
+                "laneType": lane_type,
+                "label": tag.get("label"),
+                "matchedTerms": ordered_unique(as_list(tag.get("matchedTerms"))),
+                "supportingEvidenceRefs": [persona_ref],
+                "signalRoles": {signal: 1},
+                "userEvidenceCount": 0,
+                "shelfEvidenceCount": 0,
+                "ownEvidenceCount": 0,
+                "proxyEvidenceCount": 0,
+                "supportingEvidenceCount": 1,
+                "proxyOnly": False,
+                "personaSupportRefs": [persona_ref],
+            })
+    return matched, ordered_unique(refs)
+
+
+def enrich_with_persona_lanes(
+    matched: dict[str, list[dict[str, Any]]],
+    role_counts: dict[str, int | bool],
+    source_refs: list[str],
+    lane_matrix: dict[str, Any],
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, int | bool], list[str]]:
+    persona_matched, persona_refs = persona_lane_support(lane_matrix)
+    if not persona_refs:
+        return matched, role_counts, source_refs
+    out = {group: list(as_list(matched.get(group))) for group in LANE_GROUPS}
+    added = 0
+    for group in LANE_GROUPS:
+        existing = {
+            str(lane.get("laneKey") or "")
+            for lane in as_list(out.get(group))
+            if isinstance(lane, dict)
+        }
+        for lane in as_list(persona_matched.get(group)):
+            if not isinstance(lane, dict):
+                continue
+            lane_key = str(lane.get("laneKey") or "")
+            if lane_key and lane_key not in existing:
+                out[group].append(lane)
+                existing.add(lane_key)
+                added += 1
+    counts = dict(role_counts)
+    counts["supportingEvidenceCount"] = int(counts.get("supportingEvidenceCount") or 0) + added
+    counts["proxyOnly"] = False
+    return out, counts, ordered_unique(source_refs + persona_refs)
+
+
 def lane_labels(matched_lanes: dict[str, Any], group: str) -> list[str]:
     return ordered_unique([
         lane.get("label")
@@ -782,6 +948,8 @@ def build_candidate_from_card(
         lane_matrix=lane_matrix,
         evidence_blocks=evidence_blocks,
     )
+    if int(role_counts.get("userEvidenceCount") or 0) > 0:
+        matched, role_counts, source_refs = enrich_with_persona_lanes(matched, role_counts, source_refs, lane_matrix)
     missing = missing_lane_labels(matched)
     proxy_lanes = proxy_only_lane_labels(matched)
     readiness, reasons = candidate_readiness(matched, role_counts, str(provenance.get("origin") or ""))
@@ -831,6 +999,8 @@ def build_candidate_from_tagged_evidence(
         lane_matrix=lane_matrix,
         evidence_blocks=evidence_blocks,
     )
+    if int(role_counts.get("userEvidenceCount") or 0) > 0:
+        matched, role_counts, source_refs = enrich_with_persona_lanes(matched, role_counts, source_refs, lane_matrix)
     missing = missing_lane_labels(matched)
     proxy_lanes = proxy_only_lane_labels(matched)
     readiness, reasons = candidate_readiness(matched, role_counts)
@@ -892,11 +1062,21 @@ def build_lane_opportunity_candidates(
     else:
         seen: set[tuple[Any, ...]] = set()
         next_index = 1
+        persona_has_scenario = any(
+            isinstance(tag, dict) and tag.get("laneType") == "scenarioLanes"
+            for item in as_list(lane_matrix.get("personaEvidence"))
+            if isinstance(item, dict)
+            for tag in as_list(item.get("laneTags"))
+        )
         for item in as_list(lane_matrix.get("taggedEvidence")):
             if not isinstance(item, dict):
                 continue
             tags = [tag for tag in as_list(item.get("laneTags")) if isinstance(tag, dict)]
-            if not tags or not any(tag.get("laneType") == "scenarioLanes" for tag in tags):
+            if not tags:
+                continue
+            has_scenario = any(tag.get("laneType") == "scenarioLanes" for tag in tags)
+            is_user_signal = item.get("evidenceType") == "commentEvidence"
+            if not has_scenario and not (is_user_signal and persona_has_scenario):
                 continue
             candidate = build_candidate_from_tagged_evidence(
                 next_index,
@@ -1306,6 +1486,7 @@ def build_optimization_result(artifact_root: Path, vector_matrix: dict[str, Any]
     duplicates: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
     if primary:
+        _dims = primary.get("dimensions", {})
         validated.append({
             "opportunityId": primary["opportunityId"],
             "opportunityVectorId": primary["opportunityVectorId"],
@@ -1313,6 +1494,10 @@ def build_optimization_result(artifact_root: Path, vector_matrix: dict[str, Any]
             "optimizationScore": primary["optimizationScore"],
             "reason": "证据链完整，作为本轮正式机会进入业务简报。",
             "scoreTrace": primary.get("scoreInputs", {}),
+            "painJob": as_dict(_dims.get("painJob")).get("value"),
+            "verifiableAction": as_dict(_dims.get("verifiableAction")).get("value"),
+            "audienceLaneKeys": as_list(as_dict(compact_lane_summary(primary).get("matchedLaneKeys")).get("audienceLanes")),
+            "scenarioLaneKeys": as_list(as_dict(compact_lane_summary(primary).get("matchedLaneKeys")).get("scenarioLanes")),
             "reverseEvidence": primary["dimensions"]["reverseEvidence"]["value"],
             "laneSummary": compact_lane_summary(primary),
             "duplicateVariantIds": [],

@@ -91,6 +91,7 @@ def make_evidence_root(tmp_path: Path) -> Path:
                     "type": "shelfEvidence",
                     "subType": "monthly_speed_goods",
                     "usableFor": ["shelfFit", "trendStrength"],
+                    "sourceRef": {"userId": "1992156223758704642"},
                     "rawExcerpt": "月增速商品：轻薄高颅顶遮白发补发片",
                     "facts": {
                         "goodsId": "comp_001",
@@ -221,6 +222,65 @@ def make_evidence_root(tmp_path: Path) -> Path:
     return artifact_root
 
 
+def write_social_persona_segments(artifact_root: Path) -> None:
+    write_json(
+        artifact_root / "insight/social_persona_segments.json",
+        {
+            "schemaVersion": "0.1.0",
+            "taskId": "task_test",
+            "sourcePlatform": "xhs",
+            "historyNoteSelection": {
+                "mode": "hybrid",
+                "topN": 20,
+                "timeWindowDays": 180,
+                "sortBy": "relevance_then_engagement",
+                "fallback": "if_not_enough_notes_use_recent_topN",
+                "minNotesForPersona": 8,
+            },
+            "quality": {
+                "sampleUserCount": 2,
+                "sampledHistoryNoteCount": 18,
+                "filteredMerchantCount": 1,
+                "filteredOutOfWindowCount": 3,
+                "filteredLowRelevanceCount": 5,
+                "dataGaps": [],
+            },
+            "segments": [
+                {
+                    "personaId": "persona_hair_volume_commute",
+                    "name": "发量焦虑通勤用户",
+                    "confidence": "medium",
+                    "coreNeeds": ["发量焦虑", "自然无痕"],
+                    "scenes": ["通勤快速出门", "职场近景不穿帮"],
+                    "purchaseBarriers": ["怕假发感", "怕厚重"],
+                    "keywords": ["高颅顶", "轻薄无边"],
+                    "evidenceRoles": ["audienceLaneSupport", "scenarioPreference"],
+                    "sampledUsers": [
+                        {
+                            "userId": "xhs_u1",
+                            "nickname": "通勤用户A",
+                            "region": "浙江",
+                            "historyNoteCount": 12,
+                            "topHistoryNotes": [
+                                {"title": "通勤快速出门发量焦虑", "createdAt": "2026-06-01", "likedCount": 120}
+                            ],
+                        },
+                        {
+                            "userId": "xhs_u2",
+                            "nickname": "职场用户B",
+                            "region": "上海",
+                            "historyNoteCount": 6,
+                            "topHistoryNotes": [
+                                {"title": "职场近景自然无痕", "createdAt": "2026-05-20", "likedCount": 88}
+                            ],
+                        },
+                    ],
+                }
+            ],
+        },
+    )
+
+
 def test_build_evidence_pack_report_html(tmp_path: Path) -> None:
     artifact_root = make_evidence_root(tmp_path)
     evidence_path = artifact_root / "evidence/evidence_pack.json"
@@ -286,18 +346,30 @@ def test_evidence_pack_report_has_clear_business_view_sections(tmp_path: Path) -
         "business-view-nav",
         "content-view-section",
         "own-product-view-section",
+        "user-view-section",
         "competitor-view-section",
         "industry-keyword-view-section",
         "keyword-proxy-view-section",
         "price-band-view-section",
     ):
         assert token in html
-    for title in ("内容（互动+评论）", "自有商品", "竞品相关", "行业关键词 7D", "货架关键词代理", "价格带"):
+    for title in ("内容（互动+评论）", "自有商品", "用户相关", "竞品相关", "行业关键词 7D", "货架关键词代理", "价格带"):
         assert title in html
 
     assert "内容主证据" in html
     assert "关联互动" in html
     assert "关联评论" in html
+    assert "内容作者" in html
+    assert "评论用户" in html
+    assert "地域切片" in html
+    assert "博主B" in html
+    assert "用户A" in html
+    assert "浙江" in html
+    assert "这个刘海片有链接吗" in html
+    assert "高颅顶遮白发刘海片教程" in html
+    assert "data-user-group-id" in html
+    assert "data-open-user-group" in html
+    assert "consumer-user-id\">1992156223758704642" not in html
     assert "自有商品主证据" in html
     assert "关联经营指标" in html
     assert "竞品商品" in html
@@ -313,11 +385,35 @@ def test_evidence_pack_report_has_clear_business_view_sections(tmp_path: Path) -
 
     content_pos = html.index("content-view-section")
     own_pos = html.index("own-product-view-section")
+    user_pos = html.index("user-view-section")
     competitor_pos = html.index("competitor-view-section")
     industry_keyword_pos = html.index("industry-keyword-view-section")
     keyword_proxy_pos = html.index("keyword-proxy-view-section")
     price_pos = html.index("price-band-view-section")
-    assert content_pos < own_pos < competitor_pos < industry_keyword_pos < keyword_proxy_pos < price_pos
+    assert content_pos < own_pos < user_pos < competitor_pos < industry_keyword_pos < keyword_proxy_pos < price_pos
+
+
+def test_evidence_pack_report_shows_social_persona_segments_when_present(tmp_path: Path) -> None:
+    artifact_root = make_evidence_root(tmp_path)
+    write_social_persona_segments(artifact_root)
+
+    result = subprocess.run(
+        [PYTHON, str(SCRIPT_PATH), "--artifact-root", str(artifact_root)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+
+    assert result.returncode == 0, result.stderr + result.stdout
+    html = (artifact_root / "evidence/evidence_pack_report.html").read_text(encoding="utf-8")
+    assert "画像分组" in html
+    assert "作者历史笔记" in html
+    assert "典型内容主题" in html
+    assert "发量焦虑通勤用户" in html
+    assert "通勤快速出门" in html
+    assert "通勤用户A" in html
+    assert "职场近景自然无痕" in html
+    assert "demandStrength" not in html.split("画像分组", 1)[1].split("内容作者", 1)[0]
 
 
 def test_content_evidence_groups_comment_and_engagement_children(tmp_path: Path) -> None:

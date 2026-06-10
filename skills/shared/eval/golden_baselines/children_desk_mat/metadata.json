@@ -1,0 +1,37 @@
+{
+  "fixtureId": "children_desk_mat",
+  "artifactRoot": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/kids-desk-mat/opportunity_tasks/opp-20260528-001",
+  "promotedAt": "2026-06-09T05:13:25+00:00",
+  "reviewer": "agent",
+  "reason": "initial measurable baseline from partial children desk mat artifactRoot; incomplete pipeline retained as current state",
+  "sourceReport": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/run_eval_report.json",
+  "gitCommit": "e4ae3467ff1d8e6fc812c511b3934025934ca11a",
+  "verdicts": [
+    {
+      "layer": "L0",
+      "passed": false,
+      "redFlags": [
+        "artifactCoverageRate=0.1<1.0",
+        "qualityEvalOverallPassRate=0.0<1.0"
+      ],
+      "warnings": []
+    },
+    {
+      "layer": "L1",
+      "passed": true,
+      "redFlags": [],
+      "warnings": []
+    },
+    {
+      "layer": "L2",
+      "passed": false,
+      "redFlags": [
+        "validatedOpportunityCount=0<1"
+      ],
+      "warnings": [
+        "reverseEvidenceAttachedRate=0.0<0.50"
+      ]
+    }
+  ],
+  "overallPass": false
+}

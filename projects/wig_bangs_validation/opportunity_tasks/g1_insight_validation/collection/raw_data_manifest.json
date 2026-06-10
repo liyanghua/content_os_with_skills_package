@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "2.0",
+  "taskId": "g1_insight_validation",
+  "collector": "tikhub",
+  "collectorVersion": "app_v2",
+  "collectedAt": "2026-06-09T12:49:22.400315+00:00",
+  "sources": [
+    {
+      "datasetId": "xhs_persona_tikhub",
+      "platform": "xhs",
+      "toolAdapter": "tikhub",
+      "jobType": "keyword_search",
+      "keywords": [
+        "刘海片",
+        "高颅顶",
+        "遮白发"
+      ],
+      "outputRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/collection",
+      "contentFiles": [
+        {
+          "fileName": "xhs_search_notes_2026-06-09.jsonl",
+          "format": "jsonl",
+          "recordCount": 147,
+          "status": "available",
+          "idKey": "note_id",
+          "capturedAt": "2026-06-09T12:49:22.400327+00:00"
+        }
+      ],
+      "commentFiles": [],
+      "loader": "tikhub_xhs_persona_loader",
+      "contentIdKey": "note_id",
+      "commentJoinKey": "note_id",
+      "userProfileFiles": [
+        {
+          "fileName": "xhs_user_info_2026-06-09.jsonl",
+          "format": "jsonl",
+          "recordCount": 98,
+          "status": "available",
+          "idKey": "userid",
+          "capturedAt": "2026-06-09T12:49:22.400328+00:00"
+        }
+      ],
+      "userPostedNoteFiles": [
+        {
+          "fileName": "xhs_user_posted_notes_2026-06-09.jsonl",
+          "format": "jsonl",
+          "recordCount": 1913,
+          "status": "available",
+          "joinKey": "userid",
+          "capturedAt": "2026-06-09T12:49:22.400329+00:00",
+          "selectionPolicy": {
+            "mode": "hybrid",
+            "topN": 20,
+            "timeWindowDays": 180,
+            "sortBy": "relevance_then_engagement",
+            "fallback": "if_not_enough_notes_use_recent_topN",
+            "minNotesForPersona": 8
+          }
+        }
+      ],
+      "userProfileExecutionSummary": {
+        "status": "available",
+        "maxPersonaUsers": 100,
+        "postedNotesMaxPages": 3,
+        "maxPostedNotesPerUser": 60,
+        "selectedAuthorCount": 100,
+        "userInfoSuccessCount": 98,
+        "postedNotesSuccessCount": 63,
+        "searchFailureCount": 0,
+        "failedUserCount": 8,
+        "filteredAccountCount": 30,
+        "pageStopReasons": [
+          {
+            "userId": "69720b710000000003012e0f",
+            "reason": "request_failed",
+            "page": 1
+          },
+          {
+            "userId": "69cf70b1000000003302ada1",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "5be922e26b58b75d3ceb539d",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5ccbaf3700000000160110aa",
+            "reason": "max_pages",
+            "page": 3
+          },
+          {
+            "userId": "638b2693000000001f018093",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "5b13e724e8ac2b6c3f9491f0",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "61ce867e000000000201d1d5",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "6756855e000000001c0199a4",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "69d734e500000000340195b9",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "6a0ffc5c0000000002001002",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6a002fa30000000001006c00",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "6801a2d6000000000e01e1cf",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6471faac000000001001e2ef",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "62e7a392000000001f00607e",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5f4923df000000000101d266",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "69bbaf9d000000003301eb8d",
+            "reason": "max_pages",
+            "page": 3
+          },
+          {
+            "userId": "678e942c000000000e010065",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "64bd08ce000000001403fd39",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "69198ab60000000037007807",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "67bfd963000000000e01ce7b",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "68063df8000000000a03ca72",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "67a8ad46000000000d00b08f",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5b84966fc48a0100018c1a7f",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5e7486f200000000010020c6",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "63818b54000000001f017fa0",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "64393bc8000000000e01c421",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "59a809c382ec3979dd000565",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "68269c19000000000d0095e3",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "5d2b1591000000001603adb7",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5bcc347a77b9740001fad2a3",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "656d4ef90000000019013b11",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "67c604b3000000000e01c2c2",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "571209c6aed75827b8f49c8c",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5685348d1c07df75f99e7eba",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5c581a7a00000000180303e5",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5e109d6c0000000001005009",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "5d145a5500000000110026cd",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "65d56c290000000005030883",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6a23941a0000000008009403",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "68c03c4d000000001901ee99",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5649956f82718c6bbbb80ee5",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "62d4ba4e000000001b002430",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "69d75fda0000000032018577",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6181ef52000000001000f0f0",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "68d13df20000000021023e68",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5aefbcef11be1033f53225c9",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "684e1ba5000000001d00b801",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5a8e9a63e8ac2b0adc92a492",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "5ef9b137000000000101e5c3",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "607b8f050000000001005159",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "64b38707000000000a022e90",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "557164389eb5784cc5e972c7",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "597f1cf782ec392815b5e7b2",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "66589477000000000d0276a3",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "5dfe31cb0000000001004805",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "67d1448a00000000060135b3",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "69083b4e0000000032016b96",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5e5b08e3000000000100118f",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "63a08d5d000000002702acb9",
+            "reason": "max_pages",
+            "page": 3
+          },
+          {
+            "userId": "6098be750000000001008715",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5bbdafe5e1822b0001d8a9ce",
+            "reason": "request_failed",
+            "page": 1
+          },
+          {
+            "userId": "5a727c90b1da1451005de741",
+            "reason": "request_failed",
+            "page": 2
+          },
+          {
+            "userId": "5a0e49de11be105f6d6302ab",
+            "reason": "request_failed",
+            "page": 1
+          },
+          {
+            "userId": "5b0034494eacab49858a2bdc",
+            "reason": "request_failed",
+            "page": 1
+          },
+          {
+            "userId": "6944cf3a00000000370093d0",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5bddc12154172e0001a73677",
+            "reason": "request_failed",
+            "page": 1
+          },
+          {
+            "userId": "66cdbcdc000000001d033b62",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "6a1286480000000002001000",
+            "reason": "no_more",
+            "page": 1
+          }
+        ],
+        "warnings": [],
+        "searchFailures": [],
+        "profileFailures": [
+          {
+            "userId": "5c00faf96b58b726b592a6ae",
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          },
+          {
+            "userId": "5dcd4426000000000100bbeb",
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          }
+        ],
+        "postedNoteFailures": [
+          {
+            "userId": "69720b710000000003012e0f",
+            "page": 1,
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          },
+          {
+            "userId": "5bbdafe5e1822b0001d8a9ce",
+            "page": 1,
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          },
+          {
+            "userId": "5a727c90b1da1451005de741",
+            "page": 2,
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          },
+          {
+            "userId": "5a0e49de11be105f6d6302ab",
+            "page": 1,
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          },
+          {
+            "userId": "5b0034494eacab49858a2bdc",
+            "page": 1,
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          },
+          {
+            "userId": "5bddc12154172e0001a73677",
+            "page": 1,
+            "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)>"
+          }
+        ]
+      },
+      "status": "completed"
+    }
+  ],
+  "overallStatus": "completed",
+  "dataGaps": []
+}

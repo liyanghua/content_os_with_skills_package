@@ -1,0 +1,10 @@
+{
+  "taskId": "g1_insight_validation",
+  "toolAdapter": "tikhub",
+  "gaps": [],
+  "resolvedGaps": [],
+  "noGaps": [
+    "xhs_persona_tikhub_collection_available"
+  ],
+  "canAdvanceToEvidencePack": true
+}

@@ -33,6 +33,48 @@
       "loader": "mediacrawler_loader",
       "contentIdKey": "note_id",
       "commentJoinKey": "note_id",
+      "userProfileFiles": [
+        {
+          "fileName": "xhs_user_info_YYYY-MM-DD.jsonl",
+          "format": "jsonl",
+          "recordCount": null,
+          "status": "pending_upload",
+          "idKey": "userid",
+          "capturedAt": null
+        }
+      ],
+      "userPostedNoteFiles": [
+        {
+          "fileName": "xhs_user_posted_notes_YYYY-MM-DD.jsonl",
+          "format": "jsonl",
+          "recordCount": null,
+          "status": "pending_upload",
+          "joinKey": "userid",
+          "capturedAt": null,
+          "selectionPolicy": {
+            "mode": "hybrid",
+            "topN": 20,
+            "timeWindowDays": 180,
+            "sortBy": "relevance_then_engagement",
+            "fallback": "if_not_enough_notes_use_recent_topN",
+            "minNotesForPersona": 8
+          }
+        }
+      ],
+      "userProfileExecutionSummary": {
+        "status": "pending_upload",
+        "maxPersonaUsers": 100,
+        "postedNotesMaxPages": 3,
+        "maxPostedNotesPerUser": 60,
+        "selectedAuthorCount": 0,
+        "userInfoSuccessCount": 0,
+        "postedNotesSuccessCount": 0,
+        "failedUserCount": 0,
+        "pageStopReasons": [],
+        "warnings": [
+          "真实 XHS 用户画像接口响应尚未上传；当前仅声明采集闭环和输出文件契约。"
+        ]
+      },
       "status": "pending_upload"
     },
     {

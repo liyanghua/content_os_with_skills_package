@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-vector-optimizer",
-  "createdAt": "2026-06-09T02:49:18.948601+00:00",
+  "createdAt": "2026-06-09T08:33:53.388062+00:00",
   "inputRefs": {
     "categoryProfileRef": "strategy/category_profile.json",
     "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"

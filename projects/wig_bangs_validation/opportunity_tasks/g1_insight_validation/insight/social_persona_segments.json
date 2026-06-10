@@ -1,0 +1,3939 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "g1_insight_validation",
+  "skillName": "social-persona-segments",
+  "createdAt": "2026-06-09T13:29:11.981316+00:00",
+  "sourcePlatform": "xhs",
+  "inputRefs": {
+    "rawDataManifestRef": "collection/raw_data_manifest.json",
+    "categoryProfileRef": "strategy/category_profile.json"
+  },
+  "historyNoteSelection": {
+    "mode": "hybrid",
+    "topN": 20,
+    "timeWindowDays": 180,
+    "sortBy": "relevance_then_engagement",
+    "fallback": "if_not_enough_notes_use_recent_topN",
+    "minNotesForPersona": 8
+  },
+  "segments": [
+    {
+      "personaId": "persona_xhs_category_relevant_users",
+      "name": "XHS 品类相关用户画像",
+      "grade": "A",
+      "share": "",
+      "genderRatio": "女95% / 男5%",
+      "ageRange": "Age 30、Age 19、Age 20、Age 21、Age 26、Age 22",
+      "regions": [
+        "Henan14%",
+        "Guangdong11%",
+        "Hunan10%",
+        "Zhejiang8%",
+        "Shanghai8%",
+        "Jiangsu6%",
+        "Beijing6%",
+        "Shandong6%"
+      ],
+      "coreNeeds": [
+        "发量焦虑",
+        "遮白发",
+        "年轻风格尝鲜"
+      ],
+      "scenes": [
+        "通勤快速出门",
+        "旅行拍照",
+        "购买入口询问"
+      ],
+      "purchaseBarriers": [
+        "怕假发感",
+        "怕厚重",
+        "担心不自然"
+      ],
+      "keywords": [
+        "白发",
+        "自然",
+        "蓬松",
+        "高颅顶",
+        "细软塌",
+        "遮白发",
+        "上班",
+        "刘海片",
+        "斜刘海",
+        "头顶",
+        "显发量",
+        "妈妈"
+      ],
+      "dimensionDistributions": {
+        "coreNeeds": [
+          {
+            "label": "遮白发",
+            "terms": [
+              "遮白发",
+              "白发"
+            ],
+            "userCount": 10,
+            "userShare": 0.1587,
+            "noteCount": 81,
+            "noteShare": 0.1517,
+            "tf": 329,
+            "idf": 2.8755,
+            "tfIdfScore": 946.0395,
+            "interactionTotal": 17070,
+            "averageInteractionPerNote": 210.74,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 10,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 37",
+                  "userCount": 2,
+                  "userShare": 0.2
+                },
+                {
+                  "label": "Age 54",
+                  "userCount": 1,
+                  "userShare": 0.1
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Shanghai",
+                  "userCount": 3,
+                  "userShare": 0.3
+                },
+                {
+                  "label": "Beijing",
+                  "userCount": 1,
+                  "userShare": 0.1
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 1,
+                  "userShare": 0.1
+                },
+                {
+                  "label": "Chongqing",
+                  "userCount": 1,
+                  "userShare": 0.1
+                },
+                {
+                  "label": "Liaoning",
+                  "userCount": 1,
+                  "userShare": 0.1
+                },
+                {
+                  "label": "Guangdong",
+                  "userCount": 1,
+                  "userShare": 0.1
+                },
+                {
+                  "label": "Guangxi",
+                  "userCount": 1,
+                  "userShare": 0.1
+                },
+                {
+                  "label": "Hong Kong, China",
+                  "userCount": 1,
+                  "userShare": 0.1
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a1e1f3e000000003701d5b2",
+              "6a280a590000000015025094",
+              "6a0ec8d200000000380230f0",
+              "6a14cde3000000003701d9b8",
+              "6a066c2e0000000036032b2f",
+              "6a195e550000000236012554",
+              "6a2267360000000237005730",
+              "6a127234000000003803783b"
+            ]
+          },
+          {
+            "label": "发量焦虑",
+            "terms": [
+              "发量焦虑",
+              "发量",
+              "高颅顶",
+              "发缝",
+              "发际线",
+              "头顶"
+            ],
+            "userCount": 42,
+            "userShare": 0.6667,
+            "noteCount": 109,
+            "noteShare": 0.2041,
+            "tf": 175,
+            "idf": 2.5818,
+            "tfIdfScore": 451.815,
+            "interactionTotal": 195638,
+            "averageInteractionPerNote": 1794.84,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 40,
+                  "userShare": 0.9524
+                },
+                {
+                  "label": "男",
+                  "userCount": 2,
+                  "userShare": 0.0476
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 19",
+                  "userCount": 3,
+                  "userShare": 0.0714
+                },
+                {
+                  "label": "Age 26",
+                  "userCount": 2,
+                  "userShare": 0.0476
+                },
+                {
+                  "label": "Age 30",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Age 20",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Age 21",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Age 22",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Age 5",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Age 54",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Age 37",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Henan",
+                  "userCount": 8,
+                  "userShare": 0.1905
+                },
+                {
+                  "label": "Hunan",
+                  "userCount": 4,
+                  "userShare": 0.0952
+                },
+                {
+                  "label": "Jiangsu",
+                  "userCount": 4,
+                  "userShare": 0.0952
+                },
+                {
+                  "label": "Guangdong",
+                  "userCount": 4,
+                  "userShare": 0.0952
+                },
+                {
+                  "label": "Shanghai",
+                  "userCount": 4,
+                  "userShare": 0.0952
+                },
+                {
+                  "label": "Hebei",
+                  "userCount": 3,
+                  "userShare": 0.0714
+                },
+                {
+                  "label": "Zhejiang",
+                  "userCount": 3,
+                  "userShare": 0.0714
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 2,
+                  "userShare": 0.0476
+                },
+                {
+                  "label": "Beijing",
+                  "userCount": 2,
+                  "userShare": 0.0476
+                },
+                {
+                  "label": "Tianjin",
+                  "userCount": 2,
+                  "userShare": 0.0476
+                },
+                {
+                  "label": "Xinjiang",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Fujian",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Japan",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "China",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Liaoning",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                },
+                {
+                  "label": "Guangxi",
+                  "userCount": 1,
+                  "userShare": 0.0238
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a15643e0000000035031add",
+              "6a1a9e16000000003503101f",
+              "6a195f98000000003502a96d",
+              "6a27e4150000000022029e9c",
+              "6a18010c0000000035023755",
+              "6a16ae470000000035033641",
+              "6a2276f70000000007023fbe",
+              "693a9236000000001e00dcf4"
+            ]
+          },
+          {
+            "label": "年轻风格尝鲜",
+            "terms": [
+              "换造型",
+              "空气刘海",
+              "八字刘海",
+              "旅行拍照",
+              "上镜"
+            ],
+            "userCount": 13,
+            "userShare": 0.2063,
+            "noteCount": 21,
+            "noteShare": 0.0393,
+            "tf": 25,
+            "idf": 4.1912,
+            "tfIdfScore": 104.78,
+            "interactionTotal": 27866,
+            "averageInteractionPerNote": 1326.95,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 11,
+                  "userShare": 0.8462
+                },
+                {
+                  "label": "男",
+                  "userCount": 2,
+                  "userShare": 0.1538
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 30",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Age 19",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Age 26",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Henan",
+                  "userCount": 3,
+                  "userShare": 0.2308
+                },
+                {
+                  "label": "Guangdong",
+                  "userCount": 2,
+                  "userShare": 0.1538
+                },
+                {
+                  "label": "Hunan",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Hebei",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Guizhou",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Zhejiang",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Shanghai",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "China",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                },
+                {
+                  "label": "Beijing",
+                  "userCount": 1,
+                  "userShare": 0.0769
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a15643e0000000035031add",
+              "6a115e07000000003501fcc9",
+              "6a195f98000000003502a96d",
+              "6a0d80fe0000000235039c00",
+              "6a2276f70000000007023fbe",
+              "6a258f590000000216037394",
+              "6a223bce0000000022029a44",
+              "69fdcf210000000038023a6e"
+            ]
+          }
+        ],
+        "scenes": [
+          {
+            "label": "旅行拍照",
+            "terms": [
+              "旅行",
+              "拍照",
+              "上镜"
+            ],
+            "userCount": 16,
+            "userShare": 0.254,
+            "noteCount": 23,
+            "noteShare": 0.0431,
+            "tf": 31,
+            "idf": 4.1042,
+            "tfIdfScore": 127.2302,
+            "interactionTotal": 29839,
+            "averageInteractionPerNote": 1297.35,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 15,
+                  "userShare": 0.9375
+                },
+                {
+                  "label": "男",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 21",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Age 5",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Age 19",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Henan",
+                  "userCount": 2,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "Jiangsu",
+                  "userCount": 2,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "Beijing",
+                  "userCount": 2,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "Guizhou",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Chongqing",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Shanghai",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Guangdong",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Fujian",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Japan",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "China",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Jiangxi",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                },
+                {
+                  "label": "Guangxi",
+                  "userCount": 1,
+                  "userShare": 0.0625
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a0d80fe0000000235039c00",
+              "69e210730000000021007ff4",
+              "6a19641d0000000035032d19",
+              "6a201298000000003503bea5",
+              "6a15889d000000003503924f",
+              "69e48695000000001e00e765",
+              "69e39beb000000001e00f608",
+              "69e39bae000000001a0361dd"
+            ]
+          },
+          {
+            "label": "通勤快速出门",
+            "terms": [
+              "通勤",
+              "快速出门",
+              "职场",
+              "早八"
+            ],
+            "userCount": 9,
+            "userShare": 0.1429,
+            "noteCount": 24,
+            "noteShare": 0.0449,
+            "tf": 30,
+            "idf": 4.0634,
+            "tfIdfScore": 121.902,
+            "interactionTotal": 3881,
+            "averageInteractionPerNote": 161.71,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 8,
+                  "userShare": 0.8889
+                },
+                {
+                  "label": "男",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 19",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                },
+                {
+                  "label": "Age 22",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Henan",
+                  "userCount": 2,
+                  "userShare": 0.2222
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 2,
+                  "userShare": 0.2222
+                },
+                {
+                  "label": "Hebei",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                },
+                {
+                  "label": "Zhejiang",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                },
+                {
+                  "label": "Hunan",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                },
+                {
+                  "label": "China",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                },
+                {
+                  "label": "Chongqing",
+                  "userCount": 1,
+                  "userShare": 0.1111
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a15643e0000000035031add",
+              "6a127fb4000000003502f365",
+              "6a1e6a05000000002202cab8",
+              "6a27caba00000000220254cd",
+              "6a1e369500000000210093af",
+              "6a0a790c000000000803f5a8",
+              "6a2234620000000208035b18",
+              "6a029208000000000702fb17"
+            ]
+          },
+          {
+            "label": "购买入口询问",
+            "terms": [
+              "链接",
+              "哪里买",
+              "购买入口",
+              "价格",
+              "色号"
+            ],
+            "userCount": 8,
+            "userShare": 0.127,
+            "noteCount": 8,
+            "noteShare": 0.015,
+            "tf": 8,
+            "idf": 5.085,
+            "tfIdfScore": 40.68,
+            "interactionTotal": 368,
+            "averageInteractionPerNote": 46.0,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 6,
+                  "userShare": 0.75
+                },
+                {
+                  "label": "男",
+                  "userCount": 2,
+                  "userShare": 0.25
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 26",
+                  "userCount": 2,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Age 38",
+                  "userCount": 1,
+                  "userShare": 0.125
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Beijing",
+                  "userCount": 2,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Zhejiang",
+                  "userCount": 1,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "Hebei",
+                  "userCount": 1,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "United States",
+                  "userCount": 1,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "Shanghai",
+                  "userCount": 1,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "Japan",
+                  "userCount": 1,
+                  "userShare": 0.125
+                },
+                {
+                  "label": "Liaoning",
+                  "userCount": 1,
+                  "userShare": 0.125
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a1f9a060000000021019695",
+              "6a216794000000002003872c",
+              "69e23e3a0000000021011e53",
+              "6a1953520000000036031617",
+              "69f13b570000000013020400",
+              "6a2110fc0000000222001b20",
+              "6981ff8a000000000c03611a",
+              "697ad3a3000000001a034573"
+            ]
+          }
+        ],
+        "purchaseBarriers": [
+          {
+            "label": "怕厚重",
+            "terms": [
+              "厚重",
+              "太厚",
+              "闷",
+              "不透气"
+            ],
+            "userCount": 4,
+            "userShare": 0.0635,
+            "noteCount": 7,
+            "noteShare": 0.0131,
+            "tf": 10,
+            "idf": 5.2028,
+            "tfIdfScore": 52.028,
+            "interactionTotal": 5535,
+            "averageInteractionPerNote": 790.71,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 2,
+                  "userShare": 0.5
+                },
+                {
+                  "label": "男",
+                  "userCount": 2,
+                  "userShare": 0.5
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 21",
+                  "userCount": 1,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Age 26",
+                  "userCount": 1,
+                  "userShare": 0.25
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Jiangsu",
+                  "userCount": 1,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Shanghai",
+                  "userCount": 1,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "China",
+                  "userCount": 1,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 1,
+                  "userShare": 0.25
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a2666e2000000001702ff95",
+              "6a2281430000000206029720",
+              "69d8f85b000000001f004abc",
+              "69fc88ad0000000022025231",
+              "6a2034ce0000000006036add",
+              "6a0099340000000208009fd8",
+              "6a22335b000000002201a94f"
+            ]
+          },
+          {
+            "label": "担心不自然",
+            "terms": [
+              "不自然",
+              "不服帖",
+              "色差"
+            ],
+            "userCount": 1,
+            "userShare": 0.0159,
+            "noteCount": 2,
+            "noteShare": 0.0037,
+            "tf": 2,
+            "idf": 6.1837,
+            "tfIdfScore": 12.3674,
+            "interactionTotal": 497,
+            "averageInteractionPerNote": 248.5,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [],
+              "regions": [
+                {
+                  "label": "Liaoning",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "69549c5a000000001e027ce6",
+              "69d71b09000000021b02bcb1"
+            ]
+          },
+          {
+            "label": "怕假发感",
+            "terms": [
+              "假发感",
+              "看得出",
+              "不真实",
+              "穿帮"
+            ],
+            "userCount": 1,
+            "userShare": 0.0159,
+            "noteCount": 1,
+            "noteShare": 0.0019,
+            "tf": 1,
+            "idf": 6.5891,
+            "tfIdfScore": 6.5891,
+            "interactionTotal": 12,
+            "averageInteractionPerNote": 12.0,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 26",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Hebei",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "69f0b80c0000000038036ab6"
+            ]
+          }
+        ]
+      },
+      "attributeDistributions": {
+        "gender": [
+          {
+            "label": "女",
+            "userCount": 60,
+            "userShare": 0.9524
+          },
+          {
+            "label": "男",
+            "userCount": 3,
+            "userShare": 0.0476
+          }
+        ],
+        "ageTags": [
+          {
+            "label": "Age 19",
+            "userCount": 3,
+            "userShare": 0.0476
+          },
+          {
+            "label": "Age 26",
+            "userCount": 2,
+            "userShare": 0.0317
+          },
+          {
+            "label": "Age 37",
+            "userCount": 2,
+            "userShare": 0.0317
+          },
+          {
+            "label": "Age 30",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Age 20",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Age 21",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Age 22",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Age 38",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Age 5",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Age 54",
+            "userCount": 1,
+            "userShare": 0.0159
+          }
+        ],
+        "regions": [
+          {
+            "label": "Henan",
+            "userCount": 9,
+            "userShare": 0.1429
+          },
+          {
+            "label": "Guangdong",
+            "userCount": 7,
+            "userShare": 0.1111
+          },
+          {
+            "label": "Hunan",
+            "userCount": 6,
+            "userShare": 0.0952
+          },
+          {
+            "label": "Zhejiang",
+            "userCount": 5,
+            "userShare": 0.0794
+          },
+          {
+            "label": "Shanghai",
+            "userCount": 5,
+            "userShare": 0.0794
+          },
+          {
+            "label": "Jiangsu",
+            "userCount": 4,
+            "userShare": 0.0635
+          },
+          {
+            "label": "Beijing",
+            "userCount": 4,
+            "userShare": 0.0635
+          },
+          {
+            "label": "Shandong",
+            "userCount": 4,
+            "userShare": 0.0635
+          },
+          {
+            "label": "Hebei",
+            "userCount": 3,
+            "userShare": 0.0476
+          },
+          {
+            "label": "Chongqing",
+            "userCount": 2,
+            "userShare": 0.0317
+          },
+          {
+            "label": "Tianjin",
+            "userCount": 2,
+            "userShare": 0.0317
+          },
+          {
+            "label": "Yunnan",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Guizhou",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Hubei",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Xinjiang",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "United States",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Fujian",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Japan",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "China",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Liaoning",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Jiangxi",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Guangxi",
+            "userCount": 1,
+            "userShare": 0.0159
+          },
+          {
+            "label": "Hong Kong, China",
+            "userCount": 1,
+            "userShare": 0.0159
+          }
+        ]
+      },
+      "engagementSummary": {
+        "userCount": 63,
+        "noteCount": 534,
+        "totalInteraction": 488809,
+        "averageInteractionPerNote": 915.37,
+        "maxInteractionNote": 75429
+      },
+      "keywordStats": [
+        {
+          "term": "白发",
+          "tf": 288,
+          "documentFrequency": 81,
+          "noteShare": 0.1517,
+          "idf": 2.8755,
+          "tfIdfScore": 828.144,
+          "interactionTotal": 17070,
+          "sampleNoteIds": [
+            "6a1e1f3e000000003701d5b2",
+            "6a280a590000000015025094",
+            "6a0ec8d200000000380230f0",
+            "6a14cde3000000003701d9b8",
+            "6a066c2e0000000036032b2f",
+            "6a195e550000000236012554",
+            "6a2267360000000237005730",
+            "6a127234000000003803783b"
+          ]
+        },
+        {
+          "term": "自然",
+          "tf": 136,
+          "documentFrequency": 124,
+          "noteShare": 0.2322,
+          "idf": 2.454,
+          "tfIdfScore": 333.744,
+          "interactionTotal": 166890,
+          "sampleNoteIds": [
+            "6a15643e0000000035031add",
+            "6a115e07000000003501fcc9",
+            "6a1a9e16000000003503101f",
+            "6a27e4150000000022029e9c",
+            "6a22951800000000220205d4",
+            "6a18010c0000000035023755",
+            "6a268f630000000035028311",
+            "6a0d80fe0000000235039c00"
+          ]
+        },
+        {
+          "term": "蓬松",
+          "tf": 90,
+          "documentFrequency": 57,
+          "noteShare": 0.1067,
+          "idf": 3.2218,
+          "tfIdfScore": 289.962,
+          "interactionTotal": 112053,
+          "sampleNoteIds": [
+            "6a223bce0000000022029a44",
+            "699dc2f5000000001b0156fe",
+            "6a1f9a060000000021019695",
+            "6a1d57cd000000023502852b",
+            "6a20249a0000000035030925",
+            "6a019398000000020803982f",
+            "6a226aaa000000002200ab4d",
+            "6a049825000000000803ed32"
+          ]
+        },
+        {
+          "term": "高颅顶",
+          "tf": 87,
+          "documentFrequency": 63,
+          "noteShare": 0.118,
+          "idf": 3.1234,
+          "tfIdfScore": 271.7358,
+          "interactionTotal": 98564,
+          "sampleNoteIds": [
+            "6a195f98000000003502a96d",
+            "6a27e4150000000022029e9c",
+            "693a9236000000001e00dcf4",
+            "6a195c9d0000000038023a91",
+            "6a180e580000000035020d0a",
+            "6a27e33f0000000035021b39",
+            "6a211c7500000002350277de",
+            "6a1d57cd000000023502852b"
+          ]
+        },
+        {
+          "term": "细软塌",
+          "tf": 68,
+          "documentFrequency": 48,
+          "noteShare": 0.0899,
+          "idf": 3.3904,
+          "tfIdfScore": 230.5472,
+          "interactionTotal": 96399,
+          "sampleNoteIds": [
+            "6a1a9e16000000003503101f",
+            "6a195f98000000003502a96d",
+            "6a27e4150000000022029e9c",
+            "699dc2f5000000001b0156fe",
+            "6a1aa6af000000003701e325",
+            "6a1fd26d000000003603378c",
+            "6a21454a000000003601e5c5",
+            "6a1d5465000000003701fbf4"
+          ]
+        },
+        {
+          "term": "遮白发",
+          "tf": 41,
+          "documentFrequency": 32,
+          "noteShare": 0.0599,
+          "idf": 3.7858,
+          "tfIdfScore": 155.2178,
+          "interactionTotal": 7147,
+          "sampleNoteIds": [
+            "697ad3a3000000001a034573",
+            "6a0ac041000000020603e2d7",
+            "69646e30000000001a026701",
+            "6948b8f0000000001e023e56",
+            "69895679000000021a039508",
+            "69cdde17000000002202495b",
+            "69b77243000000021a03cce1",
+            "69719be1000000001a023bc4"
+          ]
+        },
+        {
+          "term": "上班",
+          "tf": 34,
+          "documentFrequency": 27,
+          "noteShare": 0.0506,
+          "idf": 3.9501,
+          "tfIdfScore": 134.3034,
+          "interactionTotal": 5207,
+          "sampleNoteIds": [
+            "6a0f259200000000060307de",
+            "6a0c0670000000000702d058",
+            "6a0a790c000000000803f5a8",
+            "6a2234620000000208035b18",
+            "6a086809000000000702558b",
+            "6a1016be000000000702d230",
+            "69fed3310000000023005e42",
+            "69eb4b510000000036033507"
+          ]
+        },
+        {
+          "term": "斜刘海",
+          "tf": 25,
+          "documentFrequency": 16,
+          "noteShare": 0.03,
+          "idf": 4.4491,
+          "tfIdfScore": 111.2275,
+          "interactionTotal": 26569,
+          "sampleNoteIds": [
+            "6a1e6b9d00000000360005c3",
+            "6a268f630000000035028311",
+            "6a09968b000000023502bd6a",
+            "698afcda000000001d013134",
+            "69a03b40000000021b015efa",
+            "6979d724000000002102b6ef",
+            "698c4c1800000000150205ce",
+            "69bd1084000000002103b4f7"
+          ]
+        },
+        {
+          "term": "妈妈",
+          "tf": 22,
+          "documentFrequency": 12,
+          "noteShare": 0.0225,
+          "idf": 4.7173,
+          "tfIdfScore": 103.7806,
+          "interactionTotal": 9689,
+          "sampleNoteIds": [
+            "69f0b80c0000000038036ab6",
+            "6992975b0000000016008205",
+            "69f17e0c000000003701d740",
+            "699fb6b9000000001d026775",
+            "6a0d221a000000003700d5b5",
+            "6a226aa100000002370061f1",
+            "6a262b4a0000000235030219",
+            "6a10668c000000003601c18a"
+          ]
+        },
+        {
+          "term": "刘海片",
+          "tf": 25,
+          "documentFrequency": 23,
+          "noteShare": 0.0431,
+          "idf": 4.1042,
+          "tfIdfScore": 102.605,
+          "interactionTotal": 21434,
+          "sampleNoteIds": [
+            "6a1a9e16000000003503101f",
+            "6a22951800000000220205d4",
+            "6a1e6b9d00000000360005c3",
+            "6a1d3d00000000003502e52b",
+            "6a1d5465000000003701fbf4",
+            "698afcda000000001d013134",
+            "69a03b40000000021b015efa",
+            "6a1c094a0000000038022fb4"
+          ]
+        },
+        {
+          "term": "头顶",
+          "tf": 24,
+          "documentFrequency": 21,
+          "noteShare": 0.0393,
+          "idf": 4.1912,
+          "tfIdfScore": 100.5888,
+          "interactionTotal": 28621,
+          "sampleNoteIds": [
+            "69fdcf210000000038023a6e",
+            "6a195c9d0000000038023a91",
+            "6a1fec01000000003603110d",
+            "6a223e460000000007011446",
+            "6a22826b0000000037036e4e",
+            "6a2680a700000002350140a1",
+            "6a27b9250000000217024df8",
+            "6a20b39300000000220216fe"
+          ]
+        },
+        {
+          "term": "显发量",
+          "tf": 23,
+          "documentFrequency": 18,
+          "noteShare": 0.0337,
+          "idf": 4.3378,
+          "tfIdfScore": 99.7694,
+          "interactionTotal": 8988,
+          "sampleNoteIds": [
+            "6a15643e0000000035031add",
+            "6a27e77d00000000220227b3",
+            "6a214abd000000003502b889",
+            "6a2541770000000022019cce",
+            "6a214447000000003501d68d",
+            "6a23eb81000000022202a18c",
+            "6a27d886000000023600ae4f",
+            "6a1d57cd000000023502852b"
+          ]
+        },
+        {
+          "term": "头皮",
+          "tf": 19,
+          "documentFrequency": 17,
+          "noteShare": 0.0318,
+          "idf": 4.3919,
+          "tfIdfScore": 83.4461,
+          "interactionTotal": 12490,
+          "sampleNoteIds": [
+            "6a12f17d0000000236039afc",
+            "6a1eef7f0000000221003b67",
+            "6a2020af00000002350334b1",
+            "6a1a371d000000020602a374",
+            "6a27b9250000000217024df8",
+            "6a0479cc0000000006037d5a",
+            "69ff43a9000000001e00da7f",
+            "6a0b0cc1000000000802722f"
+          ]
+        },
+        {
+          "term": "发量少",
+          "tf": 18,
+          "documentFrequency": 15,
+          "noteShare": 0.0281,
+          "idf": 4.5097,
+          "tfIdfScore": 81.1746,
+          "interactionTotal": 15385,
+          "sampleNoteIds": [
+            "6a26bc66000000002201a2e2",
+            "69de1ef8000000001a031625",
+            "6a05d8b20000000038035365",
+            "6a02d58c0000000036033c7c",
+            "69e73276000000001a0216a5",
+            "6a0181a7000000003601f071",
+            "69f0d2f1000000003601cdaa",
+            "6a0efa82000000003601b2d4"
+          ]
+        },
+        {
+          "term": "通勤",
+          "tf": 16,
+          "documentFrequency": 15,
+          "noteShare": 0.0281,
+          "idf": 4.5097,
+          "tfIdfScore": 72.1552,
+          "interactionTotal": 3298,
+          "sampleNoteIds": [
+            "6a1e6a05000000002202cab8",
+            "6a0a790c000000000803f5a8",
+            "6a029208000000000702fb17",
+            "6a05d8b20000000038035365",
+            "69dba23100000000200398db",
+            "6a2034ce0000000006036add",
+            "6a0f031c0000000006022a2a",
+            "6a13098d0000000008030d29"
+          ]
+        },
+        {
+          "term": "塌发",
+          "tf": 14,
+          "documentFrequency": 13,
+          "noteShare": 0.0243,
+          "idf": 4.6432,
+          "tfIdfScore": 65.0048,
+          "interactionTotal": 4901,
+          "sampleNoteIds": [
+            "6a1aa6af000000003701e325",
+            "6a1fd26d000000003603378c",
+            "6a21454a000000003601e5c5",
+            "6a1d5465000000003701fbf4",
+            "6a254390000000001702e5cf",
+            "6a27d4d4000000001c02732a",
+            "6a2282cf000000003700f278",
+            "6a1c03ff000000003601c30c"
+          ]
+        },
+        {
+          "term": "头包脸",
+          "tf": 14,
+          "documentFrequency": 14,
+          "noteShare": 0.0262,
+          "idf": 4.5742,
+          "tfIdfScore": 64.0388,
+          "interactionTotal": 12027,
+          "sampleNoteIds": [
+            "6a114e210000000037035ad5",
+            "6a16ba5a000000003700c284",
+            "6a141b6e00000000360023c9",
+            "6a20249a0000000035030925",
+            "69f2011f0000000036033ef6",
+            "6a15a6180000000237017d27",
+            "6a2020af00000002350334b1",
+            "6a27ef33000000001603f97c"
+          ]
+        },
+        {
+          "term": "八字刘海",
+          "tf": 13,
+          "documentFrequency": 10,
+          "noteShare": 0.0187,
+          "idf": 4.8844,
+          "tfIdfScore": 63.4972,
+          "interactionTotal": 15785,
+          "sampleNoteIds": [
+            "6a115e07000000003501fcc9",
+            "6a195f98000000003502a96d",
+            "6a258f590000000216037394",
+            "69fdcf210000000038023a6e",
+            "6a004c480000000036030fce",
+            "696b530d0000000221023c9c",
+            "6a1004df00000000350269ed",
+            "6a0563330000000008001815"
+          ]
+        },
+        {
+          "term": "法式刘海",
+          "tf": 11,
+          "documentFrequency": 10,
+          "noteShare": 0.0187,
+          "idf": 4.8844,
+          "tfIdfScore": 53.7284,
+          "interactionTotal": 12252,
+          "sampleNoteIds": [
+            "6a115e07000000003501fcc9",
+            "693a9236000000001e00dcf4",
+            "6a258f590000000216037394",
+            "6a223bce0000000022029a44",
+            "698afcda000000001d013134",
+            "696b530d0000000221023c9c",
+            "6a1bfbf6000000003501d37d",
+            "6a1dacff0000000035030679"
+          ]
+        },
+        {
+          "term": "减龄",
+          "tf": 11,
+          "documentFrequency": 11,
+          "noteShare": 0.0206,
+          "idf": 4.7974,
+          "tfIdfScore": 52.7714,
+          "interactionTotal": 2759,
+          "sampleNoteIds": [
+            "6a22b5a9000000003501ef3a",
+            "6a2413c100000002160345d5",
+            "6a0efa82000000003601b2d4",
+            "69fee51a00000000380200be",
+            "6989adf4000000001a01f62f",
+            "6a2281430000000206029720",
+            "6a2047f2000000020702fc17",
+            "6a1edc7a0000000022009394"
+          ]
+        },
+        {
+          "term": "发缝",
+          "tf": 10,
+          "documentFrequency": 9,
+          "noteShare": 0.0169,
+          "idf": 4.9797,
+          "tfIdfScore": 49.797,
+          "interactionTotal": 743,
+          "sampleNoteIds": [
+            "6a18010c0000000035023755",
+            "6a16ae470000000035033641",
+            "6a2276f70000000007023fbe",
+            "6a223bce0000000022029a44",
+            "6a1004df00000000350269ed",
+            "6a1e1f3e000000003701d5b2",
+            "6a18331e0000000006035bf2",
+            "6a183a28000000003700feb1"
+          ]
+        },
+        {
+          "term": "价格",
+          "tf": 8,
+          "documentFrequency": 8,
+          "noteShare": 0.015,
+          "idf": 5.085,
+          "tfIdfScore": 40.68,
+          "interactionTotal": 368,
+          "sampleNoteIds": [
+            "6a1f9a060000000021019695",
+            "6a216794000000002003872c",
+            "69e23e3a0000000021011e53",
+            "6a1953520000000036031617",
+            "69f13b570000000013020400",
+            "6a2110fc0000000222001b20",
+            "6981ff8a000000000c03611a",
+            "697ad3a3000000001a034573"
+          ]
+        },
+        {
+          "term": "轻薄",
+          "tf": 8,
+          "documentFrequency": 8,
+          "noteShare": 0.015,
+          "idf": 5.085,
+          "tfIdfScore": 40.68,
+          "interactionTotal": 9942,
+          "sampleNoteIds": [
+            "6a0064e4000000003700db2f",
+            "69bbc968000000001a024e0a",
+            "6a24d46c0000000220032f14",
+            "6a2281430000000206029720",
+            "6a265a0900000002210353a7",
+            "6a241c63000000020602b4ec",
+            "6a2047f2000000020702fc17",
+            "6a2034ce0000000006036add"
+          ]
+        },
+        {
+          "term": "上镜",
+          "tf": 7,
+          "documentFrequency": 6,
+          "noteShare": 0.0112,
+          "idf": 5.3364,
+          "tfIdfScore": 37.3548,
+          "interactionTotal": 1680,
+          "sampleNoteIds": [
+            "6a0d80fe0000000235039c00",
+            "6a201298000000003503bea5",
+            "6a23f7d10000000007013e69",
+            "6a0f031c0000000006022a2a",
+            "6943af65000000001f008228",
+            "693b9db6000000001f00aad9"
+          ]
+        },
+        {
+          "term": "约会",
+          "tf": 7,
+          "documentFrequency": 6,
+          "noteShare": 0.0112,
+          "idf": 5.3364,
+          "tfIdfScore": 37.3548,
+          "interactionTotal": 803,
+          "sampleNoteIds": [
+            "6a086809000000000702558b",
+            "6a029208000000000702fb17",
+            "69a13c19000000002800a4a2",
+            "69dba23100000000200398db",
+            "6a2034ce0000000006036add",
+            "6a13098d0000000008030d29"
+          ]
+        },
+        {
+          "term": "妈生",
+          "tf": 7,
+          "documentFrequency": 7,
+          "noteShare": 0.0131,
+          "idf": 5.2028,
+          "tfIdfScore": 36.4196,
+          "interactionTotal": 273,
+          "sampleNoteIds": [
+            "693feaaa000000001f00765b",
+            "698fe852000000021a02a052",
+            "693a5cb8000000021e028d1a",
+            "6965b125000000001a035e48",
+            "6969b752000000000d008433",
+            "6950fcde000000001f0065fb",
+            "695a0e18000000001e034fb3"
+          ]
+        },
+        {
+          "term": "扁塌",
+          "tf": 6,
+          "documentFrequency": 6,
+          "noteShare": 0.0112,
+          "idf": 5.3364,
+          "tfIdfScore": 32.0184,
+          "interactionTotal": 148,
+          "sampleNoteIds": [
+            "6943ccf4000000001e007789",
+            "69d8f85b000000001f004abc",
+            "69ff43a9000000001e00da7f",
+            "6a0b0cc1000000000802722f",
+            "69d65dda000000001b020ff2",
+            "6a2247d6000000020702d51a"
+          ]
+        },
+        {
+          "term": "快速出门",
+          "tf": 5,
+          "documentFrequency": 4,
+          "noteShare": 0.0075,
+          "idf": 5.6728,
+          "tfIdfScore": 28.364,
+          "interactionTotal": 369,
+          "sampleNoteIds": [
+            "6a15643e0000000035031add",
+            "6a1e369500000000210093af",
+            "6a2234620000000208035b18",
+            "698c5ad6000000001a025174"
+          ]
+        },
+        {
+          "term": "早八",
+          "tf": 5,
+          "documentFrequency": 4,
+          "noteShare": 0.0075,
+          "idf": 5.6728,
+          "tfIdfScore": 28.364,
+          "interactionTotal": 135,
+          "sampleNoteIds": [
+            "6a127fb4000000003502f365",
+            "6a27caba00000000220254cd",
+            "6a0a790c000000000803f5a8",
+            "6a2234620000000208035b18"
+          ]
+        },
+        {
+          "term": "空气刘海",
+          "tf": 5,
+          "documentFrequency": 5,
+          "noteShare": 0.0094,
+          "idf": 5.4905,
+          "tfIdfScore": 27.4525,
+          "interactionTotal": 10401,
+          "sampleNoteIds": [
+            "6a15643e0000000035031add",
+            "6a2276f70000000007023fbe",
+            "6a223bce0000000022029a44",
+            "6a241c63000000020602b4ec",
+            "696e220b000000000d00aa8a"
+          ]
+        }
+      ],
+      "negativeExpressionStats": [
+        {
+          "label": "怕厚重",
+          "terms": [
+            "厚重",
+            "太厚",
+            "闷",
+            "不透气"
+          ],
+          "userCount": 4,
+          "userShare": 0.0635,
+          "noteCount": 7,
+          "noteShare": 0.0131,
+          "tf": 10,
+          "idf": 5.2028,
+          "tfIdfScore": 52.028,
+          "interactionTotal": 5535,
+          "averageInteractionPerNote": 790.71,
+          "audienceProfileDistribution": {
+            "gender": [
+              {
+                "label": "女",
+                "userCount": 2,
+                "userShare": 0.5
+              },
+              {
+                "label": "男",
+                "userCount": 2,
+                "userShare": 0.5
+              }
+            ],
+            "ageTags": [
+              {
+                "label": "Age 21",
+                "userCount": 1,
+                "userShare": 0.25
+              },
+              {
+                "label": "Age 26",
+                "userCount": 1,
+                "userShare": 0.25
+              }
+            ],
+            "regions": [
+              {
+                "label": "Jiangsu",
+                "userCount": 1,
+                "userShare": 0.25
+              },
+              {
+                "label": "Shanghai",
+                "userCount": 1,
+                "userShare": 0.25
+              },
+              {
+                "label": "China",
+                "userCount": 1,
+                "userShare": 0.25
+              },
+              {
+                "label": "Shandong",
+                "userCount": 1,
+                "userShare": 0.25
+              }
+            ]
+          },
+          "sampleNoteIds": [
+            "6a2666e2000000001702ff95",
+            "6a2281430000000206029720",
+            "69d8f85b000000001f004abc",
+            "69fc88ad0000000022025231",
+            "6a2034ce0000000006036add",
+            "6a0099340000000208009fd8",
+            "6a22335b000000002201a94f"
+          ],
+          "sourceType": "history_note"
+        },
+        {
+          "label": "担心不自然",
+          "terms": [
+            "不自然",
+            "不服帖",
+            "色差"
+          ],
+          "userCount": 1,
+          "userShare": 0.0159,
+          "noteCount": 2,
+          "noteShare": 0.0037,
+          "tf": 2,
+          "idf": 6.1837,
+          "tfIdfScore": 12.3674,
+          "interactionTotal": 497,
+          "averageInteractionPerNote": 248.5,
+          "audienceProfileDistribution": {
+            "gender": [
+              {
+                "label": "女",
+                "userCount": 1,
+                "userShare": 1.0
+              }
+            ],
+            "ageTags": [],
+            "regions": [
+              {
+                "label": "Liaoning",
+                "userCount": 1,
+                "userShare": 1.0
+              }
+            ]
+          },
+          "sampleNoteIds": [
+            "69549c5a000000001e027ce6",
+            "69d71b09000000021b02bcb1"
+          ],
+          "sourceType": "history_note"
+        },
+        {
+          "label": "怕假发感",
+          "terms": [
+            "假发感",
+            "看得出",
+            "不真实",
+            "穿帮"
+          ],
+          "userCount": 1,
+          "userShare": 0.0159,
+          "noteCount": 1,
+          "noteShare": 0.0019,
+          "tf": 1,
+          "idf": 6.5891,
+          "tfIdfScore": 6.5891,
+          "interactionTotal": 12,
+          "averageInteractionPerNote": 12.0,
+          "audienceProfileDistribution": {
+            "gender": [
+              {
+                "label": "女",
+                "userCount": 1,
+                "userShare": 1.0
+              }
+            ],
+            "ageTags": [
+              {
+                "label": "Age 26",
+                "userCount": 1,
+                "userShare": 1.0
+              }
+            ],
+            "regions": [
+              {
+                "label": "Hebei",
+                "userCount": 1,
+                "userShare": 1.0
+              }
+            ]
+          },
+          "sampleNoteIds": [
+            "69f0b80c0000000038036ab6"
+          ],
+          "sourceType": "history_note"
+        }
+      ],
+      "priceBands": [],
+      "actionHints": [
+        "作为 audience lane 和 scenario lane 支持信号，不作为需求强度证据。"
+      ],
+      "historyNoteSelection": {
+        "mode": "hybrid",
+        "topN": 20,
+        "timeWindowDays": 180,
+        "sortBy": "relevance_then_engagement",
+        "fallback": "if_not_enough_notes_use_recent_topN",
+        "minNotesForPersona": 8
+      },
+      "quality": {
+        "sampleUserCount": 63,
+        "sampledHistoryNoteCount": 534,
+        "filteredMerchantCount": 30,
+        "filteredOutOfWindowCount": 610,
+        "filteredLowRelevanceCount": 760,
+        "dataGaps": []
+      },
+      "evidenceRoles": [
+        "audienceLaneSupport",
+        "scenarioPreference",
+        "contentExpressionPreference"
+      ],
+      "sampledUsers": [
+        {
+          "userId": "69cf70b1000000003302ada1",
+          "nickname": "动感光啵",
+          "region": "Henan",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a15643e0000000035031add",
+              "title": "显发量的抽丝侧麻花 有了有了",
+              "createdAt": "2026-05-26T09:20:09+00:00",
+              "likedCount": "48"
+            },
+            {
+              "noteId": "6a115e07000000003501fcc9",
+              "title": "八字刘海法式刘海！随意切换",
+              "createdAt": "2026-05-23T09:48:01+00:00",
+              "likedCount": "68"
+            },
+            {
+              "noteId": "6a1a9e16000000003503101f",
+              "title": "你不会剪的刘海追着你来了 接好",
+              "createdAt": "2026-05-30T09:40:04+00:00",
+              "likedCount": "62"
+            },
+            {
+              "noteId": "6a195f98000000003502a96d",
+              "title": "女孩子们 细软塌焚决已交出",
+              "createdAt": "2026-05-29T09:42:48+00:00",
+              "likedCount": "19"
+            },
+            {
+              "noteId": "6a27e4150000000022029e9c",
+              "title": "报告！我已经驯服细软塌了",
+              "createdAt": "2026-06-09T10:37:02+00:00",
+              "likedCount": "6"
+            }
+          ]
+        },
+        {
+          "userId": "5be922e26b58b75d3ceb539d",
+          "nickname": "橙子🍊",
+          "region": "Hunan",
+          "historyNoteCount": 7,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2276f70000000007023fbe",
+              "title": "这个刘海假发片是我买过最真的了😉",
+              "createdAt": "2026-06-05T07:12:55+00:00",
+              "likedCount": "36"
+            },
+            {
+              "noteId": "6a1d679a000000000603536f",
+              "title": "这歌太洗脑了",
+              "createdAt": "2026-06-01T11:06:02+00:00",
+              "likedCount": "10"
+            },
+            {
+              "noteId": "6a1b426a000000000702996b",
+              "title": "大半夜的我恨你，为什么不吸我的黑眼圈",
+              "createdAt": "2026-05-30T20:02:50+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a19764600000000070254da",
+              "title": "长沙雨花区近地铁工作",
+              "createdAt": "2026-05-29T11:19:34+00:00",
+              "likedCount": "45"
+            },
+            {
+              "noteId": "6a12eff6000000000803c95c",
+              "title": "浅试一次网感妆💁🏻",
+              "createdAt": "2026-05-24T12:32:54+00:00",
+              "likedCount": "35"
+            }
+          ]
+        },
+        {
+          "userId": "5ccbaf3700000000160110aa",
+          "nickname": "今天恰饭了嘛",
+          "region": "Jiangsu",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "693a9236000000001e00dcf4",
+              "title": "好自然的假发片！",
+              "createdAt": "2025-12-11T09:43:18+00:00",
+              "likedCount": "34"
+            },
+            {
+              "noteId": "6a2139830000000035020385",
+              "title": "这个假刘海绝了！",
+              "createdAt": "2026-06-04T08:38:27+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a268c6d000000003502b755",
+              "title": "给你宇宙好不好",
+              "createdAt": "2026-06-08T09:33:33+00:00",
+              "likedCount": "42"
+            },
+            {
+              "noteId": "6a12c9de000000003502dced",
+              "title": "讨厌下雨",
+              "createdAt": "2026-05-24T09:50:22+00:00",
+              "likedCount": "16"
+            },
+            {
+              "noteId": "6a0d2ee6000000003502a759",
+              "title": "本黄皮的嫡长发色（两次同款染发膏后续）",
+              "createdAt": "2026-05-20T09:30:51+00:00",
+              "likedCount": "30"
+            }
+          ]
+        },
+        {
+          "userId": "638b2693000000001f018093",
+          "nickname": "momomomomo",
+          "region": "Guangdong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a258f590000000216037394",
+              "title": "假发片推荐",
+              "createdAt": "2026-06-07T15:33:45+00:00",
+              "likedCount": "128"
+            },
+            {
+              "noteId": "6a22e8b400000000150270ad",
+              "title": "50💰+的千金风小裙子分享",
+              "createdAt": "2026-06-05T15:18:12+00:00",
+              "likedCount": "40"
+            },
+            {
+              "noteId": "6a258e9d000000001c025048",
+              "title": "几十块钱的落肩防晒衣版型好好",
+              "createdAt": "2026-06-07T15:30:37+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a266e5300000000160241d8",
+              "title": "10几块钱的露腰短袖",
+              "createdAt": "2026-06-08T07:25:07+00:00",
+              "likedCount": "12"
+            },
+            {
+              "noteId": "6a261375000000001c025037",
+              "title": "米菲手机壳好好看",
+              "createdAt": "2026-06-08T00:57:25+00:00",
+              "likedCount": "13"
+            }
+          ]
+        },
+        {
+          "userId": "5b13e724e8ac2b6c3f9491f0",
+          "nickname": "小鱼饼🍥",
+          "region": "Hebei",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a223bce0000000022029a44",
+              "title": "一款自然好看的法式刘海",
+              "createdAt": "2026-06-05T03:00:30+00:00",
+              "likedCount": "30"
+            },
+            {
+              "noteId": "6a127fb4000000003502f365",
+              "title": "蓝条纹罩衫好有日系感！",
+              "createdAt": "2026-05-24T04:33:56+00:00",
+              "likedCount": "50"
+            },
+            {
+              "noteId": "69ff542e000000003501d408",
+              "title": "老婆们我适合什么样的假睫毛！",
+              "createdAt": "2026-05-09T15:35:10+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a1e6a05000000002202cab8",
+              "title": "终于找到了一条好看的碎花裙",
+              "createdAt": "2026-06-02T05:28:37+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a22d5e70000000035026f59",
+              "title": "stk背心留不留？",
+              "createdAt": "2026-06-05T13:57:59+00:00",
+              "likedCount": "199"
+            }
+          ]
+        },
+        {
+          "userId": "61ce867e000000000201d1d5",
+          "nickname": "不哭",
+          "region": "Guangdong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "699dc2f5000000001b0156fe",
+              "title": "细软塌在校生的人生洗发水！！控油夯爆了",
+              "createdAt": "2026-02-24T15:25:41+00:00",
+              "likedCount": "1029"
+            },
+            {
+              "noteId": "69fdcf210000000038023a6e",
+              "title": "好萌的刘海",
+              "createdAt": "2026-05-08T11:55:13+00:00",
+              "likedCount": "891"
+            },
+            {
+              "noteId": "6a004c480000000036030fce",
+              "title": "超自然的刘海",
+              "createdAt": "2026-05-10T09:13:44+00:00",
+              "likedCount": "557"
+            },
+            {
+              "noteId": "69b51cf8000000001a020e38",
+              "title": "只是涂素颜霜就很漂亮的年纪",
+              "createdAt": "2026-03-14T08:31:52+00:00",
+              "likedCount": "2014"
+            },
+            {
+              "noteId": "69c7adfa0000000022001966",
+              "title": "这个素颜霜简直是读书懒人必备！",
+              "createdAt": "2026-03-28T10:31:22+00:00",
+              "likedCount": "483"
+            }
+          ]
+        },
+        {
+          "userId": "6756855e000000001c0199a4",
+          "nickname": "初九",
+          "region": "Henan",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1aa6af000000003701e325",
+              "title": "细软塌发型第一课|纹理双麻花",
+              "createdAt": "2026-05-30T10:45:02+00:00",
+              "likedCount": "315"
+            },
+            {
+              "noteId": "6a1fd26d000000003603378c",
+              "title": "细软塌发型第五课 | 垂耳兔盘发",
+              "createdAt": "2026-06-03T09:02:01+00:00",
+              "likedCount": "217"
+            },
+            {
+              "noteId": "6a21454a000000003601e5c5",
+              "title": "细软塌发型第六课 | 罗马卷双马尾",
+              "createdAt": "2026-06-04T11:35:03+00:00",
+              "likedCount": "200"
+            },
+            {
+              "noteId": "6a1d5465000000003701fbf4",
+              "title": "细软塌发型第三课 | 古早卷卷侧马尾",
+              "createdAt": "2026-06-01T10:06:02+00:00",
+              "likedCount": "182"
+            },
+            {
+              "noteId": "698afcda000000001d013134",
+              "title": "来帮我选一个刘海吧 诡秘",
+              "createdAt": "2026-02-10T09:39:38+00:00",
+              "likedCount": "185"
+            }
+          ]
+        },
+        {
+          "userId": "69d734e500000000340195b9",
+          "nickname": "乖宝宝小兔",
+          "region": "Henan",
+          "historyNoteCount": 13,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1d590400000000370376c1",
+              "title": "细软塌发型｜垂耳兔双马尾",
+              "createdAt": "2026-06-01T11:12:01+00:00",
+              "likedCount": "87"
+            },
+            {
+              "noteId": "6a1fd4f60000000036018e67",
+              "title": "细软塌发型｜谁卷谁萌的罗马卷卷发",
+              "createdAt": "2026-06-03T11:00:59+00:00",
+              "likedCount": "64"
+            },
+            {
+              "noteId": "6a195c9d0000000038023a91",
+              "title": "饱满不松散侧麻花",
+              "createdAt": "2026-05-29T09:33:02+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a1e9a130000000036018a78",
+              "title": "细软塌发型 | 只用扭扭扭的双麻花",
+              "createdAt": "2026-06-02T09:10:04+00:00",
+              "likedCount": "66"
+            },
+            {
+              "noteId": "6a16ba5a000000003700c284",
+              "title": "这个超级萌的发型你们都去扎好不好",
+              "createdAt": "2026-05-27T09:36:01+00:00",
+              "likedCount": "33"
+            }
+          ]
+        },
+        {
+          "userId": "6a0ffc5c0000000002001002",
+          "nickname": "林清欢.",
+          "region": "Yunnan",
+          "historyNoteCount": 7,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1ffa54000000003503a6ac",
+              "title": "买了一个假刘海大家看一下自然吗#喜欢一些对镜拍 #假刘海片 #忽略镜子有点脏",
+              "createdAt": "2026-06-03T09:56:36+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a266951000000002201ad0b",
+              "title": "救命！这条绿野小道我怎么才发现🌿",
+              "createdAt": "2026-06-08T07:03:45+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a23bae6000000002202f44a",
+              "title": "好可爱的拖鞋，谁穿谁可爱！",
+              "createdAt": "2026-06-06T06:15:02+00:00",
+              "likedCount": "66"
+            },
+            {
+              "noteId": "6a1a8eb0000000003502e8a8",
+              "title": "新买的眼镜哈哈哈哈",
+              "createdAt": "2026-05-30T07:16:00+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a154676000000003502e210",
+              "title": "#一个人去旅游 #好想去旅游 #旅游推荐 #新疆",
+              "createdAt": "2026-05-26T07:06:30+00:00",
+              "likedCount": "5"
+            }
+          ]
+        },
+        {
+          "userId": "6a002fa30000000001006c00",
+          "nickname": "泥萌受鼠吧",
+          "region": "Henan",
+          "historyNoteCount": 16,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1004df00000000350269ed",
+              "title": "教程！无发缝八字刘海",
+              "createdAt": "2026-05-22T09:59:03+00:00",
+              "likedCount": "48"
+            },
+            {
+              "noteId": "6a27e77d00000000220227b3",
+              "title": "巨显发量的双麻花辫，头发再少都能扎！",
+              "createdAt": "2026-06-09T11:58:02+00:00",
+              "likedCount": "17"
+            },
+            {
+              "noteId": "6a18099c0000000035022e2d",
+              "title": "单边垂耳兔也好萌！",
+              "createdAt": "2026-05-28T11:49:01+00:00",
+              "likedCount": "466"
+            },
+            {
+              "noteId": "6a1d51760000000036001292",
+              "title": "特别简单但是巨萌的垂耳兔",
+              "createdAt": "2026-06-01T11:27:02+00:00",
+              "likedCount": "267"
+            },
+            {
+              "noteId": "6a141b6e00000000360023c9",
+              "title": "独占C位的头包脸侧麻花",
+              "createdAt": "2026-05-25T11:20:06+00:00",
+              "likedCount": "256"
+            }
+          ]
+        },
+        {
+          "userId": "6801a2d6000000000e01e1cf",
+          "nickname": "咳咳kk",
+          "region": "Henan",
+          "historyNoteCount": 11,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2541770000000022019cce",
+              "title": "细软塌、扁头？跟我扎萌萌垂耳兔",
+              "createdAt": "2026-06-07T11:40:04+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a1bfbf6000000003501d37d",
+              "title": "戴眼镜也能留刘海！",
+              "createdAt": "2026-05-31T09:17:02+00:00",
+              "likedCount": "18"
+            },
+            {
+              "noteId": "6a214447000000003501d68d",
+              "title": "找到班主任喜欢的发型辽！",
+              "createdAt": "2026-06-04T09:47:01+00:00",
+              "likedCount": "15"
+            },
+            {
+              "noteId": "6a180e580000000035020d0a",
+              "title": "多风格刘海",
+              "createdAt": "2026-05-28T09:46:01+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a27e33f0000000035021b39",
+              "title": "诡秘们夏日都给我扎这个高颅顶花苞丸子头！",
+              "createdAt": "2026-06-09T09:56:15+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "6471faac000000001001e2ef",
+          "nickname": "说好不哭",
+          "region": "Henan",
+          "historyNoteCount": 7,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1dacff0000000035030679",
+              "title": "这个法式刘海简直绝了！",
+              "createdAt": "2026-06-01T16:02:07+00:00",
+              "likedCount": "13"
+            },
+            {
+              "noteId": "6a23e9610000000022018cef",
+              "title": "锁住这！巴掌脸法式慵懒侧马尾～",
+              "createdAt": "2026-06-06T11:32:02+00:00",
+              "likedCount": "10"
+            },
+            {
+              "noteId": "6a253b30000000003503a5a5",
+              "title": "传下去，半扎鸡毛头真的香！",
+              "createdAt": "2026-06-07T11:13:01+00:00",
+              "likedCount": "17"
+            },
+            {
+              "noteId": "6a213fe3000000003502f09a",
+              "title": "嘿嘿 这比打理自己的刘海还简单！#发型 #假刘海 #斜刘海 #千禧风",
+              "createdAt": "2026-06-04T11:09:02+00:00",
+              "likedCount": "15"
+            },
+            {
+              "noteId": "6a268eb10000000022026c73",
+              "title": "就让找到人生假刘海的我们",
+              "createdAt": "2026-06-08T11:23:01+00:00",
+              "likedCount": "12"
+            }
+          ]
+        },
+        {
+          "userId": "62e7a392000000001f00607e",
+          "nickname": "泉此方X_x",
+          "region": "Zhejiang",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a26b246000000002103f425",
+              "title": "直到有另一个人 能体会我的感觉",
+              "createdAt": "2026-06-08T12:15:02+00:00",
+              "likedCount": "64"
+            },
+            {
+              "noteId": "6a250dbe000000000803224b",
+              "title": "小小的一个妆教⌯'ᵕ'⌯",
+              "createdAt": "2026-06-07T06:20:46+00:00",
+              "likedCount": "28"
+            },
+            {
+              "noteId": "6a23ac530000000007020c94",
+              "title": "给大家出个简单的教程呀៸៸᳐>⩊<៸៸᳐",
+              "createdAt": "2026-06-06T05:12:51+00:00",
+              "likedCount": "88"
+            },
+            {
+              "noteId": "6a22c6fd000000000702bb28",
+              "title": "人生真是喵᳐᳐ 喵᳐᳐ 又咪᳐᳐ 咪᳐᳐ 呀੭ #手势舞 #这么可爱真是抱歉",
+              "createdAt": "2026-06-05T12:54:21+00:00",
+              "likedCount": "108"
+            },
+            {
+              "noteId": "6a1d3099000000000702cf91",
+              "title": "想变成一只垂耳兔 只垂耳不落泪 =᳐⩌ ˰ ⩌=᳐",
+              "createdAt": "2026-06-01T07:11:21+00:00",
+              "likedCount": "39"
+            }
+          ]
+        },
+        {
+          "userId": "5f4923df000000000101d266",
+          "nickname": "沐禾",
+          "region": "Guizhou",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a201298000000003503bea5",
+              "title": "低成本变美神器之刘海假发片",
+              "createdAt": "2026-06-03T11:40:08+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a257b9e0000000022028d87",
+              "title": "好喜欢这套粉色温柔系穿搭💗",
+              "createdAt": "2026-06-07T14:09:35+00:00",
+              "likedCount": "17"
+            }
+          ]
+        },
+        {
+          "userId": "69bbaf9d000000003301eb8d",
+          "nickname": "我是小番茄",
+          "region": "Beijing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1f9a060000000021019695",
+              "title": "新品上架，姐妹们甩地址，包油寄",
+              "createdAt": "2026-06-03T04:18:02+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a0f259200000000060307de",
+              "title": "景区卖你20？这里只要7r。。。。",
+              "createdAt": "2026-05-22T01:24:00+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a0c0670000000000702d058",
+              "title": "真的至于啊，被这个恶霸兔兔硬控了！",
+              "createdAt": "2026-05-19T06:42:56+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a26df210000000006037cdd",
+              "title": "搬家打包跟风成功，搬家袋真的比纸箱省事",
+              "createdAt": "2026-06-09T01:25:01+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a26a8790000000007011143",
+              "title": "夸夸！比📦好用1088倍的打包神器",
+              "createdAt": "2026-06-08T11:33:13+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "678e942c000000000e010065",
+          "nickname": "Baioou",
+          "region": "Hunan",
+          "historyNoteCount": 4,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a203bae0000000207028767",
+              "title": "不能失去假刘海之人！",
+              "createdAt": "2026-06-03T14:35:26+00:00",
+              "likedCount": "19"
+            },
+            {
+              "noteId": "6a0474b20000000206038e8b",
+              "title": "豆花家可露丽脆脆无修剪上头",
+              "createdAt": "2026-05-13T12:55:14+00:00",
+              "likedCount": "23"
+            },
+            {
+              "noteId": "69e5c87e000000021f00fd6e",
+              "title": "羊兰四时花",
+              "createdAt": "2026-04-20T06:32:30+00:00",
+              "likedCount": "128"
+            },
+            {
+              "noteId": "69e2f79e000000022202093c",
+              "title": "一木胡桃杏花疏影紫色",
+              "createdAt": "2026-04-18T03:16:46+00:00",
+              "likedCount": "53"
+            }
+          ]
+        },
+        {
+          "userId": "64bd08ce000000001403fd39",
+          "nickname": "阿特拉星人",
+          "region": "Chongqing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27be24000000003503966b",
+              "title": "迷人的笑脸吸引视线",
+              "createdAt": "2026-06-09T07:17:56+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a20fc340000000222028438",
+              "title": "对镜拍｜没人看出戴了假刘海！",
+              "createdAt": "2026-06-04T04:16:52+00:00",
+              "likedCount": "25"
+            },
+            {
+              "noteId": "6a15889d000000003503924f",
+              "title": "我们一定还会再次相见",
+              "createdAt": "2026-05-26T11:48:45+00:00",
+              "likedCount": "31"
+            },
+            {
+              "noteId": "6a0c07df0000000235029006",
+              "title": "第一次买到不用醒发的假发诶",
+              "createdAt": "2026-05-19T06:49:03+00:00",
+              "likedCount": "86"
+            },
+            {
+              "noteId": "69dfb765000000022100f832",
+              "title": "研三Plog | 闲来无事逛逛校园",
+              "createdAt": "2026-04-15T16:05:57+00:00",
+              "likedCount": "52"
+            }
+          ]
+        },
+        {
+          "userId": "69198ab60000000037007807",
+          "nickname": "乌龙茶",
+          "region": "Henan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a211c7500000002350277de",
+              "title": "鬼迷…超简单的发型你学不学～",
+              "createdAt": "2026-06-04T09:11:00+00:00",
+              "likedCount": "201"
+            },
+            {
+              "noteId": "6a23eb81000000022202a18c",
+              "title": "超可爱的派大星盘发",
+              "createdAt": "2026-06-06T10:57:01+00:00",
+              "likedCount": "55"
+            },
+            {
+              "noteId": "6a27d886000000023600ae4f",
+              "title": "一点都不普通的韩系双麻花",
+              "createdAt": "2026-06-09T09:10:30+00:00",
+              "likedCount": "12"
+            },
+            {
+              "noteId": "6a1c02810000000235017fe6",
+              "title": "一根皮筋就搞定的垂耳兔",
+              "createdAt": "2026-05-31T10:32:02+00:00",
+              "likedCount": "135"
+            },
+            {
+              "noteId": "6a1965940000000235014e23",
+              "title": "难道我是卷发天才",
+              "createdAt": "2026-05-29T12:28:03+00:00",
+              "likedCount": "53"
+            }
+          ]
+        },
+        {
+          "userId": "67bfd963000000000e01ce7b",
+          "nickname": "momo",
+          "region": "Henan",
+          "historyNoteCount": 19,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1d57cd000000023502852b",
+              "title": "松松软软的刘海",
+              "createdAt": "2026-06-01T10:48:02+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a01480b00000002350315d0",
+              "title": "细软塌焚决已交出！",
+              "createdAt": "2026-05-11T09:38:03+00:00",
+              "likedCount": "119"
+            },
+            {
+              "noteId": "6a156a0b0000000235015d4a",
+              "title": "诡秘 都去试试这个刘海好吗",
+              "createdAt": "2026-05-26T11:40:05+00:00",
+              "likedCount": "82"
+            },
+            {
+              "noteId": "6a12ad0b00000002360098fc",
+              "title": "没有人不合适斜刘海！!",
+              "createdAt": "2026-05-24T09:03:01+00:00",
+              "likedCount": "36"
+            },
+            {
+              "noteId": "6a1ea00d0000000035023b16",
+              "title": "法式刘海 我不知道您如此美味",
+              "createdAt": "2026-06-02T10:32:01+00:00",
+              "likedCount": "23"
+            }
+          ]
+        },
+        {
+          "userId": "68063df8000000000a03ca72",
+          "nickname": "叉烧包呀",
+          "region": "Zhejiang",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a216794000000002003872c",
+              "title": "pdd挖到宝了超级自然的假刘海！！！",
+              "createdAt": "2026-06-04T11:55:00+00:00",
+              "likedCount": "24"
+            }
+          ]
+        },
+        {
+          "userId": "67a8ad46000000000d00b08f",
+          "nickname": "yiii",
+          "region": "Shandong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2027110000000006037f9c",
+              "title": "到底留不留这个假发！",
+              "createdAt": "2026-06-03T13:07:29+00:00",
+              "likedCount": "21"
+            },
+            {
+              "noteId": "6a1063cc0000000006032695",
+              "title": "你是我未曾拥有无法捕捉的亲昵∽",
+              "createdAt": "2026-05-22T14:10:20+00:00",
+              "likedCount": "237"
+            },
+            {
+              "noteId": "69e48695000000001e00e765",
+              "title": "认真打扮没人喜欢 随便一穿更是被删",
+              "createdAt": "2026-04-19T07:39:01+00:00",
+              "likedCount": "162"
+            },
+            {
+              "noteId": "69e44f5f0000000023017d49",
+              "title": "#人生的意义 #小猫咪",
+              "createdAt": "2026-04-19T03:43:27+00:00",
+              "likedCount": "10"
+            },
+            {
+              "noteId": "69e39beb000000001e00f608",
+              "title": "氛围感拉满",
+              "createdAt": "2026-04-18T14:57:47+00:00",
+              "likedCount": "14"
+            }
+          ]
+        },
+        {
+          "userId": "5b84966fc48a0100018c1a7f",
+          "nickname": "新豆子",
+          "region": "Hubei",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a20039b0000000037037a0c",
+              "title": "谁懂！找到人生假刘海了！！#自然假发片 #假刘海片 #假发 #发型 #方圆脸刘海",
+              "createdAt": "2026-06-03T10:36:11+00:00",
+              "likedCount": "9"
+            },
+            {
+              "noteId": "6a250f1d000000001700b4c7",
+              "title": "wx扩列 wx扩列 有没有宝宝扩列呀！一有时间就会看pyq！不会跳赞不会单删 但",
+              "createdAt": "2026-06-07T06:26:37+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5e7486f200000000010020c6",
+          "nickname": "邓拾壹",
+          "region": "Zhejiang",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a20249a0000000035030925",
+              "title": "高颅顶教程｜超显发量，完美头包脸✨",
+              "createdAt": "2026-06-03T12:56:58+00:00",
+              "likedCount": "2523"
+            },
+            {
+              "noteId": "6a27f3a0000000002202dd99",
+              "title": "清透白开水妆｜30min搞定 美的毫不费劲～",
+              "createdAt": "2026-06-09T11:06:08+00:00",
+              "likedCount": "34"
+            },
+            {
+              "noteId": "69ec8911000000023502adb6",
+              "title": "前奏一响 初恋登场",
+              "createdAt": "2026-04-25T09:27:45+00:00",
+              "likedCount": "31"
+            },
+            {
+              "noteId": "69e4a0770000000023025ab8",
+              "title": "啥实力啊 小小年纪八块腹肌",
+              "createdAt": "2026-04-19T09:29:27+00:00",
+              "likedCount": "82"
+            },
+            {
+              "noteId": "69e0e7cb0000000023022e24",
+              "title": "未命名笔记",
+              "createdAt": "2026-04-16T13:44:43+00:00",
+              "likedCount": "44"
+            }
+          ]
+        },
+        {
+          "userId": "63818b54000000001f017fa0",
+          "nickname": "暮色微光",
+          "region": "Hunan",
+          "historyNoteCount": 5,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a22b5a9000000003501ef3a",
+              "title": "三七分才是方圆脸盘发的神吧！高颅顶显脸小",
+              "createdAt": "2026-06-05T13:50:01+00:00",
+              "likedCount": "678"
+            },
+            {
+              "noteId": "6a26bc66000000002201a2e2",
+              "title": "发量少的鸡毛毽子头教程！显发量超有氛围感",
+              "createdAt": "2026-06-08T14:53:00+00:00",
+              "likedCount": "56"
+            },
+            {
+              "noteId": "6a253d56000000003502943d",
+              "title": "斜分才是方圆脸显脸小的神！高颅顶又显气质",
+              "createdAt": "2026-06-07T13:52:00+00:00",
+              "likedCount": "62"
+            },
+            {
+              "noteId": "6a240ea20000000035026265",
+              "title": "三七分高颅顶公主头‼️方圆脸显脸小的神",
+              "createdAt": "2026-06-06T13:43:00+00:00",
+              "likedCount": "36"
+            },
+            {
+              "noteId": "6a261f4b000000002201803a",
+              "title": "#世界上最完美的丸子头 #丸子头 #披头发与扎头发 #后脑勺饱满圆润 #发质 #",
+              "createdAt": "2026-06-08T09:42:01+00:00",
+              "likedCount": "6"
+            }
+          ]
+        },
+        {
+          "userId": "64393bc8000000000e01c421",
+          "nickname": "是西西呀 ！",
+          "region": "Zhejiang",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a019398000000020803982f",
+              "title": "教各位宝宝 用直板夹做高颅顶 第一期",
+              "createdAt": "2026-05-11T08:30:16+00:00",
+              "likedCount": "75"
+            },
+            {
+              "noteId": "6a226aaa000000002200ab4d",
+              "title": "教各位宝宝 用玉米夹做高颅顶第十二期",
+              "createdAt": "2026-06-05T06:20:27+00:00",
+              "likedCount": "29"
+            },
+            {
+              "noteId": "6a049825000000000803ed32",
+              "title": "教各位宝宝打造“韩系卷发”高颅顶第三期",
+              "createdAt": "2026-05-13T15:26:29+00:00",
+              "likedCount": "17"
+            },
+            {
+              "noteId": "6a21739f000000000603782d",
+              "title": "简单3样 轻松打造高颅顶 第十一期",
+              "createdAt": "2026-06-04T12:46:23+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a0563330000000008001815",
+              "title": "教各位宝宝 打造韩系卷发“高颅顶”第四期",
+              "createdAt": "2026-05-14T05:52:51+00:00",
+              "likedCount": "5"
+            }
+          ]
+        },
+        {
+          "userId": "59a809c382ec3979dd000565",
+          "nickname": "叶河丹",
+          "region": "Zhejiang",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a0064e4000000003700db2f",
+              "title": "吸氧日🌳",
+              "createdAt": "2026-05-10T13:05:14+00:00",
+              "likedCount": "4296"
+            },
+            {
+              "noteId": "6a1ff9e1000000003701e02c",
+              "title": "🐾发型教程来咯 ! 气质高颅顶扎发 不洗头也适配",
+              "createdAt": "2026-06-03T09:54:41+00:00",
+              "likedCount": "11791"
+            },
+            {
+              "noteId": "6a101d83000000003601fd82",
+              "title": "vlog.拆箱眼珠珠 自己待着我就这样瞎找事做",
+              "createdAt": "2026-05-22T10:10:08+00:00",
+              "likedCount": "3584"
+            },
+            {
+              "noteId": "6a13c9e3000000023703eedb",
+              "title": "清迈vlog🌳喜欢大自然 走走拍拍好舒服",
+              "createdAt": "2026-05-25T10:24:04+00:00",
+              "likedCount": "2615"
+            },
+            {
+              "noteId": "6a27ea72000000001702ca24",
+              "title": "妆教｜淡颜浓感ෆ最近天天画的芭比感大眼妆",
+              "createdAt": "2026-06-09T10:26:58+00:00",
+              "likedCount": "668"
+            }
+          ]
+        },
+        {
+          "userId": "68269c19000000000d0095e3",
+          "nickname": "造型师猫猫",
+          "region": "Guangdong",
+          "historyNoteCount": 6,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a214dca000000003502450c",
+              "title": "发型的基础技法一分区，如何做出饱满高颅顶",
+              "createdAt": "2026-06-04T10:04:58+00:00",
+              "likedCount": "2148"
+            },
+            {
+              "noteId": "6a22a02600000000350235ce",
+              "title": "发型的基础技法二打毛",
+              "createdAt": "2026-06-05T10:08:38+00:00",
+              "likedCount": "177"
+            },
+            {
+              "noteId": "6943ccf4000000001e007789",
+              "title": "30s学会明星同款侧编麻花不扁塌小技巧",
+              "createdAt": "2025-12-18T09:44:20+00:00",
+              "likedCount": "37"
+            },
+            {
+              "noteId": "6a2692d00000000035021dc1",
+              "title": "发型的基础技法三下夹子",
+              "createdAt": "2026-06-08T10:00:48+00:00",
+              "likedCount": "63"
+            },
+            {
+              "noteId": "69fb297600000000350267a9",
+              "title": "深圳长期招募互勉妆面模特",
+              "createdAt": "2026-05-06T11:43:50+00:00",
+              "likedCount": "3"
+            }
+          ]
+        },
+        {
+          "userId": "5d2b1591000000001603adb7",
+          "nickname": "Wenking",
+          "region": "Jiangsu",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a21261a000000003601eb70",
+              "title": "如此权威的假发片…",
+              "createdAt": "2026-06-04T07:15:38+00:00",
+              "likedCount": "44"
+            },
+            {
+              "noteId": "6a27dc5900000000150272fd",
+              "title": "显脸小神器(◕ᴗ◕✿)",
+              "createdAt": "2026-06-09T09:26:49+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a2666e2000000001702ff95",
+              "title": "炎炎夏日底妆焊在脸上的秘密🍑",
+              "createdAt": "2026-06-08T06:53:22+00:00",
+              "likedCount": "20"
+            },
+            {
+              "noteId": "6a06d4e7000000003700c8b7",
+              "title": "耳机里在听什么歌🤍",
+              "createdAt": "2026-05-15T08:10:15+00:00",
+              "likedCount": "30"
+            },
+            {
+              "noteId": "6a0586570000000036033985",
+              "title": "树影 微风 白裙子🍃",
+              "createdAt": "2026-05-14T08:22:47+00:00",
+              "likedCount": "41"
+            }
+          ]
+        },
+        {
+          "userId": "5bcc347a77b9740001fad2a3",
+          "nickname": "Ashleyaaaa",
+          "region": "Hebei",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1fec01000000003603110d",
+              "title": "宝宝高颅顶，头顶高，看着跟一个坡一样，让人焦虑，这样的头型怎么睡才行[哭惹R]",
+              "createdAt": "2026-06-03T08:55:29+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "69f0b80c0000000038036ab6",
+              "title": "感觉生完宝宝以后更离不开妈妈了",
+              "createdAt": "2026-04-28T13:37:16+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "69e23e3a0000000021011e53",
+              "title": "手工打底",
+              "createdAt": "2026-04-17T14:05:46+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a155a820000000038037517",
+              "title": "宝宝出生超大只八斤三两，开始母乳不够，混合喂养，后半个多月奶追上，就纯母乳了，一",
+              "createdAt": "2026-05-26T08:32:02+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "69db2c89000000001a0331fb",
+              "title": "超绝大头，已经不考虑顺了，吓都吓死了[石化R]",
+              "createdAt": "2026-04-12T05:24:25+00:00",
+              "likedCount": "1"
+            }
+          ]
+        },
+        {
+          "userId": "656d4ef90000000019013b11",
+          "nickname": "小熊同学发型宝藏屋",
+          "region": "Hunan",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "69de1ef8000000001a031625",
+              "title": "发量少都扎这个高颅顶纹理感！适合任何发型",
+              "createdAt": "2026-04-14T13:40:02+00:00",
+              "likedCount": "311"
+            },
+            {
+              "noteId": "6a12f17d0000000236039afc",
+              "title": "扁头姐妹来试下中分丸子新扎发技巧~保你爱",
+              "createdAt": "2026-05-24T13:40:01+00:00",
+              "likedCount": "29"
+            },
+            {
+              "noteId": "6a05d8b20000000038035365",
+              "title": "职场通勤必备！‼️发量少的气质低丸子头",
+              "createdAt": "2026-05-14T14:40:02+00:00",
+              "likedCount": "16"
+            },
+            {
+              "noteId": "69f2011f0000000036033ef6",
+              "title": "我的公主头又美出新高度了✨高颅顶头包脸",
+              "createdAt": "2026-04-29T13:40:04+00:00",
+              "likedCount": "21"
+            },
+            {
+              "noteId": "6a02d58c0000000036033c7c",
+              "title": "发量少扎丸子头的正确技巧！蓬松显脸小",
+              "createdAt": "2026-05-12T14:40:01+00:00",
+              "likedCount": "339"
+            }
+          ]
+        },
+        {
+          "userId": "67c604b3000000000e01c2c2",
+          "nickname": "卜贝贝",
+          "region": "Shandong",
+          "historyNoteCount": 15,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a223e460000000007011446",
+              "title": "回复 @D的评论 头发蓬松秘诀～#头发蓬松的秘密 #高颅顶教程 #吹头发 #头顶",
+              "createdAt": "2026-06-05T03:11:02+00:00",
+              "likedCount": "2994"
+            },
+            {
+              "noteId": "6974bf36000000000e03fdbe",
+              "title": "瀑布高马尾最显发量的扎法#瀑布高马尾 #显发量多显脸小的发型 #蓬松高马尾 #高",
+              "createdAt": "2026-01-24T12:46:46+00:00",
+              "likedCount": "71"
+            },
+            {
+              "noteId": "6a1eef7f0000000221003b67",
+              "title": "扭扭夹来啦～发量少也很适合 不会硌头皮哦#扭扭夹 #发型教程 #手残党也能学会的",
+              "createdAt": "2026-06-02T14:58:07+00:00",
+              "likedCount": "34"
+            },
+            {
+              "noteId": "697d862f000000000e03fe96",
+              "title": "是谁还不会剪八字刘海，快来学#碎发神器 #时尚 #美妆 #编发 #发型教程",
+              "createdAt": "2026-01-31T04:33:51+00:00",
+              "likedCount": "232"
+            },
+            {
+              "noteId": "69817a900000000028008e28",
+              "title": "过年聚会就扎这款高颅顶盘发#高颅顶发型教程 #高颅顶盘发教程 #高颅顶显脸小神仙",
+              "createdAt": "2026-02-03T04:33:20+00:00",
+              "likedCount": "171"
+            }
+          ]
+        },
+        {
+          "userId": "571209c6aed75827b8f49c8c",
+          "nickname": "A",
+          "region": "Xinjiang",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2020af00000002350334b1",
+              "title": "啊啊啊！！细软塌姐妹给我焊死这个发型！！太显",
+              "createdAt": "2026-06-03T12:40:15+00:00",
+              "likedCount": "494"
+            }
+          ]
+        },
+        {
+          "userId": "5685348d1c07df75f99e7eba",
+          "nickname": "cici的碎碎念",
+          "region": "Beijing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "69e2e723000000001a030b03",
+              "title": "这是什么车啊，这么帅！",
+              "createdAt": "2026-04-18T02:06:28+00:00",
+              "likedCount": "169"
+            },
+            {
+              "noteId": "6a1953520000000036031617",
+              "title": "启境G7T 卷王中的卷王！",
+              "createdAt": "2026-05-29T08:50:26+00:00",
+              "likedCount": "15"
+            },
+            {
+              "noteId": "69eb4b510000000036033507",
+              "title": "今年北京车展上最红的明星！",
+              "createdAt": "2026-04-24T10:52:01+00:00",
+              "likedCount": "14"
+            },
+            {
+              "noteId": "69ae9d33000000001d025f20",
+              "title": "春天就该在大自然里浪费时间",
+              "createdAt": "2026-03-09T10:13:07+00:00",
+              "likedCount": "9"
+            },
+            {
+              "noteId": "6a225318000000003601a44c",
+              "title": "最最最简单的高颅顶方法",
+              "createdAt": "2026-06-05T04:39:52+00:00",
+              "likedCount": "8"
+            }
+          ]
+        },
+        {
+          "userId": "5c581a7a00000000180303e5",
+          "nickname": "不是洋人",
+          "region": "Tianjin",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a22826b0000000037036e4e",
+              "title": "这是什么头型",
+              "createdAt": "2026-06-05T08:01:47+00:00",
+              "likedCount": "17"
+            },
+            {
+              "noteId": "6a1d6f53000000003700c848",
+              "title": "重启小猫🐈",
+              "createdAt": "2026-06-01T11:38:59+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a19561e000000003701db5a",
+              "title": "如题",
+              "createdAt": "2026-05-29T09:02:22+00:00",
+              "likedCount": "17"
+            },
+            {
+              "noteId": "6a17fd78000000003601d871",
+              "title": "我才不要回头",
+              "createdAt": "2026-05-28T08:31:52+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a0fcc9f0000000038020687",
+              "title": "找dg买的维密",
+              "createdAt": "2026-05-22T03:25:19+00:00",
+              "likedCount": "36"
+            }
+          ]
+        },
+        {
+          "userId": "5e109d6c0000000001005009",
+          "nickname": "南湾 发型设计师Kevin",
+          "region": "United States",
+          "historyNoteCount": 3,
+          "topHistoryNotes": [
+            {
+              "noteId": "69f13b570000000013020400",
+              "title": "专业发型设计",
+              "createdAt": "2026-04-28T22:57:27+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a25b4b4000000000800b800",
+              "title": "【湾区发型师推荐🔥2026最火男生发型合集】",
+              "createdAt": "2026-06-07T18:13:08+00:00",
+              "likedCount": "19"
+            },
+            {
+              "noteId": "697c1f28000000001a02c33c",
+              "title": "男士前刺",
+              "createdAt": "2026-01-30T03:02:00+00:00",
+              "likedCount": "7"
+            }
+          ]
+        },
+        {
+          "userId": "5d145a5500000000110026cd",
+          "nickname": "是杉子喔～",
+          "region": "Hebei",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a26a7750000000020038270",
+              "title": "扁头型碎发多也能扎出饱满高颅顶丸子头！！",
+              "createdAt": "2026-06-08T11:28:53+00:00",
+              "likedCount": "3496"
+            }
+          ]
+        },
+        {
+          "userId": "65d56c290000000005030883",
+          "nickname": "sweetbaby",
+          "region": "Jiangsu",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a26922600000000060349c6",
+              "title": "花三三高颅顶教程",
+              "createdAt": "2026-06-08T09:57:58+00:00",
+              "likedCount": "1177"
+            }
+          ]
+        },
+        {
+          "userId": "6a23941a0000000008009403",
+          "nickname": "青苹果",
+          "region": "Henan",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2694210000000016027290",
+              "title": "高颅顶氛围感的神",
+              "createdAt": "2026-06-08T10:06:25+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a27ef33000000001603f97c",
+              "title": "这个头包脸的我，被自己香到了～",
+              "createdAt": "2026-06-09T10:47:15+00:00",
+              "likedCount": "6"
+            }
+          ]
+        },
+        {
+          "userId": "68c03c4d000000001901ee99",
+          "nickname": "鸭鸭",
+          "region": "Jiangsu",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27e526000000001c026224",
+              "title": "高颅顶｜新手也能扎的氛围感丸子头",
+              "createdAt": "2026-06-09T10:04:22+00:00",
+              "likedCount": "6"
+            }
+          ]
+        },
+        {
+          "userId": "5649956f82718c6bbbb80ee5",
+          "nickname": "乐琪Bella",
+          "region": "Shanghai",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27bde80000000016027f7e",
+              "title": "这高颅顶扎马尾也太太太好看了吧～",
+              "createdAt": "2026-06-09T07:16:56+00:00",
+              "likedCount": "283"
+            },
+            {
+              "noteId": "69f17e0c000000003701d740",
+              "title": "我把女儿养的很好～像春日里的花朵🌸",
+              "createdAt": "2026-04-29T03:42:04+00:00",
+              "likedCount": "1789"
+            },
+            {
+              "noteId": "699fb6b9000000001d026775",
+              "title": "🌿春天在哪里？春天就在女孩子的笑容里～",
+              "createdAt": "2026-02-26T02:58:01+00:00",
+              "likedCount": "760"
+            },
+            {
+              "noteId": "6a0d221a000000003700d5b5",
+              "title": "妈妈说今天是甜甜的爱野美奈子🎀～",
+              "createdAt": "2026-05-20T02:53:14+00:00",
+              "likedCount": "512"
+            },
+            {
+              "noteId": "6a226aa100000002370061f1",
+              "title": "太好了，是甜妹🍬女儿真的太可爱啦💕",
+              "createdAt": "2026-06-05T06:20:17+00:00",
+              "likedCount": "508"
+            }
+          ]
+        },
+        {
+          "userId": "62d4ba4e000000001b002430",
+          "nickname": "清荷诗舞",
+          "region": "Hunan",
+          "historyNoteCount": 5,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2680a700000002350140a1",
+              "title": "抓夹当宋冠",
+              "createdAt": "2026-06-08T08:43:19+00:00",
+              "likedCount": "4268"
+            },
+            {
+              "noteId": "69fa8e810000000235025e6c",
+              "title": "尊重生命",
+              "createdAt": "2026-05-06T00:42:41+00:00",
+              "likedCount": "4498"
+            },
+            {
+              "noteId": "69d8f9b3000000021d01115e",
+              "title": "平静美好",
+              "createdAt": "2026-04-10T13:22:59+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "69d5b066000000021d0116a4",
+              "title": "未命名笔记",
+              "createdAt": "2026-04-08T01:33:26+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "69d3339d000000021b00b30f",
+              "title": "猫敏捷变猫犹豫，到底发生了什么",
+              "createdAt": "2026-04-06T04:16:29+00:00",
+              "likedCount": "7"
+            }
+          ]
+        },
+        {
+          "userId": "69d75fda0000000032018577",
+          "nickname": "上海发型师叶晨",
+          "region": "Shanghai",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1a371d000000020602a374",
+              "title": "剪完发美死我了",
+              "createdAt": "2026-05-30T01:02:22+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a24d46c0000000220032f14",
+              "title": "高级感是松弛出来的，懒人天菜🌟",
+              "createdAt": "2026-06-07T02:16:12+00:00",
+              "likedCount": "24"
+            },
+            {
+              "noteId": "6a2281430000000206029720",
+              "title": "这是什么神仙短发短发，好喜欢！",
+              "createdAt": "2026-06-05T07:56:51+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a265a0900000002210353a7",
+              "title": "如何剪出清冷感短发",
+              "createdAt": "2026-06-08T05:58:33+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a241c63000000020602b4ec",
+              "title": "显脸小天花板｜温柔棕调锁骨短发太百搭",
+              "createdAt": "2026-06-06T13:10:59+00:00",
+              "likedCount": "6"
+            }
+          ]
+        },
+        {
+          "userId": "6181ef52000000001000f0f0",
+          "nickname": "万千娇",
+          "region": "Guangdong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a23efe80000000017028d55",
+              "title": "✨04艺术生的高颅顶发型秘诀",
+              "createdAt": "2026-06-06T10:01:12+00:00",
+              "likedCount": "71"
+            },
+            {
+              "noteId": "69fed963000000003700dd92",
+              "title": "04女大学生在百度的一天",
+              "createdAt": "2026-05-09T06:51:15+00:00",
+              "likedCount": "331"
+            },
+            {
+              "noteId": "69cfeca20000000021011b5f",
+              "title": "我们不会再见了 这就是分别的意义",
+              "createdAt": "2026-04-04T09:36:04+00:00",
+              "likedCount": "5084"
+            },
+            {
+              "noteId": "699c37330000000015020bde",
+              "title": "“姐姐平时都画这么浓的妆吗？”",
+              "createdAt": "2026-02-23T11:17:07+00:00",
+              "likedCount": "313"
+            },
+            {
+              "noteId": "69977a72000000001600ab20",
+              "title": "新年的第一件事就是",
+              "createdAt": "2026-02-20T04:02:01+00:00",
+              "likedCount": "52"
+            }
+          ]
+        },
+        {
+          "userId": "68d13df20000000021023e68",
+          "nickname": "小红薯68D29347",
+          "region": "Guangdong",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27b9250000000217024df8",
+              "title": "粉发大改造✨毛躁长发秒变精致高颅顶短发",
+              "createdAt": "2026-06-09T06:56:37+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "5aefbcef11be1033f53225c9",
+          "nickname": "汤圆妈咪",
+          "region": "Fujian",
+          "historyNoteCount": 7,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a262b4a0000000235030219",
+              "title": "收集大家Dazz拍出来的照片🎞️",
+              "createdAt": "2026-06-08T02:39:06+00:00",
+              "likedCount": "12"
+            },
+            {
+              "noteId": "6a20edcb00000000350246bc",
+              "title": "💫谁懂这颗圆头的含金量！自带高颅顶",
+              "createdAt": "2026-06-04T03:15:23+00:00",
+              "likedCount": "10"
+            },
+            {
+              "noteId": "6a27b67b000000023502db5e",
+              "title": "很爱很爱自己的孩子是什么感觉？#女儿 #儿子 #养老 #教育 #育儿经验howt",
+              "createdAt": "2026-06-09T06:45:15+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a276e340000000235016e09",
+              "title": "母婴消费主义陷阱避雷！请发言～",
+              "createdAt": "2026-06-09T01:36:52+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a26900700000002350297bb",
+              "title": "大家为女儿做过最好的决定是什么？",
+              "createdAt": "2026-06-08T09:48:55+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "684e1ba5000000001d00b801",
+          "nickname": "无敌黑巧",
+          "region": "Tianjin",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a235e4d000000002103cc7e",
+              "title": "垫颅顶丰颞区小妙招～",
+              "createdAt": "2026-06-05T23:39:57+00:00",
+              "likedCount": "24493"
+            },
+            {
+              "noteId": "6a25f84000000000220157c7",
+              "title": "垫颅顶丰颞区详细版",
+              "createdAt": "2026-06-07T23:01:20+00:00",
+              "likedCount": "929"
+            }
+          ]
+        },
+        {
+          "userId": "5a8e9a63e8ac2b0adc92a492",
+          "nickname": "噗噗噗咔咔咔",
+          "region": "Shandong",
+          "historyNoteCount": 3,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1ef1750000000006037e1c",
+              "title": "避雷！高颅顶神奇！纯纯智商税",
+              "createdAt": "2026-06-02T15:06:29+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "69f9d4fb000000001e00e53d",
+              "title": "初夏 风吹麦浪",
+              "createdAt": "2026-05-05T11:31:07+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "69f75035000000001b0221ee",
+              "title": "普通我的普通假期",
+              "createdAt": "2026-05-03T13:40:05+00:00",
+              "likedCount": "1"
+            }
+          ]
+        },
+        {
+          "userId": "5ef9b137000000000101e5c3",
+          "nickname": "u点小脾气",
+          "region": "Hunan",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a20d2b1000000020802c4d1",
+              "title": "方圆脸烫到自己喜欢的头发🥳真的好开心！！",
+              "createdAt": "2026-06-04T01:19:45+00:00",
+              "likedCount": "135"
+            },
+            {
+              "noteId": "69e8cee0000000021e005b05",
+              "title": "随手拍的日常碎片，不被定义，开心就好[萌萌哒R][萌萌哒R]",
+              "createdAt": "2026-04-22T13:36:32+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "607b8f050000000001005159",
+          "nickname": "Seven Shell",
+          "region": "Japan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a20b39300000000220216fe",
+              "title": "世界上颅顶最高的女人",
+              "createdAt": "2026-06-03T23:06:59+00:00",
+              "likedCount": "1726"
+            },
+            {
+              "noteId": "6981ff8a000000000c03611a",
+              "title": "在俄罗斯吃了什么🤔",
+              "createdAt": "2026-02-03T14:00:42+00:00",
+              "likedCount": "17"
+            },
+            {
+              "noteId": "6a24c8a50000000222022dc2",
+              "title": "Summer Heart",
+              "createdAt": "2026-06-07T01:25:57+00:00",
+              "likedCount": "11"
+            },
+            {
+              "noteId": "6a239cb90000000235039ad6",
+              "title": "｡ﾟ(ﾟ´ω`ﾟ)ﾟ｡ 夏の風に抱かれて☁️",
+              "createdAt": "2026-06-06T04:06:18+00:00",
+              "likedCount": "22"
+            },
+            {
+              "noteId": "6a2298ff0000000035032d52",
+              "title": "Instagram story新功能",
+              "createdAt": "2026-06-05T09:38:07+00:00",
+              "likedCount": "108"
+            }
+          ]
+        },
+        {
+          "userId": "64b38707000000000a022e90",
+          "nickname": "慈溪KASA店长李武",
+          "region": "China",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1edc7a0000000022009394",
+              "title": "不烫也好看，全头层次剪完自带蓬松氛围感。",
+              "createdAt": "2026-06-02T13:36:58+00:00",
+              "likedCount": "122"
+            },
+            {
+              "noteId": "6a23f7d10000000007013e69",
+              "title": "明星同款高层次中长发，上镜氛围感拉满～",
+              "createdAt": "2026-06-06T10:34:57+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a0479cc0000000006037d5a",
+              "title": "温柔气质挂 高层次水母头太耐看～",
+              "createdAt": "2026-05-13T13:17:00+00:00",
+              "likedCount": "127"
+            },
+            {
+              "noteId": "69d8f85b000000001f004abc",
+              "title": "高颅顶锁骨发 层次剪对 脸小一圈～",
+              "createdAt": "2026-04-10T13:17:15+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "69fc88ad0000000022025231",
+              "title": "懂层次才懂美 高层次发型巨修饰脸型～",
+              "createdAt": "2026-05-07T12:42:21+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "557164389eb5784cc5e972c7",
+          "nickname": "快乐星球情报收集记录特工",
+          "region": "Beijing",
+          "historyNoteCount": 12,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1e1f3e000000003701d5b2",
+              "title": "发量多也要保护发缝啊🤓",
+              "createdAt": "2026-06-02T00:09:34+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a280a590000000015025094",
+              "title": "谢谢各位广告商，我真的不想白转黑了",
+              "createdAt": "2026-06-09T12:43:05+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a0ec8d200000000380230f0",
+              "title": "只要不毛躁，白发看起来就还可以",
+              "createdAt": "2026-05-21T08:56:50+00:00",
+              "likedCount": "234"
+            },
+            {
+              "noteId": "6a14cde3000000003701d9b8",
+              "title": "88年的，我愿意让白头发好好生长",
+              "createdAt": "2026-05-25T22:32:03+00:00",
+              "likedCount": "76"
+            },
+            {
+              "noteId": "6a066c2e0000000036032b2f",
+              "title": "愣把自己的白头发看顺眼了",
+              "createdAt": "2026-05-15T00:43:26+00:00",
+              "likedCount": "53"
+            }
+          ]
+        },
+        {
+          "userId": "597f1cf782ec392815b5e7b2",
+          "nickname": "esther",
+          "region": "Guangdong",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1eed9e000000003601d199",
+              "title": "白头发滤镜",
+              "createdAt": "2026-06-02T14:50:07+00:00",
+              "likedCount": "5"
+            }
+          ]
+        },
+        {
+          "userId": "66589477000000000d0276a3",
+          "nickname": "出桃皇后",
+          "region": "Shandong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a22358a000000003502d8bf",
+              "title": "我将永远沉迷于黑发的温柔！！！！",
+              "createdAt": "2026-06-06T07:08:32+00:00",
+              "likedCount": "1828"
+            },
+            {
+              "noteId": "69ec8dd7000000003503b025",
+              "title": "也没人跟我说这玩意这么神啊……",
+              "createdAt": "2026-05-09T09:31:47+00:00",
+              "likedCount": "1060"
+            },
+            {
+              "noteId": "69de05bf000000001b002547",
+              "title": "染上这玩意这辈子就这样了。。",
+              "createdAt": "2026-04-14T10:26:31+00:00",
+              "likedCount": "1019"
+            },
+            {
+              "noteId": "69c2582a000000001b001cf4",
+              "title": "去黄夯爆了的精华水",
+              "createdAt": "2026-03-24T09:36:57+00:00",
+              "likedCount": "942"
+            },
+            {
+              "noteId": "6a22335b000000002201a94f",
+              "title": "你们不会还在p图吧。。。",
+              "createdAt": "2026-06-05T05:45:03+00:00",
+              "likedCount": "2173"
+            }
+          ]
+        },
+        {
+          "userId": "5dfe31cb0000000001004805",
+          "nickname": "风信子",
+          "region": "Beijing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a100ed40000000008024c55",
+              "title": "老不老是心里的事，你只管从容地热爱生活。",
+              "createdAt": "2026-05-22T08:07:48+00:00",
+              "likedCount": "282"
+            },
+            {
+              "noteId": "6943af65000000001f008228",
+              "title": "60岁| 我不必完美，我依旧如初。",
+              "createdAt": "2025-12-18T07:38:13+00:00",
+              "likedCount": "301"
+            },
+            {
+              "noteId": "6a1ec6fe000000002003ad89",
+              "title": "60岁｜让自己美起来，其实没那么复杂。",
+              "createdAt": "2026-06-03T02:24:36+00:00",
+              "likedCount": "271"
+            },
+            {
+              "noteId": "693b9db6000000001f00aad9",
+              "title": "愿岁月温柔以待，愿世界赠我美好。",
+              "createdAt": "2025-12-12T04:44:38+00:00",
+              "likedCount": "263"
+            },
+            {
+              "noteId": "6975fcf4000000001a02b94d",
+              "title": "60岁｜我，还有千岛湖的夕阳。",
+              "createdAt": "2026-01-25T11:22:28+00:00",
+              "likedCount": "268"
+            }
+          ]
+        },
+        {
+          "userId": "67d1448a00000000060135b3",
+          "nickname": "思无邪她妈",
+          "region": "Chongqing",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a01ac1c0000000008026729",
+              "title": "46岁：今天上班穿什么，COS亚麻系列",
+              "createdAt": "2026-05-11T10:14:52+00:00",
+              "likedCount": "12"
+            },
+            {
+              "noteId": "69ff1c1e000000001f007a10",
+              "title": "46岁：今天上班穿什么？",
+              "createdAt": "2026-05-09T11:35:58+00:00",
+              "likedCount": "12"
+            },
+            {
+              "noteId": "6a27e47c0000000022017d9d",
+              "title": "46岁白发姐：努力穿出自己的风格！",
+              "createdAt": "2026-06-09T10:01:32+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a197940000000000702b991",
+              "title": "46岁：今天上班穿什么：muji汉麻衬衫收尾",
+              "createdAt": "2026-05-29T11:32:16+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "69dcbe28000000001e00fb31",
+              "title": "46+普通牛马的OOTD日记，今日走lemaire风",
+              "createdAt": "2026-04-13T09:58:00+00:00",
+              "likedCount": "7"
+            }
+          ]
+        },
+        {
+          "userId": "69083b4e0000000032016b96",
+          "nickname": "青丝丝",
+          "region": "Liaoning",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "697ad3a3000000001a034573",
+              "title": "|白发过渡期|这次遮白发貌似翻车了",
+              "createdAt": "2026-01-29T03:27:31+00:00",
+              "likedCount": "51"
+            },
+            {
+              "noteId": "6a0ac041000000020603e2d7",
+              "title": "87年，新入的遮白发帽子要不要退？",
+              "createdAt": "2026-05-18T07:31:13+00:00",
+              "likedCount": "704"
+            },
+            {
+              "noteId": "69646e30000000001a026701",
+              "title": "白发过渡期|遮白发巧用小围巾",
+              "createdAt": "2026-01-12T03:44:48+00:00",
+              "likedCount": "393"
+            },
+            {
+              "noteId": "69549c5a000000001e027ce6",
+              "title": "白发过渡期|留白发三个半月假发片遮不住了",
+              "createdAt": "2025-12-31T03:45:30+00:00",
+              "likedCount": "123"
+            },
+            {
+              "noteId": "6948b8f0000000001e023e56",
+              "title": "|白发过渡期|我的遮白发好物",
+              "createdAt": "2025-12-22T03:20:16+00:00",
+              "likedCount": "61"
+            }
+          ]
+        },
+        {
+          "userId": "5e5b08e3000000000100118f",
+          "nickname": "🎀婷婷🎀",
+          "region": "Guangdong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a211dd00000000035025755",
+              "title": "很酷的白发",
+              "createdAt": "2026-06-04T06:40:16+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2248100000000035038cd5",
+              "title": "我的绣球没了",
+              "createdAt": "2026-06-05T03:52:48+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a1ffa950000000035021a5b",
+              "title": "今日打卡10公里",
+              "createdAt": "2026-06-03T09:57:41+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a18edb9000000003501e478",
+              "title": "日出宜跑",
+              "createdAt": "2026-05-29T01:36:57+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a1707e0000000003502f6b0",
+              "title": "5km打卡🏃",
+              "createdAt": "2026-05-27T15:04:00+00:00",
+              "likedCount": "3"
+            }
+          ]
+        },
+        {
+          "userId": "63a08d5d000000002702acb9",
+          "nickname": "Regina R.💙",
+          "region": "Jiangxi",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a23121b0000000035031c8c",
+              "title": "40+而已 见天地见自己 #随心随意的旅行 #那就把想去的地方都走过 #出去走一",
+              "createdAt": "2026-06-05T18:14:51+00:00",
+              "likedCount": "16"
+            },
+            {
+              "noteId": "6a230daf0000000035031911",
+              "title": "再一次挑染灰白，成功否？#今日发色 #亚裔风发色 #挑染新潮流 #光线染 #挑染",
+              "createdAt": "2026-06-05T17:55:59+00:00",
+              "likedCount": "14"
+            },
+            {
+              "noteId": "69eb7180000000003503365d",
+              "title": "40+中年少女努力的意义：自由且向上",
+              "createdAt": "2026-04-24T13:34:56+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "69e7bb0b000000001d01ecc6",
+              "title": "樱花绚烂又短暂🌸#樱花盛开时",
+              "createdAt": "2026-04-21T17:59:39+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "69e3f05c000000001d01ce15",
+              "title": "做一个油盐不进的四季豆#保持运动和思考 #坚持是一件很酷的事情",
+              "createdAt": "2026-04-18T20:58:04+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "6098be750000000001008715",
+          "nickname": "草草的手帐",
+          "region": "Shanghai",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a1a958300000000070267b6",
+              "title": "54岁 白发和解18个月",
+              "createdAt": "2026-05-30T07:45:07+00:00",
+              "likedCount": "28"
+            },
+            {
+              "noteId": "693feaaa000000001f00765b",
+              "title": "53岁 妈生白 白发和解中",
+              "createdAt": "2025-12-15T11:02:02+00:00",
+              "likedCount": "11"
+            },
+            {
+              "noteId": "698fe852000000021a02a052",
+              "title": "53岁 妈生白 白发和解中",
+              "createdAt": "2026-02-14T03:13:22+00:00",
+              "likedCount": "34"
+            },
+            {
+              "noteId": "69b9428200000000230149b9",
+              "title": "54岁 白发和解15个月",
+              "createdAt": "2026-03-17T12:01:06+00:00",
+              "likedCount": "30"
+            },
+            {
+              "noteId": "693a5cb8000000021e028d1a",
+              "title": "53岁 妈生白 白发和解中",
+              "createdAt": "2025-12-11T05:55:04+00:00",
+              "likedCount": "20"
+            }
+          ]
+        },
+        {
+          "userId": "5a727c90b1da1451005de741",
+          "nickname": "陶子",
+          "region": "Shanghai",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2247d6000000020702d51a",
+              "title": "换发型成功了，这个发型谁顶得住！",
+              "createdAt": "2026-06-05T03:51:50+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a20b7630000000021021c4c",
+              "title": "极简风短发",
+              "createdAt": "2026-06-03T23:23:15+00:00",
+              "likedCount": "6"
+            }
+          ]
+        },
+        {
+          "userId": "6944cf3a00000000370093d0",
+          "nickname": "山不来我便去",
+          "region": "Guangxi",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a18331e0000000006035bf2",
+              "title": "白发只能染吗？",
+              "createdAt": "2026-06-01T12:21:00+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a183a28000000003700feb1",
+              "title": "白发别只急着染",
+              "createdAt": "2026-06-02T14:10:00+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a182f71000000003700c04f",
+              "title": "96年30岁第一步，接受自己长白头发",
+              "createdAt": "2026-05-28T12:05:05+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a183603000000000702930b",
+              "title": "才30多就被叫阿姨了",
+              "createdAt": "2026-05-29T12:34:01+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a26be27000000002103dc29",
+              "title": "为什么有些人染奶奶灰银白灰反而很洋气，我自己长点白头发就特别显老#奶奶灰 #长白",
+              "createdAt": "2026-06-08T13:05:43+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "66cdbcdc000000001d033b62",
+          "nickname": "曲奇🍪会武功",
+          "region": "Hong Kong, China",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a101361000000000603409e",
+              "title": "头发白了别乱用染发剂，这招可以试试！",
+              "createdAt": "2026-05-22T08:27:13+00:00",
+              "likedCount": "310"
+            },
+            {
+              "noteId": "6a193df5000000000702f0bb",
+              "title": "除非你对女人不感兴趣，否则这个一定要安排",
+              "createdAt": "2026-05-29T07:19:17+00:00",
+              "likedCount": "238"
+            },
+            {
+              "noteId": "6a1ba8e9000000020800a109",
+              "title": "不得不承认，如今的科技真是改变生活！",
+              "createdAt": "2026-05-31T03:20:09+00:00",
+              "likedCount": "65"
+            },
+            {
+              "noteId": "6a1bc72800000000060205f4",
+              "title": "72岁依旧年轻漂亮，原来秘密㊙️竟然是它！",
+              "createdAt": "2026-05-31T05:29:12+00:00",
+              "likedCount": "24"
+            },
+            {
+              "noteId": "6a17b92c000000000701296d",
+              "title": "遮盖白发，不要轻易用化学染发剂，推荐用这招",
+              "createdAt": "2026-05-28T03:40:28+00:00",
+              "likedCount": "35"
+            }
+          ]
+        },
+        {
+          "userId": "6a1286480000000002001000",
+          "nickname": "认真生活",
+          "region": "Shanghai",
+          "historyNoteCount": 3,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27b2e80000000022015124",
+              "title": "盖白挑染，把白发融进发丝里，很是持久耐看",
+              "createdAt": "2026-06-09T06:30:00+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a1e5b7f00000000080251d2",
+              "title": "才26岁 长一头白发 咋办？？",
+              "createdAt": "2026-06-02T04:26:40+00:00",
+              "likedCount": "10"
+            },
+            {
+              "noteId": "6a225d1e00000000060224b6",
+              "title": "怎么会有这么多车",
+              "createdAt": "2026-06-05T05:22:38+00:00",
+              "likedCount": "1"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "collection/raw_data_manifest.json#xhs_user_profile"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "quality": {
+    "sampleUserCount": 63,
+    "sampledHistoryNoteCount": 534,
+    "filteredMerchantCount": 30,
+    "filteredOutOfWindowCount": 610,
+    "filteredLowRelevanceCount": 760,
+    "dataGaps": [],
+    "maxPersonaUsers": 100,
+    "postedNotesMaxPages": 3,
+    "maxPostedNotesPerUser": 60
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "chainExitCodeAllZero": true,
+  "artifactCoverageRate": 0.1,
+  "artifactPresence": {
+    "task_brief": true,
+    "evidence_pack": false,
+    "lane_evidence_matrix": false,
+    "opportunity_evaluation_matrix": false,
+    "score_gate_result": false,
+    "candidate_opportunity_cards": false,
+    "opportunity_optimization_result": false,
+    "opportunity_cards": false,
+    "execution_blueprint": false,
+    "opportunity_action_plan": false
+  },
+  "qualityEvalOverallPassRate": 0.0,
+  "qualityEvalDetail": {},
+  "crossTenantInvariantsPass": null
+}

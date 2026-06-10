@@ -1,5 +1,5 @@
 {
-  "taskId": "g1_insight_validation",
+  "taskId": "category_50023285_douyin_liuhai_jiafa_20260530",
   "inputRefs": {
     "artifactRoot": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
     "evidencePackRef": "evidence/evidence_pack.json",
@@ -7,8 +7,8 @@
     "analysisStrategyTraceRef": "strategy/analysis_strategy_trace.json"
   },
   "strategyRef": {
-    "resolvedPackId": "resolved_enterprise_unknown",
-    "categoryProfileRef": "50023285",
+    "resolvedPackId": "resolved_50023285_enterprise_unknown",
+    "categoryProfileRef": "",
     "enterpriseStrategyRef": null
   },
   "preflight": {
@@ -17,20 +17,43 @@
     "requiredNextSkill": null
   },
   "evidenceCoverage": {
-    "evidenceBlockCount": 339,
+    "evidenceBlockCount": 3740,
     "visualConsistencyCount": 14,
-    "visualEvidenceCount": 24,
+    "visualEvidenceCount": 0,
+    "visualMediaAssetCount": 10,
     "classificationRiskCount": 0
   },
   "appliedDimensionWeights": {
-    "visualConsistency": 0.08
+    "demandStrength": 0.18,
+    "trendStrength": 0.12,
+    "contentPotential": 0.12,
+    "shelfFit": 0.12,
+    "ownProductFit": 0.12,
+    "competitionGap": 0.1,
+    "visualConsistency": 0.08,
+    "dataQuality": 0.08,
+    "executionFeasibility": 0.08,
+    "riskGate": 0
   },
   "appliedFactWeights": {
+    "explicitPain": 1.0,
+    "purchaseIntent": 1.0,
+    "commentRepetition": 0.8,
+    "contentEngagement": 0.4,
     "visualPromise": 0.35,
+    "transactionEvidence": 0.9,
+    "reviewProof": 0.7,
+    "ownProductCoverage": 0.8,
+    "priceBandCapability": 0.7,
     "proofAssetCapability": 0.7
   },
   "activeGates": [
+    "noDemandEvidence",
+    "weakDataQuality",
     "visualOnlyClaim",
+    "noShelfFit",
+    "noEnterpriseFit",
+    "complianceRisk",
     "promiseProofGap"
   ],
   "visualPromises": [
@@ -59,13 +82,17 @@
       "proofGapIds": [],
       "missingEvidence": [
         "评论中用户反馈'到手与博主效果差距大'(ds_002 counter)",
-        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍"
+        "缺少真实用户独立试戴反馈，现有内容均为创作者自拍",
+        "评论中用户反馈 '到手与博主效果不符' (ds_001 counter)"
       ],
       "appliedRules": [
         "dimensionWeight.visualConsistency=0.08",
         "factWeight.visualPromise=0.35",
         "gate.visualOnlyClaim: active — visual promise cannot be verified demand",
-        "gate.promiseProofGap: active — requires real-user proof before launch action"
+        "gate.promiseProofGap: active — requires real-user proof before launch action",
+        "autoMissing.creatorOnly: contentEvidence-only support set",
+        "autoMissing.userCounter: matched ds_001 via 自然",
+        "autoMissing.userCounter: matched ds_002 via 自然"
       ],
       "sourceEvidenceTypes": [
         "contentEvidence"
@@ -73,7 +100,23 @@
       "classificationRisk": [],
       "whyThisIsVisualPromise": "9条内容展示佩戴后自然效果，标题含'自然''教程''打理'等关键词，构成一致的视觉承诺：刘海片佩戴后可以达到看不出假发的自然感。",
       "whyThisIsNotDemand": "视觉展示是创作者的内容承诺，不是用户的购买验证。用户可能因效果好而心动，但实际到手效果可能不达标(ev_00007, ev_00011)。",
-      "confidence": "medium"
+      "confidence": "medium",
+      "identity": {
+        "visualScene_key": "刘海片",
+        "audience_key": "general",
+        "promiseType": "发缝自然",
+        "materialType": "_other"
+      },
+      "metrics": {
+        "confidence": "medium",
+        "mediaAssetCount": 9,
+        "promiseProofGapFlag": false,
+        "supportingEvidenceCount": 9,
+        "counterEvidenceCount": 0
+      },
+      "autoMissingEvidenceLog": [
+        "评论中用户反馈 '到手与博主效果不符' (ds_001 counter)"
+      ]
     },
     {
       "promiseId": "vp_002",
@@ -93,13 +136,15 @@
       "proofGapIds": [],
       "missingEvidence": [
         "缺少不同发量/发质用户的普适性验证",
-        "缺少长时段佩戴后的效果持续性证据"
+        "缺少长时段佩戴后的效果持续性证据",
+        "缺少真实用户独立试戴反馈，现有支持证据均来自创作者自拍"
       ],
       "appliedRules": [
         "dimensionWeight.visualConsistency=0.08",
         "factWeight.visualPromise=0.35",
         "gate.visualOnlyClaim: active",
-        "gate.promiseProofGap: active — needs real-user proof for volume effect"
+        "gate.promiseProofGap: active — needs real-user proof for volume effect",
+        "autoMissing.creatorOnly: contentEvidence-only support set"
       ],
       "sourceEvidenceTypes": [
         "contentEvidence"
@@ -107,7 +152,23 @@
       "classificationRisk": [],
       "whyThisIsVisualPromise": "内容标题和描述集中使用'高颅顶''增发量''蓬松''告别扁塌'等词汇，构成一致的视觉承诺方向。",
       "whyThisIsNotDemand": "视觉效果展示不等于用户实际购买验证。高颅顶效果可能依赖特定发型/拍摄角度，实际佩戴效果未经验证。",
-      "confidence": "low"
+      "confidence": "low",
+      "identity": {
+        "visualScene_key": "高颅顶",
+        "audience_key": "general",
+        "promiseType": "高颅顶",
+        "materialType": "_other"
+      },
+      "metrics": {
+        "confidence": "low",
+        "mediaAssetCount": 1,
+        "promiseProofGapFlag": false,
+        "supportingEvidenceCount": 1,
+        "counterEvidenceCount": 0
+      },
+      "autoMissingEvidenceLog": [
+        "缺少真实用户独立试戴反馈，现有支持证据均来自创作者自拍"
+      ]
     },
     {
       "promiseId": "vp_003",
@@ -130,13 +191,18 @@
       "proofGapIds": [],
       "missingEvidence": [
         "缺少真实用户收到产品后的轻薄感受评论",
-        "sellingPoint为商家自述，非第三方验证"
+        "sellingPoint为商家自述，非第三方验证",
+        "评论中用户反馈 '到手与博主效果不符' (ds_001 counter)",
+        "评论中用户反馈 '现有刘海假发片太厚、不自然、像条形码' (ds_002 counter)"
       ],
       "appliedRules": [
         "dimensionWeight.visualConsistency=0.08",
         "factWeight.proofAssetCapability=0.7",
         "gate.promiseProofGap: active — sellingPoint is merchant claim, not proof",
-        "Cross-validates with demand signal ds_002: user pain '太厚/不自然'"
+        "Cross-validates with demand signal ds_002: user pain '太厚/不自然'",
+        "autoMissing.merchantOnly: shelfEvidence-only support set",
+        "autoMissing.userCounter: matched ds_001 via 薄,厚",
+        "autoMissing.userCounter: matched ds_002 via 厚,条形码"
       ],
       "sourceEvidenceTypes": [
         "shelfEvidence"
@@ -144,7 +210,24 @@
       "classificationRisk": [],
       "whyThisIsVisualPromise": "月销¥184万的头部商品以'薄到透明'为卖点，说明供给侧已识别并用视觉语言回应用户对轻薄的需求。",
       "whyThisIsNotDemand": "商家卖点是营销语言，不是用户验证。虽然与评论痛点匹配，但仍需用户实际收到后确认轻薄感受。",
-      "confidence": "medium"
+      "confidence": "medium",
+      "identity": {
+        "visualScene_key": "_other",
+        "audience_key": "general",
+        "promiseType": "轻薄",
+        "materialType": "_other"
+      },
+      "metrics": {
+        "confidence": "medium",
+        "mediaAssetCount": 0,
+        "promiseProofGapFlag": true,
+        "supportingEvidenceCount": 5,
+        "counterEvidenceCount": 0
+      },
+      "autoMissingEvidenceLog": [
+        "评论中用户反馈 '到手与博主效果不符' (ds_001 counter)",
+        "评论中用户反馈 '现有刘海假发片太厚、不自然、像条形码' (ds_002 counter)"
+      ]
     },
     {
       "promiseId": "vp_004",
@@ -171,12 +254,14 @@
       "proofGapIds": [],
       "missingEvidence": [
         "缺少真伪鉴定证据(是否真为人发)",
-        "缺少真人发丝vs仿真发丝的对比测试数据"
+        "缺少真人发丝vs仿真发丝的对比测试数据",
+        "缺少真实用户反馈，现有支持证据均为商家货架自述"
       ],
       "appliedRules": [
         "dimensionWeight.visualConsistency=0.08",
         "factWeight.proofAssetCapability=0.7",
-        "gate.promiseProofGap: active — '全真发'为商品声称，需第三方验证"
+        "gate.promiseProofGap: active — '全真发'为商品声称，需第三方验证",
+        "autoMissing.merchantOnly: shelfEvidence-only support set"
       ],
       "sourceEvidenceTypes": [
         "shelfEvidence"
@@ -184,104 +269,28 @@
       "classificationRisk": [],
       "whyThisIsVisualPromise": "头部商品一致使用'全真发''真人发丝'作为核心卖点，说明材质真实性是品类的视觉承诺基线。",
       "whyThisIsNotDemand": "材质声称为商家自述，真假无法仅通过货架信息验证。需用户购买后评价确认。",
-      "confidence": "medium"
+      "confidence": "medium",
+      "identity": {
+        "visualScene_key": "_other",
+        "audience_key": "general",
+        "promiseType": "_other",
+        "materialType": "真人发"
+      },
+      "metrics": {
+        "confidence": "medium",
+        "mediaAssetCount": 0,
+        "promiseProofGapFlag": false,
+        "supportingEvidenceCount": 9,
+        "counterEvidenceCount": 0
+      },
+      "autoMissingEvidenceLog": [
+        "缺少真实用户反馈，现有支持证据均为商家货架自述"
+      ]
     }
   ],
-  "visualDemandHypotheses": [
-    {
-      "hypothesisId": "vh_001",
-      "hypothesis": "用户购买刘海假发片的核心期望是达到自然无感的佩戴效果",
-      "relatedPromiseIds": [
-        "vp_001",
-        "vp_003"
-      ],
-      "requiredDemandEvidence": [
-        "demand signal ds_002: 50 comments complaining about thickness/unnatural effect",
-        "demand signal ds_001: 47 purchase-intent comments seeking natural-look products"
-      ],
-      "status": "partially_supported"
-    },
-    {
-      "hypothesisId": "vh_002",
-      "hypothesis": "用户希望通过刘海片增加头顶蓬松度和修饰脸型",
-      "relatedPromiseIds": [
-        "vp_002"
-      ],
-      "requiredDemandEvidence": [
-        "demand signal ds_001: purchase-intent comments mentioning 高颅顶/蓬松",
-        "shelf keyword proxy: '头顶' keyword has 58 goods with 1.24M revenue"
-      ],
-      "status": "partially_supported"
-    },
-    {
-      "hypothesisId": "vh_003",
-      "hypothesis": "免发卡/魔术贴设计将成为品类标配",
-      "relatedPromiseIds": [
-        "vp_003"
-      ],
-      "requiredDemandEvidence": [
-        "demand signal ds_004: 12 comments about wearing difficulty",
-        "trend signal ts_003: magic-tape products in speed list with MoM+31.7%"
-      ],
-      "status": "partially_supported"
-    }
-  ],
-  "contentShelfVisualConsistency": [
-    {
-      "theme": "自然/无感",
-      "contentEvidenceCount": 1,
-      "shelfEvidenceCount": 4,
-      "consistency": "high",
-      "note": "内容端和货架端对该主题有一致呈现"
-    },
-    {
-      "theme": "轻薄/透明",
-      "contentEvidenceCount": 0,
-      "shelfEvidenceCount": 4,
-      "consistency": "medium",
-      "note": "内容端提及较少但货架集中"
-    },
-    {
-      "theme": "高颅顶/蓬松",
-      "contentEvidenceCount": 1,
-      "shelfEvidenceCount": 8,
-      "consistency": "high",
-      "note": "内容端和货架端对该主题有一致呈现"
-    },
-    {
-      "theme": "遮白发",
-      "contentEvidenceCount": 0,
-      "shelfEvidenceCount": 8,
-      "consistency": "medium",
-      "note": "内容端提及较少但货架集中"
-    }
-  ],
-  "visualConsistencyReport": [
-    {
-      "reportId": "vcr_001",
-      "dimension": "自然/无感效果",
-      "contentSignal": "1条内容标题含'自然'，多条教程展示自然过渡效果",
-      "shelfSignal": "4款头部商品名称含'自然'，sellingPoint主打自然感",
-      "consistency": "high",
-      "gapNote": "内容创作者和商家共同将'自然感'作为核心视觉承诺，但用户到手反馈(评论区ds_002)显示实际效果与承诺有落差"
-    },
-    {
-      "reportId": "vcr_002",
-      "dimension": "轻薄工艺",
-      "contentSignal": "内容端对轻薄工艺的直接展示较少，主要通过试戴效果间接呈现",
-      "shelfSignal": "月销#1'薄到透明'为核心卖点，多款商品强调轻薄",
-      "consistency": "medium",
-      "gapNote": "供给端强烈承诺轻薄，但内容端缺少专门展示工艺细节的证据"
-    },
-    {
-      "reportId": "vcr_003",
-      "dimension": "高颅顶/蓬松",
-      "contentSignal": "1条内容提及蓬松/增高颅顶",
-      "shelfSignal": "8款商品标题含高颅顶/蓬松/增发量",
-      "consistency": "high",
-      "gapNote": "内容和货架双端一致，蓬松增发量是品类的基础视觉承诺"
-    }
-  ],
+  "visualDemandHypotheses": [],
+  "contentShelfVisualConsistency": [],
+  "visualConsistencyReport": [],
   "qualityEval": {
     "overallPass": true,
     "score": 90,
@@ -290,10 +299,17 @@
       "visualEvidenceValid": true,
       "visualDemandSeparationPass": true,
       "businessMeaningPass": true,
-      "proofGapsExplicit": true,
+      "proofGapsExplicit": false,
       "strategyConsumed": true,
       "noOpportunityScore": true
     },
-    "issues": []
+    "issues": [
+      "vocabMissing.materialType:vp_001",
+      "vocabMissing.materialType:vp_002",
+      "vocabMissing.visualScene:vp_003",
+      "vocabMissing.materialType:vp_003",
+      "vocabMissing.visualScene:vp_004",
+      "vocabMissing.promiseType:vp_004"
+    ]
   }
 }

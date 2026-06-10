@@ -137,6 +137,41 @@ def write_minimal_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def write_social_persona_segments(artifact_root: Path) -> None:
+    write_minimal_json(
+        artifact_root / "insight/social_persona_segments.json",
+        {
+            "schemaVersion": "0.1.0",
+            "taskId": artifact_root.name,
+            "sourcePlatform": "xhs",
+            "segments": [
+                {
+                    "personaId": "persona_commute_hair_volume",
+                    "name": "发量焦虑通勤用户",
+                    "coreNeeds": ["发量焦虑", "自然无痕"],
+                    "scenes": ["通勤快速出门", "职场近景不穿帮"],
+                    "purchaseBarriers": ["怕假发感"],
+                    "keywords": ["高颅顶"],
+                    "evidenceRoles": ["audienceLaneSupport", "scenarioPreference"],
+                    "quality": {
+                        "sampleUserCount": 18,
+                        "sampledHistoryNoteCount": 240,
+                        "filteredMerchantCount": 3,
+                        "dataGaps": [],
+                    },
+                    "confidence": "medium",
+                }
+            ],
+            "quality": {
+                "sampleUserCount": 18,
+                "sampledHistoryNoteCount": 240,
+                "filteredMerchantCount": 3,
+                "dataGaps": [],
+            },
+        },
+    )
+
+
 def test_lane_discovery_can_create_candidates_without_existing_opportunity_cards(tmp_path: Path) -> None:
     artifact_root = tmp_path / "synthetic_lane_discovery"
     write_minimal_json(
@@ -256,6 +291,71 @@ def test_lane_discovery_can_create_candidates_without_existing_opportunity_cards
     assert optimization["validatedOpportunities"]
 
 
+def test_optimizer_uses_social_persona_segments_for_audience_lanes(tmp_path: Path) -> None:
+    artifact_root = tmp_path / "synthetic_persona_optimizer"
+    write_minimal_json(
+        artifact_root / "strategy/category_profile.json",
+        {
+            "categoryId": "50023285",
+            "categoryName": "刘海片",
+            "opportunityLaneTaxonomy": {
+                "audienceLanes": [
+                    {"laneKey": "hair_volume_anxiety", "label": "发量焦虑用户", "terms": ["发量焦虑", "高颅顶"]},
+                ],
+                "scenarioLanes": [
+                    {"laneKey": "daily_commute_scene", "label": "通勤快速出门", "terms": ["通勤快速出门", "职场"]},
+                ],
+                "hairTypeLanes": [
+                    {"laneKey": "hair_parting_gap", "label": "发缝/头顶问题", "terms": ["发量焦虑", "高颅顶"]},
+                ],
+                "craftLanes": [
+                    {"laneKey": "thin_invisible_base", "label": "轻薄无边", "terms": ["轻薄", "无边"]},
+                ],
+                "styleLanes": [
+                    {"laneKey": "natural_style", "label": "自然无痕", "terms": ["自然无痕", "自然"]},
+                ],
+            },
+        },
+    )
+    write_minimal_json(artifact_root / "strategy/resolved_parameter_pack.json", {"taskId": "synthetic_persona_optimizer"})
+    write_minimal_json(artifact_root / "insight/candidate_opportunity_cards.json", {"taskId": "synthetic_persona_optimizer", "candidateOpportunityCards": []})
+    write_minimal_json(
+        artifact_root / "evidence/evidence_pack.json",
+        {
+            "taskId": "synthetic_persona_optimizer",
+            "evidenceBlocks": [
+                {
+                    "evidenceId": "cmt_001",
+                    "type": "commentEvidence",
+                    "subType": "comment",
+                    "usableFor": ["demandStrength"],
+                    "claim": "想要轻薄无边的刘海片，但担心假发感。",
+                    "facts": {"content": "轻薄无边 自然 担心假发感"},
+                }
+            ],
+        },
+    )
+    write_social_persona_segments(artifact_root)
+
+    result = subprocess.run(
+        [PYTHON, str(OPTIMIZER), "--artifact-root", str(artifact_root)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    matrix = load(artifact_root / "insight/lane_evidence_matrix.json")
+    assert matrix["quality"]["socialPersonaSegmentCount"] == 1
+    assert matrix["quality"]["personaBackedAudienceLaneCount"] >= 1
+    assert matrix["quality"]["personaBackedScenarioLaneCount"] >= 1
+    assert "发量焦虑" in json.dumps(matrix, ensure_ascii=False)
+    assert "通勤快速出门" in json.dumps(matrix, ensure_ascii=False)
+    assert "demandStrength" not in json.dumps(matrix.get("personaEvidence", {}), ensure_ascii=False)
+    assert "audienceLaneSupport" in json.dumps(matrix.get("personaEvidence", {}), ensure_ascii=False)
+
+
 def test_opportunity_vector_matrix_has_dimension_contract_and_reverse_evidence(tmp_path: Path) -> None:
     artifact_root = run_optimizer(tmp_path)
     matrix = load(artifact_root / "insight/opportunity_vector_matrix.json")
@@ -341,9 +441,10 @@ def test_business_brief_consumes_optimizer_groups_when_available(tmp_path: Path)
     for item in groups["duplicateVariants"]:
         assert item["overlapLanes"]
         assert item["missingIndependentLanes"]
-    assert "重叠赛道" in html
-    assert "缺独立证据" in html
-    assert "被合并变体" in html
+    assert "overlapLanes" in json.dumps(groups["duplicateVariants"], ensure_ascii=False)
+    assert "missingIndependentLanes" in json.dumps(groups["duplicateVariants"], ensure_ascii=False)
+    assert "被合并变体" not in html
     assert "opportunity_002" not in html
     assert "opportunity_003" not in html
-    assert "轻薄自然购买入口候选" in html or "真人近景证明候选" in html
+    assert "轻薄自然购买入口候选" not in html
+    assert "真人近景证明候选" not in html

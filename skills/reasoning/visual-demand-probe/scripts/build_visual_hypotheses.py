@@ -42,6 +42,48 @@ MATERIAL_ALIASES: dict[str, list[str]] = {
     "无痕网底": ["无痕网", "隐形网", "蕾丝网底"],
 }
 
+# Negative pain keywords used to detect "user counter signal" in demand_signals.
+# Each hint is a short phrase that, when present in painOrJob/objections,
+# strongly indicates the user is expressing dissatisfaction with the product
+# rather than a purchase intent. Phrases must be specific enough to avoid
+# false positives (e.g. avoid bare "假" because it collides with "假发").
+NEGATIVE_PAIN_HINTS: list[str] = [
+    "差距", "不符", "不达预期", "翻车", "落差",
+    "太厚", "过厚", "厚重", "厚到", "条形码", "村姑",
+    "假感", "一眼假", "看出是假", "不自然",
+    "掉色", "褪色", "变形", "缩水",
+    "异味", "刺鼻",
+    "扁塌", "勒头", "闷热", "发痒", "敏感",
+    "脱落", "粘不住", "不牢", "卡不住",
+]
+
+# Theme hints map controlled vocab keys → short fragments likely to appear in
+# user pain text. Used for cross-matching a visualPromise to a demandSignal:
+# only when the ds painOrJob contains BOTH a NEGATIVE_PAIN_HINT and one of
+# the promise's theme hints do we treat it as a counter signal for that promise.
+PROMISE_THEME_HINTS: dict[str, list[str]] = {
+    "发缝自然": ["自然", "看不出", "无痕", "无感", "过渡"],
+    "佩戴隐形": ["看不出", "无痕", "无感", "隐形", "裸感"],
+    "高颅顶": ["颅顶", "蓬", "扁塌", "塌"],
+    "蓬松": ["蓬", "扁塌", "塌"],
+    "轻薄": ["薄", "厚", "条形码", "透"],
+    "显脸小": ["脸", "瘦脸"],
+}
+
+MATERIAL_THEME_HINTS: dict[str, list[str]] = {
+    "真人发": ["真发", "真人发", "化纤", "塑料感"],
+    "化纤": ["化纤", "塑料感", "假感"],
+    "轻薄网底": ["网底", "薄网", "勒头"],
+    "无痕网底": ["网底", "无痕", "勒头"],
+}
+
+# visualPromise auto-missingEvidence rule:
+# 1. supportingEvidence 全部来自 contentEvidence → 自动落 "缺少真实用户独立试戴反馈"
+# 2. supportingEvidence 全部来自 shelfEvidence   → 自动落 "缺少真实用户反馈，仅商家自述"
+# 3. demand_signals 中存在与该 promise 主题相关、含负面 pain 的 ds
+#    → 自动落 "评论中用户反馈 '<pain>' (ds_xxx counter)"
+# 已写入的 missingEvidence 不会被覆盖，仅作并集追加。
+
 
 def load_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as fh:
@@ -137,6 +179,202 @@ def _count_media_assets(promise: dict[str, Any], ev_index: dict[str, dict[str, A
                 count += 1
                 break
     return count
+
+
+def _negative_demand_signals(demand_signals_path: Path) -> list[dict[str, Any]]:
+    """Return demandSignals whose painOrJob/objections mention a counter hint.
+
+    Only painOrJob + objections are scanned because desiredOutcome usually
+    rephrases the wish in positive terms (e.g. "薄到透明") which would create
+    spurious matches against negative hints. Each entry returns
+    ``{signalId, pain, objections, scanBlob}``; pain and objections are kept
+    separate so the snippet picker can prefer the segment that actually
+    contains the negative hint.
+    """
+    if not demand_signals_path.exists():
+        return []
+    try:
+        data = load_json(demand_signals_path)
+    except (OSError, ValueError):
+        return []
+    out: list[dict[str, Any]] = []
+    for sig in data.get("demandSignals") or []:
+        pain = str(sig.get("painOrJob") or "").strip()
+        if not pain:
+            continue
+        objections = [str(o) for o in (sig.get("objections") or []) if str(o).strip()]
+        scan_blob = pain + " | " + " | ".join(objections)
+        if not any(hint in scan_blob for hint in NEGATIVE_PAIN_HINTS):
+            continue
+        out.append(
+            {
+                "signalId": str(sig.get("signalId") or ""),
+                "pain": pain,
+                "objections": objections,
+                "scanBlob": scan_blob,
+            }
+        )
+    return out
+
+
+def _pick_counter_snippet(signal: dict[str, Any], max_len: int = 18) -> str:
+    """Pick the most informative negative fragment from a demandSignal.
+
+    Strategy:
+    1. Search painOrJob first; if a fragment delimited by ',/，/;/；' contains
+       a NEGATIVE_PAIN_HINT, return that fragment trimmed.
+    2. Otherwise search each objection string; return the first that contains
+       a hint, stripping trailing parenthetical evidence ids for readability.
+    3. Fall back to the truncated painOrJob.
+    """
+    pain = str(signal.get("pain") or "")
+    pain_parts = [
+        p.strip()
+        for p in pain.replace("，", ",").replace("；", ";").replace(";", ",").split(",")
+        if p.strip()
+    ]
+    for part in pain_parts:
+        if any(h in part for h in NEGATIVE_PAIN_HINTS):
+            return part[:max_len]
+    for obj in signal.get("objections") or []:
+        text = str(obj)
+        if any(h in text for h in NEGATIVE_PAIN_HINTS):
+            cleaned = text.split("(")[0].strip()
+            return (cleaned or text)[:max_len]
+    return pain[:max_len]
+
+
+def _theme_hints_of_promise(promise: dict[str, Any]) -> list[str]:
+    """Resolve a visualPromise to a flat list of pain-text hint fragments.
+
+    Pull from PROMISE_THEME_HINTS / MATERIAL_THEME_HINTS keyed by the
+    promise's identity. ``_other`` and the bare scene key (e.g. "刘海片")
+    are skipped because they are too broad to discriminate counter signals.
+    """
+    ident = promise.get("identity") or {}
+    hints: list[str] = []
+    seen: set[str] = set()
+    pt = str(ident.get("promiseType") or "").strip()
+    mt = str(ident.get("materialType") or "").strip()
+    for h in PROMISE_THEME_HINTS.get(pt, []):
+        if h and h not in seen:
+            seen.add(h)
+            hints.append(h)
+    for h in MATERIAL_THEME_HINTS.get(mt, []):
+        if h and h not in seen:
+            seen.add(h)
+            hints.append(h)
+    return hints
+
+
+def derive_auto_missing_evidence(
+    promise: dict[str, Any],
+    ev_index: dict[str, dict[str, Any]],
+    negative_signals: list[dict[str, Any]],
+) -> tuple[list[str], list[str]]:
+    """Compute auto missingEvidence + appliedRules entries for a visualPromise.
+
+    Rules:
+    - 创作者独证：supportingEvidence 全为 contentEvidence
+    - 商家独证：supportingEvidence 全为 shelfEvidence
+    - 用户反例：ds painOrJob 同时命中 NEGATIVE_PAIN_HINTS 与 promise 主题 hint
+    """
+    auto_msg: list[str] = []
+    auto_rules: list[str] = []
+    support_ids = list(promise.get("supportingEvidenceIds") or [])
+    if not support_ids:
+        return auto_msg, auto_rules
+    types: set[str] = set()
+    for eid in support_ids:
+        ev = ev_index.get(eid) or {}
+        t = str(ev.get("type") or "").strip()
+        if t:
+            types.add(t)
+    if types == {"contentEvidence"}:
+        auto_msg.append("缺少真实用户独立试戴反馈，现有支持证据均来自创作者自拍")
+        auto_rules.append("autoMissing.creatorOnly: contentEvidence-only support set")
+    elif types == {"shelfEvidence"}:
+        auto_msg.append("缺少真实用户反馈，现有支持证据均为商家货架自述")
+        auto_rules.append("autoMissing.merchantOnly: shelfEvidence-only support set")
+    theme_hints = _theme_hints_of_promise(promise)
+    if theme_hints and negative_signals:
+        for ns in negative_signals:
+            blob = ns["scanBlob"]
+            matched = [h for h in theme_hints if h and h in blob]
+            if not matched:
+                continue
+            snippet = _pick_counter_snippet(ns)
+            sid = ns["signalId"] or "ds_?"
+            auto_msg.append(f"评论中用户反馈 '{snippet}' ({sid} counter)")
+            auto_rules.append(
+                f"autoMissing.userCounter: matched {sid} via {','.join(matched[:3])}"
+            )
+    return auto_msg, auto_rules
+
+
+def _apply_auto_missing(
+    promises: list[dict[str, Any]],
+    ev_index: dict[str, dict[str, Any]],
+    negative_signals: list[dict[str, Any]],
+) -> int:
+    """Merge auto missingEvidence into existing promises in-place.
+
+    Idempotency design:
+    - Each promise carries a sidecar field ``autoMissingEvidenceLog`` storing
+      the exact strings produced by the previous auto run.
+    - On every run we first subtract that log from ``missingEvidence`` so the
+      surviving entries are guaranteed to be human/manual provenance.
+    - We then derive fresh auto entries, drop duplicates against the manual
+      base (exact + semantic + ds_xxx co-occurrence), append the survivors,
+      and overwrite the log with the new auto set.
+
+    Returns the count of net-new auto entries appended this run.
+    """
+    added = 0
+    for pr in promises:
+        prior_log = [str(s) for s in (pr.get("autoMissingEvidenceLog") or [])]
+        prior_set = set(prior_log)
+        manual = [str(s) for s in (pr.get("missingEvidence") or []) if str(s) not in prior_set]
+        manual_blob = " | ".join(manual)
+        manual_set = set(manual)
+
+        prior_rules = list(pr.get("appliedRules") or [])
+        manual_rules = [r for r in prior_rules if not str(r).startswith("autoMissing.")]
+
+        auto_msg, auto_rules = derive_auto_missing_evidence(pr, ev_index, negative_signals)
+        accepted_auto: list[str] = []
+        for msg in auto_msg:
+            if msg in manual_set:
+                continue
+            if "创作者自拍" in msg and (
+                "创作者自拍" in manual_blob or "真实用户独立试戴" in manual_blob
+            ):
+                continue
+            if "商家货架自述" in msg and (
+                "商家自述" in manual_blob or "sellingPoint为商家" in manual_blob
+            ):
+                continue
+            if "counter)" in msg:
+                ds_token = msg.split("(")[-1].split(" ")[0]
+                if ds_token and ds_token in manual_blob:
+                    continue
+            accepted_auto.append(msg)
+
+        merged = manual + accepted_auto
+        if merged != (pr.get("missingEvidence") or []):
+            pr["missingEvidence"] = merged
+
+        if accepted_auto:
+            pr["autoMissingEvidenceLog"] = list(accepted_auto)
+        elif "autoMissingEvidenceLog" in pr:
+            pr["autoMissingEvidenceLog"] = []
+
+        merged_rules = manual_rules + [r for r in auto_rules if r not in manual_rules]
+        if merged_rules != prior_rules:
+            pr["appliedRules"] = merged_rules
+
+        added += sum(1 for m in accepted_auto if m not in prior_set)
+    return added
 
 
 def _audience_lookup_table(demand_signals_path: Path) -> dict[str, str]:
@@ -362,6 +600,7 @@ def build_visual_hypotheses(artifact_root: Path) -> None:
     category_profile = resolve_full_category_profile(evidence_pack)
     ev_index = _evidence_index(evidence_pack)
     audience_table = _audience_lookup_table(demand_path)
+    negative_signals = _negative_demand_signals(demand_path)
     task_id = evidence_pack.get("taskId") or ""
     warnings: list[str] = []
     if existing_visual_path.exists():
@@ -372,6 +611,7 @@ def build_visual_hypotheses(artifact_root: Path) -> None:
         promises, w = pure_evidence_mode(evidence_pack, category_profile, ev_index, audience_table)
         warnings.extend(w)
         mode = "pure_evidence"
+    auto_added = _apply_auto_missing(promises, ev_index, negative_signals)
     blocks = evidence_pack.get("evidenceBlocks") or []
     visual_count = sum(1 for b in blocks if b.get("type") == "visualEvidence")
     consistency_count = sum(1 for b in blocks if "visualConsistency" in b.get("usableFor", []))
@@ -420,7 +660,10 @@ def build_visual_hypotheses(artifact_root: Path) -> None:
         },
     }
     write_json(output_path, output)
-    print(f"✓ visual_hypotheses.json: mode={mode} promises={len(promises)} vocabMissing={len(warnings)}")
+    print(
+        f"✓ visual_hypotheses.json: mode={mode} promises={len(promises)} "
+        f"vocabMissing={len(warnings)} autoMissingEvidence+={auto_added}"
+    )
 
 
 def main() -> None:

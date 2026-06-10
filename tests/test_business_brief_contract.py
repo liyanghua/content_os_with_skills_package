@@ -279,8 +279,10 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
     assert "链接裂变方案" in link_text
     assert "本机会推荐拆分维度" in link_text
     assert link_card.get("linkVariantPlan")
-    assert "链接列表" in link_text or "变量表" in link_text
-    assert "变量值" in link_text
+    assert "裂变依据" in link_text
+    assert "做法" in link_text
+    assert "变量值" not in link_text
+    assert "链接列表变量表" not in link_text
     for label in ("词", "价", "图", "人", "场", "性"):
         assert f"{label}：" in link_text
     for concrete in ("高颅顶", "遮白发", "裸感无边", "轻薄自然", "¥199", "标题至少 2 个关键词不同", "主图/详情错开", "SKU 命名不同", "真实货号分开", "上架错峰"):
@@ -299,6 +301,19 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
         for card in action_cards
     }
     assert len(set(rationale_signatures.values())) == len(rationale_signatures)
+    expected_rationale_labels = {
+        "动作卡：标题与首屏表达优化": "标题表达依据",
+        "动作卡：补视觉证明素材": "视觉证明依据",
+        "动作卡：货架详情页证明顺序": "详情页顺序依据",
+        "动作卡：内容种草脚本": "脚本结构依据",
+        "动作卡：链接分流测试": "裂变测试依据",
+        "动作卡：新品/改品验证": "验证假设依据",
+    }
+    for title, required_label in expected_rationale_labels.items():
+        signature = rationale_signatures[title]
+        labels = {label for label, _value in signature}
+        assert signature[0][0] == required_label
+        assert required_label in labels
     assert "**图**" not in visible
 
     for repeated in ("机会五要素", "核心判断", "代表事实"):
@@ -376,7 +391,13 @@ def test_multi_opportunity_business_brief_groups_validated_and_candidates(tmp_pa
         assert item["visibleInBusinessBrief"] is False
         assert item["hiddenReason"] == "score_below_threshold"
 
-    assert "正式机会" in visible
+    visible_heading = visible.replace(" ", "")
+    assert "机会主题" in visible
+    assert "正式机会1" not in visible_heading
+    assert "<h3>正式机会" not in html
+    assert doc["oneLineConclusions"][0].get("opportunityThemeDescription")
+    assert "反向证据与优化方向" not in visible
+    assert doc["oneLineConclusions"][0].get("optimizationDirection")
     assert "被合并变体" not in visible
     assert "轻薄自然购买入口候选" not in visible
     assert "真人近景证明候选" not in visible
@@ -398,6 +419,14 @@ def test_multi_opportunity_business_brief_groups_validated_and_candidates(tmp_pa
         assert not item.get("actionCards")
     assert validated[0]["businessReadiness"] == "validated"
     assert validated[0]["actionCards"]
+
+    for detail in doc["opportunityDetails"]:
+        for section in detail.get("sections", []):
+            if section.get("title") != "一句话决策":
+                continue
+            labels = [row.get("label") for row in section.get("rows", [])]
+            assert not ("判断" in labels and "建议动作" in labels)
+            assert "结论" in labels
 
     for token in FORBIDDEN_VISIBLE_TOKENS:
         assert token not in visible

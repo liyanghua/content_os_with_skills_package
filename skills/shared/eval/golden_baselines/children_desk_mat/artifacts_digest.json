@@ -1,0 +1,10 @@
+{
+  "artifactCount": 4,
+  "rootDigest": "15aa4368d7f36a3f46a4df8ba47b9cc40831f5e917b2f8752f1145a13301965f",
+  "files": {
+    "collection/collection_plan.json": "a858bef6de43cb282229e84f03da114d821f8fbe662305b78de9fc6665e50663",
+    "collection/data_gap_report.json": "2775c19730423f4ffb927e3dd4019a30f673275baa525566cf03be9851c17d36",
+    "collection/raw_data_manifest.json": "f664e583bb562d64401037991f1bfbdbf243f2a71a5d731e852041d6e449292a",
+    "task_brief.json": "92f8b440e466bc1032459ff6302b7e1425057e689442a4fec9d13711ab165807"
+  }
+}

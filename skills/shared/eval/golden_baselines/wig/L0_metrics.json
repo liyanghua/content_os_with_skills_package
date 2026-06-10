@@ -1,0 +1,50 @@
+{
+  "chainExitCodeAllZero": true,
+  "artifactCoverageRate": 0.9,
+  "artifactPresence": {
+    "task_brief": false,
+    "evidence_pack": true,
+    "lane_evidence_matrix": true,
+    "opportunity_evaluation_matrix": true,
+    "score_gate_result": true,
+    "candidate_opportunity_cards": true,
+    "opportunity_optimization_result": true,
+    "opportunity_cards": true,
+    "execution_blueprint": true,
+    "opportunity_action_plan": true
+  },
+  "qualityEvalOverallPassRate": 0.8333,
+  "qualityEvalDetail": {
+    "opportunity_evaluation_matrix": {
+      "overallPass": true,
+      "score": 100,
+      "issueCount": 0
+    },
+    "score_gate_result": {
+      "overallPass": true,
+      "score": 100,
+      "issueCount": 0
+    },
+    "candidate_opportunity_cards": {
+      "overallPass": true,
+      "score": 100,
+      "issueCount": 0
+    },
+    "opportunity_cards": {
+      "overallPass": true,
+      "score": 100,
+      "issueCount": 0
+    },
+    "execution_blueprint": {
+      "overallPass": true,
+      "score": 75,
+      "issueCount": 0
+    },
+    "opportunity_action_plan": {
+      "overallPass": false,
+      "score": 0,
+      "issueCount": 10
+    }
+  },
+  "crossTenantInvariantsPass": null
+}

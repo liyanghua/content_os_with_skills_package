@@ -82,6 +82,129 @@ Supported job type in the current Content OS chain:
 keyword_search
 ```
 
+## XHS User Persona Collection
+
+XHS content collection can optionally enrich audience understanding with user
+profile and posted-note history. This stays in `data-collection` because it is
+content-side collection, not shelf intelligence.
+
+Use the verified TikHub XHS endpoints documented in:
+
+```text
+content-os/docs/clients_policy/XHS API 端点实测参考 ( 2026-06-01验证).md
+```
+
+Supported persona collection endpoints:
+
+```text
+search_notes             -> find category-relevant authors from note results
+get_user_info            -> fetch gender, age tags, region, profile, account type
+get_user_posted_notes    -> fetch user history notes for persona aggregation
+```
+
+TikHub app_v2 persona runtime:
+
+```bash
+export TIKHUB_API_KEY=<token>
+
+python3 skills/core/data-collection/scripts/collect_xhs_persona_tikhub.py \
+  --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation \
+  --keywords 刘海片 高颅顶 遮白发 \
+  --max-users 100 \
+  --search-pages 3 \
+  --posted-notes-max-pages 3
+```
+
+This runtime writes:
+
+```text
+collection/xhs_search_notes_YYYY-MM-DD.jsonl
+collection/xhs_user_info_YYYY-MM-DD.jsonl
+collection/xhs_user_posted_notes_YYYY-MM-DD.jsonl
+collection/raw_data_manifest.json
+collection/data_gap_report.json
+```
+
+It only records raw collection outputs and manifest quality. It does not infer
+personas, demand, opportunities, scores, or actions. Downstream
+`social-persona-segments` builds the aggregated persona view.
+
+Default XHS persona collection scale:
+
+```json
+{
+  "maxPersonaUsers": 100,
+  "postedNotesMaxPages": 3,
+  "maxPostedNotesPerUser": 60,
+  "excludeAccountTypes": ["brand", "buyer", "official_seller"]
+}
+```
+
+Default user posted-note selection policy:
+
+```json
+{
+  "mode": "hybrid",
+  "topN": 20,
+  "timeWindowDays": 180,
+  "sortBy": "relevance_then_engagement",
+  "fallback": "if_not_enough_notes_use_recent_topN",
+  "minNotesForPersona": 8
+}
+```
+
+Interpretation:
+
+- `hybrid` means select the most category-relevant and engaged notes inside
+  the time window, then backfill with recent notes if the user has too few.
+- Exclude likely brand, buyer, or official seller accounts from ordinary user
+  persona samples unless the task explicitly asks for seller personas.
+- `get_user_posted_notes` paginates with the last-note cursor when available;
+  stop on empty page, missing cursor, max page count, or enough notes.
+- User history notes explain long-term persona, interests, scenarios, and
+  expression preferences. They are not direct verified demand evidence.
+
+Downstream aggregation should write `insight/social_persona_segments.json`.
+That optional fact-layer file can improve audience wording in reasoning reports
+and business briefs, but must not alter scores, gates, GAPs, action status, or
+opportunity ranking.
+
+## XHS User Persona Acceptance
+
+验收 XHS 用户画像采集时，先看 raw 和 manifest 是否真实闭环，不用接口文档样例替代真实数据。
+
+接口 raw 验收：
+
+- `search_notes` 必须能从类目关键词笔记里提取候选作者，关键字段包括 `note.id/title/desc/liked_count/comments_count/xsec_token/note.user.userid/red_id/nickname`。
+- `get_user_info` 必须返回同一批作者的用户详情，关键字段包括 `userid/red_id/nickname/gender/fans/ip_location/tags/brand_account_info/buyer_info/red_official_verified`。
+- `get_user_posted_notes` 必须返回作者历史笔记，关键字段包括 `id/display_title/desc/create_time/likes/cursor/user.userid`；分页使用 `has_more` 和最后一条 `note.cursor`，遇到空页、无 cursor、页数上限或已达到所需笔记数即停止。
+
+关键连接键：
+
+```text
+search_notes.note.user.userid
+→ get_user_info.userid
+→ get_user_posted_notes.userid / user_id / note.user.userid
+```
+
+`red_id` 主要来自 `get_user_info`，用于用户唯一性和人工抽查；历史笔记响应没有 `red_id` 属正常，不应因此判定采集失败。
+
+Manifest 验收：
+
+- `collection/raw_data_manifest.json` 中 XHS source 必须声明 `userProfileFiles[]` 和 `userPostedNoteFiles[]`。
+- 真实采集完成后，对应文件状态应为 `available`，`recordCount` 应与落盘 JSONL 记录数一致。
+- `userProfileExecutionSummary.status` 应为 `available` 或能表达真实部分完成状态；`selectedAuthorCount`、`userInfoSuccessCount`、`postedNotesSuccessCount` 应大于 0。
+- `failedUserCount`、`pageStopReasons`、warnings 和 data gaps 必须记录；失败数不要求为 0，但不能静默丢失。
+
+采样口径验收：
+
+- 默认最多选择 `100` 位 XHS 作者。
+- 每位作者最多采集 `3` 页历史笔记，最多 `60` 条。
+- 画像聚合时每人最多使用 Top `20` 条，优先 `180` 天窗口。
+- 普通消费者画像必须过滤 `brand`、`buyer`、`official_seller` 和明显商家号；如果任务明确要分析卖家画像，应在 collection plan 中另行声明。
+
+人工 spot check 建议随机抽 5 个用户，确认其来自类目相关 `search_notes`，`get_user_info.userid` 与历史笔记作者一致，历史笔记确实与品类、人群或场景有关，且商家号没有混入普通消费者画像样本。
+
 The following MediaCrawler modes are treated as future extensions unless a runtime explicitly confirms them:
 
 ```text
@@ -115,6 +238,27 @@ Expected file patterns (dated, one file per day):
 search_contents_YYYY-MM-DD.jsonl
 search_comments_YYYY-MM-DD.jsonl
 ```
+
+## Unified Content Evidence Protocol
+
+XHS and DY raw outputs must remain channel-distinct in collection manifests, but
+downstream content evidence should map them into one protocol before evidence
+and opportunity calculation:
+
+```text
+note/video content  -> contentEvidence
+interaction metrics -> engagementEvidence
+comment text        -> commentEvidence
+```
+
+The normalized protocol keeps `platform` and `channel` as first-class fields
+(`xhs/xiaohongshu`, `dy/douyin`) while using common fields such as
+`contentId`, `title`, `desc`, `authorUserId`, `coverUrl`, `likedCount`,
+`collectedCount`, `commentCount`, `shareCount`, and `commentText`.
+
+Collection does not judge demand or opportunity. It only records raw data and
+source identity; evidence-pack and downstream skills handle protocol mapping,
+proof roles, and business interpretation.
 
 ## MediaCrawler CLI Pitfalls
 

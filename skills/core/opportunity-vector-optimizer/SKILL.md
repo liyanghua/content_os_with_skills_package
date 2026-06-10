@@ -82,6 +82,18 @@ must be merged into `duplicateVariants`.
 - Competition gap means verifiable mismatch in proof, price, expression, craft, review, scenario, or persona; it does not simply mean nobody covers the theme.
 - JSON keeps source references; business HTML should show business language only.
 
+## Social Persona Signals
+
+Optional `insight/social_persona_segments.json` can strengthen audience and scenario lane calculation. It is generated from content-side user profile and posted-note collection, such as XHS `search_notes`, `get_user_info`, and `get_user_posted_notes`.
+
+Persona history is not verified demand evidence. It may support:
+
+- audience lanes, such as 发量焦虑用户、遮白发用户、年轻风格尝鲜用户、通勤效率用户
+- scenario preferences, such as 通勤快速出门、职场近景、旅行拍照、婚礼约会, only when actually present in notes/comments
+- content expression preferences, such as 教程、测评、真人前后对比、购买入口询问
+
+It must not support `demandStrength` directly. The optimizer should record sample size, account filtering, Top N/time-window selection, confidence, and persona data gaps so the business brief can distinguish “已有人群画像支持” from “待补人群画像”.
+
 For the business-facing expression and quality-evaluation rules, see:
 
 ```text

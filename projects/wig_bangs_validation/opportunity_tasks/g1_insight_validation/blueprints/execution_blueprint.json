@@ -1,7 +1,7 @@
 {
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-execution-blueprint",
-  "createdAt": "2026-06-07T14:21:44.939767+00:00",
+  "createdAt": "2026-06-09T12:26:00.432329+00:00",
   "inputRefs": {
     "artifactRoot": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
     "scoreGateRef": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/score_gate_result.json",
@@ -763,6 +763,14 @@
           "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
         },
         {
+          "gapId": "opportunity_001__visual_proof_missing__dbd3500f",
+          "gapType": "visual_proof_missing",
+          "sourceRef": "vp_001",
+          "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[2]",
+          "severity": "high",
+          "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+        },
+        {
           "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
           "gapType": "demand_evidence_coverage_gap",
           "sourceRef": "dg_001",
@@ -961,7 +969,8 @@
             ],
             "missingEvidenceRefs": [
               "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/0",
-              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/1"
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/1",
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/2"
             ],
             "qualityStatus": "partial"
           },
@@ -1998,6 +2007,14 @@
           "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
         },
         {
+          "gapId": "opportunity_003__visual_proof_missing__dbd3500f",
+          "gapType": "visual_proof_missing",
+          "sourceRef": "vp_001",
+          "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[2]",
+          "severity": "high",
+          "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -> high"
+        },
+        {
           "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
           "gapType": "demand_evidence_coverage_gap",
           "sourceRef": "dg_001",
@@ -2179,7 +2196,8 @@
             ],
             "missingEvidenceRefs": [
               "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/0",
-              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/1"
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/1",
+              "reasoning/visual_hypotheses.json#visualPromises/vp_001/missingEvidence/2"
             ],
             "qualityStatus": "partial"
           },

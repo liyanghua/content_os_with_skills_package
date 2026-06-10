@@ -1,0 +1,53 @@
+{
+  "opportunityQuality": {
+    "visibleOpportunityCount": 1,
+    "validatedOpportunityCount": 1,
+    "candidateOpportunityCount": 3,
+    "duplicateVariantCount": 2,
+    "trueDeduplicateCount": 0,
+    "undifferentiatedVariantCount": 2,
+    "rejectedOpportunityCount": 0,
+    "duplicateOpportunityRate": 0.6667,
+    "duplicateByLaneOverlapRate": 0.6667,
+    "reverseEvidenceAttachedRate": 0.0,
+    "ownCoverageFalseOpportunityCount": 1,
+    "proxyOnlyCandidateCount": 0
+  },
+  "hypothesisCoverage": {
+    "available": false,
+    "linkedHypothesisRate": null,
+    "noveltyRate": null,
+    "dormantHypothesisCount": null
+  },
+  "gateRationality": {
+    "activeGateAlignment": null,
+    "blockedRate": 0.0,
+    "scoreExplainabilityRate": 1.0,
+    "triggeredGateOutsideActive": [
+      "promiseProofGap"
+    ]
+  },
+  "laneGranularity": {
+    "laneCoverageRate": 0.1429,
+    "validatedLaneCoverageRate": 0.3333,
+    "laneCandidateCount": 3
+  },
+  "themeProvenance": {
+    "seedHitRate": 0.3333,
+    "emergentRate": 0.6667,
+    "mixedRate": 0.0,
+    "candidatesWithProvenance": 3
+  },
+  "briefQuality": {
+    "available": true,
+    "hasConclusionCard": true,
+    "hasPainStatement": true,
+    "hasOpportunityFramework": true,
+    "actionCardCount": 6,
+    "allActionsHaveStatus": 1.0,
+    "allActionsHaveExecBoundary": 1.0,
+    "allActionsHaveDataRequirements": 1.0,
+    "materialCardCount": 2,
+    "productCardCount": 22
+  }
+}

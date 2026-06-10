@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-vector-optimizer",
-  "createdAt": "2026-06-09T02:49:19.301260+00:00",
+  "createdAt": "2026-06-09T08:33:53.750005+00:00",
   "inputRefs": {
     "opportunityVectorMatrixRef": "insight/opportunity_vector_matrix.json",
     "scoreGateResultRef": "opportunity/score_gate_result.json"
@@ -23,6 +23,15 @@
         "actionFeasibility": 0.75,
         "reverseEvidencePenalty": 0.75
       },
+      "painJob": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "verifiableAction": "用端到端样本做转化验证",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene"
+      ],
       "reverseEvidence": [
         "自有已覆盖：高颅顶、遮白发、裸感、无边",
         "目标类目行业关键词为空，趋势关键词需使用上级类目代理",

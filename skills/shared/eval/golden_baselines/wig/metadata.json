@@ -1,0 +1,39 @@
+{
+  "fixtureId": "wig",
+  "artifactRoot": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+  "promotedAt": "2026-06-09T09:17:29+00:00",
+  "reviewer": "kiro",
+  "reason": "add briefQuality L2 sub-layer; all brief metrics green on WIG fixture",
+  "sourceReport": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+  "gitCommit": "e4ae3467ff1d8e6fc812c511b3934025934ca11a",
+  "verdicts": [
+    {
+      "layer": "L0",
+      "passed": false,
+      "redFlags": [
+        "artifactCoverageRate=0.9<1.0",
+        "qualityEvalOverallPassRate=0.8333<1.0"
+      ],
+      "warnings": []
+    },
+    {
+      "layer": "L1",
+      "passed": true,
+      "redFlags": [],
+      "warnings": []
+    },
+    {
+      "layer": "L2",
+      "passed": false,
+      "redFlags": [
+        "duplicateOpportunityRate=0.6667>0.30",
+        "ownCoverageFalseOpportunityCount=1>0"
+      ],
+      "warnings": [
+        "reverseEvidenceAttachedRate=0.0<0.50",
+        "undifferentiatedVariantCount=2 — lacks distinguishing evidence; migrate to hypothesisSpace when O2 lands"
+      ]
+    }
+  ],
+  "overallPass": false
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-vector-optimizer",
-  "createdAt": "2026-06-09T02:49:19.269118+00:00",
+  "createdAt": "2026-06-09T08:33:53.716689+00:00",
   "inputRefs": {
     "evidencePackRef": "evidence/evidence_pack.json",
     "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json"

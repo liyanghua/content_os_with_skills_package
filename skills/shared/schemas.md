@@ -34,6 +34,7 @@ CategoryBestParameterPack
 CategoryProfile
 ClientOpportunityPolicy
 CollectionPlan
+ContentEvidenceProtocol
 ContentCategoryCandidates
 DemandSignal
 DemandSignals
@@ -136,6 +137,76 @@ GateDecision
   }
 }
 ```
+
+## ContentEvidenceProtocol
+
+`ContentEvidenceProtocol` 是内容侧进入 EvidencePack 前的统一归一协议。XHS 和 DY 的笔记内容、互动指标和评论内容必须映射到同一套字段，但必须保留渠道来源，避免后续画像、需求和互动代理被平台字段拖散。
+
+统一对象分三类：
+
+```json
+{
+  "schemaVersion": "0.1.0",
+  "platform": "xhs|dy",
+  "channel": "xiaohongshu|douyin",
+  "content": {
+    "contentId": "string",
+    "contentType": "note|video|image_text|unknown",
+    "title": "string",
+    "displayTitle": "string",
+    "desc": "string",
+    "authorUserId": "string",
+    "authorNickname": "string",
+    "authorAvatarUrl": "string",
+    "createdAt": "unix seconds|null",
+    "updatedAt": "unix seconds|null",
+    "sourceKeyword": "string",
+    "contentUrl": "string",
+    "coverUrl": "string",
+    "imageUrls": [],
+    "videoDurationSec": 0,
+    "rawFields": {}
+  },
+  "engagement": {
+    "contentId": "string",
+    "likedCount": 0,
+    "collectedCount": 0,
+    "commentCount": 0,
+    "shareCount": 0,
+    "viewCount": 0,
+    "searchRelevanceScore": 0,
+    "rawFields": {}
+  },
+  "comments": [
+    {
+      "commentId": "string",
+      "contentId": "string",
+      "commentText": "string",
+      "authorUserId": "string",
+      "authorNickname": "string",
+      "likedCount": 0,
+      "ipLocation": "string",
+      "createdAt": "unix seconds|null",
+      "rawFields": {}
+    }
+  ],
+  "sourceRef": {
+    "platform": "xhs|dy",
+    "rawPath": "string",
+    "rawLine": 0,
+    "collectionTaskId": "string"
+  }
+}
+```
+
+字段边界：
+
+- `content` 归一为 `contentEvidence`，用于内容潜力和视觉一致性，不直接证明需求。
+- `engagement` 归一为 `engagementEvidence`，用于互动/趋势代理，不直接证明需求。
+- `comments[]` 归一为 `commentEvidence`，只有可追溯的用户原话才能进入 `demandStrength`。
+- `platform/channel` 是一等字段，后续可按渠道切片分析；但机会计算默认消费归一字段，不直接依赖 XHS 或 DY 原始字段名。
+- 平台特有字段，例如 XHS `xsec_token`、DY `aweme_id`、不同封面结构、不同互动命名，只能保存在 `rawFields` 或 `sourceRef`，不得扩散到后续机会向量主字段。
+- 同一 `contentId` 下的 `contentEvidence`、`engagementEvidence` 和 `commentEvidence` 应可关联；Evidence Explorer 可以把互动和评论挂到对应内容卡下展示。
 
 ## ShelfEvidenceCandidates
 
@@ -457,6 +528,26 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
   "schemaVersion": "0.1.0",
   "taskId": "string",
   "createdAt": "ISO-8601",
+  "sourcePlatform": "xhs",
+  "historyNoteSelection": {
+    "mode": "hybrid",
+    "topN": 20,
+    "timeWindowDays": 180,
+    "sortBy": "relevance_then_engagement",
+    "fallback": "if_not_enough_notes_use_recent_topN",
+    "minNotesForPersona": 8
+  },
+  "quality": {
+    "sampleUserCount": 120,
+    "sampledHistoryNoteCount": 1800,
+    "filteredMerchantCount": 24,
+    "filteredOutOfWindowCount": 300,
+    "filteredLowRelevanceCount": 420,
+    "maxPersonaUsers": 100,
+    "postedNotesMaxPages": 3,
+    "maxPostedNotesPerUser": 60,
+    "dataGaps": []
+  },
   "segments": [
     {
       "personaId": "persona_hair_anxiety_daily",
@@ -472,6 +563,34 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
       "keywords": ["轻薄假发片", "高颅顶垫发片"],
       "priceBands": ["205-600元机会带"],
       "actionHints": ["主打隐形发缝和透气底网"],
+      "historyNoteSelection": {
+        "mode": "hybrid",
+        "topN": 20,
+        "timeWindowDays": 180,
+        "sortBy": "relevance_then_engagement",
+        "fallback": "if_not_enough_notes_use_recent_topN",
+        "minNotesForPersona": 8
+      },
+      "quality": {
+        "sampleUserCount": 120,
+        "sampledHistoryNoteCount": 1800,
+        "filteredMerchantCount": 24,
+        "filteredOutOfWindowCount": 300,
+        "filteredLowRelevanceCount": 420,
+        "dataGaps": []
+      },
+      "evidenceRoles": ["audienceLaneSupport", "scenarioPreference", "contentExpressionPreference"],
+      "sampledUsers": [
+        {
+          "userId": "string",
+          "nickname": "string",
+          "region": "string",
+          "historyNoteCount": 20,
+          "topHistoryNotes": [
+            {"noteId": "string", "title": "string", "createdAt": "ISO-8601", "likedCount": "string"}
+          ]
+        }
+      ],
       "sourceRefs": ["social-report#persona_hair_anxiety_daily"],
       "confidence": "low|medium|high"
     }
@@ -479,7 +598,15 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
 }
 ```
 
-`SocialPersonaSegments` 是可选事实层输入。缺失时 `opportunity-reasoning-report` 必须照常生成；存在时只能增加人群画像事实和展示摘要，不能参与评分、排序、gate 或动作状态决策。
+`SocialPersonaSegments` 是可选事实层输入。缺失时 `opportunity-reasoning-report` 必须照常生成；存在时只能增加人群画像事实和展示摘要，不能参与评分、排序、gate 或动作状态决策。历史笔记用于理解长期人群画像、内容兴趣、场景和表达偏好，不能直接当作当前品类需求已验证证据。
+
+XHS 用户画像采集默认规模由 `userProfileCollection` 固化：`maxPersonaUsers=100`、`postedNotesMaxPages=3`、`maxPostedNotesPerUser=60`，并过滤 `brand / buyer / official_seller`。XHS 用户历史笔记选择策略由 `userPostedNotesPolicy` 固化：默认 `mode=hybrid`、`topN=20`、`timeWindowDays=180`、`sortBy=relevance_then_engagement`、`fallback=if_not_enough_notes_use_recent_topN`、`minNotesForPersona=8`。画像产物必须记录 `historyNoteSelection` 与 `quality.sampleUserCount / sampledHistoryNoteCount / filteredMerchantCount / filteredOutOfWindowCount / filteredLowRelevanceCount / dataGaps`，避免后续误读画像样本口径。
+
+`evidenceRoles` 只能使用 `audienceLaneSupport / scenarioPreference / contentExpressionPreference` 等画像支持角色；不得出现 `demandStrength`。`sampledUsers[]` 用于 Evidence Explorer 工程视图展示作者样本和历史笔记摘要，业务简报默认不展示用户 ID、昵称或个人历史笔记明细。
+
+验收 `SocialPersonaSegments` 时必须先确认 XHS raw 采集闭环：`search_notes.note.user.userid -> get_user_info.userid -> get_user_posted_notes.userid/user_id` 能串联同一批作者；`red_id` 主要来自 `get_user_info`，历史笔记缺 `red_id` 不算失败。真实采集完成后，manifest 中 `userProfileFiles[]` 与 `userPostedNoteFiles[]` 应为 `available`，`selectedAuthorCount / userInfoSuccessCount / postedNotesSuccessCount` 应大于 0，并记录失败用户、分页停止原因和 data gaps。画像产物验收时，完成采集的任务应生成非空 `segments[]`，`sourcePlatform=xhs`，`quality.sampleUserCount > 0`，`quality.sampledHistoryNoteCount >= 8`，并能看到 `coreNeeds / scenes / purchaseBarriers / keywords / sampledUsers[].historyNoteCount`。如果 `segments[]` 为空，优先检查 raw 缺失、manifest 状态未置为 `available`、文件路径错误、商家号过滤、历史笔记超窗口或品类相关度不足。
+
+证明力边界固定：XHS 用户画像只能支持 `audienceLaneSupport / scenarioPreference / contentExpressionPreference`，不得包含、派生或映射为 `demandStrength`。业务简报默认只展示聚合后的人群画像和 lane 支持摘要，不展示用户 ID、昵称、主页、`red_id` 或个人历史笔记明细。
 
 ## ReasoningCanvasGraph
 
@@ -579,6 +706,7 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
       "opportunityId": "opportunity_001",
       "text": "<品类>·<场景>·<人群> 是<高/中/低>等级机会，<takeaway>",
       "category": "自然轻薄刘海补发片",
+      "opportunityThemeDescription": "自然轻薄刘海补发片：围绕担心厚重不自然，用免发网+超薄+真人近景证明承接自然轻薄需求，先验证补齐真人近景证明素材",
       "scenarioDescription": "抖音内容评论区询问购买链接、价格/色号后想顺利下单",
       "personaDescription": "有购买意愿、活跃在抖音内容评论区、正在询问链接/价格/色号的女性用户",
       "personaSegment": "有购买意愿、活跃在抖音内容评论区、正在询问链接/价格/色号的女性用户",
@@ -615,7 +743,7 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
       "title": "机会卡标题",
       "summary": "一句摘要",
       "sections": [
-        {"title": "一句话决策", "rows": [{"label": "判断", "value": "..."}], "items": []},
+        {"title": "一句话决策", "rows": [{"label": "结论", "value": "..."}], "items": []},
         {"title": "5 维业务进度", "rows": [], "items": ["需求强度：强"]},
         {"title": "补证待办", "rows": [], "items": ["补视觉证明素材"]}
       ]
@@ -655,7 +783,7 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
       "sections": [
         {"title": "针对对象", "rows": [], "items": ["见下方商品卡"]},
         {"title": "参照对象", "rows": [], "items": ["见下方参照商品卡"]},
-        {"title": "行动依据", "rows": [{"label": "解决痛点", "value": "..."}, {"label": "竞争空白", "value": "..."}], "items": []},
+        {"title": "行动依据", "rows": [{"label": "标题表达依据", "value": "..."}, {"label": "解决痛点", "value": "..."}, {"label": "竞争空白", "value": "..."}], "items": []},
         {"title": "链接裂变方案", "rows": [], "items": ["本机会推荐拆分维度：词 / 价 / 图 / 人 / 场 / 性。"]}
       ]
     }
@@ -689,7 +817,7 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
 }
 ```
 
-`BusinessBriefReport` 是最终业务阅读入口的 source of truth。它只从 score gate、reasoning card report、action plan、blueprint、canvas graph、canvas view、商品原始结构化数据、客户策略包和可选的 `OpportunityOptimizationResult` 派生；不得解析 HTML，不得改变 score、ranking、gate、GAP 或 handoff status。默认原则是事实层/推理层/表达层分离：业务简报只重组业务语言和阅读主次，不新增事实或动作。`visibilityPolicy.minVisibleOpportunityScore` 当前默认为 70；低于阈值的机会仍保留在 JSON，并标记 `visibleInBusinessBrief=false` 与 `hiddenReason=score_below_threshold`，但默认 HTML/Markdown 不渲染其候选或变体正文。`oneLineConclusions[]` 默认渲染为顶部结构化机会概览：品类 / 适用场景 / 人群 / 痛点陈述、机会强度 + 五维评级依据、机会框架；必须用 `personaSegment` 表达用户画像，用 `painStatement` 单独表达痛点，不得把“担心厚重不自然”等痛点混进人群字段。`opportunityFramework[]` 是业务框架化表达，固定包含痛点陈述、需求证据、趋势信号、竞争空白、我方承接现状、优化后承接、先验证什么。`optimizationDirection` 如展示为“反向证据与优化方向”，必须具体到自有商品、可用指标、参照商品、缺失诊断数据和下一步对照验证，不得输出“自有货架转化弱项”这类抽象复述。`opportunityDescription` 可保留在 JSON 中供机器消费或后续润色，但默认 HTML/Markdown 不渲染大段自然语言描述。`opportunityGroups` 支持 `validatedOpportunities / candidateOpportunities / duplicateVariants / rejectedOpportunities`：有优化结果时，正式机会和候选机会按优化结果分组，重复机会只展示为“被合并变体”，不复制完整行动卡。`targetProducts[]` 商品卡保留 `goodsId`，首图优先读取 target object 的 `imageUrl/mainImageUrl/goods_img/pic`，缺失时按 `goodsId` 或标题从 `shelf/raw/own_goods.json`、`shelf/raw/weekly_top_goods.json` 的 `pic/goods_img` 补齐；仍缺失时才展示“暂无首图”占位。`targetProducts[]` 只表示执行对象，`benchmarkProducts[]` 表示自有高销款或竞品参照；竞品不得作为执行对象。不同类型行动卡必须按动作目的拆分目标对象，不能全部复用同一组商品卡。`ratingBasis[]` 仍保留为机器反查和顶部 `ratingBasisSummary[]` 的来源，但默认 HTML/Markdown 不再单独渲染底部“机会等级评级依据”章节。默认 HTML/Markdown 必须隐藏 `handoffId/gapId/sourceRef/scenarioRef/signalIds` 等工程字段。`opportunityDetails[].sections` 默认只保留业务决策、进度和补证待办；任何“缺视觉证据/建议先补视觉证明”必须展开为真人试戴前后对比、发缝/网底/边缘/厚薄/透气孔近景、发色过渡、买家秀/评价和购买顾虑回答等可派工材料。`actionCards[]` 只复制业务字段，不得复制 `traceGraph/traceSteps/businessSteps`、`核心判断` 或 `代表事实`。行动卡默认展示执行对象商品卡、可选参照对象商品卡和 action-specific `行动依据`；不得直接复制机会框架，不得同时渲染重复的 `summary` 和“为什么要做”。行动卡还应包含 `dataRequirements[]`、`analysisNeeded[]` 和 `executionBoundary`，用于说明需补数据、需要分析和执行边界。详情页动作完整方案需要自有/竞品详情页拆解和 9 张图/9 模块证明顺序；内容脚本需要脚本框架、开场钩子、证明镜头、购买入口/CTA 证据；链接裂变需要具体 `linkVariantPlan[]` 链接列表或变量表；新品/改品验证缺样品/SKU、评价、退款、复购和竞品结构拆解时只能作为验证假设。当行动可先做结构但依赖素材补证时，业务状态使用“可先启动（需同步补证）”；当行动本身就是补素材/补证据时，业务状态使用“需先补证据”。链接裂变行动可消费 `resolvedParameterPackRef.clientOpportunityPolicy.linkSplitMethod` 和 blueprint `linkFissionHints`，默认展示业务维度“词/价/图/人/场/性”和客户 guardrails，不得暴露 `dim_*`、指针或 source refs。完整机器反查只通过 JSON `sourceRefs` 回到上游产物。
+`BusinessBriefReport` 是最终业务阅读入口的 source of truth。它只从 score gate、reasoning card report、action plan、blueprint、canvas graph、canvas view、商品原始结构化数据、客户策略包和可选的 `OpportunityOptimizationResult` 派生；不得解析 HTML，不得改变 score、ranking、gate、GAP 或 handoff status。默认原则是事实层/推理层/表达层分离：业务简报只重组业务语言和阅读主次，不新增事实或动作。`visibilityPolicy.minVisibleOpportunityScore` 当前默认为 70；低于阈值的机会仍保留在 JSON，并标记 `visibleInBusinessBrief=false` 与 `hiddenReason=score_below_threshold`，但默认 HTML/Markdown 不渲染其候选或变体正文。`oneLineConclusions[]` 默认渲染为顶部结构化机会概览，使用 `opportunityThemeDescription` 作为“机会主题”可见标题，不使用“正式机会 1”这类编号标题；其后展示品类 / 适用场景 / 人群 / 痛点陈述、机会强度 + 五维评级依据、机会框架。必须用 `personaSegment` 表达用户画像，用 `painStatement` 单独表达痛点，不得把“担心厚重不自然”等痛点混进人群字段。`opportunityFramework[]` 是业务框架化表达，固定包含痛点陈述、需求证据、趋势信号、竞争空白、我方承接现状、优化后承接、先验证什么。`optimizationDirection` 保留在 JSON 中供机器反查，默认 HTML/Markdown 不单独渲染“反向证据与优化方向”；若未来开启可见展示，必须具体到自有商品、可用指标、参照商品、缺失诊断数据和下一步对照验证，不得输出“自有货架转化弱项”这类抽象复述。`opportunityDescription` 可保留在 JSON 中供机器消费或后续润色，但默认 HTML/Markdown 不渲染大段自然语言描述。`opportunityGroups` 支持 `validatedOpportunities / candidateOpportunities / duplicateVariants / rejectedOpportunities`：有优化结果时，正式机会和候选机会按优化结果分组，重复机会只展示为“被合并变体”，不复制完整行动卡。`targetProducts[]` 商品卡保留 `goodsId`，首图优先读取 target object 的 `imageUrl/mainImageUrl/goods_img/pic`，缺失时按 `goodsId` 或标题从 `shelf/raw/own_goods.json`、`shelf/raw/weekly_top_goods.json` 的 `pic/goods_img` 补齐；仍缺失时才展示“暂无首图”占位。`targetProducts[]` 只表示执行对象，`benchmarkProducts[]` 表示自有高销款或竞品参照；竞品不得作为执行对象。不同类型行动卡必须按动作目的拆分目标对象，不能全部复用同一组商品卡。`ratingBasis[]` 仍保留为机器反查和顶部 `ratingBasisSummary[]` 的来源，但默认 HTML/Markdown 不再单独渲染底部“机会等级评级依据”章节。默认 HTML/Markdown 必须隐藏 `handoffId/gapId/sourceRef/scenarioRef/signalIds` 等工程字段。`opportunityDetails[].sections` 默认只保留业务决策、进度和补证待办；任何“缺视觉证据/建议先补视觉证明”必须展开为真人试戴前后对比、发缝/网底/边缘/厚薄/透气孔近景、发色过渡、买家秀/评价和购买顾虑回答等可派工材料；`判断` 与 `建议动作` 语义重复时应合并为 `结论`。`actionCards[]` 只复制业务字段，不得复制 `traceGraph/traceSteps/businessSteps`、`核心判断` 或 `代表事实`。行动卡默认展示执行对象商品卡、可选参照对象商品卡和 action-specific `行动依据`；不得直接复制机会框架，不得同时渲染重复的 `summary` 和“为什么要做”。行动卡还应包含 `dataRequirements[]`、`analysisNeeded[]` 和 `executionBoundary`，用于说明需补数据、需要分析和执行边界。详情页动作完整方案需要自有/竞品详情页拆解和 9 张图/9 模块证明顺序；内容脚本需要脚本框架、开场钩子、证明镜头、购买入口/CTA 证据；链接裂变需要具体 `linkVariantPlan[]` 和“裂变依据 + 做法”清单，不展示“变量值”；新品/改品验证缺样品/SKU、评价、退款、复购和竞品结构拆解时只能作为验证假设。当行动可先做结构但依赖素材补证时，业务状态使用“可先启动（需同步补证）”；当行动本身就是补素材/补证据时，业务状态使用“需先补证据”。链接裂变行动可消费 `resolvedParameterPackRef.clientOpportunityPolicy.linkSplitMethod` 和 blueprint `linkFissionHints`，默认展示业务维度“词/价/图/人/场/性”和客户 guardrails，不得暴露 `dim_*`、指针或 source refs。完整机器反查只通过 JSON `sourceRefs` 回到上游产物。
 
 ## LaneTaxonomyResolved
 

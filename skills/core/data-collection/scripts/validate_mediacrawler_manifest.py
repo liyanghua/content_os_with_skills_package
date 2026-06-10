@@ -14,6 +14,7 @@ from typing import Any
 
 SUPPORTED_PLATFORMS = {"xhs", "dy"}
 SUPPORTED_JOB_TYPES = {"keyword_search"}
+SUPPORTED_LOADERS = {"mediacrawler_loader", "tikhub_xhs_persona_loader"}
 SUPPORTED_FILE_STATUS = {"available", "missing", "pending_upload", "failed"}
 SUPPORTED_SOURCE_STATUS = {"completed", "partial", "failed", "pending_upload", "available"}
 SUPPORTED_OVERALL_STATUS = {"completed", "partial", "failed", "pending_upload"}
@@ -155,6 +156,8 @@ def _validate_source_files(
     required: bool,
 ) -> bool:
     files = source.get(field)
+    if files is None and not required:
+        return False
     _require(isinstance(files, list) and (bool(files) or not required), f"{source_prefix}.{field} must be a {'non-empty ' if required else ''}list", errors)
     if not isinstance(files, list):
         return False
@@ -205,7 +208,7 @@ def _validate_raw_manifest_v2_sources(data: dict[str, Any]) -> list[str]:
         _require(_non_empty_str(source.get("outputRoot")), f"{source_prefix}.outputRoot is required", errors)
         if status in REALIZED_SOURCE_STATUS and _non_empty_str(source.get("outputRoot")) and not _is_external_placeholder(source.get("outputRoot")):
             _require(Path(str(source.get("outputRoot"))).exists(), f"{source_prefix}.outputRoot does not exist: {source.get('outputRoot')}", errors)
-        _require(source.get("loader") == "mediacrawler_loader", f"{source_prefix}.loader must be mediacrawler_loader", errors)
+        _require(source.get("loader") in SUPPORTED_LOADERS, f"{source_prefix}.loader must be one of {sorted(SUPPORTED_LOADERS)}", errors)
         _require(status in SUPPORTED_SOURCE_STATUS, f"{source_prefix}.status is unsupported", errors)
 
         if expected_key:
@@ -214,8 +217,13 @@ def _validate_raw_manifest_v2_sources(data: dict[str, Any]) -> list[str]:
 
         has_content = _validate_source_files(source, "contentFiles", source_prefix, errors, required=True)
         has_comments = _validate_source_files(source, "commentFiles", source_prefix, errors, required=False)
+        has_user_profiles = _validate_source_files(source, "userProfileFiles", source_prefix, errors, required=False)
+        has_user_posted_notes = _validate_source_files(source, "userPostedNoteFiles", source_prefix, errors, required=False)
         if status in {"completed", "available"}:
             _require(has_content, f"{source_prefix}.contentFiles must include an available file when status is {status}", errors)
+        if source.get("loader") == "tikhub_xhs_persona_loader" and status in {"completed", "available"}:
+            _require(has_user_profiles, f"{source_prefix}.userProfileFiles must include an available file when status is {status}", errors)
+            _require(has_user_posted_notes, f"{source_prefix}.userPostedNoteFiles must include an available file when status is {status}", errors)
         if has_content or has_comments:
             available_sources += 1
         if status in {"completed", "available"}:

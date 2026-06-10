@@ -1,0 +1,55 @@
+{
+  "schemaConformanceRate": 1.0,
+  "schemaConformanceDetail": {
+    "evidence_pack": {
+      "path": "evidence/evidence_pack.json",
+      "jsonParseable": true
+    },
+    "lane_evidence_matrix": {
+      "path": "insight/lane_evidence_matrix.json",
+      "jsonParseable": true,
+      "contractIssues": []
+    },
+    "opportunity_evaluation_matrix": {
+      "path": "insight/opportunity_evaluation_matrix.json",
+      "jsonParseable": true,
+      "contractIssues": []
+    },
+    "score_gate_result": {
+      "path": "opportunity/score_gate_result.json",
+      "jsonParseable": true,
+      "contractIssues": []
+    },
+    "candidate_opportunity_cards": {
+      "path": "insight/candidate_opportunity_cards.json",
+      "jsonParseable": true,
+      "contractIssues": []
+    },
+    "opportunity_optimization_result": {
+      "path": "insight/opportunity_optimization_result.json",
+      "jsonParseable": true,
+      "contractIssues": []
+    },
+    "opportunity_cards": {
+      "path": "opportunity/opportunity_cards.json",
+      "jsonParseable": true
+    },
+    "execution_blueprint": {
+      "path": "blueprints/execution_blueprint.json",
+      "jsonParseable": true
+    },
+    "opportunity_action_plan": {
+      "path": "opportunity/opportunity_action_plan.json",
+      "jsonParseable": true
+    }
+  },
+  "crossArtifactRefResolveRate": 1.0,
+  "refResolveDetail": {
+    "total": 36,
+    "resolved": 36,
+    "misses": []
+  },
+  "neutralityBlacklistHits": 0,
+  "neutralityHitsDetail": [],
+  "fallbackFlagsConsistency": null
+}

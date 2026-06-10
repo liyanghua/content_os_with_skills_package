@@ -17,6 +17,33 @@
       "headless": false,
       "requiresSession": true,
       "humanReviewRequired": true,
+      "userProfileCollection": {
+        "enabled": true,
+        "userSelection": "category_relevant_authors",
+        "maxPersonaUsers": 100,
+        "postedNotesMaxPages": 3,
+        "maxPostedNotesPerUser": 60,
+        "endpoints": [
+          "search_notes",
+          "get_user_info",
+          "get_user_posted_notes"
+        ],
+        "excludeAccountTypes": [
+          "brand",
+          "buyer",
+          "official_seller"
+        ],
+        "dedupeWindowDays": 90,
+        "purpose": "build_optional_social_persona_segments"
+      },
+      "userPostedNotesPolicy": {
+        "mode": "hybrid",
+        "topN": 20,
+        "timeWindowDays": 180,
+        "sortBy": "relevance_then_engagement",
+        "fallback": "if_not_enough_notes_use_recent_topN",
+        "minNotesForPersona": 8
+      },
       "expectedOutput": {
         "format": "jsonl",
         "outputRoot": "${MEDIACRAWLER_ROOT}/data/xhs/jsonl",

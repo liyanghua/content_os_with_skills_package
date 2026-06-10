@@ -1060,6 +1060,77 @@ def build_opportunity_framework(
     ]
 
 
+def opportunity_theme_description(conclusion: dict[str, Any], context: dict[str, Any]) -> str:
+    """Short executive headline (≤ 30 chars). Pain / support / validation 已经在
+    conclusion-card 内的 detail-row 单独展示，h3 只承担「这是什么机会」一句话主张。"""
+    category = business_clean(conclusion.get("category"))
+    if category:
+        return category
+    pain = business_clean(first_text(conclusion.get("painStatement"), context.get("pain")))
+    if pain:
+        return business_clean(sentence_part(pain))
+    return "机会主题"
+
+
+def opportunity_theme_subline(
+    conclusion: dict[str, Any],
+    context: dict[str, Any],
+    detail: dict[str, Any] | None = None,
+) -> str:
+    """h3 下方的「现在补 X / 验证 Y」副标，让高管 5 秒抓到当前轮次要做什么。"""
+
+    def _short(text: Any, limit: int = 26, max_segments: int = 2) -> str:
+        cleaned = sentence_part(text)
+        for prefix in (
+            "可验证动作：",
+            "建议动作：",
+            "但还要补齐：",
+            "具体补什么：",
+            "提升项：",
+            "现在补：",
+            "验证：",
+        ):
+            if cleaned.startswith(prefix):
+                cleaned = cleaned[len(prefix):]
+        for sep in ("（", "(", "；", ";", "。"):
+            idx = cleaned.find(sep)
+            if 0 < idx <= limit + 6:
+                cleaned = cleaned[:idx]
+                break
+        if "、" in cleaned:
+            segments = [seg for seg in cleaned.split("、") if seg]
+            picked: list[str] = []
+            for seg in segments[:max_segments]:
+                picked.append(seg)
+                if sum(len(s) for s in picked) + len(picked) - 1 > limit:
+                    break
+            cleaned = "、".join(picked)
+        if len(cleaned) > limit:
+            cleaned = cleaned[:limit].rstrip("，,；; 、")
+        return cleaned
+
+    detail_dict = detail if isinstance(detail, dict) else {}
+    fix_source = first_text(
+        first_opportunity_decision_item(detail_dict, "具体补什么：")
+        or first_opportunity_decision_item(detail_dict, "但还要补齐："),
+        context.get("optimizedSupport"),
+        conclusion.get("optimizedSupportSummary"),
+    )
+    verify_source = first_text(
+        context.get("validationAction"),
+        context.get("proofGap"),
+        conclusion.get("takeaway"),
+    )
+    fix = _short(fix_source)
+    verify = _short(verify_source)
+    parts: list[str] = []
+    if fix:
+        parts.append(f"现在补：{fix}")
+    if verify and verify != fix:
+        parts.append(f"验证：{verify}")
+    return " / ".join(parts)
+
+
 def action_rationale_for_card(card: dict[str, Any], context: dict[str, Any]) -> dict[str, str]:
     title = str(card.get("title") or "")
     pain = business_clean(context.get("pain")) or "用户购买顾虑和承接不确定性"
@@ -1073,36 +1144,57 @@ def action_rationale_for_card(card: dict[str, Any], context: dict[str, Any]) -> 
         "优化后承接": business_clean(optimized),
     }
     if "标题与首屏" in title:
+        rationale["标题表达依据"] = "标题与首屏动作只解决进店前 3 秒的识别问题：已覆盖的关键词不能再当新机会，必须把痛点回答、购买入口和真人证明放到首屏优先级。"
         rationale["解决痛点"] = f"标题和首屏先回应{pain}，让用户在搜索/进店第一屏看到购买入口、价格/色号和自然效果证明。"
         rationale["竞争空白"] = "高颅顶、遮白发、裸感无边、轻薄自然等词在现有商品集合中已出现，真正差距是首屏有没有把痛点回答和证明素材讲清楚。"
         rationale["我方承接现状"] = f"{own_current}；需要把低销售自有款与自有高销款、竞品参照的标题和首图放在一起对照。"
         rationale["优化后承接"] = "不是简单新增关键词，而是重排标题优先级和首屏利益点：关键词覆盖 + 痛点回答 + 真人证明入口。"
     if "补视觉证明素材" in title:
+        rationale["视觉证明依据"] = "补素材动作只解决证明缺口：先补可复用到主图、详情页和短视频的真人与近景证据，再让其他动作进入正式放大。"
         rationale["解决痛点"] = f"用真人试戴前后对比、发缝/网底近景和真实评价直接证明{pain}不是空口承诺。"
         rationale["竞争空白"] = "如果竞品只讲轻薄卖点但缺少近景证明，自有商品可用真实素材补强可信度；若竞品已有证明，则作为拍摄标准参照。"
         rationale["我方承接现状"] = f"{own_current}；当前缺可复用到主图、详情页和短视频的强证明素材。"
         rationale["优化后承接"] = "先补视觉证明素材，再进入主图、详情页、短视频和内容脚本的正式放大。"
     elif "详情页" in title:
+        rationale["详情页顺序依据"] = "详情页动作解决的是证明顺序，不是单张图文案；需要逐图拆自有和竞品详情页，才能决定 9 张图先证明什么、后回答什么顾虑。"
         rationale["解决痛点"] = f"详情页要把{pain}拆成连续证明顺序，而不是只堆卖点图。"
         rationale["竞争空白"] = "需要拆自有详情页和竞品详情页的证明顺序，判断谁先证明自然、谁先证明工艺、谁先回答下单顾虑。"
         rationale["我方承接现状"] = f"{own_current}；当前只能先排框架，缺自有详情页和竞品详情页逐图拆解。"
         rationale["优化后承接"] = "形成详情页 9张图/9个模块证明顺序：痛点、卖点、真人前后、发缝网底、厚薄透气、发色过渡、评价买家秀、适配边界、购买入口。"
     elif "内容种草" in title:
+        rationale["脚本结构依据"] = "内容脚本动作只先产出可拍摄框架：没有镜头素材、用户原话和 CTA 证据时，不能把脚本包装成正式投放稿。"
         rationale["解决痛点"] = f"内容脚本要把{pain}拍成可感知的镜头证据，而不是复述商品卖点。"
         rationale["竞争空白"] = "需要判断竞品/达人内容是否已经有开场钩子、证明镜头和购买入口；缺口在可复用脚本框架和证明素材。"
         rationale["我方承接现状"] = f"{own_current}；目前可先写脚本框架，正式拍摄还缺用户原话、证明镜头和 CTA 证据。"
         rationale["优化后承接"] = "脚本按开场钩子、痛点场景、真人证明镜头、发缝网底近景、评价/买家秀、购买入口/CTA 组织。"
     elif "链接分流" in title:
+        rationale["裂变测试依据"] = "链接分流动作解决的是归因问题：把已覆盖的词、价、图、人、场、性拆成独立链接组，验证哪一个变量真正带来点击、加购和成交。"
         rationale["解决痛点"] = f"链接分流不是再造机会，而是验证哪组词、价格、图片、人群、场景和卖点最能承接{pain}。"
         rationale["竞争空白"] = "现有商品已覆盖部分关键词，价值在于用可归因链接验证哪些变量组合比现有承接更有效。"
         rationale["我方承接现状"] = f"{own_current}；需要真实货号/SKU、标题、主图、价格和上架节奏拆开，避免多个变量混在一起。"
-        rationale["优化后承接"] = "输出链接列表/变量表，每组只变一个核心变量，观察点击、加购、成交和退款。"
+        rationale["优化后承接"] = "输出链接裂变清单，每组只改变一个核心依据，观察点击、加购、成交和退款。"
     elif "新品" in title or "改品" in title:
+        rationale["验证假设依据"] = "新品/改品动作只解决立项前假设：缺样品、SKU、评价、退款、复购和竞品结构拆解时，只能输出验证计划，不能包装成放大方案。"
         rationale["解决痛点"] = f"新品/改品只能围绕{pain}提出假设，不能在缺样品和交易验证时包装成可放大方案。"
         rationale["竞争空白"] = "需要先确认竞品结构、价格带、评价缺口和自有已覆盖卖点，避免把已覆盖关键词误判为新品机会。"
         rationale["我方承接现状"] = f"{own_current}；当前更适合做改品假设和样品/SKU 验证计划。"
         rationale["优化后承接"] = "补齐样品/SKU、评价、退款、复购、竞品结构拆解后，再判断是优化现有款、改品还是开新品。"
-    return {label: business_clean(value) for label, value in rationale.items() if business_clean(value)}
+    preferred_order = [
+        "标题表达依据",
+        "视觉证明依据",
+        "详情页顺序依据",
+        "脚本结构依据",
+        "裂变测试依据",
+        "验证假设依据",
+        "解决痛点",
+        "竞争空白",
+        "我方承接现状",
+        "优化后承接",
+    ]
+    cleaned = {label: business_clean(value) for label, value in rationale.items() if business_clean(value)}
+    return {label: cleaned[label] for label in preferred_order if label in cleaned} | {
+        label: value for label, value in cleaned.items() if label not in preferred_order
+    }
 
 
 def action_data_requirements(card: dict[str, Any]) -> list[str]:
@@ -1164,7 +1256,7 @@ def action_analysis_needed(card: dict[str, Any]) -> list[str]:
         ]
     if "链接分流" in title:
         return [
-            "按词/价/图/人/场/性建立链接变量表，每组只改变一个核心变量。",
+            "按词/价/图/人/场/性建立链接裂变清单，每组只改变一个核心依据。",
             "用点击、加购、成交和退款分析每组变量是否值得放大。",
         ]
     if "新品" in title or "改品" in title:
@@ -1186,7 +1278,7 @@ def action_execution_boundary(card: dict[str, Any]) -> str:
     if "内容种草" in title:
         return "可先做脚本框架；未补开场钩子、证明镜头、购买入口/CTA 和素材证据前，不进入正式拍摄或放大投放。"
     if "链接分流" in title:
-        return "可先输出链接列表/变量表；真实上线前必须保证货号/SKU 分开、标题/主图/价格变量清晰、上架错峰并可归因。"
+        return "可先输出链接裂变清单；真实上线前必须保证货号/SKU 分开、标题/主图/价格依据清晰、上架错峰并可归因。"
     if "新品" in title or "改品" in title:
         return "当前只做改品假设和验证计划；缺样品/SKU、评价、退款、复购和竞品结构拆解前，不作为新品立项或放大动作。"
     return "只表达当前证据支持的动作范围；缺数据部分作为待补任务，不包装成已完成方案。"
@@ -1308,16 +1400,23 @@ def link_dimensions_from_policy(resolved_pack: dict[str, Any]) -> list[str]:
     return unique_strings([business_clean(label) for label in labels if label])
 
 
+def link_recommended_dimensions(
+    resolved_pack: dict[str, Any],
+    blueprint: dict[str, Any],
+) -> list[str]:
+    return (
+        link_dimensions_from_blueprint(blueprint)
+        or link_dimensions_from_policy(resolved_pack)
+        or LINK_DIMENSION_DEFAULTS
+    )
+
+
 def link_fission_items(
     resolved_pack: dict[str, Any],
     blueprint: dict[str, Any],
 ) -> list[str]:
     method = link_split_policy(resolved_pack)
-    recommended_dimensions = (
-        link_dimensions_from_blueprint(blueprint)
-        or link_dimensions_from_policy(resolved_pack)
-        or LINK_DIMENSION_DEFAULTS
-    )
+    recommended_dimensions = link_recommended_dimensions(resolved_pack, blueprint)
     selected_guardrails = [
         "标题至少 2 个关键词不同",
         "主图/详情错开",
@@ -1325,8 +1424,19 @@ def link_fission_items(
         "真实货号分开",
         "上架错峰",
     ]
-    return [
-        f"本机会推荐拆分维度：{' / '.join(recommended_dimensions)}。",
+    priority_dims = recommended_dimensions[:2]
+    secondary_dims = recommended_dimensions[2:]
+    priority_label = " / ".join(priority_dims) if priority_dims else "（待补）"
+    items: list[str] = []
+    items.append(f"本机会推荐拆分维度：{' / '.join(recommended_dimensions) if recommended_dimensions else '（待补）'}。")
+    items.append(
+        f"先测：{priority_label}（首轮只跑这 2 个维度，避免变量爆炸）。"
+    )
+    if secondary_dims:
+        items.append(
+            f"后续：" + " / ".join(secondary_dims) + "（首轮收敛后再排期，不与首轮混跑）。"
+        )
+    items.extend([
         "词：高颅顶、遮白发、裸感无边、轻薄自然。",
         "价：自有低价承接款与榜单约 ¥199 标杆款做价格带对照。",
         "图：真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
@@ -1334,11 +1444,17 @@ def link_fission_items(
         "场：抖音种草后询问链接/色号/购买入口。",
         "性：高颅顶、遮白发、轻薄透明、自然无感。",
         "客户策略约束：" + "；".join(selected_guardrails) + "。",
-    ]
+    ])
+    return items
 
 
-def link_variant_plan() -> list[dict[str, str]]:
-    variants = [
+def link_variant_plan(priority_dims: list[str] | None = None) -> list[dict[str, str]]:
+    """首轮链接裂变变体计划。
+
+    只渲染 priority_dims 内的维度（默认前 2 个），避免在低销款上一次性铺 19 个变量组。
+    其余维度收入下方「待排期」清单（由调用层渲染）。
+    """
+    all_variants = [
         ("词", "高颅顶", "标题/链接名突出高颅顶，其他价格、主图和商品保持一致。"),
         ("词", "遮白发", "标题/链接名突出遮白发，其他价格、主图和商品保持一致。"),
         ("词", "裸感无边", "标题/链接名突出裸感无边，其他价格、主图和商品保持一致。"),
@@ -1359,19 +1475,31 @@ def link_variant_plan() -> list[dict[str, str]]:
         ("性", "轻薄透明", "卖点突出轻薄透明和网底近景证明，其他变量保持一致。"),
         ("性", "自然无感", "卖点突出自然无感和真人前后对比，其他变量保持一致。"),
     ]
+    allowed = set(priority_dims or LINK_DIMENSION_DEFAULTS[:2])
     return [
         {
             "dimension": dimension,
             "variableValue": value,
             "linkListInstruction": instruction,
         }
-        for dimension, value, instruction in variants
+        for dimension, value, instruction in all_variants
+        if dimension in allowed
+    ]
+
+
+def link_variant_backlog(secondary_dims: list[str]) -> list[str]:
+    """次要维度的折叠提示，首轮不展开变体行，避免 19 维爆炸。"""
+    if not secondary_dims:
+        return []
+    dim_label = "、".join(secondary_dims)
+    return [
+        f"待排期维度：{dim_label}（首轮收敛、出归因结论后再排期，不与首轮混跑）。",
     ]
 
 
 def link_variant_items(plan: list[dict[str, str]]) -> list[str]:
     return [
-        f"链接列表变量表：{item['dimension']}；变量值：{item['variableValue']}；做法：{item['linkListInstruction']}"
+        f"裂变依据：{item['variableValue']}（{item['dimension']}）；做法：{item['linkListInstruction']}"
         for item in plan
         if item.get("dimension") and item.get("variableValue")
     ]
@@ -1460,7 +1588,11 @@ def normalize_action_card_for_brief(
     if "链接分流" in title:
         if has_gaps:
             card["status"] = SYNC_PROOF_STATUS
-        variants = link_variant_plan()
+        blueprint = blueprints.get(str(card.get("opportunityId") or ""), {})
+        recommended = link_recommended_dimensions(resolved_pack, blueprint)
+        priority_dims = recommended[:2]
+        secondary_dims = recommended[2:]
+        variants = link_variant_plan(priority_dims)
         card["linkVariantPlan"] = variants
         replace_section(
             card,
@@ -1470,7 +1602,10 @@ def normalize_action_card_for_brief(
         replace_section(
             card,
             "现在怎么做",
-            make_section("现在怎么做", items=["先按词/价/图/人/场/性拆出最小可测链接组，每组只改变一个核心变量，观察点击、收藏、加购、成交和退款。"]),
+            make_section("现在怎么做", items=[
+                f"首轮只跑：{' / '.join(priority_dims) if priority_dims else '（待补）'}（每组只改这一个变量，其余保持一致），观察点击、加购、成交和退款；首轮收敛后再排期"
+                + (f"：{' / '.join(secondary_dims)}。" if secondary_dims else "其余维度。"),
+            ]),
         )
         replace_section(
             card,
@@ -1482,14 +1617,17 @@ def normalize_action_card_for_brief(
             "链接裂变方案",
             make_section(
                 "链接裂变方案",
-                items=link_fission_items(resolved_pack, blueprints.get(str(card.get("opportunityId") or ""), {})),
+                items=link_fission_items(resolved_pack, blueprint),
             ),
         )
+        backlog_items = link_variant_backlog(secondary_dims)
+        variant_items = link_variant_items(variants) + backlog_items
         replace_section(
             card,
-            "链接变量表",
-            make_section("链接变量表", items=link_variant_items(variants)),
+            "链接裂变做法",
+            make_section("链接裂变做法", items=variant_items),
         )
+        remove_sections(card, {"链接变量表"})
         return finalize_action_card_for_brief(card, context, action_spec, image_by_id, image_by_title)
 
     if ("新品" in title or "改品" in title) and has_gaps:
@@ -1608,6 +1746,25 @@ def enrich_opportunity_detail_sections(sections: list[dict[str, Any]]) -> list[d
                 value = business_clean(row.get("value"))
                 if "视觉证明" in value and "具体补" not in value:
                     row["value"] = f"{value}（具体补：{proof_text}）"
+            judgment_value = ""
+            action_value = ""
+            other_rows: list[dict[str, Any]] = []
+            for row in next_section["rows"]:
+                label = business_clean(row.get("label"))
+                value = business_clean(row.get("value"))
+                if label == "判断":
+                    judgment_value = value
+                elif label == "建议动作":
+                    action_value = value
+                else:
+                    other_rows.append(row)
+            if judgment_value and action_value:
+                action_core = action_value.replace("建议动作：", "").strip()
+                if action_core and (action_core in judgment_value or sentence_part(action_core) in judgment_value):
+                    conclusion_value = judgment_value
+                else:
+                    conclusion_value = "；".join(part for part in (sentence_part(judgment_value), sentence_part(action_core)) if part)
+                next_section["rows"] = [{"label": "结论", "value": business_clean(conclusion_value)}, *other_rows]
             if not any("具体补什么" in str(item) for item in next_section["items"]):
                 next_section["items"].append(f"具体补什么：{proof_text}")
         if title == "补证待办" and not any("厚薄/透气孔" in str(item) for item in next_section["items"]):
@@ -1794,8 +1951,15 @@ def build_rating_basis(
             item = item if isinstance(item, dict) else {}
             q = str(item.get("qualityStatus") or "missing")
             status = tr(translations, "qualityStatus", q, "弱")
-            evidence_count = len(as_list(item.get("evidenceIds")))
-            gaps = visual_gap_labels(opp_id, action_plan, translations, gap_labels) if raw_dim == "visual" else []
+            if raw_dim == "metric":
+                evidence_count = len(as_list(item.get("metricGroups"))) + len(as_list(item.get("dimensionFactRefs")))
+                gaps = [w for w in as_list(item.get("warnings")) if w]
+            elif raw_dim == "visual":
+                evidence_count = len(as_list(item.get("evidenceIds")))
+                gaps = visual_gap_labels(opp_id, action_plan, translations, gap_labels)
+            else:
+                evidence_count = len(as_list(item.get("evidenceIds")))
+                gaps = []
             dims.append({
                 "dimension": tr(translations, "dimension", raw_dim, raw_dim),
                 "status": status,
@@ -2069,7 +2233,7 @@ def build_opportunity_groups(
             base = base_for(opp_id)
             base["businessReadiness"] = "validated"
             base["readinessReasons"] = unique_strings([item.get("reason"), *as_list(base.get("readinessReasons"))])
-            base["title"] = business_clean(first_text(base["conclusion"].get("category"), base["conclusion"].get("takeaway"), default="正式机会"))
+            base["title"] = business_clean(first_text(base["conclusion"].get("opportunityThemeDescription"), base["conclusion"].get("takeaway"), default="机会主题"))
             base["actionCards"] = action_by_opp.get(opp_id, [])
             lane_summary = compact_lane_summary_for_brief(item.get("laneSummary"))
             if lane_summary:
@@ -2171,7 +2335,7 @@ def build_opportunity_groups(
             "blockedTodos": blocked_by_opp.get(opp_id, []),
         }
         if readiness == "validated":
-            base["title"] = business_clean(first_text(conclusion.get("category"), conclusion.get("takeaway"), default="正式机会"))
+            base["title"] = business_clean(first_text(conclusion.get("opportunityThemeDescription"), conclusion.get("takeaway"), default="机会主题"))
             base["actionCards"] = action_by_opp.get(opp_id, [])
             validated.append(base)
         else:
@@ -2214,6 +2378,19 @@ def join_reason_phrases(values: Any) -> str:
     return "；".join(unique_strings([sentence_part(value) for value in as_list(values)]))
 
 
+def business_visible_lane_value(label: str, value: str) -> str:
+    if label != "场景" or "、" not in value:
+        return value
+    parts = [part.strip() for part in value.split("、") if part.strip()]
+    strong_scene_parts = [
+        part for part in parts
+        if any(marker in part for marker in ("购买", "链接", "评论区", "下单", "入口", "色号", "价格", "咨询"))
+    ]
+    if strong_scene_parts:
+        return "、".join(strong_scene_parts)
+    return value
+
+
 def compact_lane_summary_for_brief(value: Any) -> dict[str, Any]:
     if not isinstance(value, dict):
         return {}
@@ -2223,6 +2400,7 @@ def compact_lane_summary_for_brief(value: Any) -> dict[str, Any]:
             continue
         label = business_clean(row.get("label"))
         row_value = business_clean(row.get("value"))
+        row_value = business_visible_lane_value(label, row_value)
         if label and row_value:
             rows.append({"label": label, "value": row_value})
     out: dict[str, Any] = {}
@@ -2328,6 +2506,8 @@ def enrich_structured_conclusions(
             details.get(opp_id, {}),
             context,
         )
+        enriched["opportunityThemeDescription"] = opportunity_theme_description(enriched, context)
+        enriched["opportunityThemeSubline"] = opportunity_theme_subline(enriched, context, details.get(opp_id, {}))
         enriched["opportunityDescription"] = build_opportunity_description(
             enriched,
             markets.get(opp_id, {}),
@@ -2722,7 +2902,8 @@ def render_markdown(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
     for index, item in enumerate(conclusion_items, start=1):
         if not isinstance(item, dict):
             continue
-        lines.append(f"### 正式机会 {index}")
+        theme = first_text(item.get("opportunityThemeDescription"), item.get("takeaway"), default=f"机会 {index}")
+        lines.append(f"### 机会主题：{theme}")
         lines.append("#### 品类 / 适用场景 / 人群")
         lines.append(f"- 品类：{item.get('category')}")
         lines.append(f"- 适用场景：{item.get('scenarioDescription')}")
@@ -2735,9 +2916,6 @@ def render_markdown(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
         lines.append("#### 机会强度")
         lines.append(f"- {item.get('opportunityStrength')}")
         lines.extend(rating_summary_lines(item))
-        if item.get("optimizationDirection"):
-            lines.append("#### 反向证据与优化方向")
-            lines.append(f"- {item.get('optimizationDirection')}")
         framework = [row for row in as_list(item.get("opportunityFramework")) if isinstance(row, dict)]
         if framework:
             lines.append("#### 机会框架")
@@ -2876,7 +3054,11 @@ def render_html(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
 
     def render_conclusion_card(item: dict[str, Any], index: int) -> str:
         parts = ["<article class=\"business-card conclusion-card\">"]
-        parts.append(f"<h3>正式机会 {index}</h3>")
+        theme = first_text(item.get("opportunityThemeDescription"), item.get("takeaway"), default=f"机会 {index}")
+        parts.append(f"<h3>机会主题：{e(theme)}</h3>")
+        subline = business_clean(item.get("opportunityThemeSubline"))
+        if subline:
+            parts.append(f"<p class=\"conclusion-subline\">{e(subline)}</p>")
         parts.append("<div class=\"detail-row-list\">")
         parts.append("<section class=\"detail-row-card\"><h4 class=\"detail-row-title\">品类 / 适用场景 / 人群</h4><div class=\"detail-row-body\"><dl class=\"field-list\">")
         for label, key in (
@@ -2893,10 +3075,6 @@ def render_html(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
         rating_items = [dim.get("text") for dim in as_list(item.get("ratingBasisSummary")) if isinstance(dim, dict)]
         parts.append(render_bullets(rating_items, "暂无评级依据"))
         parts.append("</div></section>")
-        if item.get("optimizationDirection"):
-            parts.append("<section class=\"detail-row-card\"><h4 class=\"detail-row-title\">反向证据与优化方向</h4><div class=\"detail-row-body\">")
-            parts.append(f"<p class=\"counter-line\">{e(item.get('optimizationDirection'))}</p>")
-            parts.append("</div></section>")
         parts.append("<section class=\"detail-row-card\"><h4 class=\"detail-row-title\">机会框架</h4><div class=\"detail-row-body\">")
         framework = [row for row in as_list(item.get("opportunityFramework")) if isinstance(row, dict)]
         if framework:
@@ -3138,6 +3316,7 @@ def render_html(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
         "dl{margin:0}.field-row{display:grid;grid-template-columns:minmax(88px,150px) 1fr;gap:10px;padding:8px 0;border-top:1px solid #edf1f4}"
         ".field-row:first-child{border-top:0}.field-row dt{font-weight:650;color:#2f3f4a}.field-row dd{margin:0;color:#172026}"
         ".detail-items{margin:0;padding-left:20px}.material-card,.rating-card,.conclusion-card{padding:16px}"
+        ".conclusion-subline{margin:6px 0 12px;color:#4f5d66;font-size:14px;line-height:1.5}"
         ".product-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}"
         ".product-card{display:grid;grid-template-columns:72px 1fr;gap:10px;border:1px solid #dfe6eb;border-radius:8px;background:#fff;padding:10px;min-width:0}"
         ".product-image{width:72px;height:72px;border-radius:6px;object-fit:cover;background:#eef3f6;color:#74828d;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center}"

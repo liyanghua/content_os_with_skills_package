@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "social-persona-segments",
+  "skillGroup": "core",
+  "stage": "L2.aggregation",
+  "industryAgnostic": true,
+  "tenantAware": false,
+  "summary": "把 XHS 用户信息和历史笔记聚合为可选社媒人群画像片段，不产需求结论或评分。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
+  ],
+  "outputs": [
+    {"alias": "socialPersonaSegments", "relativePath": "insight/social_persona_segments.json", "format": "json", "schemaRef": "shared/schemas.md#SocialPersonaSegments"}
+  ],
+  "scripts": [
+    {"name": "build", "entry": "scripts/build_social_persona_segments.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60},
+    {"name": "validate", "entry": "scripts/validate_social_persona_segments.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+  ],
+  "consumes": [
+    {"contract": "RawDataManifest", "optional": false, "source": "data-collection"}
+  ],
+  "produces": [
+    {"contract": "SocialPersonaSegments", "multiplicity": "single"}
+  ],
+  "preconditions": ["collection/raw_data_manifest.json 已声明 XHS userProfileFiles 和 userPostedNoteFiles"],
+  "postconditions": ["insight/social_persona_segments.json 写入成功；缺数据时写入 dataGaps 而不编造画像"],
+  "fallbackPolicy": ["无 XHS 用户画像 raw 时输出空 segments 和 data gap，不阻塞下游"],
+  "guardrails": ["只聚合画像；不进入 demandStrength；不改变机会评分、排序、GAP 或 action status"],
+  "tags": ["content-os", "persona", "xhs"],
+  "relatedSkills": ["data-collection", "evidence-pack", "opportunity-vector-optimizer", "opportunity-reasoning-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {"tags": ["content-os", "persona", "xhs"], "activationHints": ["after data-collection user profile raw upload"]},
+    "openclaw": {"toolName": "social-persona-segments", "permissions": {"fs": ["read", "write"]}, "workingDirScope": "run"}
+  }
+}

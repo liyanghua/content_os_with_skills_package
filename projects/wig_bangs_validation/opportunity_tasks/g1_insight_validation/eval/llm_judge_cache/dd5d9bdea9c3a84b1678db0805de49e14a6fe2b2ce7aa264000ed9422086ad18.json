@@ -1,0 +1,70 @@
+{
+  "scores": {
+    "executive_clarity": 3,
+    "action_specificity": 5,
+    "evidence_grounding": 4,
+    "logical_coherence": 4,
+    "neutrality": 4
+  },
+  "rationales": {
+    "executive_clarity": "结论被重复、冗余表述稀释，核心建议‘先补视觉证明再放大’需在杂乱文本中提炼，未做到5秒清晰抓取。",
+    "action_specificity": "每项动作明确指定执行对象、负责人、交付物、时间窗和暂停条件，边界清晰，可立即执行。",
+    "evidence_grounding": "核心结论引用了47条评论、月销数据、环比增速等具体证据，但‘我方适配’维度缺乏自有证据（0条）。",
+    "logical_coherence": "从用户痛点→市场机会→竞争空白→承接动作链条完整，动作均围绕‘可信度缺失’这一核心问题展开，逻辑连贯。",
+    "neutrality": "整体使用客观语言，避免夸大，但偶见‘裸感无边’等营销术语，未完全剔除品牌话术，总体保持可证伪陈述。"
+  },
+  "topIssues": [
+    "结论表述冗余，高管难以5秒抓取核心",
+    "我方适配维度缺乏证据支撑（0条）",
+    "偶用‘裸感无边’等不可证伪营销词汇"
+  ],
+  "overallVerdict": "待修订",
+  "rawResponse": {
+    "id": "gen-1780999190-7MPaGG2kDE9fwJ9qQuHJ",
+    "object": "chat.completion",
+    "created": 1780999190,
+    "model": "qwen/qwen3-max",
+    "provider": "Alibaba",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"scores\": {\n    \"executive_clarity\": 3,\n    \"action_specificity\": 5,\n    \"evidence_grounding\": 4,\n    \"logical_coherence\": 4,\n    \"neutrality\": 4\n  },\n  \"rationales\": {\n    \"executive_clarity\": \"结论被重复、冗余表述稀释，核心建议‘先补视觉证明再放大’需在杂乱文本中提炼，未做到5秒清晰抓取。\",\n    \"action_specificity\": \"每项动作明确指定执行对象、负责人、交付物、时间窗和暂停条件，边界清晰，可立即执行。\",\n    \"evidence_grounding\": \"核心结论引用了47条评论、月销数据、环比增速等具体证据，但‘我方适配’维度缺乏自有证据（0条）。\",\n    \"logical_coherence\": \"从用户痛点→市场机会→竞争空白→承接动作链条完整，动作均围绕‘可信度缺失’这一核心问题展开，逻辑连贯。\",\n    \"neutrality\": \"整体使用客观语言，避免夸大，但偶见‘裸感无边’等营销术语，未完全剔除品牌话术，总体保持可证伪陈述。\"\n  },\n  \"topIssues\": [\n    \"结论表述冗余，高管难以5秒抓取核心\",\n    \"我方适配维度缺乏证据支撑（0条）\",\n    \"偶用‘裸感无边’等不可证伪营销词汇\"\n  ],\n  \"overallVerdict\": \"待修订\"\n}",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7935,
+      "completion_tokens": 331,
+      "total_tokens": 8266,
+      "cost": 0.0074802,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0074802,
+        "upstream_inference_prompt_cost": 0.0061893,
+        "upstream_inference_completions_cost": 0.0012909
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "model": "qwen/qwen3-max",
+  "cachedAt": "2026-06-09T09:59:49+00:00"
+}

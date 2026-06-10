@@ -1,0 +1,37 @@
+{
+  "opportunityQuality": {
+    "visibleOpportunityCount": 0,
+    "validatedOpportunityCount": 0,
+    "candidateOpportunityCount": 0,
+    "duplicateVariantCount": 0,
+    "rejectedOpportunityCount": 0,
+    "duplicateOpportunityRate": 0.0,
+    "duplicateByLaneOverlapRate": 0.0,
+    "reverseEvidenceAttachedRate": 0.0,
+    "ownCoverageFalseOpportunityCount": 0,
+    "proxyOnlyCandidateCount": 0
+  },
+  "hypothesisCoverage": {
+    "available": false,
+    "linkedHypothesisRate": null,
+    "noveltyRate": null,
+    "dormantHypothesisCount": null
+  },
+  "gateRationality": {
+    "activeGateAlignment": null,
+    "blockedRate": 0.0,
+    "scoreExplainabilityRate": 0.0,
+    "triggeredGateOutsideActive": []
+  },
+  "laneGranularity": {
+    "laneCoverageRate": null,
+    "validatedLaneCoverageRate": null,
+    "laneCandidateCount": 0
+  },
+  "themeProvenance": {
+    "seedHitRate": 0.0,
+    "emergentRate": 0.0,
+    "mixedRate": 0.0,
+    "candidatesWithProvenance": 0
+  }
+}

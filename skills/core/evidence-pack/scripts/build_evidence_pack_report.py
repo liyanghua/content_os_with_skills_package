@@ -85,6 +85,10 @@ def load_json(path: Path) -> dict[str, Any]:
     return data
 
 
+def load_json_if_exists(path: Path) -> dict[str, Any]:
+    return load_json(path) if path.exists() else {}
+
+
 def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -181,6 +185,32 @@ def content_id(block: dict[str, Any]) -> str:
     return str(value) if value not in (None, "") else ""
 
 
+def content_side_platform(block: dict[str, Any]) -> str:
+    facts = facts_of(block)
+    source_ref = source_ref_of(block)
+    value = first_text(facts.get("platform"), source_ref.get("platform"), default="")
+    text = value.lower().strip()
+    if text in {"douyin", "抖音"}:
+        return "dy"
+    if text in {"xiaohongshu", "小红书"}:
+        return "xhs"
+    return text
+
+
+def platform_label(platform: str) -> str:
+    return {"dy": "抖音", "xhs": "小红书"}.get(platform, platform or "未知渠道")
+
+
+def content_title(block: dict[str, Any]) -> str:
+    facts = facts_of(block)
+    return first_text(facts.get("title"), facts.get("desc"), block.get("rawExcerpt"), default="未命名内容")
+
+
+def comment_text(block: dict[str, Any]) -> str:
+    facts = facts_of(block)
+    return first_text(facts.get("content"), facts.get("commentText"), block.get("rawExcerpt"), default="")
+
+
 def goods_id(block: dict[str, Any]) -> str:
     value = facts_of(block).get("goodsId")
     return str(value) if value not in (None, "") else ""
@@ -258,6 +288,143 @@ def group_own_product_evidence(blocks: list[dict[str, Any]]) -> tuple[list[dict[
         else:
             unmounted.append(block)
     return list(groups.values()), unmounted
+
+
+def add_user_group(
+    groups: dict[str, dict[str, Any]],
+    *,
+    group_id: str,
+    kind: str,
+    role: str,
+    title: str,
+    platform: str,
+    region: str = "",
+) -> dict[str, Any]:
+    group = groups.get(group_id)
+    if group is None:
+        group = {
+            "groupId": group_id,
+            "kind": kind,
+            "role": role,
+            "title": title or "未知用户",
+            "platform": platform,
+            "channel": platform_label(platform),
+            "region": region,
+            "evidenceIds": [],
+            "contentTitles": [],
+            "commentSnippets": [],
+            "contentCount": 0,
+            "commentCount": 0,
+        }
+        groups[group_id] = group
+    return group
+
+
+def append_unique(values: list[str], value: Any, *, limit: int = 5) -> None:
+    text = str(value or "").strip()
+    if text and text not in values and len(values) < limit:
+        values.append(text)
+
+
+def group_user_evidence(blocks: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Aggregate content-side author/comment/region evidence for the user view.
+
+    Only content-side evidence is considered. Shelf and enterprise `userId`
+    fields are tenant/runtime identifiers and must not become consumer users.
+    """
+    content_blocks = [
+        block for block in blocks
+        if str(block.get("type") or "") == "contentEvidence" and content_id(block)
+    ]
+    content_by_id = {content_id(block): block for block in content_blocks}
+    engagement_by_content: dict[str, list[dict[str, Any]]] = {}
+    comments_by_content: dict[str, list[dict[str, Any]]] = {}
+    for block in blocks:
+        evidence_type = str(block.get("type") or "")
+        cid = content_id(block)
+        if not cid:
+            continue
+        if evidence_type == "engagementEvidence" and cid in content_by_id:
+            engagement_by_content.setdefault(cid, []).append(block)
+        elif evidence_type == "commentEvidence" and cid in content_by_id:
+            comments_by_content.setdefault(cid, []).append(block)
+
+    author_groups: dict[str, dict[str, Any]] = {}
+    comment_user_groups: dict[str, dict[str, Any]] = {}
+    region_groups: dict[str, dict[str, Any]] = {}
+
+    for content in content_blocks:
+        facts = facts_of(content)
+        nickname = first_text(facts.get("authorNickname"), default="未知用户")
+        platform = content_side_platform(content)
+        group_id = f"author::{platform or 'unknown'}::{nickname}"
+        group = add_user_group(
+            author_groups,
+            group_id=group_id,
+            kind="content_author",
+            role="内容作者",
+            title=nickname,
+            platform=platform,
+        )
+        cid = content_id(content)
+        related = [content] + engagement_by_content.get(cid, [])
+        group["contentCount"] += 1
+        append_unique(group["contentTitles"], content_title(content))
+        for block in related:
+            evidence_id = str(block.get("evidenceId") or "")
+            if evidence_id and evidence_id not in group["evidenceIds"]:
+                group["evidenceIds"].append(evidence_id)
+
+    for block in blocks:
+        if str(block.get("type") or "") != "commentEvidence":
+            continue
+        facts = facts_of(block)
+        cid = content_id(block)
+        parent = content_by_id.get(cid)
+        nickname = first_text(facts.get("authorNickname"), default="未知用户")
+        region = first_text(facts.get("ipLocation"), default="未知地区")
+        platform = content_side_platform(block) or (content_side_platform(parent) if parent else "")
+        group_id = f"commenter::{platform or 'unknown'}::{nickname}::{region}"
+        group = add_user_group(
+            comment_user_groups,
+            group_id=group_id,
+            kind="comment_user",
+            role="评论用户",
+            title=nickname,
+            platform=platform,
+            region=region,
+        )
+        group["commentCount"] += 1
+        append_unique(group["commentSnippets"], comment_text(block), limit=6)
+        if parent:
+            append_unique(group["contentTitles"], content_title(parent))
+        evidence_id = str(block.get("evidenceId") or "")
+        if evidence_id and evidence_id not in group["evidenceIds"]:
+            group["evidenceIds"].append(evidence_id)
+
+        region_id = f"region::{platform or 'unknown'}::{region}"
+        region_group = add_user_group(
+            region_groups,
+            group_id=region_id,
+            kind="comment_region",
+            role="地域切片",
+            title=region,
+            platform=platform,
+            region=region,
+        )
+        region_group["commentCount"] += 1
+        append_unique(region_group["commentSnippets"], comment_text(block), limit=8)
+        if parent:
+            append_unique(region_group["contentTitles"], content_title(parent))
+        if evidence_id and evidence_id not in region_group["evidenceIds"]:
+            region_group["evidenceIds"].append(evidence_id)
+
+    sort_key = lambda item: (-(int(item.get("commentCount") or 0) + int(item.get("contentCount") or 0)), str(item.get("title") or ""))
+    return {
+        "authors": sorted(author_groups.values(), key=sort_key),
+        "commentUsers": sorted(comment_user_groups.values(), key=sort_key),
+        "regions": sorted(region_groups.values(), key=sort_key),
+    }
 
 
 def split_business_view_blocks(blocks: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -737,6 +904,197 @@ def render_own_product_group(group: dict[str, Any], max_text_length: int) -> str
 """
 
 
+def user_group_search_text(group: dict[str, Any]) -> str:
+    payload = {
+        "groupId": group.get("groupId"),
+        "kind": group.get("kind"),
+        "role": group.get("role"),
+        "title": group.get("title"),
+        "platform": group.get("platform"),
+        "channel": group.get("channel"),
+        "region": group.get("region"),
+        "contentTitles": group.get("contentTitles"),
+        "commentSnippets": group.get("commentSnippets"),
+        "evidenceIds": group.get("evidenceIds"),
+    }
+    return json.dumps(payload, ensure_ascii=False).lower()
+
+
+def render_user_group_card(group: dict[str, Any]) -> str:
+    group_id = str(group.get("groupId") or "")
+    title = str(group.get("title") or "未知用户")
+    role = str(group.get("role") or "用户")
+    channel = str(group.get("channel") or "未知渠道")
+    region = str(group.get("region") or "")
+    content_titles = [str(item) for item in as_list(group.get("contentTitles")) if str(item or "").strip()]
+    snippets = [str(item) for item in as_list(group.get("commentSnippets")) if str(item or "").strip()]
+    evidence_ids = [str(item) for item in as_list(group.get("evidenceIds")) if str(item or "").strip()]
+    content_count = int(group.get("contentCount") or 0)
+    comment_count = int(group.get("commentCount") or 0)
+    count_text = " · ".join(
+        part for part in (
+            f"{content_count} 条内容" if content_count else "",
+            f"{comment_count} 条评论" if comment_count else "",
+            region if region and role != "地域切片" else "",
+        )
+        if part
+    )
+    title_list = "；".join(content_titles[:3]) or "暂无关联内容标题"
+    snippet_list = "；".join(snippets[:3]) or "暂无评论片段"
+    rows = [
+        ("渠道", channel),
+        ("角色", role),
+        ("关联内容", str(content_count or len(content_titles))),
+        ("评论数", str(comment_count)),
+    ]
+    if region:
+        rows.append(("IP/地区", region))
+    rows_html = "".join(
+        f'<div class="fact-row"><span>{escape(label)}</span><strong>{escape(value)}</strong></div>'
+        for label, value in rows if value not in ("", "0")
+    )
+    evidence_attr = " ".join(evidence_ids)
+    return f"""
+<article class="user-group-card" data-filter-target="true"
+  data-user-group-id="{escape(group_id)}"
+  data-count="{max(1, len(evidence_ids))}"
+  data-types="userEvidence"
+  data-subtypes="{escape(str(group.get("kind") or "user"))}"
+  data-usablefor=""
+  data-has-image="false"
+  data-has-commerce="false"
+  data-search="{escape(user_group_search_text(group))}">
+  <button class="user-card-button" type="button" data-open-user-group="{escape(group_id)}" data-evidence-ids="{escape(evidence_attr)}">
+    <div class="user-avatar" aria-hidden="true">{escape(title[:1] or "用")}</div>
+    <div class="user-card-main">
+      <div class="card-kicker">
+        <span>{escape(role)}</span>
+        <span>{escape(channel)}</span>
+        {f'<span>{escape(region)}</span>' if region else ''}
+      </div>
+      <h3>{escape(title)}</h3>
+      <p>{escape(count_text or "用户相关证据")}</p>
+      <p class="user-related-content">{escape(title_list)}</p>
+      <p class="user-comment-snippet">{escape(snippet_list)}</p>
+    </div>
+    <div class="fact-cell">{rows_html}</div>
+  </button>
+</article>
+"""
+
+
+def render_user_group_list(groups: list[dict[str, Any]]) -> str:
+    if not groups:
+        return '<div class="empty-view">暂无该类用户证据</div>'
+    return '<div class="user-card-list">' + "".join(render_user_group_card(group) for group in groups) + "</div>"
+
+
+def persona_segment_search_text(segment: dict[str, Any]) -> str:
+    payload = {
+        "personaId": segment.get("personaId"),
+        "name": segment.get("name"),
+        "coreNeeds": segment.get("coreNeeds"),
+        "scenes": segment.get("scenes"),
+        "purchaseBarriers": segment.get("purchaseBarriers"),
+        "keywords": segment.get("keywords"),
+        "sampledUsers": segment.get("sampledUsers"),
+        "evidenceRoles": segment.get("evidenceRoles"),
+    }
+    return json.dumps(payload, ensure_ascii=False).lower()
+
+
+def render_persona_segment_card(segment: dict[str, Any]) -> str:
+    persona_id = str(segment.get("personaId") or "")
+    title = first_text(segment.get("name"), default=persona_id or "画像分组")
+    needs = ordered = [str(item) for item in as_list(segment.get("coreNeeds")) if str(item or "").strip()]
+    scenes = [str(item) for item in as_list(segment.get("scenes")) if str(item or "").strip()]
+    barriers = [str(item) for item in as_list(segment.get("purchaseBarriers")) if str(item or "").strip()]
+    keywords = [str(item) for item in as_list(segment.get("keywords")) if str(item or "").strip()]
+    users = [item for item in as_list(segment.get("sampledUsers")) if isinstance(item, dict)]
+    quality = segment.get("quality") if isinstance(segment.get("quality"), dict) else {}
+    rows = [
+        ("样本用户", first_text(quality.get("sampleUserCount"), len(users))),
+        ("历史笔记", first_text(quality.get("sampledHistoryNoteCount"), sum(int(user.get("historyNoteCount") or 0) for user in users))),
+        ("置信度", segment.get("confidence")),
+        ("角色", " / ".join(str(item) for item in as_list(segment.get("evidenceRoles")))),
+    ]
+    rows_html = "".join(
+        f'<div class="fact-row"><span>{escape(label)}</span><strong>{escape(str(value))}</strong></div>'
+        for label, value in rows if value not in (None, "")
+    )
+    theme_text = "；".join(needs[:4] + scenes[:4] + barriers[:3] + keywords[:5]) or "暂无典型内容主题"
+    user_text = "；".join(
+        first_text(user.get("nickname"), user.get("region"), default="未知用户")
+        for user in users[:6]
+    ) or "暂无作者样本"
+    return f"""
+<article class="persona-segment-card" data-filter-target="true"
+  data-persona-id="{escape(persona_id)}"
+  data-count="{max(1, len(users))}"
+  data-types="personaEvidence"
+  data-subtypes="social_persona_segment"
+  data-usablefor="audienceLaneSupport scenarioPreference"
+  data-has-image="false"
+  data-has-commerce="false"
+  data-search="{escape(persona_segment_search_text(segment))}">
+  <button class="user-card-button" type="button" data-open-persona-segment="{escape(persona_id)}">
+    <div class="user-avatar" aria-hidden="true">画</div>
+    <div class="user-card-main">
+      <div class="card-kicker">
+        <span>画像分组</span>
+        <span>小红书</span>
+        <span>{escape(str(segment.get("confidence") or "unknown"))}</span>
+      </div>
+      <h3>{escape(title)}</h3>
+      <p class="user-related-content">典型内容主题：{escape(theme_text)}</p>
+      <p class="user-comment-snippet">作者历史笔记：{escape(user_text)}</p>
+    </div>
+    <div class="fact-cell">{rows_html}</div>
+  </button>
+</article>
+"""
+
+
+def render_persona_segments_list(segments: list[dict[str, Any]]) -> str:
+    if not segments:
+        return '<div class="empty-view">暂无画像分组；请先生成 insight/social_persona_segments.json</div>'
+    return '<div class="user-card-list persona-card-list">' + "".join(render_persona_segment_card(segment) for segment in segments) + "</div>"
+
+
+def render_user_view_section(user_groups: dict[str, list[dict[str, Any]]], persona_doc: dict[str, Any]) -> str:
+    authors = user_groups.get("authors", [])
+    comment_users = user_groups.get("commentUsers", [])
+    regions = user_groups.get("regions", [])
+    persona_segments = [item for item in as_list(persona_doc.get("segments")) if isinstance(item, dict)]
+    count = len(persona_segments) + len(authors) + len(comment_users) + len(regions)
+    body = f"""
+<section class="user-subsection persona-subsection">
+  <div class="child-section-title">画像分组<span>{len(persona_segments)}</span></div>
+  {render_persona_segments_list(persona_segments)}
+</section>
+<section class="user-subsection">
+  <div class="child-section-title">内容作者<span>{len(authors)}</span></div>
+  {render_user_group_list(authors)}
+</section>
+<section class="user-subsection">
+  <div class="child-section-title">评论用户<span>{len(comment_users)}</span></div>
+  {render_user_group_list(comment_users)}
+</section>
+<section class="user-subsection">
+  <div class="child-section-title">地域切片<span>{len(regions)}</span></div>
+  {render_user_group_list(regions)}
+</section>
+"""
+    return render_business_view_section(
+        class_name="user-view-section",
+        section_id="view-users",
+        title="用户相关",
+        subtitle="优先展示 XHS 画像分组、作者历史笔记和典型内容主题；没有画像产物时保留内容作者、评论用户和地域切片。",
+        count=count,
+        body_html=body,
+    )
+
+
 def render_unmounted_section(blocks: list[dict[str, Any]], max_text_length: int) -> str:
     if not blocks:
         return ""
@@ -786,17 +1144,20 @@ def render_card_list(blocks: list[dict[str, Any]], max_text_length: int, *, extr
     return f'<div class="unmounted-list">{cards}</div>'
 
 
-def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool) -> str:
+def render_html(pack: dict[str, Any], *, artifact_root: Path, max_text_length: int, embed_json: bool) -> str:
     blocks = [block for block in as_list(pack.get("evidenceBlocks")) if isinstance(block, dict)]
+    persona_doc = load_json_if_exists(artifact_root / "insight/social_persona_segments.json")
+    persona_segments = [item for item in as_list(persona_doc.get("segments")) if isinstance(item, dict)]
     content_groups, unmounted_blocks = group_content_evidence(blocks)
     own_product_groups, final_unmounted_blocks = group_own_product_evidence(unmounted_blocks)
+    user_groups = group_user_evidence(blocks)
     view_blocks = split_business_view_blocks(final_unmounted_blocks)
     dist = distribution(blocks)
     types = sorted({str(block.get("type") or "unknown") for block in blocks})
     subtypes = sorted({str(block.get("subType") or "未标注") for block in blocks})
     usable_values = sorted({str(item) for block in blocks for item in as_list(block.get("usableFor"))})
     category = pack.get("categoryProfile") if isinstance(pack.get("categoryProfile"), dict) else {}
-    data_json = json.dumps({"evidenceBlocks": blocks}, ensure_ascii=False)
+    data_json = json.dumps({"evidenceBlocks": blocks, "personaSegments": persona_segments}, ensure_ascii=False)
     safe_data_json = (
         data_json
         .replace("&", "\\u0026")
@@ -812,6 +1173,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
     )
     grouped_cards = "".join(render_content_group(group, max_text_length) for group in content_groups)
     own_product_cards = "".join(render_own_product_group(group, max_text_length) for group in own_product_groups)
+    user_cards = render_user_view_section(user_groups, persona_doc)
     competitor_cards = render_card_list(view_blocks["competitor"], max_text_length, extra_class="competitor-evidence-card")
     industry_keyword_cards = render_card_list(view_blocks["industryKeyword7d"], max_text_length, extra_class="industry-keyword-card")
     keyword_proxy_cards = render_card_list(view_blocks["keywordPriceProxy"], max_text_length, extra_class="keyword-proxy-card")
@@ -834,6 +1196,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
             count=sum(1 + len(group.get("performance") or []) for group in own_product_groups),
             body_html=own_product_cards,
         )
+        + user_cards
         + render_business_view_section(
             class_name="competitor-view-section",
             section_id="view-competitors",
@@ -1006,7 +1369,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
     }}
     .business-view-nav {{
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px;
       margin: 0 0 16px;
     }}
@@ -1106,6 +1469,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
     }}
     [data-filter-target="true"][hidden] {{ display: none; }}
     .content-evidence-group[hidden], .own-product-group[hidden], .unmounted-section[hidden], .unmounted-list > .evidence-card[hidden] {{ display: none; }}
+    .user-group-card[hidden] {{ display: none; }}
     .group-header, .section-heading {{
       display: flex;
       flex-wrap: wrap;
@@ -1318,6 +1682,68 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
       color: var(--text);
       margin-right: 4px;
     }}
+    .user-subsection {{
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }}
+    .user-subsection + .user-subsection {{ margin-top: 12px; }}
+    .user-card-list {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px;
+      background: #fbfcfd;
+    }}
+    .user-group-card {{
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(20, 32, 46, .04);
+    }}
+    .user-card-button {{
+      width: 100%;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+    }}
+    .user-card-button:hover {{ background: #f9fbfb; }}
+    .user-card-button .fact-cell {{
+      grid-column: 2;
+      margin-top: 2px;
+    }}
+    .user-avatar {{
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 20px;
+    }}
+    .user-card-main h3 {{ font-size: 16px; }}
+    .user-card-main p {{
+      margin: 0 0 6px;
+      color: #344054;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }}
+    .user-related-content {{
+      color: var(--text) !important;
+      font-weight: 650;
+    }}
+    .user-comment-snippet {{ color: var(--muted) !important; }}
     .unmounted-section {{
       margin-top: 4px;
     }}
@@ -1392,6 +1818,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
     @media (max-width: 1100px) {{
       .summary-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
       .business-view-nav {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}
+      .user-card-list {{ grid-template-columns: 1fr; }}
       .filters {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
       .card-button {{ grid-template-columns: 92px minmax(0, 1fr); }}
       .fact-cell {{ grid-column: 2; }}
@@ -1399,6 +1826,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
     @media (max-width: 680px) {{
       header, main {{ padding-left: 16px; padding-right: 16px; }}
       .summary-grid, .business-view-nav, .filters {{ grid-template-columns: 1fr; }}
+      .user-card-list {{ grid-template-columns: 1fr; }}
       .card-button {{ grid-template-columns: 1fr; }}
       .media-cell {{ width: 120px; }}
       .fact-cell {{ grid-column: auto; }}
@@ -1430,6 +1858,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
     <nav class="business-view-nav" aria-label="业务视角导航">
       <a href="#view-content">内容（互动+评论）<span>{sum(1 + len(group.get("engagement") or []) + len(group.get("comments") or []) for group in content_groups)}</span></a>
       <a href="#view-own-products">自有商品<span>{sum(1 + len(group.get("performance") or []) for group in own_product_groups)}</span></a>
+      <a href="#view-users">用户相关<span>{len(persona_segments) + sum(len(items) for items in user_groups.values())}</span></a>
       <a href="#view-competitors">竞品相关<span>{len(view_blocks["competitor"])}</span></a>
       <a href="#view-industry-keywords">行业关键词 7D<span>{len(view_blocks["industryKeyword7d"])}</span></a>
       <a href="#view-keyword-proxy">货架关键词代理<span>{len(view_blocks["keywordPriceProxy"])}</span></a>
@@ -1437,7 +1866,7 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
     </nav>
 
     <section class="filters" aria-label="证据筛选">
-      <input id="searchInput" type="search" placeholder="搜索 evidenceId、评论、商品、品牌、价格、关键词">
+      <input id="searchInput" type="search" placeholder="搜索 evidenceId、评论、用户昵称、IP、内容、商品、品牌、价格、关键词">
       <select id="typeFilter"><option value="">全部类型</option>{option_tags(types)}</select>
       <select id="usableForFilter"><option value="">全部用途</option>{option_tags(usable_values)}</select>
       <select id="subTypeFilter"><option value="">全部子类型</option>{option_tags(subtypes)}</select>
@@ -1475,6 +1904,16 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
       }}
     }})();
     const evidenceById = new Map(evidenceData.map(item => [String(item.evidenceId || ''), item]));
+    const personaData = (() => {{
+      const node = document.getElementById('data-evidence-json');
+      try {{
+        const parsed = JSON.parse(node ? node.textContent : '{{}}');
+        return Array.isArray(parsed.personaSegments) ? parsed.personaSegments : [];
+      }} catch (error) {{
+        return [];
+      }}
+    }})();
+    const personaById = new Map(personaData.map(item => [String(item.personaId || ''), item]));
 
     function applyFilters() {{
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -1550,6 +1989,72 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
       drawer.setAttribute('aria-hidden', 'false');
     }}
 
+    function openUserGroupDrawer(button) {{
+      const ids = (button.dataset.evidenceIds || '').split(' ').filter(Boolean);
+      const items = ids.map(id => evidenceById.get(id)).filter(Boolean);
+      if (!items.length) return;
+      const drawer = document.getElementById('drawer');
+      const body = document.getElementById('drawerBody');
+      const card = button.closest('[data-user-group-id]');
+      const title = card ? card.querySelector('h3')?.textContent || '用户相关' : '用户相关';
+      document.getElementById('drawerTitle').textContent = `用户相关 · ${{title}}`;
+      const listHtml = items.map(item => `
+        <button class="child-evidence-item" type="button" data-open-id="${{escapeHtml(item.evidenceId || '')}}">
+          <span class="child-meta">${{escapeHtml(item.evidenceId || '')}} · ${{escapeHtml(item.type || '')}} · ${{escapeHtml(item.subType || '未标注')}}</span>
+          <strong>${{escapeHtml(item.rawExcerpt || item.facts?.content || item.facts?.title || item.facts?.goodsName || '')}}</strong>
+          <span class="child-summary">${{escapeHtml(item.facts?.ipLocation || item.facts?.authorNickname || item.facts?.contentId || '')}}</span>
+        </button>
+      `).join('');
+      const blocksHtml = items.map(item => `
+        <section class="detail-section">
+          <h3>${{escapeHtml(item.evidenceId || '')}} · ${{escapeHtml(item.type || '')}}</h3>
+          <pre>${{escapeHtml(JSON.stringify(item, null, 2))}}</pre>
+        </section>
+      `).join('');
+      body.innerHTML = `
+        <section class="detail-section">
+          <h3>关联证据列表</h3>
+          <div class="child-evidence-list">${{listHtml}}</div>
+        </section>
+        ${{blocksHtml}}
+      `;
+      body.querySelectorAll('[data-open-id]').forEach(itemButton => {{
+        itemButton.addEventListener('click', () => openDrawer(itemButton.dataset.openId));
+      }});
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }}
+
+    function openPersonaSegmentDrawer(button) {{
+      const persona = personaById.get(String(button.dataset.openPersonaSegment || ''));
+      if (!persona) return;
+      const drawer = document.getElementById('drawer');
+      const body = document.getElementById('drawerBody');
+      document.getElementById('drawerTitle').textContent = `画像分组 · ${{persona.name || persona.personaId || ''}}`;
+      const users = Array.isArray(persona.sampledUsers) ? persona.sampledUsers : [];
+      const userHtml = users.map(user => {{
+        const notes = Array.isArray(user.topHistoryNotes) ? user.topHistoryNotes : [];
+        const notesHtml = notes.map(note => `<li>${{escapeHtml(note.title || note.noteId || '未命名笔记')}}<small>${{escapeHtml(note.createdAt || '')}}</small></li>`).join('');
+        return `<section class="detail-section"><h3>${{escapeHtml(user.nickname || user.userId || '未知作者')}}</h3><p>${{escapeHtml(user.region || '')}} · ${{escapeHtml(user.historyNoteCount || 0)}} 篇历史笔记</p><ul>${{notesHtml}}</ul></section>`;
+      }}).join('');
+      body.innerHTML = `
+        <section class="detail-section">
+          <h3>典型内容主题</h3>
+          <p>${{escapeHtml([...(persona.coreNeeds || []), ...(persona.scenes || []), ...(persona.purchaseBarriers || []), ...(persona.keywords || [])].join('；'))}}</p>
+        </section>
+        <section class="detail-section">
+          <h3>作者历史笔记</h3>
+          ${{userHtml || '<p>暂无作者历史笔记</p>'}}
+        </section>
+        <section class="detail-section">
+          <h3>完整 SocialPersonaSegment JSON</h3>
+          <pre>${{escapeHtml(JSON.stringify(persona, null, 2))}}</pre>
+        </section>
+      `;
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }}
+
     function closeDrawer() {{
       const drawer = document.getElementById('drawer');
       drawer.classList.remove('open');
@@ -1560,6 +2065,12 @@ def render_html(pack: dict[str, Any], *, max_text_length: int, embed_json: bool)
       .forEach(id => document.getElementById(id).addEventListener('input', applyFilters));
     document.querySelectorAll('[data-open-id]').forEach(button => {{
       button.addEventListener('click', () => openDrawer(button.dataset.openId));
+    }});
+    document.querySelectorAll('[data-open-user-group]').forEach(button => {{
+      button.addEventListener('click', () => openUserGroupDrawer(button));
+    }});
+    document.querySelectorAll('[data-open-persona-segment]').forEach(button => {{
+      button.addEventListener('click', () => openPersonaSegmentDrawer(button));
     }});
     document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
     document.getElementById('drawer').addEventListener('click', event => {{
@@ -1585,7 +2096,7 @@ def build_report(
     if not evidence_path.exists():
         raise FileNotFoundError(f"missing EvidencePack: {evidence_path}")
     pack = load_json(evidence_path)
-    html = render_html(pack, max_text_length=max_text_length, embed_json=embed_json)
+    html = render_html(pack, artifact_root=artifact_root, max_text_length=max_text_length, embed_json=embed_json)
     output_path = output or (artifact_root / "evidence" / "evidence_pack_report.html")
     write_text(output_path, html)
     return output_path

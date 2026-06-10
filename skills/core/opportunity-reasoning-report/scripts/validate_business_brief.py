@@ -32,7 +32,8 @@ FORBIDDEN_VISIBLE_RE = re.compile(
     r"handoffId|gapId|sourceRef|scenarioRef|signalIds|scoreBand=|qualityStatus=|"
     r"materialGapRefs|fiveDimensionTrace|hook_|shot_|detail_block_|"
     r"\b(?:ds|vp|ts|sf)_\d+\b|\bdim_[A-Za-z0-9_]+\b|\*\*|动作溯源导图|这张动作卡怎么来的|"
-    r"traceGraph|traceSteps|businessSteps|Own product goods_id|refund_rate|信号未能绑定到候选机会卡证据链"
+    r"traceGraph|traceSteps|businessSteps|Own product goods_id|refund_rate|信号未能绑定到候选机会卡证据链|"
+    r"反向证据与优化方向|链接列表变量表|变量值"
 )
 
 
@@ -81,6 +82,7 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
         issue(item.get("scoreBandLabel") in {"高", "中", "低"}, issues, f"oneLineConclusions[{idx}].scoreBandLabel invalid")
         issue(bool(str(item.get("scenarioDescription") or "").strip()), issues, f"oneLineConclusions[{idx}].scenarioDescription missing")
         issue(bool(str(item.get("personaDescription") or "").strip()), issues, f"oneLineConclusions[{idx}].personaDescription missing")
+        issue(bool(str(item.get("opportunityThemeDescription") or "").strip()), issues, f"oneLineConclusions[{idx}].opportunityThemeDescription missing")
         issue(bool(str(item.get("personaSegment") or "").strip()), issues, f"oneLineConclusions[{idx}].personaSegment missing")
         issue(bool(str(item.get("painStatement") or "").strip()), issues, f"oneLineConclusions[{idx}].painStatement missing")
         issue("担心厚重不自然" not in str(item.get("personaSegment") or ""), issues, f"oneLineConclusions[{idx}].personaSegment mixes pain")
@@ -188,6 +190,15 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
         issue(label in opportunity_text, issues, f"opportunityDetails missing business label: {label}")
     for concrete in ("真人试戴前后对比", "发缝/网底近景", "厚薄/透气孔", "真实评价/买家秀"):
         issue(concrete in opportunity_text, issues, f"opportunityDetails missing concrete proof task: {concrete}")
+    for idx, detail in enumerate(opportunity_details, start=1):
+        if not isinstance(detail, dict):
+            continue
+        for section in as_list(detail.get("sections")):
+            if not isinstance(section, dict) or section.get("title") != "一句话决策":
+                continue
+            labels = [row.get("label") for row in as_list(section.get("rows")) if isinstance(row, dict)]
+            issue("结论" in labels, issues, f"opportunityDetails[{idx}] decision section missing merged conclusion")
+            issue(not ("判断" in labels and "建议动作" in labels), issues, f"opportunityDetails[{idx}] decision section repeats judgment/action")
 
     ready = doc.get("readyTodos") if isinstance(doc.get("readyTodos"), dict) else {}
     issue(isinstance(ready.get("shelfSide"), list), issues, "readyTodos.shelfSide missing")
@@ -233,11 +244,34 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
             issue(forbidden_key not in item, issues, f"actionCards[{idx}] must not copy {forbidden_key}")
         status = str(item.get("status") or "")
         issue(status not in {"可执行", ""} or "暂时做不了" not in json.dumps(item, ensure_ascii=False), issues, f"actionCards[{idx}] ready card contains blocked wording")
+        title = str(item.get("title") or "")
+        rationale_rows = [
+            row
+            for section in as_list(item.get("sections"))
+            if isinstance(section, dict) and section.get("title") == "行动依据"
+            for row in as_list(section.get("rows"))
+            if isinstance(row, dict)
+        ]
+        rationale_labels = {str(row.get("label") or "") for row in rationale_rows}
+        for title_fragment, required_label in (
+            ("标题与首屏", "标题表达依据"),
+            ("补视觉证明素材", "视觉证明依据"),
+            ("详情页", "详情页顺序依据"),
+            ("内容种草", "脚本结构依据"),
+            ("链接分流", "裂变测试依据"),
+            ("新品/改品", "验证假设依据"),
+        ):
+            if title_fragment in title:
+                issue(required_label in rationale_labels, issues, f"actionCards[{idx}] missing action-specific rationale: {required_label}")
+                first_label = str(rationale_rows[0].get("label") or "") if rationale_rows else ""
+                issue(first_label == required_label, issues, f"actionCards[{idx}] action-specific rationale must be first: {required_label}")
     issue(len(target_signatures) > 1, issues, "actionCards must not all share identical targetProducts")
     issue(has_benchmarks, issues, "actionCards.benchmarkProducts missing")
     if "链接分流测试" in action_text:
-        for label in ("链接裂变方案", "本机会推荐拆分维度", "词：", "价：", "图：", "人：", "场：", "性：", "链接变量表", "链接列表", "变量值"):
+        for label in ("链接裂变方案", "本机会推荐拆分维度", "词：", "价：", "图：", "人：", "场：", "性：", "裂变依据", "做法"):
             issue(label in action_text, issues, f"link fission action missing {label}")
+        for forbidden in ("链接变量表", "链接列表变量表", "变量值"):
+            issue(forbidden not in action_text, issues, f"link fission action must not show old variable wording: {forbidden}")
         for guardrail in ("标题至少 2 个关键词不同", "主图/详情错开", "SKU 命名不同", "真实货号分开", "上架错峰"):
             issue(guardrail in action_text, issues, f"link fission action missing guardrail: {guardrail}")
         link_cards = [item for item in action_cards if isinstance(item, dict) and "链接分流测试" in str(item.get("title") or "")]
@@ -299,13 +333,13 @@ def validate_visible_text(md: str, html: str, issues: list[str]) -> None:
         issue(section in html, issues, f"html missing section: {section}")
     issue("## 机会等级评级依据" not in md, issues, "markdown must not render standalone rating basis section")
     issue("<h2>机会等级评级依据</h2>" not in html, issues, "html must not render standalone rating basis section")
-    for label in ("品类", "适用场景", "人群", "痛点陈述", "机会强度", "机会框架"):
+    for label in ("机会主题", "品类", "适用场景", "人群", "痛点陈述", "机会强度", "机会框架"):
         issue(label in visible, issues, f"visible business brief missing structured conclusion label: {label}")
     for label in ("标准赛道命中", "场景", "发性/问题", "工艺", "风格"):
         issue(label in visible, issues, f"visible business brief missing lane-aware label: {label}")
     for label in ("机会框架", "行动依据", "解决痛点", "竞争空白", "我方承接现状", "优化后承接"):
         issue(label in visible, issues, f"visible business brief missing business label: {label}")
-    issue("正式机会" in visible, issues, "visible business brief missing validated opportunity label")
+    issue("正式机会 1" not in visible and "<h3>正式机会" not in html, issues, "visible business brief must use opportunity theme heading")
     for dim in ("需求强度", "趋势确定性", "视觉吸引", "货架承接", "我方适配"):
         issue(dim in visible, issues, f"visible business brief missing rating dimension: {dim}")
     match = FORBIDDEN_VISIBLE_RE.search(visible)

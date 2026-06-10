@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "0.1.0",
+  "fixtureId": "children_desk_mat",
+  "artifactRoot": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/kids-desk-mat/opportunity_tasks/opp-20260528-001",
+  "createdAt": "2026-06-09T05:11:54+00:00",
+  "skillVersionsRef": {},
+  "L0": {
+    "chainExitCodeAllZero": true,
+    "artifactCoverageRate": 0.1,
+    "artifactPresence": {
+      "task_brief": true,
+      "evidence_pack": false,
+      "lane_evidence_matrix": false,
+      "opportunity_evaluation_matrix": false,
+      "score_gate_result": false,
+      "candidate_opportunity_cards": false,
+      "opportunity_optimization_result": false,
+      "opportunity_cards": false,
+      "execution_blueprint": false,
+      "opportunity_action_plan": false
+    },
+    "qualityEvalOverallPassRate": 0.0,
+    "qualityEvalDetail": {},
+    "crossTenantInvariantsPass": null
+  },
+  "L1": {
+    "schemaConformanceRate": 1.0,
+    "schemaConformanceDetail": {
+      "task_brief": {
+        "path": "task_brief.json",
+        "jsonParseable": true
+      }
+    },
+    "crossArtifactRefResolveRate": 1.0,
+    "refResolveDetail": {
+      "total": 0,
+      "resolved": 0,
+      "misses": []
+    },
+    "neutralityBlacklistHits": 0,
+    "neutralityHitsDetail": [],
+    "fallbackFlagsConsistency": null
+  },
+  "L2": {
+    "opportunityQuality": {
+      "visibleOpportunityCount": 0,
+      "validatedOpportunityCount": 0,
+      "candidateOpportunityCount": 0,
+      "duplicateVariantCount": 0,
+      "rejectedOpportunityCount": 0,
+      "duplicateOpportunityRate": 0.0,
+      "duplicateByLaneOverlapRate": 0.0,
+      "reverseEvidenceAttachedRate": 0.0,
+      "ownCoverageFalseOpportunityCount": 0,
+      "proxyOnlyCandidateCount": 0
+    },
+    "hypothesisCoverage": {
+      "available": false,
+      "linkedHypothesisRate": null,
+      "noveltyRate": null,
+      "dormantHypothesisCount": null
+    },
+    "gateRationality": {
+      "activeGateAlignment": null,
+      "blockedRate": 0.0,
+      "scoreExplainabilityRate": 0.0,
+      "triggeredGateOutsideActive": []
+    },
+    "laneGranularity": {
+      "laneCoverageRate": null,
+      "validatedLaneCoverageRate": null,
+      "laneCandidateCount": 0
+    },
+    "themeProvenance": {
+      "seedHitRate": 0.0,
+      "emergentRate": 0.0,
+      "mixedRate": 0.0,
+      "candidatesWithProvenance": 0
+    }
+  },
+  "verdicts": [
+    {
+      "layer": "L0",
+      "passed": false,
+      "redFlags": [
+        "artifactCoverageRate=0.1<1.0",
+        "qualityEvalOverallPassRate=0.0<1.0"
+      ],
+      "warnings": []
+    },
+    {
+      "layer": "L1",
+      "passed": true,
+      "redFlags": [],
+      "warnings": []
+    },
+    {
+      "layer": "L2",
+      "passed": false,
+      "redFlags": [
+        "validatedOpportunityCount=0<1"
+      ],
+      "warnings": [
+        "reverseEvidenceAttachedRate=0.0<0.50"
+      ]
+    }
+  ],
+  "overallPass": false
+}

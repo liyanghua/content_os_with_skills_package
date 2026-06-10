@@ -68,10 +68,11 @@ The business brief keeps the fact, reasoning, and expression layers separate:
 - reasoning layer forms opportunities, scores, GAPs, action states, and optional opportunity vectors
 - expression layer rewrites business language only, without changing scores, rankings, GAPs, or action-plan status
 
-The top opportunity overview must be structured as category, applicable
-scenario, persona, pain statement, opportunity strength, and opportunity
-framework. Persona describes the user segment only; pain statement describes
-the user's friction, concern, or failed task.
+The top opportunity overview must use a business opportunity-theme heading
+instead of a generic numbered heading, then structure the card as category,
+applicable scenario, persona, pain statement, opportunity strength, and
+opportunity framework. Persona describes the user segment only; pain statement
+describes the user's friction, concern, or failed task.
 
 The visible business brief defaults to opportunities with score >= 70. Lower
 scored opportunities remain in `business_brief.json` with
@@ -82,17 +83,19 @@ This threshold is a current business default and can be made configurable later.
 Action cards must be productized business cards. Target objects should render
 as product cards when product data is available. The default action rationale
 must be action-specific, not copied from the opportunity card. It should explain
-pain solved, competitive gap, current own-product coverage, optimized coverage,
-what data is still needed, what analysis is required, what can be done now, and
-what boundary prevents packaging the action as complete.
+the action-specific reason first, then pain solved, competitive gap, current
+own-product coverage, optimized coverage, what data is still needed, what
+analysis is required, what can be done now, and what boundary prevents packaging
+the action as complete.
 
 Detail-page actions can draft a proof sequence first, but a complete plan
 requires own and competitor detail-page teardown and a 9-image / 9-module proof
 order. Content-script actions can draft a script framework, but the formal
 script requires content material, opening hook, proof shots, user voice,
 purchase-entry, and CTA evidence. Link-fission actions must output a concrete
-link list or variable table, not only split dimensions. New-product or
-change-product validation must stay as a hypothesis until sample/SKU,
+fission checklist in the visible format "fission basis + how to do it", not
+old wording such as "variable value". New-product or change-product validation
+must stay as a hypothesis until sample/SKU,
 review/refund/repurchase, competitor teardown, and validation-plan data are
 available.
 
@@ -110,6 +113,12 @@ comparison to run. Visual proof gaps must expand into dispatchable proof
 tasks: try-on before/after, hairline/net/edge close-ups, thickness/breathability
 or craft details, color transition, real reviews, buyer photos, and purchase
 concern answers.
+
+`optimizationDirection` stays in JSON for machine review. HTML/Markdown should
+not render a standalone "reverse evidence and optimization direction" block
+when it only repeats proof todos, execution boundaries, or the opportunity
+framework. Opportunity-detail decision rows should merge duplicate judgment and
+recommended-action text into one business conclusion row.
 
 The business brief must not render action trace graphs, raw node/edge/source
 refs, handoff ids, gap ids, signal ids, or technical enum keys. Action trace

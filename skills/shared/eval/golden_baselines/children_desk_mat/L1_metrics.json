@@ -1,0 +1,18 @@
+{
+  "schemaConformanceRate": 1.0,
+  "schemaConformanceDetail": {
+    "task_brief": {
+      "path": "task_brief.json",
+      "jsonParseable": true
+    }
+  },
+  "crossArtifactRefResolveRate": 1.0,
+  "refResolveDetail": {
+    "total": 0,
+    "resolved": 0,
+    "misses": []
+  },
+  "neutralityBlacklistHits": 0,
+  "neutralityHitsDetail": [],
+  "fallbackFlagsConsistency": null
+}

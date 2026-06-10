@@ -10,13 +10,15 @@
   "version": "0.1.0",
   "inputs": [
     {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"},
-    {"alias": "manifest", "argName": "--manifest", "required": true, "type": "path", "pathScope": "run-scoped", "description": "raw_data_manifest.json"}
+    {"alias": "manifest", "argName": "--manifest", "required": true, "type": "path", "pathScope": "run-scoped", "description": "raw_data_manifest.json"},
+    {"alias": "keywords", "argName": "--keywords", "required": false, "type": "string", "description": "TikHub XHS persona collection keywords"}
   ],
   "outputs": [
     {"alias": "rawManifest", "relativePath": "collection/raw_data_manifest.json", "format": "json", "schemaRef": "shared/schemas.md#RawDataManifest"}
   ],
   "scripts": [
-    {"name": "validate", "entry": "scripts/validate_mediacrawler_manifest.py", "args": ["--manifest", "{manifestPath}"], "blocking": true, "timeoutSec": 10}
+    {"name": "validate", "entry": "scripts/validate_mediacrawler_manifest.py", "args": ["--manifest", "{manifestPath}"], "blocking": true, "timeoutSec": 10},
+    {"name": "collect_xhs_persona_tikhub", "entry": "scripts/collect_xhs_persona_tikhub.py", "args": ["--artifact-root", "{artifactRoot}", "--keywords", "{keywords}"], "blocking": true, "timeoutSec": 600}
   ],
   "consumes": [],
   "produces": [
@@ -36,6 +38,12 @@
         "adapter": "mediacrawler",
         "env": ["MEDIACRAWLER_ROOT", "CONTENT_OS_APP_ROOT"],
         "requiredFor": ["real platform collection"],
+        "notRequiredFor": ["manifest validation", "reasoning", "business brief rendering"]
+      },
+      {
+        "adapter": "tikhub",
+        "env": ["TIKHUB_API_KEY"],
+        "requiredFor": ["XHS app_v2 persona collection"],
         "notRequiredFor": ["manifest validation", "reasoning", "business brief rendering"]
       }
     ],
