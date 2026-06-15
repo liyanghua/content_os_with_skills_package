@@ -1,0 +1,44 @@
+{
+  "taskId": "TP-P2-6",
+  "runId": "run-20260611-2017",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P2-6",
+  "changedFiles": [
+    "skills/shared/eval/metrics_schema.py",
+    "skills/shared/eval/scripts/build_run_eval_report.py",
+    "tests/test_opportunity_l2_business_quality_eval.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+      "sha256": "b48ba6e8bcaec2ec3da70b7aa4b57c9039e3ba8b1bcea4c054fc5d85e5e7d3e5"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_quality_report.json",
+      "sha256": "789e47bd64451bdb7afca6a8ea91bc5040456fc0941e09d3f520b4eafba85e2c"
+    }
+  ],
+  "commands": [
+    "content-os/.venv/bin/python -m pytest tests/test_opportunity_l2_business_quality_eval.py -q",
+    "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation --fixture-id wig_g1"
+  ],
+  "metrics": {
+    "actionExecutability.available": {"target": true, "actual": true, "status": "passed"},
+    "actionReadyOpportunityRate": {"actual": 1.0, "status": "passed"},
+    "actionSpecificityRate": {"actual": 0.7333, "status": "passed_with_gap"},
+    "targetObjectSpecificityRate": {"actual": 1.0, "status": "passed"},
+    "validationMetricCoverageRate": {"actual": 1.0, "status": "passed"},
+    "reusedRationaleRate": {"actual": 0.0, "status": "passed"},
+    "standaloneActionLeakageCount": {"target": 0, "actual": 0, "status": "passed"},
+    "actionEvidenceOverlapRate": {"actual": 0.2667, "status": "warning"}
+  },
+  "gaps": [
+    "actionEvidenceOverlapRate remains 0.2667.",
+    "Full eval overallPass remains false due to L0 coverage and ownCoverageFalseOpportunityCount."
+  ],
+  "derivedTaskPackages": [
+    "TP-P2-6a",
+    "TP-P2-6b"
+  ]
+}
+

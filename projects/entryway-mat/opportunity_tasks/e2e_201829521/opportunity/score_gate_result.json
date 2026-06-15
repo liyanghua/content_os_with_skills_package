@@ -1,0 +1,214 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "opportunity-score-gate",
+  "createdAt": "2026-06-14T05:40:34.429851+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+    "resolvedParameterPackRef": null
+  },
+  "overlayStatus": {
+    "policyAvailable": false,
+    "enterpriseDataAvailable": false,
+    "clientOverlayAvailable": false
+  },
+  "scoreProfile": {
+    "inputMode": "optimizer_validated",
+    "legacyInputMode": false,
+    "defaultRankingBasis": "optimizer_validated",
+    "rankingLabel": "新链路正式机会排序",
+    "scoreScale": "0-100",
+    "scoreBandPolicy": "validated optimizer opportunities are ranked by optimizationScore when available; otherwise use the minimum visible validated fallback score."
+  },
+  "baseScores": [
+    {
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "dimensionScores": {
+        "demandStrength": 0.3628,
+        "trendStrength": 0.67,
+        "contentPotential": 0.72,
+        "shelfFit": 0.6,
+        "competitionGap": 0.58,
+        "visualConsistency": 0.6,
+        "dataQuality": 0.7,
+        "executionFeasibility": 0.74
+      },
+      "dimensionWeights": {
+        "demandStrength": 0.125,
+        "trendStrength": 0.125,
+        "contentPotential": 0.125,
+        "shelfFit": 0.125,
+        "competitionGap": 0.125,
+        "visualConsistency": 0.125,
+        "dataQuality": 0.125,
+        "executionFeasibility": 0.125
+      },
+      "weightedScore": 0.3628,
+      "scoreReasons": [
+        "optimizer_validated fallback ranks only opportunities already validated by opportunity-vector-optimizer.",
+        "No legacy resolved_parameter_pack is available; score gate does not re-infer facts from text."
+      ]
+    }
+  ],
+  "baseGateDecision": {
+    "opportunityId": "lane_opportunity_purchase_entry",
+    "decision": "observe",
+    "triggeredGates": [],
+    "decisionReasons": [
+      "机会已经由 opportunity-vector-optimizer 验证，本 score gate 分支只做排序和可见层交接。",
+      "缺少 legacy resolved_parameter_pack，客户适配评分暂不启用。"
+    ],
+    "requiredEvidence": [
+      "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+      "缺需求信号",
+      "缺趋势信号",
+      "缺视觉证明",
+      "缺货架承接证据"
+    ],
+    "humanReviewRequired": false,
+    "recommendedPath": "link_fission_test"
+  },
+  "clientAdjustedScores": [],
+  "clientAdjustedGateDecision": null,
+  "rankedOpportunityCards": [
+    {
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "rank": 1,
+      "title": "购买入口需求：链接",
+      "scoreBand": "low",
+      "scoreBandLabel": "低",
+      "recommendationLabel": "观察",
+      "defaultRankingBasis": "optimizer_validated",
+      "baseWeightedScore": 0.3628,
+      "clientAdjustedWeightedScore": null,
+      "baseScoreTrace": {
+        "weightedScore": 0.3628,
+        "dimensionScores": {
+          "demandStrength": 0.3628,
+          "trendStrength": 0.67,
+          "contentPotential": 0.72,
+          "shelfFit": 0.6,
+          "competitionGap": 0.58,
+          "visualConsistency": 0.6,
+          "dataQuality": 0.7,
+          "executionFeasibility": 0.74
+        },
+        "dimensionWeights": {
+          "demandStrength": 0.125,
+          "trendStrength": 0.125,
+          "contentPotential": 0.125,
+          "shelfFit": 0.125,
+          "competitionGap": 0.125,
+          "visualConsistency": 0.125,
+          "dataQuality": 0.125,
+          "executionFeasibility": 0.125
+        },
+        "decision": "observe"
+      },
+      "clientAdjustedScoreTrace": null,
+      "dimensionHighlights": [
+        {
+          "dimension": "executionFeasibility",
+          "label": "执行可行性",
+          "level": "强",
+          "reason": "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。"
+        },
+        {
+          "dimension": "contentPotential",
+          "label": "内容",
+          "level": "中",
+          "reason": "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。"
+        },
+        {
+          "dimension": "dataQuality",
+          "label": "数据质量",
+          "level": "中",
+          "reason": "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。"
+        },
+        {
+          "dimension": "trendStrength",
+          "label": "趋势",
+          "level": "中",
+          "reason": "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。"
+        },
+        {
+          "dimension": "shelfFit",
+          "label": "货架",
+          "level": "中",
+          "reason": "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。"
+        },
+        {
+          "dimension": "visualConsistency",
+          "label": "视觉",
+          "level": "中",
+          "reason": "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。"
+        },
+        {
+          "dimension": "competitionGap",
+          "label": "竞争差异",
+          "level": "中",
+          "reason": "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。"
+        }
+      ],
+      "triggeredGates": [],
+      "requiredEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "primaryActionPath": "link_fission_test",
+      "primaryActionPathLabel": "链接裂变测试",
+      "clientPolicyHits": [],
+      "rankingReason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "traceRefs": {
+        "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+        "sourceOpportunityId": "lane_opportunity_purchase_entry",
+        "sourceEvidenceRefs": [],
+        "sourceMetricRefs": [],
+        "sourceDimensionFacts": []
+      }
+    }
+  ],
+  "displayListRef": "opportunity/opportunity_score_list.html",
+  "scoreExplainability": {
+    "customerDisplay": "当前展示 optimizer validated opportunity 的可见排序；精确客户适配评分待 resolved parameter pack 接入。",
+    "rankingBasis": "新链路正式机会排序",
+    "baseTrackRule": "optimizer_validated fallback consumes only opportunity_optimization_result validated opportunities.",
+    "clientTrackRule": "client-adjusted track is disabled until resolved parameter pack or client overlay is available.",
+    "gateRule": "proxy-only candidates remain outside ranked opportunities."
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 80,
+    "issues": [],
+    "warnings": [
+      "score gate used optimizer_validated fallback because legacy resolved_parameter_pack is missing"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "insight/opportunity_optimization_result.json",
+        "sha256": "50c90540ce999f60666d7d6e08129cbdcedae4192175de8a0a68606f8aad9c2b",
+        "generatedAt": "2026-06-14T05:40:15.180043+00:00",
+        "artifactType": "opportunity_optimization_result"
+      },
+      {
+        "path": "insight/candidate_opportunity_cards.json",
+        "sha256": "5fbbf46853c2fc732e638f7f66b04506dc1cdcac5681fb5d45b42dee7dddfa25",
+        "generatedAt": "2026-06-14T05:39:27.428557+00:00",
+        "artifactType": "candidate_opportunity_cards"
+      },
+      {
+        "path": "insight/opportunity_evaluation_matrix.json",
+        "sha256": "e8e000f6e6299f569ec49e8f61362e29f05d2248f4dc2cf8ff9c1391a9e088aa",
+        "generatedAt": "2026-06-14T05:39:27.429105+00:00",
+        "artifactType": "opportunity_evaluation_matrix"
+      }
+    ]
+  }
+}

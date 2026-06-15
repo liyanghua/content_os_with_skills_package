@@ -21,9 +21,18 @@ It is the shelf-side counterpart of content platform collection. It sits before 
 
 It does not produce final demand conclusions, opportunity cards, scores, rankings for action, or business recommendations.
 
+The runner supports two interface families:
+
+```text
+legacy Sky Tree plans: sky_tree.* toolName + /ind-api or /self-api endpoints
+DataAPI v2 plans: dataapi.* toolName + docEndpoint / relativeEndpointWhenBaseUrlIncludesData
+```
+
+DataAPI v2 plans resolve tenant/user/base URL and CA auth headers from runtime env descriptors, write only env-key presence metadata to manifests, and record unsupported enabled tools as `unsupported_tool_gap` rather than silently skipping them.
+
 ## When to Use
 
-Use when the user wants to analyze shelf-commerce data from Sky Tree / market insight APIs, including:
+Use when the user wants to analyze shelf-commerce data from Sky Tree / DataAPI / market insight APIs, including:
 
 - competitor hot goods
 - fast-growing goods
@@ -100,6 +109,28 @@ shelf/raw/own_goods.json
 shelf/raw/own_goods_metrics_nd.json
 ```
 
+Optional keyword intelligence outputs:
+
+```text
+keyword/raw_keyword_manifest.json
+keyword/raw/industry_keywords_7d.json
+keyword/raw/category_keywords_detail_v2.json
+keyword/raw/ads_industry_keywords_summary_m.json
+keyword/raw/blue_keyword_7d_v2.json
+keyword/raw/bluekeyword_trend_<keyword>.json
+keyword/raw/blue_keyword_relation.json
+strategy/trigger_keyword_ranking_report.md
+strategy/trigger_keyword_plan.json
+```
+
+Optional shelf completeness probe outputs:
+
+```text
+shelf/probe/shelf_data_completeness_probe.json
+shelf/probe/shelf_data_completeness_probe.md
+shelf/probe/raw/*.json
+```
+
 ## Analysis Dimensions
 
 The skill organizes shelf facts across eight dimensions:
@@ -117,7 +148,7 @@ risk and data gaps
 
 ## Tool Contract
 
-Sky Tree API capabilities are treated as tools. Hermes should not invent endpoints.
+Sky Tree and DataAPI capabilities are treated as tools. Hermes should not invent endpoints.
 
 Tool definitions are documented in:
 
@@ -141,6 +172,15 @@ status
 warnings
 ```
 
+For DataAPI v2 tool calls, also preserve:
+
+```text
+method
+docEndpoint
+relativeEndpointWhenBaseUrlIncludesData
+catalogTrace
+```
+
 ## Execution Scripts
 
 Use the concrete runner for real Sky Tree collection:
@@ -152,7 +192,63 @@ python3 skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py \
 
 The runner reads `shelf/shelf_collection_plan.json`, executes Phase 1 and Phase 2 tool calls, writes raw responses under `shelf/raw/`, paginates until collected records reach `totalNum`, and writes `shelf/raw_shelf_manifest.json`.
 
+For DataAPI v2 plans, pass the explicit plan if it is separate from the legacy shelf plan:
+
+```shell
+python3 skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py \
+  --artifact-root <artifact-root> \
+  --collection-plan <artifact-root>/shelf/shelf_collection_plan_dataapi_v2.json
+```
+
 If `sky_tree.market.industry_keywords_7d` returns zero rows for the target category, the runner may call `categoryProfile.industryKeywordFallbackCategories` in order. Fallback rows must be written to a separate raw file and manifest execution, with both the target category and fallback category recorded. Do not silently replace the target category request.
+
+Use the DataAPI keyword intelligence runner when `trigger_keyword_plan.json` needs real keyword metrics or when `industry_keywords_7d` is empty:
+
+```shell
+python3 skills/core/shelf-market-intelligence/scripts/run_dataapi_keyword_collection.py \
+  --artifact-root <artifact-root> \
+  --keyword-plan <artifact-root>/strategy/trigger_keyword_plan.json \
+  --collection-plan <artifact-root>/shelf/shelf_collection_plan_dataapi_v2.json
+```
+
+The keyword runner executes the DataAPI keyword endpoints below as one proxy signal set:
+
+```text
+/data/ads_industry_keywords_7d
+/data/ind/category_keywords_detail_v2
+/data/ads_industry_keywords_summary_m
+/data/blue_keyword_7d_v2
+/data/bluekeyword/trend
+/data/blue_keyword_relation
+```
+
+`industry_keywords_7d` returning zero rows is not a terminal failure. The runner must continue to class keyword detail, monthly keyword, blue ocean keyword, trend, and relation endpoints, then update `strategy/trigger_keyword_plan.json` with `metrics`, `sourceTrace`, `suggestedExpansionKeywords`, and quality coverage fields.
+
+Use the shelf completeness probe before expanding runner coverage to competitor, own goods, visual proof, comments, Q&A, or traffic validation interfaces:
+
+```shell
+python3 skills/core/shelf-market-intelligence/scripts/probe_shelf_data_completeness.py \
+  --artifact-root <artifact-root> \
+  --collection-plan <artifact-root>/shelf/shelf_collection_plan_dataapi_v2.json
+```
+
+The probe writes an endpoint availability matrix and raw smoke responses under `shelf/probe/`. It must not generate opportunity cards, action cards, scores, or business recommendations. The probe classifies each endpoint as:
+
+```text
+available
+empty_data
+parameter_error
+api_error
+skipped_missing_dependency
+```
+
+Every probe row must include `downstreamRole`, `proofPower`, `recommendedStage`, `warnings`, `resolvedUrlFamily`, and `catalogTrace`. Empty, parameter-error, and API-error endpoints are valid probe results when the reason is recorded. Do not collapse `Required parameters`, SQL cast errors, CBOR responses, or `NullPointerException` into generic `empty_data`.
+
+When a configured DataAPI base URL already ends in `/data`, endpoints from the `/data/...` family use `relativeEndpointWhenBaseUrlIncludesData`; endpoints from `/agent/...`, `/goods/...`, `/get_*`, `/analysis/...`, and `/product_*` must use a `../` relative endpoint so the request escapes to the API root. This prevents accidental `/data/agent/...` or `/data/goods/...` calls for non-data endpoint families.
+
+The completeness probe must keep market sample goods and own goods separate. Market hot/speed/price-band goods are only `marketSampleGoodsIds`. Action-phase probes for own operations, visual proof, comments, Q&A, and traffic validation require `ownGoodsIds` from own goods inventory such as existing own-goods raw files, `/data/dim_ind_goods_m`, `/data/goods/list/byUserIds`, or agent goods inventory responses. When `/data/dim_ind_goods_m` is used as the goods seed, write `sampleInputs.ownGoodsSeedSource=dataapi.shelf.dim_ind_goods_m` so downstream steps can review the own/benchmark boundary. If own goods are not available, mark dependent probes `skipped_missing_dependency`; never substitute market sample goods as own goods.
+
+For product core metrics, probe `/agent/goods_id/ads_fact_item_summary_d` with `goods_id`, `start_time`, and `end_time` query parameters after a goods seed is resolved. This endpoint is a product-level operational metrics probe and does not itself create opportunities or action readiness.
 
 Then build the full candidate layer:
 
@@ -186,6 +282,24 @@ keyword_price_demand_proxy aggregates derived from price_band_goods
 ```
 
 If an upstream tool was not collected, record a data gap. Do not fabricate empty candidates.
+
+Keyword intelligence boundary:
+
+```text
+keyword metrics = proxy/context
+allowed downstream roles = keyword_proxy, emergent lane seed, content collection priority
+forbidden = direct demand proof or demandStrength
+```
+
+Tenant-configured keywords and `mustCollectKeywords` must be preserved even when DataAPI has no metric rows. Missing metrics are recorded as gaps, not silently removed.
+
+Shelf completeness probe boundary:
+
+```text
+probe result = interface availability and field diagnostics
+allowed downstream roles = runner prioritization, gap report, TP planning
+forbidden = direct opportunity validation, score changes, action readiness changes
+```
 
 Allowed evidence candidate families:
 
@@ -234,6 +348,9 @@ When activated, Hermes should:
 - **`max_price` is REQUIRED** on `price_band_goods` — never pass null. For open-ended bands from `price_band_summary` (where `max_price` is null), use `"99999"` as ceiling.
 - **`get_goods` uses `c_id` not `cid`** — different parameter naming convention than market endpoints. Also requires `sortColumn`, `user_id_list`, `start_date`, `end_date` in body even though it's a list endpoint.
 - **Auth goes in URL query string** — `tenantId` and `userId` are query params on the URL, NOT in the JSON body. Pattern: `POST {base}/{endpoint}?tenantId={T}&userId={U}`.
+- **DataAPI v2 also needs CA headers** — `x-ca-appCodeKey` and `x-ca-appCode` come from runtime env keys, not from committed artifacts. Do not print or write their raw values.
+- **DataAPI base URL may already include `/data`** — when `baseUrl` ends in `/data`, use `relativeEndpointWhenBaseUrlIncludesData` for `/data/...` endpoints and `../<endpoint>` for non-`/data` endpoint families to avoid both `/data/data/...` and `/data/agent/...`.
+- **Unsupported enabled DataAPI tools are explicit gaps** — write `unsupported_tool_gap`; never silently skip configured tools.
 - **Keyword fields are multi-tag** — goods records have `\n`-separated keyword strings. Choose an aggregation strategy (e.g. last-tag as primary) and document it in evidence candidate `limitations`.
 - **Pagination gaps** — `totalNum` can exceed `pageSize`. For comprehensive collection, implement multi-page `pageNum` iteration until all records retrieved.
 - **Phase 1 / Phase 2 dependency** — `price_band_goods` needs band ranges from `price_band_summary`; `goods_metrics_nd` needs `goods_id_list` from `goods_list`. Never call Phase 2 tools before Phase 1 results arrive.

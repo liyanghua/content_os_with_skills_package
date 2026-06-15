@@ -1,0 +1,36 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "result": [
+      {
+        "parent_name": "地垫(新)",
+        "category_name": "入户地垫",
+        "taotian_sales_amount": "51843469.51",
+        "parent_cid": "201832302",
+        "taobao_sales_volume": "172646",
+        "taotian_yoy_pay_buyers": "746956",
+        "leaf_demand_supply_ratio_sim": "0.8762",
+        "taotian_yoy_sales_volume": "821891",
+        "business_date": "2026-05-01",
+        "is_leaf": "1",
+        "taotian_yoy_sales_volume_rate": "-0.0660",
+        "leaf_demand_supply_ratio_search": "8.7400",
+        "taotian_yoy_sales_amount": "48611933.17",
+        "taotian_yoy_sales_amount_rate": "0.0660",
+        "secondary_demand_supply_ratio": null,
+        "tmall_sales_volume": "594779",
+        "leaf_demand_supply_ratio_level": "丙",
+        "unit_price": null,
+        "taotian_yoy_pay_buyers_rate": null,
+        "data_update_time": "2026-06-14 05:19:00",
+        "tmall_sales_amount": "44065760.86",
+        "taobao_sales_amount": "7777708.65",
+        "taotian_pay_buyers": null,
+        "taotian_sales_volume": "767425",
+        "cid_level": "3",
+        "cid": "201829521"
+      }
+    ]
+  }
+}

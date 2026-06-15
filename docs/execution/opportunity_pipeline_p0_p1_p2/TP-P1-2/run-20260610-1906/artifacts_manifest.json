@@ -1,0 +1,139 @@
+{
+  "taskId": "TP-P1-2",
+  "runId": "run-20260610-1906",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P1-2",
+  "startedAt": "2026-06-10T18:56:00+0800",
+  "completedAt": "2026-06-10T19:06:00+0800",
+  "changedFiles": [
+    "skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py",
+    "skills/core/evidence-pack/SKILL.md",
+    "tests/test_normalized_fact_matrix.py",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/normalized_fact_matrix.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py",
+      "sha256": "a563b6931e878b1ed589a534d4d8bbcc4d63efdb51774d1341ddf217414a4c75"
+    },
+    {
+      "path": "skills/core/evidence-pack/SKILL.md",
+      "sha256": "1aa243449641334e7060a6ae909ad094e6bced3cb6a38403f27a413a6ea2ec1a"
+    },
+    {
+      "path": "tests/test_normalized_fact_matrix.py",
+      "sha256": "91b72b482aff69e9b68241ae8e17d07adc1ce6ee558b27ec2e1dcb45d4e46f46"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/normalized_fact_matrix.json",
+      "sha256": "ba2299cd933bcc2dd9a519db77341004379e9807ab4b4172484c1e91636c1938"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_normalized_fact_matrix.py -q",
+      "status": "red_confirmed",
+      "summary": "3 failed before implementation because build_normalized_fact_matrix.py was missing"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_normalized_fact_matrix.py -q",
+      "status": "pass",
+      "summary": "3 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m py_compile skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py",
+      "status": "pass"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "factRowCount=3740 missingJoinKeyCount=0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_normalized_fact_matrix.py tests/test_evidence_pack_mapping.py tests/test_lineage_contract.py -q",
+      "status": "pass",
+      "summary": "23 passed"
+    },
+    {
+      "cmd": "python3 skills/adapters/validate_skill_manifests.py",
+      "status": "pass",
+      "summary": "ok: 42 manifests validated"
+    },
+    {
+      "cmd": "python3 skills/adapters/hermes_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "python3 skills/adapters/openclaw_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "wig.quality.factRowCount": {
+      "target": ">=3740",
+      "actual": 3740,
+      "status": "pass"
+    },
+    "wig.quality.missingJoinKeyCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.quality.unmappedSignalRoleCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.quality.unmappedProofPowerCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.factGroups.demandFacts": {
+      "target": "direct_only",
+      "actual": 242,
+      "status": "pass"
+    },
+    "wig.factGroups.keywordProxyFacts": {
+      "target": "not_in_demandFacts",
+      "actual": 5,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-persona-facts-absent",
+      "blocking": false,
+      "summary": "WIG matrix has personaFactCount=0 until TP-P1-3 ingests social_persona_segments into EvidencePack"
+    },
+    {
+      "id": "gap-scenario-facts-absent",
+      "blocking": false,
+      "summary": "scenarioFacts=0 until richer persona/content scene mapping lands"
+    },
+    {
+      "id": "gap-one-row-per-evidence",
+      "blocking": false,
+      "summary": "current implementation uses one row per EvidencePack block; multi-row expansion can be added later"
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P1-3-blocking",
+      "title": "Persona facts into EvidencePack and matrix",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-2a",
+      "title": "Multi-row expansion",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-4-prep",
+      "title": "TF/IDF consumer contract",
+      "blocking": false
+    }
+  ]
+}

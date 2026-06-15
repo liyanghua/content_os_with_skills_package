@@ -1,0 +1,151 @@
+{
+  "taskId": "TP-P0-4",
+  "runId": "run-20260610-1832",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P0-4",
+  "startedAt": "2026-06-10T18:31:00+0800",
+  "completedAt": "2026-06-10T18:32:31+0800",
+  "changedFiles": [
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/baseline_diff.json",
+    "projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/run_eval_report.json",
+    "projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/baseline_diff.json",
+    "skills/shared/eval/golden_baselines/wig/L0_metrics.json",
+    "skills/shared/eval/golden_baselines/wig/L1_metrics.json",
+    "skills/shared/eval/golden_baselines/wig/L2_metrics.json",
+    "skills/shared/eval/golden_baselines/wig/artifacts_digest.json",
+    "skills/shared/eval/golden_baselines/wig/metadata.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+      "sha256": "2a71601d2ca01b034b642b810202a8ec2c2af71f19f0cde895a77f669e74805d"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/baseline_diff.json",
+      "sha256": "e48377adcb871ba40e2f9cde56bdbaba44a90ade899562a0d9a2274ca76d5176"
+    },
+    {
+      "path": "projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/run_eval_report.json",
+      "sha256": "3a0b29a8bc9622585e4296ee3d91e7d264e4014d25faadc1496bbbaef24dea18"
+    },
+    {
+      "path": "projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/baseline_diff.json",
+      "sha256": "e039cec303a6d5ad3fb3d446ec79b6bb05c3ceb977628d528cbb92c8b104d89b"
+    },
+    {
+      "path": "skills/shared/eval/golden_baselines/wig/metadata.json",
+      "sha256": "fc0a5b55b41bb6ec2f273e72581a9a1b553e67044f6e16f10b1b77fbd846047b"
+    },
+    {
+      "path": "skills/shared/eval/golden_baselines/wig/L0_metrics.json",
+      "sha256": "ea469e5a93db11ccd8287b57b95733afd12db4d14d39fe9e9f4e329f88c06903"
+    },
+    {
+      "path": "skills/shared/eval/golden_baselines/wig/L1_metrics.json",
+      "sha256": "18ece76fe28b5514af1527f1dad375b74c354d57cd3706fb1e30cc5a9fb359aa"
+    },
+    {
+      "path": "skills/shared/eval/golden_baselines/wig/L2_metrics.json",
+      "sha256": "5e3e861cb51bc39870fc9ee86280ec247df5b91b89ea9eb6eb750c0da2ffcfba"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation --fixture-id wig",
+      "status": "pass",
+      "summary": "wrote run_eval_report.json; P0 gates pass; overallPass=false from non-P0 checks"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/kids-desk-mat/opportunity_tasks/opp-20260528-001 --fixture-id children_desk_mat",
+      "status": "partial",
+      "summary": "wrote run_eval_report.json; freshness pass; artifactCoverageRate=0.0909"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/diff_against_baseline.py --current-report projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json --baseline-dir skills/shared/eval/golden_baselines/wig --out projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/baseline_diff.json",
+      "status": "pass",
+      "summary": "passed=true; reverseCoverageConsistencyPass=true; regressions=[]"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/diff_against_baseline.py --current-report projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/run_eval_report.json --baseline-dir skills/shared/eval/golden_baselines/children_desk_mat --out projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/baseline_diff.json",
+      "status": "pass",
+      "summary": "passed=true; reverseCoverageConsistencyPass=true; regressions=[]"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/promote_baseline.py --report projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json --reason \"P0 freshness landed\" --reviewer Codex",
+      "status": "pass",
+      "summary": "promoted WIG golden baseline"
+    }
+  ],
+  "metrics": {
+    "wig.artifactCoverageRate": {
+      "target": ">=0.9",
+      "actual": 0.9091,
+      "status": "pass"
+    },
+    "wig.inputFreshnessPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "wig.staleArtifactCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.reverseCoverageConsistencyPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "children_desk_mat.artifactCoverageRate": {
+      "target": ">=0.9",
+      "actual": 0.0909,
+      "status": "fail"
+    },
+    "children_desk_mat.inputFreshnessPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "children_desk_mat.staleArtifactCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "children_desk_mat.reverseCoverageConsistencyPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-children-artifact-coverage",
+      "blocking": true,
+      "summary": "children_desk_mat artifact root only contains collection/eval files; artifactCoverageRate=0.0909 below TP-P0-4 target"
+    },
+    {
+      "id": "gap-wig-overall-pass-non-p0",
+      "blocking": false,
+      "summary": "WIG overallPass remains false from stricter non-P0 L0/L2 checks"
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P0-4a",
+      "title": "children_desk_mat fixture classification or full chain completion",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P0-4b",
+      "title": "expose reverse consistency in run eval report",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-prep-1",
+      "title": "WIG task brief artifact decision",
+      "blocking": false
+    }
+  ]
+}

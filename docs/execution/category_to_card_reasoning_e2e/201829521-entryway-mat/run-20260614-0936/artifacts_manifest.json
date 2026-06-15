@@ -1,0 +1,44 @@
+{
+  "taskId": "TP-E2E-2m-c-live",
+  "runId": "run-20260614-0936",
+  "status": "blocked",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2m-c",
+  "startedAt": "2026-06-14T09:34:00+08:00",
+  "completedAt": "2026-06-14T09:36:00+08:00",
+  "changedFiles": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260614-0936/"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.json",
+      "validForLiveAcceptance": false,
+      "reason": "All endpoint requests failed with sandbox network Operation not permitted."
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.md",
+      "validForLiveAcceptance": false,
+      "reason": "All endpoint requests failed with sandbox network Operation not permitted."
+    }
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/shelf-market-intelligence/scripts/probe_shelf_data_completeness.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --collection-plan projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json --timeout-sec 45"
+  ],
+  "metrics": {
+    "availableEndpointCount": {"target": ">0", "actual": 0, "status": "blocked", "basis": "sandbox_failure"},
+    "apiErrorEndpointCount": {"target": "real_api_errors_only", "actual": 34, "status": "blocked", "basis": "sandbox_failure"},
+    "ownGoodsSeedSourcePresent": {"target": true, "actual": true, "status": "pass", "basis": "existing_raw"},
+    "rawSecretLeakageCount": {"target": 0, "actual": 0, "status": "pass"}
+  },
+  "gaps": [
+    "Codex sandbox network returned Operation not permitted for all DataAPI calls.",
+    "Escalated network run was rejected by approval backend.",
+    "Current probe output must be overwritten by a user-run live probe before E2E-3."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2m-c-live-manual",
+    "TP-E2E-2m-c-boundary",
+    "TP-E2E-2m-c-a"
+  ]
+}

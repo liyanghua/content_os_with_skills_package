@@ -1,0 +1,101 @@
+{
+  "taskId": "TP-E2E-3b-live",
+  "runId": "run-20260614-1124",
+  "status": "partial_pass",
+  "roadmapRef": "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3b/run-20260614-1040/06_derived_task_packages.md#TP-E2E-3b-live",
+  "startedAt": "2026-06-14T02:59:12Z",
+  "completedAt": "2026-06-14T03:24:53Z",
+  "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+  "changedFiles": [
+    "skills/core/opportunity-score-gate/scripts/build_score_gate_result.py",
+    "skills/core/opportunity-reasoning-report/scripts/build_business_brief.py",
+    "tests/test_opportunity_score_gate_contract.py",
+    "tests/test_business_brief_contract.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/xhs_content_raw_manifest.json",
+      "sha256": "27c4d133687beff97a1af9632daef9593d8c8ef593f3c0df990cf3551ea5d0b1"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_pack.json",
+      "sha256": "871dfe12d99d13c634a83af36a7fc0baf47bd6a51fefadbb51e799d0309cd9e3"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/normalized_fact_matrix.json",
+      "sha256": "66c1414f15977f9e1577d53ed88bd54e3ba9f71363eef2f52a4160ec25a87610"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/insight_findings.json",
+      "sha256": "fa2f13d1f1c85c9a4d4676f0df8e1e04b330392eedea9372c2b006cf96d14274"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/opportunity_optimization_result.json",
+      "sha256": "0f5f5ae997b37cb9f9196129bfc477f1c1a55e7520428742cec2cca5003ca4fe"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/score_gate_result.json",
+      "sha256": "40b7ac9891c54deb59d041385258a2f33fd0353d7b8fa750020a1bb268aa8833"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_quality_report.json",
+      "sha256": "9177e3ce1a92d54da251c54be4cf29f27d3bb1d5366540d777c70fb728c9e773"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json",
+      "sha256": "e84ce6d30859b84e1b2ca1fa0f37e17ebd7ab993a10e2e406cb093f852ca13ac"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/eval/run_eval_report.json",
+      "sha256": "348f97c7ff23842e6c74a9da594f821c170cdc024a38859c968e04e81724c807"
+    }
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_evidence_pack.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-score-gate/scripts/build_score_gate_result.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/build_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --fixture-id entryway_mat",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_xhs_content_collection_tikhub.py tests/test_opportunity_score_gate_contract.py tests/test_business_brief_contract.py tests/test_action_evaluation_skill_contract.py tests/test_opportunity_l2_business_quality_eval.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check"
+  ],
+  "metrics": {
+    "contentNoteCount": 51,
+    "commentCount": 36,
+    "directDemandFactCount": 36,
+    "missingJoinKeyCount": 0,
+    "purchaseBarriers": 1,
+    "negativeExpressionFindings": 1,
+    "validatedOpportunityCount": 1,
+    "candidateOpportunityCount": 7,
+    "qualifiedOpportunityRate": 0.125,
+    "distinctOpportunityRate": 1.0,
+    "reverseEvidenceCoverageRate": 1.0,
+    "scoreGateInputMode": "optimizer_validated",
+    "rankedOpportunityCount": 1,
+    "actionReadyOpportunityRate": 1.0,
+    "actionSpecificityRate": 0.3333,
+    "standaloneActionLeakageCount": 0,
+    "oldCategoryTermLeakageCount": 0,
+    "runEvalOverallPass": false,
+    "inputFreshnessPass": false
+  },
+  "gaps": [
+    "L2 overall false due freshness and legacy artifact coverage.",
+    "Brief opportunity framework is thin without direct P1/P2 opportunity rendering.",
+    "Action specificity below target.",
+    "Business brief validator remains wig-specific.",
+    "DY direct demand remains absent."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3g",
+    "TP-E2E-3h",
+    "TP-E2E-3i",
+    "TP-E2E-3j",
+    "TP-E2E-3k"
+  ]
+}

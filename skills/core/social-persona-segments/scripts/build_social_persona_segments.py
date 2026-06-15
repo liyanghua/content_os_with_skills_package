@@ -7,10 +7,17 @@ import argparse
 import json
 import math
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+CONTENT_OS_ROOT = Path(__file__).resolve().parents[4]
+if str(CONTENT_OS_ROOT) not in sys.path:
+    sys.path.insert(0, str(CONTENT_OS_ROOT))
+
+from skills.shared.contracts.lineage import with_lineage
 
 
 SCHEMA_VERSION = "0.1.0"
@@ -122,12 +129,21 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     rows: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
+    buffer = ""
+    decoder = json.JSONDecoder()
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        if not raw_line.strip():
             continue
-        value = json.loads(line)
+        buffer = f"{buffer}\\n{raw_line}" if buffer else raw_line
+        try:
+            value, end = decoder.raw_decode(buffer)
+        except json.JSONDecodeError:
+            continue
+        if buffer[end:].strip():
+            continue
         if isinstance(value, dict):
             rows.append(value)
+        buffer = ""
     return rows
 
 
@@ -664,6 +680,14 @@ def build_segments(artifact_root: Path) -> dict[str, Any]:
 def build(artifact_root: Path) -> Path:
     doc = build_segments(artifact_root)
     output = artifact_root / "insight/social_persona_segments.json"
+    with_lineage(
+        doc,
+        [
+            artifact_root / "collection/raw_data_manifest.json",
+            artifact_root / "strategy/category_profile.json",
+        ],
+        artifact_root=artifact_root,
+    )
     write_json(output, doc)
     return output
 

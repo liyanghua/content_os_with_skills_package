@@ -1,0 +1,2171 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "action-evaluation",
+  "createdAt": "2026-06-15T03:21:12.573935+00:00",
+  "phase": "TP-P2-2-action-candidate-matrix",
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "summary": {
+    "validatedOpportunityCount": 1,
+    "actionIntentCount": 3,
+    "actionCandidateCount": 3
+  },
+  "actions": [
+    {
+      "actionId": "lane_opportunity_purchase_entry::link_fission",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::link_fission",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "链接裂变/分流测试用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "actionRationale": "链接分流的原因：896924077268、983239253951 需要按关键词、价格、主图、人群和场景拆组，结合 防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。、吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。 观察点击、加购、成交和退款差异。",
+      "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "targetObjects": [
+        {
+          "objectRef": "ev_02341",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02342",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "ownProductTargets": [
+        {
+          "objectRef": "ev_02341",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02342",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "contentAssetTargets": [
+        {
+          "objectRef": "ev_00002",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a251dc30000000017008704",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a251dc30000000017008704",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00004",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a261c80000000002103eb6d",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a261c80000000002103eb6d",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00006",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2964140000000036003e67",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2964140000000036003e67",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00008",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2675ca000000001702d6c2",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2675ca000000001702d6c2",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00010",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2dceff000000001702ba17",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2dceff000000001702ba17",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00012",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2e1512000000002200be11",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2e1512000000002200be11",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00014",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a27937a0000000007027b5c",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a27937a0000000007027b5c",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00016",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a263bbe00000000060341a4",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a263bbe00000000060341a4",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00018",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2cd490000000001702b458",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2cd490000000001702b458",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00020",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2615c600000000080321f0",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2615c600000000080321f0",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00022",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2b47c10000000017029f8c",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2b47c10000000017029f8c",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00024",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2be7b600000000350291dc",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2be7b600000000350291dc",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00026",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a26c5480000000022014b2f",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a26c5480000000022014b2f",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00028",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a28b6a7000000001c0266c3",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a28b6a7000000001c0266c3",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00030",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a28f2f10000000017009c66",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a28f2f10000000017009c66",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00032",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a29160e00000000160275f5",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a29160e00000000160275f5",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00034",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2591b4000000001702ea2f",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2591b4000000001702ea2f",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00036",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a262fde000000000803c6d9",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a262fde000000000803c6d9",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "985263899625",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "985263899625",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1010387414545",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1010387414545",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "995655083626",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "995655083626",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1029624640291",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1029624640291",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1026895269673",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1026895269673",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "922412462689",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "922412462689",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkTargets": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "985263899625",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "985263899625",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1010387414545",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1010387414545",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "995655083626",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "995655083626",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1029624640291",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1029624640291",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1026895269673",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1026895269673",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "922412462689",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "922412462689",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "referenceEvidence": [
+        {
+          "objectRef": "ev_02343",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "slip_proof",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02344",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "water_absorb",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02345",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "mud_scraping",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "刮泥除尘证明 / 竞品/top 商品已有刮泥除尘证明表达（34个样本），当前自有商品文本未覆盖该证明。 / 除尘 / 蹭土 / 刮泥 / 刮沙 / 刮泥除尘证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02346",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "size_fit",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "尺寸适配证明 / 竞品/top 商品的尺寸适配证明表达样本更多（竞品67个，自有2个），需补强自有承接证明。 / 定制 / 裁剪 / 可裁剪 / 尺寸 / 适配 / 自由裁剪 / 尺寸适配证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02347",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "door_clearance",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "门缝高度证明 / 竞品/top 商品已有门缝高度证明表达（9个样本），当前自有商品文本未覆盖该证明。 / 厚度 / 门缝高度证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02348",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "easy_clean",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "易清洁证明 / 竞品/top 商品的易清洁证明表达样本更多（竞品68个，自有1个），需补强自有承接证明。 / 耐脏 / 易打理 / 好打理 / 易清洁 / 擦洗 / 易清洁证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02349",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "material_proof",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "材质证明 / 竞品/top 商品的材质证明表达样本更多（竞品46个，自有1个），需补强自有承接证明。 / 材质 / 剑麻 / 橡胶 / PVC / pvc / 绒面 / 材质证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02350",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "style_atmosphere",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "颜值风格证明 / 竞品/top 商品的颜值风格证明表达样本更多（竞品97个，自有2个），需补强自有承接证明。 / 高级 / 氛围 / 轻奢 / 颜值 / 卡通 / 玄关 / 美学 / 奶油 / 风格 / 颜值风格证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_02341",
+          "ev_02342",
+          "ev_00002",
+          "ev_00004",
+          "ev_00006",
+          "ev_00008",
+          "ev_00010",
+          "ev_00012",
+          "ev_00014",
+          "ev_00016",
+          "ev_00018",
+          "ev_00020",
+          "ev_00022",
+          "ev_00024",
+          "ev_00026",
+          "ev_00028",
+          "ev_00030",
+          "ev_00032",
+          "ev_00034",
+          "ev_00036"
+        ],
+        "targetObjectRefs": [
+          "ev_02341",
+          "ev_02342"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02343",
+          "ev_02344",
+          "ev_02345",
+          "ev_02346",
+          "ev_02347",
+          "ev_02348",
+          "ev_02349",
+          "ev_02350"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "low"
+      },
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "trendProxy",
+        "verifiedDemand",
+        "ownCoverage",
+        "metricEvidence",
+        "reverseEvidence"
+      ],
+      "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力"
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "title_optimizer",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::title_optimizer",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "标题/首屏表达优化用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "actionRationale": "标题/首屏优化的原因：896924077268、983239253951 需要把自有表达与 985263899625、848302645985 和 防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。、吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。 对齐，先验证关键词、证明词和首屏卖点是否提升点击与加购。",
+      "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "targetObjects": [
+        {
+          "objectRef": "ev_02341",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02342",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "ownProductTargets": [
+        {
+          "objectRef": "ev_02341",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02342",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "contentAssetTargets": [],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "985263899625",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "985263899625",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1010387414545",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1010387414545",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "995655083626",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "995655083626",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1029624640291",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1029624640291",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1026895269673",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1026895269673",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "922412462689",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "922412462689",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkTargets": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "985263899625",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "985263899625",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1010387414545",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1010387414545",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "995655083626",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "995655083626",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1029624640291",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1029624640291",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1026895269673",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1026895269673",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "922412462689",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "922412462689",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "referenceEvidence": [
+        {
+          "objectRef": "ev_02343",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "slip_proof",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02344",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "water_absorb",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02345",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "mud_scraping",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "刮泥除尘证明 / 竞品/top 商品已有刮泥除尘证明表达（34个样本），当前自有商品文本未覆盖该证明。 / 除尘 / 蹭土 / 刮泥 / 刮沙 / 刮泥除尘证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02346",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "size_fit",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "尺寸适配证明 / 竞品/top 商品的尺寸适配证明表达样本更多（竞品67个，自有2个），需补强自有承接证明。 / 定制 / 裁剪 / 可裁剪 / 尺寸 / 适配 / 自由裁剪 / 尺寸适配证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02347",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "door_clearance",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "门缝高度证明 / 竞品/top 商品已有门缝高度证明表达（9个样本），当前自有商品文本未覆盖该证明。 / 厚度 / 门缝高度证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02348",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "easy_clean",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "易清洁证明 / 竞品/top 商品的易清洁证明表达样本更多（竞品68个，自有1个），需补强自有承接证明。 / 耐脏 / 易打理 / 好打理 / 易清洁 / 擦洗 / 易清洁证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02349",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "material_proof",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "材质证明 / 竞品/top 商品的材质证明表达样本更多（竞品46个，自有1个），需补强自有承接证明。 / 材质 / 剑麻 / 橡胶 / PVC / pvc / 绒面 / 材质证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02350",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "style_atmosphere",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "颜值风格证明 / 竞品/top 商品的颜值风格证明表达样本更多（竞品97个，自有2个），需补强自有承接证明。 / 高级 / 氛围 / 轻奢 / 颜值 / 卡通 / 玄关 / 美学 / 奶油 / 风格 / 颜值风格证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_02341",
+          "ev_02342",
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146",
+          "ev_00147",
+          "ev_00148",
+          "ev_00149",
+          "ev_00150",
+          "ev_00151",
+          "ev_00152",
+          "ev_00153",
+          "ev_00154",
+          "ev_00155",
+          "ev_00156"
+        ],
+        "targetObjectRefs": [
+          "ev_02341",
+          "ev_02342"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02343",
+          "ev_02344",
+          "ev_02345",
+          "ev_02346",
+          "ev_02347",
+          "ev_02348",
+          "ev_02349",
+          "ev_02350"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "low"
+      },
+      "validationMetric": {
+        "intent": "点击率、搜索进店率、加购率、咨询率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "trendProxy",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率"
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::content_script",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "content_script",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::content_script",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "内容种草脚本框架用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "actionRationale": "内容脚本的原因：6a251dc30000000017008704、6a261c80000000002103eb6d 指向用户需要在场景里看见证明镜头，脚本应围绕 防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。、吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。 展示，并用互动、评论购买询问和链接点击验证。",
+      "targetObjectIntent": "XHS/DY 内容脚本框架、场景证明任务和购买入口表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "targetObjects": [
+        {
+          "objectRef": "ev_00001",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a251dc30000000017008704",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "6667a7820000000003032264"
+          },
+          "label": "6a251dc30000000017008704",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00003",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a261c80000000002103eb6d",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "69fa9fa40000000001007400"
+          },
+          "label": "6a261c80000000002103eb6d",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00005",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2964140000000036003e67",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "62a89a89000000001b02a6d8"
+          },
+          "label": "6a2964140000000036003e67",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00007",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2675ca000000001702d6c2",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "67f728f4000000000e02d960"
+          },
+          "label": "6a2675ca000000001702d6c2",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00009",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2dceff000000001702ba17",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "58c1ec7c37cec91c10122c1b"
+          },
+          "label": "6a2dceff000000001702ba17",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00011",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2e1512000000002200be11",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5cbaab8a000000001202112a"
+          },
+          "label": "6a2e1512000000002200be11",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00013",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a27937a0000000007027b5c",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "60a53fb30000000001000199"
+          },
+          "label": "6a27937a0000000007027b5c",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00015",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a263bbe00000000060341a4",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5fcb279a000000000101e29d"
+          },
+          "label": "6a263bbe00000000060341a4",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00017",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2cd490000000001702b458",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "55bcc60262a60c10c8802c9d"
+          },
+          "label": "6a2cd490000000001702b458",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00019",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2615c600000000080321f0",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "626740a80000000021029944"
+          },
+          "label": "6a2615c600000000080321f0",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00021",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2b47c10000000017029f8c",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "558f97cc62a60c7a0ff8bbd5"
+          },
+          "label": "6a2b47c10000000017029f8c",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00023",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2be7b600000000350291dc",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5b722ca90bfff70001188ed3"
+          },
+          "label": "6a2be7b600000000350291dc",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00025",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a26c5480000000022014b2f",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "606ae2600000000001005c5a"
+          },
+          "label": "6a26c5480000000022014b2f",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00027",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a28b6a7000000001c0266c3",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5bd78a485af0c4000147a3cc"
+          },
+          "label": "6a28b6a7000000001c0266c3",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00029",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a28f2f10000000017009c66",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "60c1b9d7000000000100a72c"
+          },
+          "label": "6a28f2f10000000017009c66",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00031",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a29160e00000000160275f5",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "67641dda0000000018015621"
+          },
+          "label": "6a29160e00000000160275f5",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00033",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2591b4000000001702ea2f",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5d1f75a0000000001601a44a"
+          },
+          "label": "6a2591b4000000001702ea2f",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00035",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a262fde000000000803c6d9",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5b62b1f511be100e3bbec2ae"
+          },
+          "label": "6a262fde000000000803c6d9",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "ownProductTargets": [
+        {
+          "objectRef": "ev_02341",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02342",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "contentAssetTargets": [
+        {
+          "objectRef": "ev_00001",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a251dc30000000017008704",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "6667a7820000000003032264"
+          },
+          "label": "6a251dc30000000017008704",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00003",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a261c80000000002103eb6d",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "69fa9fa40000000001007400"
+          },
+          "label": "6a261c80000000002103eb6d",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00005",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2964140000000036003e67",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "62a89a89000000001b02a6d8"
+          },
+          "label": "6a2964140000000036003e67",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00007",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2675ca000000001702d6c2",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "67f728f4000000000e02d960"
+          },
+          "label": "6a2675ca000000001702d6c2",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00009",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2dceff000000001702ba17",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "58c1ec7c37cec91c10122c1b"
+          },
+          "label": "6a2dceff000000001702ba17",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00011",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2e1512000000002200be11",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5cbaab8a000000001202112a"
+          },
+          "label": "6a2e1512000000002200be11",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00013",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a27937a0000000007027b5c",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "60a53fb30000000001000199"
+          },
+          "label": "6a27937a0000000007027b5c",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00015",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a263bbe00000000060341a4",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5fcb279a000000000101e29d"
+          },
+          "label": "6a263bbe00000000060341a4",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00017",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2cd490000000001702b458",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "55bcc60262a60c10c8802c9d"
+          },
+          "label": "6a2cd490000000001702b458",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00019",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2615c600000000080321f0",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "626740a80000000021029944"
+          },
+          "label": "6a2615c600000000080321f0",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00021",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2b47c10000000017029f8c",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "558f97cc62a60c7a0ff8bbd5"
+          },
+          "label": "6a2b47c10000000017029f8c",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00023",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2be7b600000000350291dc",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5b722ca90bfff70001188ed3"
+          },
+          "label": "6a2be7b600000000350291dc",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00025",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a26c5480000000022014b2f",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "606ae2600000000001005c5a"
+          },
+          "label": "6a26c5480000000022014b2f",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00027",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a28b6a7000000001c0266c3",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5bd78a485af0c4000147a3cc"
+          },
+          "label": "6a28b6a7000000001c0266c3",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00029",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a28f2f10000000017009c66",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "60c1b9d7000000000100a72c"
+          },
+          "label": "6a28f2f10000000017009c66",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00031",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a29160e00000000160275f5",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "67641dda0000000018015621"
+          },
+          "label": "6a29160e00000000160275f5",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00033",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2591b4000000001702ea2f",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5d1f75a0000000001601a44a"
+          },
+          "label": "6a2591b4000000001702ea2f",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00035",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a262fde000000000803c6d9",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs",
+            "authorUserId": "5b62b1f511be100e3bbec2ae"
+          },
+          "label": "6a262fde000000000803c6d9",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "985263899625",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "985263899625",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1010387414545",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1010387414545",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "995655083626",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "995655083626",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1029624640291",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1029624640291",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1026895269673",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1026895269673",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "922412462689",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "922412462689",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkTargets": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "985263899625",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "985263899625",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1010387414545",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1010387414545",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "995655083626",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "995655083626",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1029624640291",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1029624640291",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1026895269673",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1026895269673",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "922412462689",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_speed_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "922412462689",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "referenceEvidence": [
+        {
+          "objectRef": "ev_02343",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "slip_proof",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02344",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "water_absorb",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02345",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "mud_scraping",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "刮泥除尘证明 / 竞品/top 商品已有刮泥除尘证明表达（34个样本），当前自有商品文本未覆盖该证明。 / 除尘 / 蹭土 / 刮泥 / 刮沙 / 刮泥除尘证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02346",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "size_fit",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "尺寸适配证明 / 竞品/top 商品的尺寸适配证明表达样本更多（竞品67个，自有2个），需补强自有承接证明。 / 定制 / 裁剪 / 可裁剪 / 尺寸 / 适配 / 自由裁剪 / 尺寸适配证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02347",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "door_clearance",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "门缝高度证明 / 竞品/top 商品已有门缝高度证明表达（9个样本），当前自有商品文本未覆盖该证明。 / 厚度 / 门缝高度证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02348",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "easy_clean",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "易清洁证明 / 竞品/top 商品的易清洁证明表达样本更多（竞品68个，自有1个），需补强自有承接证明。 / 耐脏 / 易打理 / 好打理 / 易清洁 / 擦洗 / 易清洁证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02349",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "material_proof",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "材质证明 / 竞品/top 商品的材质证明表达样本更多（竞品46个，自有1个），需补强自有承接证明。 / 材质 / 剑麻 / 橡胶 / PVC / pvc / 绒面 / 材质证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02350",
+          "objectType": "gap",
+          "joinKeys": {
+            "categoryId": "201829521",
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": "style_atmosphere",
+            "artifactRef": "shelf/own_competitor_proof_matrix.json"
+          },
+          "label": "颜值风格证明 / 竞品/top 商品的颜值风格证明表达样本更多（竞品97个，自有2个），需补强自有承接证明。 / 高级 / 氛围 / 轻奢 / 颜值 / 卡通 / 玄关 / 美学 / 奶油 / 风格 / 颜值风格证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_02351",
+          "ev_02352",
+          "ev_00001",
+          "ev_00003",
+          "ev_00005",
+          "ev_00007",
+          "ev_00009",
+          "ev_00011",
+          "ev_00013",
+          "ev_00015",
+          "ev_00017",
+          "ev_00019",
+          "ev_00021",
+          "ev_00023",
+          "ev_00025",
+          "ev_00027",
+          "ev_00029",
+          "ev_00031",
+          "ev_00033",
+          "ev_00035"
+        ],
+        "targetObjectRefs": [
+          "ev_00001",
+          "ev_00003",
+          "ev_00005",
+          "ev_00007",
+          "ev_00009",
+          "ev_00011",
+          "ev_00013",
+          "ev_00015",
+          "ev_00017",
+          "ev_00019",
+          "ev_00021",
+          "ev_00023",
+          "ev_00025",
+          "ev_00027",
+          "ev_00029",
+          "ev_00031",
+          "ev_00033",
+          "ev_00035"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02343",
+          "ev_02344",
+          "ev_02345",
+          "ev_02346",
+          "ev_02347",
+          "ev_02348",
+          "ev_02349",
+          "ev_02350"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "low"
+      },
+      "validationMetric": {
+        "intent": "完播率、互动率、评论购买询问、链接点击率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "scenarioPreference",
+        "contentExpressionPreference",
+        "visualProof"
+      ],
+      "expectedBusinessEffect": "用真实入户、雨天湿鞋、泥沙和清洁场景降低理解成本"
+    }
+  ],
+  "quality": {
+    "overallPass": true,
+    "issues": [],
+    "warnings": [
+      "Final action readiness is deferred to TP-P2-3."
+    ],
+    "actionEvidenceBundleCompleteRate": 1.0,
+    "readinessFinalized": false,
+    "missingActionIntentOpportunityIds": []
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "insight/opportunity_optimization_result.json",
+        "sha256": "74ff6a49549dbadbcb398f0ce73f84abf1293b22e69699ea8f788f7cf138cfbb",
+        "generatedAt": "2026-06-15T02:38:48.869053+00:00",
+        "artifactType": "opportunity_optimization_result"
+      },
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "deebd5954d47b611da23d7014d5dbd689ac514271f36392e2b6a6d95ba48747b",
+        "generatedAt": "2026-06-15T02:38:24.341018+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "ea32b486d3dbfcc876cad7e481a04b1b7241f736166a3b3e8e8a54b849e02328",
+        "generatedAt": "2026-06-15T02:38:34.490451+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "opportunity/score_gate_result.json",
+        "sha256": "744445f4ea39c3f70a9dd4059d51a9ff2224d28358bd71450e003c1cd072f67f",
+        "generatedAt": "2026-06-14T05:40:34.430902+00:00",
+        "artifactType": "score_gate_result"
+      }
+    ]
+  }
+}

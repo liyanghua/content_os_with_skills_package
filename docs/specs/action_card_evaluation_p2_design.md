@@ -396,10 +396,13 @@ standaloneActionLeakageCount
 
 ```text
 actionReadyOpportunityRate =
-count(valid opportunities with >=1 rendered action card where readiness in {action_ready, proof_ready})
+count(distinct opportunityIdentityKey of valid opportunities
+      where ∃ rendered action card with readiness ∈ {action_ready, proof_ready})
 /
-count(valid opportunities)
+validDistinctOpportunityCount
 ```
+
+> 分母与 L2 spec §2.2 `validDistinctOpportunityCount` 同源，按 `opportunityIdentityKey` 去重；duplicateVariant 不计分母也不计分子。canonical 定义以 L2 spec 为准，本节为对齐复述。
 
 判定：
 
@@ -410,6 +413,8 @@ count(valid opportunities)
 ```
 
 ### 9.2 Key Diagnostics
+
+> 分级说明：本节 5 项均为 P2 报告的关键诊断，写入 `action_quality_report`；在 L2 评估中按 `opportunity_l2_business_quality_eval_spec.md` §2.3 引用，`actionReadyOpportunityRate / actionSpecificityRate` 失分时由本节提供根因。`actionSpecificityRate` 的 canonical 公式以本节为准（`actionSpecificEvidenceRefs ≠ ∅`，不能用 `actionEvidenceBundle` 容器整体存在替代）。
 
 #### `actionSpecificityRate`
 
@@ -615,8 +620,8 @@ rg -n "actionIntent|verifiableActionCandidates|actionEvidenceBundle|actionReadyO
 验收：
 
 ```text
-action_ready 动作必须有 actionSpecificEvidenceRefs、targetObjects、validationMetric、exitCriteria
-proof_ready 动作必须有 missingProofTasks 或 dataRequirements
+action_ready 动作必须有 actionSpecificEvidenceRefs、targetObjects、validationMetric AND exitCriteria
+proof_ready 动作必须有 missingProofTasks 或 dataRequirements、可先推进的小样本验证边界、且禁止用于全量放大
 data_needed / blocked 不进入业务简报动作卡
 ```
 

@@ -1,0 +1,87 @@
+{
+  "taskId": "TP-E2E-2m",
+  "runId": "run-20260612-2237",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2m",
+  "startedAt": "2026-06-12T22:37:00+08:00",
+  "completedAt": "2026-06-12T22:58:10+08:00",
+  "changedFiles": [
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+    "skills/core/shelf-market-intelligence/scripts/probe_shelf_data_completeness.py",
+    "skills/core/shelf-market-intelligence/SKILL.md",
+    "skills/core/shelf-market-intelligence/skill_manifest.json",
+    "tests/test_shelf_data_completeness_probe_contract.py",
+    "tests/test_shelf_collection_runner_contract.py"
+  ],
+  "inputArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/trigger_keyword_plan.json",
+    "DataAPI/智能体数仓完整接口文档_整理版.md"
+  ],
+  "generatedArtifacts": [
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/artifacts_manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_data_completeness_probe_contract.py -q",
+      "status": "failed_expected_red",
+      "summary": "1 failed; FileNotFoundError for missing probe_shelf_data_completeness.py"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_data_completeness_probe_contract.py tests/test_dataapi_keyword_runner_contract.py tests/test_shelf_collection_runner_contract.py -q",
+      "status": "passed",
+      "summary": "12 passed"
+    },
+    {
+      "command": "python3 skills/adapters/validate_skill_manifests.py",
+      "status": "passed",
+      "summary": "ok: 43 manifests validated"
+    },
+    {
+      "command": "python3 skills/adapters/hermes_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "command": "python3 skills/adapters/openclaw_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "probeRunnerImplemented": {"target": true, "actual": true, "status": "pass"},
+    "candidateEndpointCount": {"target": 20, "actual": 33, "status": "pass", "basis": "synthetic"},
+    "probeAttemptCoverageRate": {"target": 0.8, "actual": 1.0, "status": "pass", "basis": "synthetic"},
+    "gapReasonCoverageRate": {"target": 1.0, "actual": 1.0, "status": "pass", "basis": "synthetic"},
+    "downstreamRoleCoverageRate": {"target": 1.0, "actual": 1.0, "status": "pass", "basis": "synthetic"},
+    "rawSecretLeakageCount": {"target": 0, "actual": 0, "status": "pass", "basis": "synthetic"},
+    "sampleDataSubstitutionCount": {"target": 0, "actual": 0, "status": "pass"}
+  },
+  "gaps": [
+    "Live DataAPI shelf completeness probe not executed in this run; real endpoint availability remains pending.",
+    "Follow-up live review found parameter/url/status taxonomy calibration gaps; split TP-E2E-2m-a."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2m-a",
+    "TP-E2E-2m-live",
+    "TP-E2E-2n",
+    "TP-E2E-2o",
+    "TP-E2E-2p",
+    "TP-E2E-2q"
+  ],
+  "hashes": {
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md": "9ec127535e0ba1f6f27d26b61e7c5fa8e2c0895088f1996d1e329e69647824dc",
+    "skills/core/shelf-market-intelligence/scripts/probe_shelf_data_completeness.py": "19211809bdae05fe7848f7ade87dcbff53bbfa11b9f7627d2f7af432cddd2660",
+    "skills/core/shelf-market-intelligence/SKILL.md": "4bb96a52348cd2aba802960765e528edcce62d041b1008f36aebbc5e1ecb1218",
+    "skills/core/shelf-market-intelligence/skill_manifest.json": "8396cd4f511c2306e3f35dcbe85425cc73aae5ee069e5f221179a337d08989b5",
+    "tests/test_shelf_data_completeness_probe_contract.py": "c6b5a2f7bf949ff7c081761b556d53608a3929ce517ce559525167f09a91d4c5",
+    "tests/test_shelf_collection_runner_contract.py": "fb00e00c86d39e992266dc9cac3810e86e54f83997ee8d5233c4dc26f5e46f5b"
+  }
+}

@@ -1,0 +1,1819 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "e2e_201829521",
+  "briefMode": "e2e_direct_p1_p2",
+  "createdAt": "2026-06-15T01:35:25.973162+00:00",
+  "sourceRefs": {
+    "opportunityInsightReportRef": "opportunity/opportunity_insight_report.json",
+    "opportunityStandardGateRef": "opportunity/opportunity_standard_gate.json",
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+    "actionQualityReportRef": "opportunity/action_quality_report.json",
+    "categoryProfileRef": "strategy/category_profile.json"
+  },
+  "visibilityPolicy": {
+    "minVisibleOpportunityScore": 70,
+    "hiddenReason": "score_below_threshold"
+  },
+  "oneLineConclusions": [
+    {
+      "opportunityId": "opportunity_gate_001",
+      "category": "入户地垫",
+      "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+      "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+      "personaDescription": "新家装修/玄关软装用户",
+      "personaSegment": "新家装修/玄关软装用户",
+      "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "score": 36,
+      "scoreBandLabel": "低",
+      "opportunityStrength": "低等级候选（36分）",
+      "visibleInBusinessBrief": false,
+      "hiddenReason": "score_below_threshold",
+      "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+      "opportunityFramework": [
+        {
+          "label": "痛点陈述",
+          "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+        },
+        {
+          "label": "需求证据",
+          "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+        },
+        {
+          "label": "趋势信号",
+          "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+        },
+        {
+          "label": "竞争空白",
+          "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+        },
+        {
+          "label": "我方承接现状",
+          "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+        },
+        {
+          "label": "优化后承接",
+          "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+        },
+        {
+          "label": "先验证什么",
+          "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+        }
+      ],
+      "ratingBasisSummary": [
+        {
+          "dimension": "需求强度",
+          "status": "中",
+          "evidenceCount": 1,
+          "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+        },
+        {
+          "dimension": "趋势确定性",
+          "status": "中",
+          "evidenceCount": 1,
+          "text": "趋势确定性：有关键词/货架代理信号"
+        },
+        {
+          "dimension": "视觉吸引",
+          "status": "弱",
+          "evidenceCount": 0,
+          "text": "视觉吸引：缺自有/竞品证明素材拆解"
+        },
+        {
+          "dimension": "货架承接",
+          "status": "弱",
+          "evidenceCount": 0,
+          "text": "货架承接：缺自有商品池/货号边界证据"
+        },
+        {
+          "dimension": "我方适配",
+          "status": "弱",
+          "evidenceCount": 0,
+          "text": "我方适配：需绑定自有 SKU、店铺和链接"
+        }
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "新家装修/玄关软装用户"
+          },
+          {
+            "label": "场景",
+            "value": "入户门/玄关进门场景"
+          },
+          {
+            "label": "问题",
+            "value": "购买入口、规格尺寸、证明不足"
+          },
+          {
+            "label": "工艺",
+            "value": "防滑、吸水、刮泥、易清洁"
+          },
+          {
+            "label": "风格",
+            "value": "玄关软装、耐脏、家居氛围"
+          }
+        ]
+      }
+    }
+  ],
+  "opportunityGroups": {
+    "validatedOpportunities": [],
+    "candidateOpportunities": [
+      {
+        "opportunityId": "opportunity_gate_001",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_002",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "新家装修/玄关软装用户 × 雨雪湿鞋吸水场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_003",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "颜值氛围型家居用户 × 入户门/玄关进门场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_004",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "颜值氛围型家居用户 × 雨雪湿鞋吸水场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_005",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "浴室/湿区防滑吸水用户 × 入户门/玄关进门场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_006",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "浴室/湿区防滑吸水用户 × 雨雪湿鞋吸水场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_007",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "宠物家庭入户清洁用户 × 入户门/玄关进门场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_008",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "宠物家庭入户清洁用户 × 雨雪湿鞋吸水场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_009",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "雨雪泥沙清洁用户 × 入户门/玄关进门场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_010",
+        "businessReadiness": "candidate_needs_proof",
+        "title": "雨雪泥沙清洁用户 × 雨雪湿鞋吸水场景",
+        "score": 90,
+        "visibleInBusinessBrief": true,
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜购买入口需求：链接｜新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "scenarioDescription": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 36,
+          "scoreBandLabel": "低",
+          "opportunityStrength": "低等级候选（36分）",
+          "visibleInBusinessBrief": false,
+          "hiddenReason": "score_below_threshold",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。",
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "需求证据",
+              "value": "有场景相关用户原话或负向表达支撑，需求可进入机会门。"
+            },
+            {
+              "label": "趋势信号",
+              "value": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。"
+            },
+            {
+              "label": "竞争空白",
+              "value": "缺自有/竞品防滑、吸水、尺寸、门缝高度等证明表达拆解"
+            },
+            {
+              "label": "我方承接现状",
+              "value": "动作已有目标对象，但自有商品池/店铺/货号边界证据不足"
+            },
+            {
+              "label": "优化后承接",
+              "value": "先把自有 SKU、链接组、竞品证明和验证指标绑定到同一机会路径"
+            },
+            {
+              "label": "先验证什么",
+              "value": "先验证链接点击率、加购率、咨询关键词和退款/负向咨询变化"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "需求强度",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "dimension": "趋势确定性",
+              "status": "中",
+              "evidenceCount": 1,
+              "text": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "dimension": "视觉吸引",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "dimension": "货架承接",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "dimension": "我方适配",
+              "status": "弱",
+              "evidenceCount": 0,
+              "text": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "问题",
+                "value": "购买入口、规格尺寸、证明不足"
+              },
+              {
+                "label": "工艺",
+                "value": "防滑、吸水、刮泥、易清洁"
+              },
+              {
+                "label": "风格",
+                "value": "玄关软装、耐脏、家居氛围"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [
+          "补我方与竞品的证明/表达差异拆解"
+        ],
+        "readinessReasons": [
+          "已验证需求和趋势代理存在，但自有/竞品承接证明不足"
+        ],
+        "actionCards": []
+      }
+    ],
+    "duplicateVariants": [],
+    "rejectedOpportunities": []
+  },
+  "marketTrendBrief": [
+    {
+      "trend": "趋势：关键词和货架代理显示入户地垫有承接潜力，但不能单独证明需求成立。",
+      "scenarioDemand": "场景：新家装修、玄关软装、雨雪湿鞋、宠物家庭和泥沙清洁场景均进入待补证候选。",
+      "visualAttraction": "视觉吸引点：需要补防滑、吸水、门缝高度、易清洁等证明素材。"
+    }
+  ],
+  "opportunityDetails": [
+    {
+      "opportunityId": "opportunity_gate_001",
+      "title": "待补证机会卡：购买入口与证明承接",
+      "sections": [
+        {
+          "title": "一句话决策",
+          "rows": [
+            {
+              "label": "结论",
+              "value": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 当前不是正式机会，是待补证机会候选（36分）。"
+            }
+          ]
+        },
+        {
+          "title": "5 维业务进度",
+          "rows": [
+            {
+              "label": "需求强度",
+              "value": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+            },
+            {
+              "label": "趋势确定性",
+              "value": "趋势确定性：有关键词/货架代理信号"
+            },
+            {
+              "label": "视觉吸引",
+              "value": "视觉吸引：缺自有/竞品证明素材拆解"
+            },
+            {
+              "label": "货架承接",
+              "value": "货架承接：缺自有商品池/货号边界证据"
+            },
+            {
+              "label": "我方适配",
+              "value": "我方适配：需绑定自有 SKU、店铺和链接"
+            }
+          ]
+        },
+        {
+          "title": "补证待办",
+          "rows": [
+            {
+              "label": "证明标准",
+              "value": "防滑：真实使用场景、材质/底部结构、评价/问大家/客服中的防滑反馈；吸水：雨雪天/湿鞋场景、吸水演示素材、评价/问大家中的吸水反馈；刮泥/除尘：鞋底泥沙场景、表面纹理/材质说明、买家秀或评论反馈；门缝高度：厚度参数、开门不卡门演示、尺寸适配说明；易清洁：冲洗/擦洗演示、材质说明、评价反馈"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "readyTodos": {
+    "shelfSide": [
+      "补自有商品池/店铺/货号边界"
+    ],
+    "contentSide": [
+      "补防滑、吸水、门缝高度证明素材"
+    ]
+  },
+  "actionCards": [
+    {
+      "actionId": "lane_opportunity_purchase_entry::link_fission",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "actionType": "link_fission",
+      "title": "动作卡：链接分流测试",
+      "actionReadiness": "action_ready",
+      "readinessLabel": "可立即行动",
+      "actionSpecificityStatus": "action_specific",
+      "targetScopeLabel": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "actionRationale": "链接裂变/分流测试用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "executionBoundary": "只做小样验证；缺自有商品边界和竞品证明拆解前，不进入正式机会放大",
+      "validationMetric": "链接点击率、加购率、成交率、退款率、咨询关键词",
+      "exitCriteria": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+      "sections": [
+        {
+          "title": "动作定义",
+          "rows": [
+            {
+              "label": "针对对象",
+              "value": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质"
+            }
+          ]
+        },
+        {
+          "title": "行动依据",
+          "rows": [
+            {
+              "label": "裂变测试依据",
+              "value": "链接裂变/分流测试用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            }
+          ]
+        },
+        {
+          "title": "现在怎么做",
+          "rows": [
+            {
+              "label": "做法",
+              "value": "围绕目标对象做小样验证，不扩大到正式投放"
+            }
+          ]
+        },
+        {
+          "title": "先补什么",
+          "rows": [
+            {
+              "label": "需补数据",
+              "value": "SKU/货号/链接列表；标题变量、主图变量、价格变量；点击、加购、成交、退款指标"
+            }
+          ]
+        },
+        {
+          "title": "做完看什么",
+          "rows": [
+            {
+              "label": "验证指标",
+              "value": "链接点击率、加购率、成交率、退款率、咨询关键词"
+            }
+          ]
+        },
+        {
+          "title": "链接裂变方案",
+          "rows": [
+            {
+              "label": "本机会推荐拆分维度",
+              "value": "词、价、图、人、场、性"
+            },
+            {
+              "label": "裂变依据",
+              "value": "用户已出现购买入口/规格信息需求，但不同场景和卖点承接效率未知"
+            },
+            {
+              "label": "做法",
+              "value": "标题至少 2 个关键词不同；主图/详情错开；SKU 命名不同；真实货号分开；上架错峰"
+            }
+          ]
+        }
+      ],
+      "targetProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "896924077268",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        },
+        {
+          "goodsId": "983239253951",
+          "title": "983239253951",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        },
+        {
+          "goodsId": "6a251dc30000000017008704",
+          "title": "6a251dc30000000017008704",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        }
+      ],
+      "benchmarkProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "896924077268",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        },
+        {
+          "goodsId": "709649855332",
+          "title": "709649855332",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        },
+        {
+          "goodsId": "848302645985",
+          "title": "848302645985",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        }
+      ],
+      "linkVariantPlan": [
+        {
+          "dimension": "词",
+          "splitBasis": "入户地垫 / 吸水地垫 / 防滑地垫",
+          "method": "标题和链接名分别突出入户、吸水、防滑，不同链接绑定不同主图和 SKU 组"
+        },
+        {
+          "dimension": "价",
+          "splitBasis": "低价承接款 / 标杆价格款",
+          "method": "同一卖点下分价格带链接，观察点击、加购、退款差异"
+        },
+        {
+          "dimension": "图",
+          "splitBasis": "雨雪湿鞋 / 玄关软装 / 防滑底部",
+          "method": "主图分别展示湿鞋吸水、入户效果、底部防滑证明"
+        },
+        {
+          "dimension": "人",
+          "splitBasis": "新家装修 / 宠物家庭 / 雨雪泥沙清洁",
+          "method": "链接名和详情首屏绑定不同人群场景"
+        },
+        {
+          "dimension": "场",
+          "splitBasis": "玄关进门 / 雨雪湿鞋 / 泥沙清洁",
+          "method": "每个场景独立承接标题、主图、详情证明和 SKU 组"
+        },
+        {
+          "dimension": "性",
+          "splitBasis": "防滑 / 吸水 / 易清洁",
+          "method": "卖点不复用同一词，分别绑定 proof standard 和验证指标"
+        }
+      ]
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "actionType": "title_optimizer",
+      "title": "动作卡：标题与首屏表达优化",
+      "actionReadiness": "action_ready",
+      "readinessLabel": "可立即行动",
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "targetScopeLabel": "自有商品标题、链接名或首屏卖点表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "actionRationale": "标题/首屏表达优化用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "executionBoundary": "只做小样验证；缺自有商品边界和竞品证明拆解前，不进入正式机会放大",
+      "validationMetric": "点击率、搜索进店率、加购率、咨询率",
+      "exitCriteria": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+      "sections": [
+        {
+          "title": "动作定义",
+          "rows": [
+            {
+              "label": "针对对象",
+              "value": "自有商品标题、链接名或首屏卖点表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质"
+            }
+          ]
+        },
+        {
+          "title": "行动依据",
+          "rows": [
+            {
+              "label": "标题表达依据",
+              "value": "标题/首屏表达优化用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            }
+          ]
+        },
+        {
+          "title": "现在怎么做",
+          "rows": [
+            {
+              "label": "做法",
+              "value": "围绕目标对象做小样验证，不扩大到正式投放"
+            }
+          ]
+        },
+        {
+          "title": "先补什么",
+          "rows": [
+            {
+              "label": "需补数据",
+              "value": "自有商品标题、主图、价格、点击、加购、成交数据；竞品标题、搜索词和价格带参照"
+            }
+          ]
+        },
+        {
+          "title": "做完看什么",
+          "rows": [
+            {
+              "label": "验证指标",
+              "value": "点击率、搜索进店率、加购率、咨询率"
+            }
+          ]
+        }
+      ],
+      "targetProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "896924077268",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        },
+        {
+          "goodsId": "983239253951",
+          "title": "983239253951",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        },
+        {
+          "goodsId": "6a251dc30000000017008704",
+          "title": "6a251dc30000000017008704",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        }
+      ],
+      "benchmarkProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "896924077268",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        },
+        {
+          "goodsId": "709649855332",
+          "title": "709649855332",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        },
+        {
+          "goodsId": "848302645985",
+          "title": "848302645985",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        }
+      ]
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::content_script",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "actionType": "content_script",
+      "title": "动作卡：内容种草脚本",
+      "actionReadiness": "action_ready",
+      "readinessLabel": "可立即行动",
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "targetScopeLabel": "XHS/DY 内容脚本框架、场景证明任务和购买入口表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "actionRationale": "内容种草脚本框架用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "executionBoundary": "只做小样验证；缺自有商品边界和竞品证明拆解前，不进入正式机会放大",
+      "validationMetric": "完播率、互动率、评论购买询问、链接点击率",
+      "exitCriteria": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+      "sections": [
+        {
+          "title": "动作定义",
+          "rows": [
+            {
+              "label": "针对对象",
+              "value": "XHS/DY 内容脚本框架、场景证明任务和购买入口表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质"
+            }
+          ]
+        },
+        {
+          "title": "行动依据",
+          "rows": [
+            {
+              "label": "脚本结构依据",
+              "value": "内容种草脚本框架用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            }
+          ]
+        },
+        {
+          "title": "现在怎么做",
+          "rows": [
+            {
+              "label": "做法",
+              "value": "围绕目标对象做小样验证，不扩大到正式投放"
+            }
+          ]
+        },
+        {
+          "title": "先补什么",
+          "rows": [
+            {
+              "label": "需补数据",
+              "value": "用户原话和评论场景；镜头素材；购买入口/CTA 证据；互动指标"
+            }
+          ]
+        },
+        {
+          "title": "做完看什么",
+          "rows": [
+            {
+              "label": "验证指标",
+              "value": "完播率、互动率、评论购买询问、链接点击率"
+            }
+          ]
+        }
+      ],
+      "targetProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "896924077268",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        },
+        {
+          "goodsId": "983239253951",
+          "title": "983239253951",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        },
+        {
+          "goodsId": "6a251dc30000000017008704",
+          "title": "6a251dc30000000017008704",
+          "imageUrl": "",
+          "roleLabel": "目标对象"
+        }
+      ],
+      "benchmarkProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "896924077268",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        },
+        {
+          "goodsId": "709649855332",
+          "title": "709649855332",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        },
+        {
+          "goodsId": "848302645985",
+          "title": "848302645985",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照"
+        }
+      ]
+    }
+  ],
+  "hiddenActionCards": [],
+  "blockedTodos": [],
+  "materialTodos": [
+    {
+      "title": "自有/竞品证明拆解",
+      "items": [
+        "防滑证明",
+        "吸水证明",
+        "门缝高度",
+        "易清洁",
+        "尺寸适配"
+      ]
+    },
+    {
+      "title": "动作专属证据",
+      "items": [
+        "标题点击/加购/成交数据",
+        "内容互动与链接点击",
+        "链接分组转化指标"
+      ]
+    }
+  ],
+  "ratingBasis": [
+    {
+      "opportunityId": "opportunity_gate_001",
+      "overallLabel": "低",
+      "score": 36,
+      "dimensions": [
+        {
+          "dimension": "需求强度",
+          "status": "中",
+          "evidenceCount": 1,
+          "text": "需求强度：有直接表达，但仍需场景与自有承接绑定"
+        },
+        {
+          "dimension": "趋势确定性",
+          "status": "中",
+          "evidenceCount": 1,
+          "text": "趋势确定性：有关键词/货架代理信号"
+        },
+        {
+          "dimension": "视觉吸引",
+          "status": "弱",
+          "evidenceCount": 0,
+          "text": "视觉吸引：缺自有/竞品证明素材拆解"
+        },
+        {
+          "dimension": "货架承接",
+          "status": "弱",
+          "evidenceCount": 0,
+          "text": "货架承接：缺自有商品池/货号边界证据"
+        },
+        {
+          "dimension": "我方适配",
+          "status": "弱",
+          "evidenceCount": 0,
+          "text": "我方适配：需绑定自有 SKU、店铺和链接"
+        }
+      ]
+    }
+  ],
+  "lineage": {
+    "upstream": [
+      {
+        "path": "opportunity/opportunity_insight_report.json",
+        "sha256": "6e8e4093d5ca47a2e4fcc0f541eab524e8df37029d9aaaae343bcd19cf0d68c3",
+        "generatedAt": "2026-06-15T01:35:17.277452+00:00",
+        "artifactType": "opportunity_insight_report"
+      },
+      {
+        "path": "opportunity/opportunity_standard_gate.json",
+        "sha256": "21c6ee253cb5954d9788088ecc3441468a416ce00b97bd3f131b864612ec2ac4",
+        "generatedAt": "2026-06-15T01:35:08.710082+00:00",
+        "artifactType": "opportunity_standard_gate"
+      },
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "eb0fc08b1d63a8bc1c24b81edcea8c07f4c2232e8b432eb97dd1f5ccadba9070",
+        "generatedAt": "2026-06-15T01:34:57.259559+00:00",
+        "artifactType": "action_candidate_matrix"
+      },
+      {
+        "path": "opportunity/action_quality_report.json",
+        "sha256": "1ff3fd967c931753b6ceeb6ec3c8b7cf8edfa4353b3df53a1af1b0851b722acb",
+        "generatedAt": "2026-06-15T01:34:57.260583+00:00",
+        "artifactType": "action_quality_report"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      }
+    ]
+  }
+}

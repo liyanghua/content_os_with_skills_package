@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "action-evaluation",
+  "createdAt": "2026-06-15T03:21:12.590086+00:00",
+  "phase": "TP-P2-3-action-quality-report",
+  "skeletonReady": true,
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "inputPresence": {
+    "opportunityOptimizationResultRef": true,
+    "evidencePackRef": true,
+    "normalizedFactMatrixRef": true,
+    "scoreGateResultRef": true
+  },
+  "expectedInputsForNextPhase": [
+    "OpportunityOptimizationResult.verifiableActionCandidates[]",
+    "EvidencePack 2.0",
+    "NormalizedFactMatrix",
+    "ScoreGateResult"
+  ],
+  "nextExpectedOutputs": [
+    "opportunity/action_candidate_matrix.json",
+    "opportunity/action_quality_report.json",
+    "opportunity/action_quality_report.md"
+  ],
+  "outputsAvailable": {
+    "actionCandidateMatrix": true,
+    "actionQualityReport": true
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": [
+      "Action quality report is available; business brief consumption is deferred to TP-P2-5."
+    ]
+  }
+}

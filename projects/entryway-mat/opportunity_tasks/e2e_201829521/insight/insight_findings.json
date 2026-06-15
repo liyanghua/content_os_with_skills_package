@@ -1,0 +1,2243 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "opportunity-vector-optimizer",
+  "createdAt": "2026-06-15T02:38:48.461112+00:00",
+  "inputRefs": {
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json"
+  },
+  "demandConcentrations": [
+    {
+      "findingId": "finding_demand_concentration_001",
+      "findingType": "demandConcentration",
+      "summary": "用户原话需求集中在：入户地垫、链接、色差。",
+      "supportingFactRefs": [
+        "fact_00103",
+        "fact_00104",
+        "fact_00105",
+        "fact_00106",
+        "fact_00107",
+        "fact_00108",
+        "fact_00109",
+        "fact_00110",
+        "fact_00111",
+        "fact_00112",
+        "fact_00113",
+        "fact_00114",
+        "fact_00115",
+        "fact_00116",
+        "fact_00117",
+        "fact_00118",
+        "fact_00119",
+        "fact_00120",
+        "fact_00121",
+        "fact_00122",
+        "fact_00123",
+        "fact_00124",
+        "fact_00125",
+        "fact_00126",
+        "fact_00127",
+        "fact_00128",
+        "fact_00129",
+        "fact_00130",
+        "fact_00131",
+        "fact_00132",
+        "fact_00133",
+        "fact_00134",
+        "fact_00135",
+        "fact_00136",
+        "fact_00137",
+        "fact_00138"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_00103",
+        "ev_00104",
+        "ev_00105",
+        "ev_00106",
+        "ev_00107",
+        "ev_00108",
+        "ev_00109",
+        "ev_00110",
+        "ev_00111",
+        "ev_00112",
+        "ev_00113",
+        "ev_00114",
+        "ev_00115",
+        "ev_00116",
+        "ev_00117",
+        "ev_00118",
+        "ev_00119",
+        "ev_00120",
+        "ev_00121",
+        "ev_00122",
+        "ev_00123",
+        "ev_00124",
+        "ev_00125",
+        "ev_00126",
+        "ev_00127",
+        "ev_00128",
+        "ev_00129",
+        "ev_00130",
+        "ev_00131",
+        "ev_00132",
+        "ev_00133",
+        "ev_00134",
+        "ev_00135",
+        "ev_00136",
+        "ev_00137",
+        "ev_00138"
+      ],
+      "proofPowerMix": {
+        "direct": 36,
+        "context": 0,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 36,
+        "evidenceCount": 36,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ]
+      },
+      "metricStats": {
+        "likeCount": {
+          "count": 36,
+          "sum": 0.0,
+          "max": 0.0
+        },
+        "subCommentCount": {
+          "count": 36,
+          "sum": 38.0,
+          "max": 8.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 3.6109,
+      "missingProofTasks": [],
+      "reverseEvidenceRefs": [],
+      "topTerms": [
+        "入户地垫",
+        "链接",
+        "色差"
+      ],
+      "businessDemandTerms": [
+        "入户地垫",
+        "链接",
+        "色差"
+      ],
+      "filteredNoiseTerms": [
+        "哈哈",
+        "哭",
+        "笑哭"
+      ],
+      "termEvidenceStats": [
+        {
+          "term": "入户地垫",
+          "hitFactCount": 36,
+          "hitEvidenceCount": 36,
+          "likeCount": 0,
+          "subCommentCount": 38,
+          "score": 363.6636,
+          "supportingFactRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110",
+            "fact_00111",
+            "fact_00112",
+            "fact_00113",
+            "fact_00114",
+            "fact_00115",
+            "fact_00116",
+            "fact_00117",
+            "fact_00118",
+            "fact_00119",
+            "fact_00120",
+            "fact_00121",
+            "fact_00122"
+          ],
+          "supportingEvidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110",
+            "ev_00111",
+            "ev_00112",
+            "ev_00113",
+            "ev_00114",
+            "ev_00115",
+            "ev_00116",
+            "ev_00117",
+            "ev_00118",
+            "ev_00119",
+            "ev_00120",
+            "ev_00121",
+            "ev_00122"
+          ]
+        },
+        {
+          "term": "链接",
+          "hitFactCount": 11,
+          "hitEvidenceCount": 11,
+          "likeCount": 0,
+          "subCommentCount": 3,
+          "score": 112.2863,
+          "supportingFactRefs": [
+            "fact_00103",
+            "fact_00108",
+            "fact_00109",
+            "fact_00111",
+            "fact_00112",
+            "fact_00113",
+            "fact_00114",
+            "fact_00115",
+            "fact_00119",
+            "fact_00132",
+            "fact_00133"
+          ],
+          "supportingEvidenceRefs": [
+            "ev_00103",
+            "ev_00108",
+            "ev_00109",
+            "ev_00111",
+            "ev_00112",
+            "ev_00113",
+            "ev_00114",
+            "ev_00115",
+            "ev_00119",
+            "ev_00132",
+            "ev_00133"
+          ]
+        },
+        {
+          "term": "色差",
+          "hitFactCount": 1,
+          "hitEvidenceCount": 1,
+          "likeCount": 0,
+          "subCommentCount": 0,
+          "score": 12.0,
+          "supportingFactRefs": [
+            "fact_00134"
+          ],
+          "supportingEvidenceRefs": [
+            "ev_00134"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarioPreferences": [
+    {
+      "findingId": "finding_scenario_preference_001",
+      "findingType": "scenarioPreference",
+      "summary": "场景偏好集中在：浴室、厨房延展场景、入户门、玄关进门场景、雨雪湿鞋吸水场景、泥沙除尘耐脏场景。",
+      "supportingFactRefs": [
+        "fact_02352"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02352"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 1,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 1,
+          "sum": 13.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 1,
+          "sum": 62.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 1,
+          "sum": 396.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.3812,
+      "missingProofTasks": [
+        "补用户原话场景证据"
+      ],
+      "reverseEvidenceRefs": [],
+      "topTerms": [
+        "浴室",
+        "厨房延展场景",
+        "入户门",
+        "玄关进门场景",
+        "雨雪湿鞋吸水场景",
+        "泥沙除尘耐脏场景",
+        "门缝高度",
+        "不卡门问题"
+      ],
+      "contextOnly": true
+    }
+  ],
+  "audienceProfileSignals": [
+    {
+      "findingId": "finding_audience_profile_001",
+      "findingType": "audienceProfileSignal",
+      "summary": "画像信号集中在：门缝高度、不卡门问题、担心吸水不够、湿鞋进门、担心滑倒、移位。",
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 3,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 3,
+        "evidenceCount": 3,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 3,
+          "sum": 39.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 3,
+          "sum": 186.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 3,
+          "sum": 1188.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.7625,
+      "missingProofTasks": [],
+      "reverseEvidenceRefs": [],
+      "topTerms": [
+        "门缝高度",
+        "不卡门问题",
+        "担心吸水不够",
+        "湿鞋进门",
+        "担心滑倒",
+        "移位",
+        "担心发霉藏污",
+        "难清洗"
+      ],
+      "audienceProfileDistribution": {}
+    }
+  ],
+  "purchaseBarriers": [
+    {
+      "findingId": "finding_purchase_barrier_001",
+      "findingType": "purchaseBarrier",
+      "summary": "购买顾虑集中在：油，需要用用户原话、评价或详情页证明继续补强。",
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 3,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 3,
+        "evidenceCount": 3,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 3,
+          "sum": 39.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 3,
+          "sum": 186.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 3,
+          "sum": 1188.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.7625,
+      "missingProofTasks": [
+        "补评价/退款/客服咨询原因",
+        "补视觉证明素材"
+      ],
+      "reverseEvidenceRefs": [],
+      "barrierTerm": "油"
+    },
+    {
+      "findingId": "finding_purchase_barrier_002",
+      "findingType": "purchaseBarrier",
+      "summary": "购买顾虑集中在：贵，需要用用户原话、评价或详情页证明继续补强。",
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 3,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 3,
+        "evidenceCount": 3,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 3,
+          "sum": 39.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 3,
+          "sum": 186.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 3,
+          "sum": 1188.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.7625,
+      "missingProofTasks": [
+        "补评价/退款/客服咨询原因",
+        "补视觉证明素材"
+      ],
+      "reverseEvidenceRefs": [],
+      "barrierTerm": "贵"
+    },
+    {
+      "findingId": "finding_purchase_barrier_003",
+      "findingType": "purchaseBarrier",
+      "summary": "购买顾虑集中在：退，需要用用户原话、评价或详情页证明继续补强。",
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 3,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 3,
+        "evidenceCount": 3,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 3,
+          "sum": 39.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 3,
+          "sum": 186.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 3,
+          "sum": 1188.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.7625,
+      "missingProofTasks": [
+        "补评价/退款/客服咨询原因",
+        "补视觉证明素材"
+      ],
+      "reverseEvidenceRefs": [],
+      "barrierTerm": "退"
+    },
+    {
+      "findingId": "finding_purchase_barrier_004",
+      "findingType": "purchaseBarrier",
+      "summary": "购买顾虑集中在：色差，需要用用户原话、评价或详情页证明继续补强。",
+      "supportingFactRefs": [
+        "fact_00134"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_00134"
+      ],
+      "proofPowerMix": {
+        "direct": 1,
+        "context": 0,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ]
+      },
+      "metricStats": {
+        "likeCount": {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0
+        },
+        "subCommentCount": {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.6931,
+      "missingProofTasks": [
+        "补评价/退款/客服咨询原因",
+        "补视觉证明素材"
+      ],
+      "reverseEvidenceRefs": [],
+      "barrierTerm": "色差"
+    }
+  ],
+  "negativeExpressionFindings": [
+    {
+      "findingId": "finding_negative_expression_001",
+      "findingType": "negativeExpressionFinding",
+      "summary": "负向表达命中：油。",
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 3,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 3,
+        "evidenceCount": 3,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 3,
+          "sum": 39.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 3,
+          "sum": 186.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 3,
+          "sum": 1188.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.7625,
+      "missingProofTasks": [
+        "区分真实需求、购买顾虑和个别差评"
+      ],
+      "reverseEvidenceRefs": [],
+      "negativeTerm": "油"
+    },
+    {
+      "findingId": "finding_negative_expression_002",
+      "findingType": "negativeExpressionFinding",
+      "summary": "负向表达命中：贵。",
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 3,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 3,
+        "evidenceCount": 3,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 3,
+          "sum": 39.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 3,
+          "sum": 186.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 3,
+          "sum": 1188.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.7625,
+      "missingProofTasks": [
+        "区分真实需求、购买顾虑和个别差评"
+      ],
+      "reverseEvidenceRefs": [],
+      "negativeTerm": "贵"
+    },
+    {
+      "findingId": "finding_negative_expression_003",
+      "findingType": "negativeExpressionFinding",
+      "summary": "负向表达命中：退。",
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 3,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 3,
+        "evidenceCount": 3,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ],
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13
+      },
+      "metricStats": {
+        "filteredMerchantCount": {
+          "count": 3,
+          "sum": 39.0,
+          "max": 13.0
+        },
+        "sampleUserCount": {
+          "count": 3,
+          "sum": 186.0,
+          "max": 62.0
+        },
+        "sampledHistoryNoteCount": {
+          "count": 3,
+          "sum": 1188.0,
+          "max": 396.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.7625,
+      "missingProofTasks": [
+        "区分真实需求、购买顾虑和个别差评"
+      ],
+      "reverseEvidenceRefs": [],
+      "negativeTerm": "退"
+    },
+    {
+      "findingId": "finding_negative_expression_004",
+      "findingType": "negativeExpressionFinding",
+      "summary": "负向表达命中：色差。",
+      "supportingFactRefs": [
+        "fact_00134"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_00134"
+      ],
+      "proofPowerMix": {
+        "direct": 1,
+        "context": 0,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 1,
+        "channels": [
+          "xhs"
+        ]
+      },
+      "metricStats": {
+        "likeCount": {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0
+        },
+        "subCommentCount": {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.6931,
+      "missingProofTasks": [
+        "区分真实需求、购买顾虑和个别差评"
+      ],
+      "reverseEvidenceRefs": [],
+      "negativeTerm": "色差"
+    }
+  ],
+  "keywordDemandSignals": [
+    {
+      "findingId": "finding_keyword_proxy_001",
+      "findingType": "keywordTrendProxy",
+      "summary": "关键词代理信号：入户地垫。只能支持趋势/承接潜力，不能单独证明已验证需求。",
+      "supportingFactRefs": [
+        "fact_02336"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02336"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 1,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "aggregateRevenue": {
+          "count": 1,
+          "sum": 27303367.99,
+          "max": 27303367.99
+        },
+        "goodsCount": {
+          "count": 1,
+          "sum": 885.0,
+          "max": 885.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "medium",
+      "findingStrength": 0.2009,
+      "missingProofTasks": [
+        "补用户原话需求证据"
+      ],
+      "reverseEvidenceRefs": [],
+      "keyword": "入户地垫"
+    },
+    {
+      "findingId": "finding_keyword_proxy_002",
+      "findingType": "keywordTrendProxy",
+      "summary": "关键词代理信号：门口地垫。只能支持趋势/承接潜力，不能单独证明已验证需求。",
+      "supportingFactRefs": [
+        "fact_02339"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02339"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 1,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "aggregateRevenue": {
+          "count": 1,
+          "sum": 18655077.12,
+          "max": 18655077.12
+        },
+        "goodsCount": {
+          "count": 1,
+          "sum": 605.0,
+          "max": 605.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "medium",
+      "findingStrength": 0.2009,
+      "missingProofTasks": [
+        "补用户原话需求证据"
+      ],
+      "reverseEvidenceRefs": [],
+      "keyword": "门口地垫"
+    },
+    {
+      "findingId": "finding_keyword_proxy_003",
+      "findingType": "keywordTrendProxy",
+      "summary": "关键词代理信号：玄关地垫。只能支持趋势/承接潜力，不能单独证明已验证需求。",
+      "supportingFactRefs": [
+        "fact_02338"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02338"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 1,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "aggregateRevenue": {
+          "count": 1,
+          "sum": 97260.0,
+          "max": 97260.0
+        },
+        "goodsCount": {
+          "count": 1,
+          "sum": 7.0,
+          "max": 7.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "medium",
+      "findingStrength": 0.2009,
+      "missingProofTasks": [
+        "补用户原话需求证据"
+      ],
+      "reverseEvidenceRefs": [],
+      "keyword": "玄关地垫"
+    },
+    {
+      "findingId": "finding_keyword_proxy_004",
+      "findingType": "keywordTrendProxy",
+      "summary": "关键词代理信号：防滑地垫。只能支持趋势/承接潜力，不能单独证明已验证需求。",
+      "supportingFactRefs": [
+        "fact_02340"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02340"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 1,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "aggregateRevenue": {
+          "count": 1,
+          "sum": 31021.0,
+          "max": 31021.0
+        },
+        "goodsCount": {
+          "count": 1,
+          "sum": 7.0,
+          "max": 7.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "medium",
+      "findingStrength": 0.2009,
+      "missingProofTasks": [
+        "补用户原话需求证据"
+      ],
+      "reverseEvidenceRefs": [],
+      "keyword": "防滑地垫"
+    },
+    {
+      "findingId": "finding_keyword_proxy_005",
+      "findingType": "keywordTrendProxy",
+      "summary": "关键词代理信号：可裁剪地垫。只能支持趋势/承接潜力，不能单独证明已验证需求。",
+      "supportingFactRefs": [
+        "fact_02337"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02337"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 1,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 1,
+        "evidenceCount": 1,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "aggregateRevenue": {
+          "count": 1,
+          "sum": 4410.0,
+          "max": 4410.0
+        },
+        "goodsCount": {
+          "count": 1,
+          "sum": 4.0,
+          "max": 4.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "medium",
+      "findingStrength": 0.2009,
+      "missingProofTasks": [
+        "补用户原话需求证据"
+      ],
+      "reverseEvidenceRefs": [],
+      "keyword": "可裁剪地垫"
+    }
+  ],
+  "shelfGapFindings": [
+    {
+      "findingId": "finding_shelf_coverage_001",
+      "findingType": "shelfCoveragePattern",
+      "summary": "货架承接信号集中在：入户地垫、进门地垫、门口、门口地垫、新款、高级。",
+      "supportingFactRefs": [
+        "fact_00139",
+        "fact_00140",
+        "fact_00141",
+        "fact_00142",
+        "fact_00143",
+        "fact_00144",
+        "fact_00145",
+        "fact_00146",
+        "fact_00147",
+        "fact_00148",
+        "fact_00149",
+        "fact_00150",
+        "fact_00151",
+        "fact_00152",
+        "fact_00153",
+        "fact_00154",
+        "fact_00155",
+        "fact_00156",
+        "fact_00157",
+        "fact_00158",
+        "fact_00159",
+        "fact_00160",
+        "fact_00161",
+        "fact_00162",
+        "fact_00163",
+        "fact_00164",
+        "fact_00165",
+        "fact_00166",
+        "fact_00167",
+        "fact_00168",
+        "fact_00169",
+        "fact_00170",
+        "fact_00171",
+        "fact_00172",
+        "fact_00173",
+        "fact_00174",
+        "fact_00175",
+        "fact_00176",
+        "fact_00177",
+        "fact_00178",
+        "fact_00179",
+        "fact_00180",
+        "fact_00181",
+        "fact_00182",
+        "fact_00183",
+        "fact_00184",
+        "fact_00185",
+        "fact_00186",
+        "fact_00187",
+        "fact_00188",
+        "fact_00189",
+        "fact_00190",
+        "fact_00191",
+        "fact_00192",
+        "fact_00193",
+        "fact_00194",
+        "fact_00195",
+        "fact_00196",
+        "fact_00197",
+        "fact_00198",
+        "fact_00199",
+        "fact_00200",
+        "fact_00201",
+        "fact_00202",
+        "fact_00203",
+        "fact_00204",
+        "fact_00205",
+        "fact_00206",
+        "fact_00207",
+        "fact_00208",
+        "fact_00209",
+        "fact_00210",
+        "fact_00211",
+        "fact_00212",
+        "fact_00213",
+        "fact_00214",
+        "fact_00215",
+        "fact_00216",
+        "fact_00217",
+        "fact_00218"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_00139",
+        "ev_00140",
+        "ev_00141",
+        "ev_00142",
+        "ev_00143",
+        "ev_00144",
+        "ev_00145",
+        "ev_00146",
+        "ev_00147",
+        "ev_00148",
+        "ev_00149",
+        "ev_00150",
+        "ev_00151",
+        "ev_00152",
+        "ev_00153",
+        "ev_00154",
+        "ev_00155",
+        "ev_00156",
+        "ev_00157",
+        "ev_00158",
+        "ev_00159",
+        "ev_00160",
+        "ev_00161",
+        "ev_00162",
+        "ev_00163",
+        "ev_00164",
+        "ev_00165",
+        "ev_00166",
+        "ev_00167",
+        "ev_00168",
+        "ev_00169",
+        "ev_00170",
+        "ev_00171",
+        "ev_00172",
+        "ev_00173",
+        "ev_00174",
+        "ev_00175",
+        "ev_00176",
+        "ev_00177",
+        "ev_00178",
+        "ev_00179",
+        "ev_00180",
+        "ev_00181",
+        "ev_00182",
+        "ev_00183",
+        "ev_00184",
+        "ev_00185",
+        "ev_00186",
+        "ev_00187",
+        "ev_00188",
+        "ev_00189",
+        "ev_00190",
+        "ev_00191",
+        "ev_00192",
+        "ev_00193",
+        "ev_00194",
+        "ev_00195",
+        "ev_00196",
+        "ev_00197",
+        "ev_00198",
+        "ev_00199",
+        "ev_00200",
+        "ev_00201",
+        "ev_00202",
+        "ev_00203",
+        "ev_00204",
+        "ev_00205",
+        "ev_00206",
+        "ev_00207",
+        "ev_00208",
+        "ev_00209",
+        "ev_00210",
+        "ev_00211",
+        "ev_00212",
+        "ev_00213",
+        "ev_00214",
+        "ev_00215",
+        "ev_00216",
+        "ev_00217",
+        "ev_00218"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 120,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 120,
+        "evidenceCount": 120,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "lastMonthRank": {
+          "count": 114,
+          "sum": 25518.0,
+          "max": 832.0
+        },
+        "rank": {
+          "count": 115,
+          "sum": 14034.0,
+          "max": 271.0
+        },
+        "salesRatio": {
+          "count": 115,
+          "sum": 0.1366,
+          "max": 0.0139
+        },
+        "salesRevenue": {
+          "count": 115,
+          "sum": 8556423.16,
+          "max": 630096.0
+        },
+        "salesRevenueMoM": {
+          "count": 58,
+          "sum": 49.6125,
+          "max": 16.4354
+        },
+        "salesRevenueYoY": {
+          "count": 24,
+          "sum": 331.3512,
+          "max": 148.7987
+        },
+        "unitPrice": {
+          "count": 115,
+          "sum": 15432.16,
+          "max": 606.85
+        },
+        "weekRank": {
+          "count": 113,
+          "sum": 14013.0,
+          "max": 299.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "high",
+      "findingStrength": 1.9855,
+      "missingProofTasks": [
+        "补自有/竞品详情页证明顺序",
+        "补转化、评价和退款原因"
+      ],
+      "reverseEvidenceRefs": [],
+      "topTerms": [
+        "入户地垫",
+        "进门地垫",
+        "门口",
+        "门口地垫",
+        "新款",
+        "高级",
+        "门垫",
+        "门外"
+      ]
+    },
+    {
+      "findingId": "finding_visual_proof_gap_001",
+      "findingType": "visualProofGap",
+      "summary": "详情页/主图证明仍需按本品类 proof standard 拆解到：防滑、吸水、刮泥/除尘、门缝高度、易清洁、真实使用场景、材质/底部结构、评价/问大家/客服中的防滑反馈。",
+      "supportingFactRefs": [
+        "fact_00139",
+        "fact_00140",
+        "fact_00141",
+        "fact_00142",
+        "fact_00143",
+        "fact_00144",
+        "fact_00145",
+        "fact_00146",
+        "fact_00147",
+        "fact_00148",
+        "fact_00149",
+        "fact_00150",
+        "fact_00151",
+        "fact_00152",
+        "fact_00153",
+        "fact_00154",
+        "fact_00155",
+        "fact_00156",
+        "fact_00157",
+        "fact_00158",
+        "fact_00159",
+        "fact_00160",
+        "fact_00161",
+        "fact_00162",
+        "fact_00163",
+        "fact_00164",
+        "fact_00165",
+        "fact_00166",
+        "fact_00167",
+        "fact_00168",
+        "fact_00169",
+        "fact_00170",
+        "fact_00171",
+        "fact_00172",
+        "fact_00173",
+        "fact_00174",
+        "fact_00175",
+        "fact_00176",
+        "fact_00177",
+        "fact_00178",
+        "fact_00179",
+        "fact_00180",
+        "fact_00181",
+        "fact_00182",
+        "fact_00183",
+        "fact_00184",
+        "fact_00185",
+        "fact_00186",
+        "fact_00187",
+        "fact_00188",
+        "fact_00189",
+        "fact_00190",
+        "fact_00191",
+        "fact_00192",
+        "fact_00193",
+        "fact_00194",
+        "fact_00195",
+        "fact_00196",
+        "fact_00197",
+        "fact_00198",
+        "fact_00199",
+        "fact_00200",
+        "fact_00201",
+        "fact_00202",
+        "fact_00203",
+        "fact_00204",
+        "fact_00205",
+        "fact_00206",
+        "fact_00207",
+        "fact_00208",
+        "fact_00209",
+        "fact_00210",
+        "fact_00211",
+        "fact_00212",
+        "fact_00213",
+        "fact_00214",
+        "fact_00215",
+        "fact_00216",
+        "fact_00217",
+        "fact_00218"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_00139",
+        "ev_00140",
+        "ev_00141",
+        "ev_00142",
+        "ev_00143",
+        "ev_00144",
+        "ev_00145",
+        "ev_00146",
+        "ev_00147",
+        "ev_00148",
+        "ev_00149",
+        "ev_00150",
+        "ev_00151",
+        "ev_00152",
+        "ev_00153",
+        "ev_00154",
+        "ev_00155",
+        "ev_00156",
+        "ev_00157",
+        "ev_00158",
+        "ev_00159",
+        "ev_00160",
+        "ev_00161",
+        "ev_00162",
+        "ev_00163",
+        "ev_00164",
+        "ev_00165",
+        "ev_00166",
+        "ev_00167",
+        "ev_00168",
+        "ev_00169",
+        "ev_00170",
+        "ev_00171",
+        "ev_00172",
+        "ev_00173",
+        "ev_00174",
+        "ev_00175",
+        "ev_00176",
+        "ev_00177",
+        "ev_00178",
+        "ev_00179",
+        "ev_00180",
+        "ev_00181",
+        "ev_00182",
+        "ev_00183",
+        "ev_00184",
+        "ev_00185",
+        "ev_00186",
+        "ev_00187",
+        "ev_00188",
+        "ev_00189",
+        "ev_00190",
+        "ev_00191",
+        "ev_00192",
+        "ev_00193",
+        "ev_00194",
+        "ev_00195",
+        "ev_00196",
+        "ev_00197",
+        "ev_00198",
+        "ev_00199",
+        "ev_00200",
+        "ev_00201",
+        "ev_00202",
+        "ev_00203",
+        "ev_00204",
+        "ev_00205",
+        "ev_00206",
+        "ev_00207",
+        "ev_00208",
+        "ev_00209",
+        "ev_00210",
+        "ev_00211",
+        "ev_00212",
+        "ev_00213",
+        "ev_00214",
+        "ev_00215",
+        "ev_00216",
+        "ev_00217",
+        "ev_00218"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 80,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 80,
+        "evidenceCount": 80,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "lastMonthRank": {
+          "count": 79,
+          "sum": 18272.0,
+          "max": 832.0
+        },
+        "rank": {
+          "count": 80,
+          "sum": 8792.0,
+          "max": 242.0
+        },
+        "salesRatio": {
+          "count": 77,
+          "sum": 0.1098,
+          "max": 0.0139
+        },
+        "salesRevenue": {
+          "count": 77,
+          "sum": 5985012.34,
+          "max": 312738.9
+        },
+        "salesRevenueMoM": {
+          "count": 46,
+          "sum": 50.1223,
+          "max": 16.4354
+        },
+        "salesRevenueYoY": {
+          "count": 20,
+          "sum": 181.8787,
+          "max": 49.3701
+        },
+        "unitPrice": {
+          "count": 77,
+          "sum": 9781.9,
+          "max": 504.41
+        },
+        "weekRank": {
+          "count": 78,
+          "sum": 8471.0,
+          "max": 269.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "high",
+      "findingStrength": 1.8193,
+      "missingProofTasks": [
+        "补自有详情页 9 图/模块拆解",
+        "补竞品详情页证明顺序",
+        "补评价/买家秀中的品类证明反馈"
+      ],
+      "reverseEvidenceRefs": [],
+      "requiredProofSlots": [
+        "防滑",
+        "吸水",
+        "刮泥/除尘",
+        "门缝高度",
+        "易清洁",
+        "真实使用场景",
+        "材质/底部结构",
+        "评价/问大家/客服中的防滑反馈",
+        "雨雪天/湿鞋场景",
+        "吸水演示素材",
+        "评价/问大家中的吸水反馈",
+        "鞋底泥沙场景",
+        "表面纹理/材质说明",
+        "买家秀或评论反馈",
+        "厚度参数",
+        "开门不卡门演示",
+        "尺寸适配说明",
+        "冲洗/擦洗演示",
+        "材质说明",
+        "评价反馈",
+        "主图",
+        "详情",
+        "买家秀",
+        "证明"
+      ]
+    },
+    {
+      "findingId": "finding_price_band_gap_001",
+      "findingType": "priceBandGap",
+      "summary": "价格带承接需要同时看商品数、销售额、增长和自有覆盖缺口，不能把空白直接包装成机会。",
+      "supportingFactRefs": [
+        "fact_00139",
+        "fact_00140",
+        "fact_00141",
+        "fact_00142",
+        "fact_00143",
+        "fact_00144",
+        "fact_00145",
+        "fact_00146",
+        "fact_00147",
+        "fact_00148",
+        "fact_00149",
+        "fact_00150",
+        "fact_00151",
+        "fact_00152",
+        "fact_00153",
+        "fact_00154",
+        "fact_00155",
+        "fact_00156",
+        "fact_00158",
+        "fact_00159",
+        "fact_00160",
+        "fact_00161",
+        "fact_00163",
+        "fact_00164",
+        "fact_00165",
+        "fact_00166",
+        "fact_00167",
+        "fact_00168",
+        "fact_00169",
+        "fact_00170",
+        "fact_00171",
+        "fact_00172",
+        "fact_00173",
+        "fact_00174",
+        "fact_00175",
+        "fact_00176",
+        "fact_00177",
+        "fact_00178",
+        "fact_00179",
+        "fact_00180",
+        "fact_00181",
+        "fact_00182",
+        "fact_00183",
+        "fact_00184",
+        "fact_00185",
+        "fact_00186",
+        "fact_00187",
+        "fact_00188",
+        "fact_00189",
+        "fact_00190",
+        "fact_00191",
+        "fact_00192",
+        "fact_00193",
+        "fact_00194",
+        "fact_00196",
+        "fact_00197",
+        "fact_00198",
+        "fact_00199",
+        "fact_00200",
+        "fact_00201",
+        "fact_00202",
+        "fact_00203",
+        "fact_00204",
+        "fact_00205",
+        "fact_00206",
+        "fact_00207",
+        "fact_00208",
+        "fact_00209",
+        "fact_00210",
+        "fact_00211",
+        "fact_00212",
+        "fact_00213",
+        "fact_00214",
+        "fact_00215",
+        "fact_00216",
+        "fact_00217",
+        "fact_00218",
+        "fact_00219",
+        "fact_00220",
+        "fact_00221"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_00139",
+        "ev_00140",
+        "ev_00141",
+        "ev_00142",
+        "ev_00143",
+        "ev_00144",
+        "ev_00145",
+        "ev_00146",
+        "ev_00147",
+        "ev_00148",
+        "ev_00149",
+        "ev_00150",
+        "ev_00151",
+        "ev_00152",
+        "ev_00153",
+        "ev_00154",
+        "ev_00155",
+        "ev_00156",
+        "ev_00158",
+        "ev_00159",
+        "ev_00160",
+        "ev_00161",
+        "ev_00163",
+        "ev_00164",
+        "ev_00165",
+        "ev_00166",
+        "ev_00167",
+        "ev_00168",
+        "ev_00169",
+        "ev_00170",
+        "ev_00171",
+        "ev_00172",
+        "ev_00173",
+        "ev_00174",
+        "ev_00175",
+        "ev_00176",
+        "ev_00177",
+        "ev_00178",
+        "ev_00179",
+        "ev_00180",
+        "ev_00181",
+        "ev_00182",
+        "ev_00183",
+        "ev_00184",
+        "ev_00185",
+        "ev_00186",
+        "ev_00187",
+        "ev_00188",
+        "ev_00189",
+        "ev_00190",
+        "ev_00191",
+        "ev_00192",
+        "ev_00193",
+        "ev_00194",
+        "ev_00196",
+        "ev_00197",
+        "ev_00198",
+        "ev_00199",
+        "ev_00200",
+        "ev_00201",
+        "ev_00202",
+        "ev_00203",
+        "ev_00204",
+        "ev_00205",
+        "ev_00206",
+        "ev_00207",
+        "ev_00208",
+        "ev_00209",
+        "ev_00210",
+        "ev_00211",
+        "ev_00212",
+        "ev_00213",
+        "ev_00214",
+        "ev_00215",
+        "ev_00216",
+        "ev_00217",
+        "ev_00218",
+        "ev_00219",
+        "ev_00220",
+        "ev_00221"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 80,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 80,
+        "evidenceCount": 80,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "lastMonthRank": {
+          "count": 79,
+          "sum": 17338.0,
+          "max": 832.0
+        },
+        "rank": {
+          "count": 80,
+          "sum": 8686.0,
+          "max": 242.0
+        },
+        "salesRatio": {
+          "count": 80,
+          "sum": 0.1103,
+          "max": 0.0139
+        },
+        "salesRevenue": {
+          "count": 80,
+          "sum": 6147955.34,
+          "max": 312738.9
+        },
+        "salesRevenueMoM": {
+          "count": 46,
+          "sum": 50.1223,
+          "max": 16.4354
+        },
+        "salesRevenueYoY": {
+          "count": 20,
+          "sum": 181.8787,
+          "max": 49.3701
+        },
+        "unitPrice": {
+          "count": 80,
+          "sum": 10362.85,
+          "max": 504.41
+        },
+        "weekRank": {
+          "count": 79,
+          "sum": 8463.0,
+          "max": 269.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "high",
+      "findingStrength": 1.8193,
+      "missingProofTasks": [
+        "补价格带销量/转化/退款对照"
+      ],
+      "reverseEvidenceRefs": []
+    }
+  ],
+  "competitiveReferenceFindings": [
+    {
+      "findingId": "finding_competitor_benchmark_001",
+      "findingType": "competitorBenchmark",
+      "summary": "竞品可作为卖点、价格和视觉承接参照，但不能直接生成我方动作。",
+      "supportingFactRefs": [
+        "fact_00139",
+        "fact_00140",
+        "fact_00141",
+        "fact_00142",
+        "fact_00143",
+        "fact_00144",
+        "fact_00145",
+        "fact_00146",
+        "fact_00147",
+        "fact_00148",
+        "fact_00149",
+        "fact_00150",
+        "fact_00151",
+        "fact_00152",
+        "fact_00153",
+        "fact_00154",
+        "fact_00155",
+        "fact_00156",
+        "fact_00157",
+        "fact_00158",
+        "fact_00159",
+        "fact_00160",
+        "fact_00161",
+        "fact_00162",
+        "fact_00163",
+        "fact_00164",
+        "fact_00165",
+        "fact_00166",
+        "fact_00167",
+        "fact_00168",
+        "fact_00169",
+        "fact_00170",
+        "fact_00171",
+        "fact_00172",
+        "fact_00173",
+        "fact_00174",
+        "fact_00175",
+        "fact_00176",
+        "fact_00177",
+        "fact_00178",
+        "fact_00179",
+        "fact_00180",
+        "fact_00181",
+        "fact_00182",
+        "fact_00183",
+        "fact_00184",
+        "fact_00185",
+        "fact_00186",
+        "fact_00187",
+        "fact_00188",
+        "fact_00189",
+        "fact_00190",
+        "fact_00191",
+        "fact_00192",
+        "fact_00193",
+        "fact_00194",
+        "fact_00195",
+        "fact_00196",
+        "fact_00197",
+        "fact_00198",
+        "fact_00199",
+        "fact_00200",
+        "fact_00201",
+        "fact_00202",
+        "fact_00203",
+        "fact_00204",
+        "fact_00205",
+        "fact_00206",
+        "fact_00207",
+        "fact_00208",
+        "fact_00209",
+        "fact_00210",
+        "fact_00211",
+        "fact_00212",
+        "fact_00213",
+        "fact_00214",
+        "fact_00215",
+        "fact_00216",
+        "fact_00217",
+        "fact_00218"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_00139",
+        "ev_00140",
+        "ev_00141",
+        "ev_00142",
+        "ev_00143",
+        "ev_00144",
+        "ev_00145",
+        "ev_00146",
+        "ev_00147",
+        "ev_00148",
+        "ev_00149",
+        "ev_00150",
+        "ev_00151",
+        "ev_00152",
+        "ev_00153",
+        "ev_00154",
+        "ev_00155",
+        "ev_00156",
+        "ev_00157",
+        "ev_00158",
+        "ev_00159",
+        "ev_00160",
+        "ev_00161",
+        "ev_00162",
+        "ev_00163",
+        "ev_00164",
+        "ev_00165",
+        "ev_00166",
+        "ev_00167",
+        "ev_00168",
+        "ev_00169",
+        "ev_00170",
+        "ev_00171",
+        "ev_00172",
+        "ev_00173",
+        "ev_00174",
+        "ev_00175",
+        "ev_00176",
+        "ev_00177",
+        "ev_00178",
+        "ev_00179",
+        "ev_00180",
+        "ev_00181",
+        "ev_00182",
+        "ev_00183",
+        "ev_00184",
+        "ev_00185",
+        "ev_00186",
+        "ev_00187",
+        "ev_00188",
+        "ev_00189",
+        "ev_00190",
+        "ev_00191",
+        "ev_00192",
+        "ev_00193",
+        "ev_00194",
+        "ev_00195",
+        "ev_00196",
+        "ev_00197",
+        "ev_00198",
+        "ev_00199",
+        "ev_00200",
+        "ev_00201",
+        "ev_00202",
+        "ev_00203",
+        "ev_00204",
+        "ev_00205",
+        "ev_00206",
+        "ev_00207",
+        "ev_00208",
+        "ev_00209",
+        "ev_00210",
+        "ev_00211",
+        "ev_00212",
+        "ev_00213",
+        "ev_00214",
+        "ev_00215",
+        "ev_00216",
+        "ev_00217",
+        "ev_00218"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 120,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 120,
+        "evidenceCount": 120,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "lastMonthRank": {
+          "count": 113,
+          "sum": 25516.0,
+          "max": 832.0
+        },
+        "rank": {
+          "count": 115,
+          "sum": 14221.0,
+          "max": 271.0
+        },
+        "salesRatio": {
+          "count": 115,
+          "sum": 0.136,
+          "max": 0.0139
+        },
+        "salesRevenue": {
+          "count": 115,
+          "sum": 7977231.16,
+          "max": 312738.9
+        },
+        "salesRevenueMoM": {
+          "count": 57,
+          "sum": 49.4483,
+          "max": 16.4354
+        },
+        "salesRevenueYoY": {
+          "count": 23,
+          "sum": 182.5525,
+          "max": 49.3701
+        },
+        "unitPrice": {
+          "count": 115,
+          "sum": 15460.34,
+          "max": 606.85
+        },
+        "weekRank": {
+          "count": 113,
+          "sum": 14151.0,
+          "max": 299.0
+        }
+      },
+      "proxyOnly": true,
+      "confidence": "high",
+      "findingStrength": 1.9855,
+      "missingProofTasks": [
+        "补竞品详情页证明顺序与评价/买家秀拆解"
+      ],
+      "reverseEvidenceRefs": [],
+      "topTerms": [
+        "入户地垫",
+        "进门地垫",
+        "门口",
+        "门口地垫",
+        "新款",
+        "高级",
+        "门垫",
+        "门外"
+      ]
+    }
+  ],
+  "ownCoverageFindings": [
+    {
+      "findingId": "finding_own_coverage_strength_001",
+      "findingType": "ownCoverageStrength",
+      "summary": "自有商品已有一定主题承接能力，应作为承接优化和反向证据来源，不直接包装成新机会。",
+      "supportingFactRefs": [
+        "fact_02341",
+        "fact_02342"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02341",
+        "ev_02342"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 2,
+        "proxy": 0,
+        "reverse": 0,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 2,
+        "evidenceCount": 2,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "rank": {
+          "count": 2,
+          "sum": 11.0,
+          "max": 10.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.5559,
+      "missingProofTasks": [
+        "补自有 SKU 的评价、退款和详情页证明"
+      ],
+      "reverseEvidenceRefs": [],
+      "topTerms": [
+        "入户门地垫进门地",
+        "毯高级门口垫子家",
+        "用门垫轻奢玄关客",
+        "厅脚垫可定制",
+        "高级感入户仪式感",
+        "轻奢玄关美学",
+        "耐脏且易打理的剑",
+        "麻感材质"
+      ]
+    },
+    {
+      "findingId": "finding_own_coverage_weakness_001",
+      "findingType": "ownCoverageWeakness",
+      "summary": "自有货架存在转化、退款或承接弱项，需要优先用于机会扣减和动作边界判断。",
+      "supportingFactRefs": [
+        "fact_02343",
+        "fact_02344",
+        "fact_02345",
+        "fact_02346",
+        "fact_02347",
+        "fact_02348",
+        "fact_02349",
+        "fact_02350"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02343",
+        "ev_02344",
+        "ev_02345",
+        "ev_02346",
+        "ev_02347",
+        "ev_02348",
+        "ev_02349",
+        "ev_02350"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 0,
+        "reverse": 8,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 8,
+        "evidenceCount": 8,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "competitorCoverageCount": {
+          "count": 8,
+          "sum": 410.0,
+          "max": 97.0
+        },
+        "ownCoverageCount": {
+          "count": 8,
+          "sum": 6.0,
+          "max": 2.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.0,
+      "missingProofTasks": [
+        "补退款原因",
+        "补评价原因",
+        "补客服咨询原因"
+      ],
+      "reverseEvidenceRefs": [
+        "ev_02343",
+        "ev_02344",
+        "ev_02345",
+        "ev_02346",
+        "ev_02347",
+        "ev_02348",
+        "ev_02349",
+        "ev_02350"
+      ]
+    }
+  ],
+  "reverseEvidenceFindings": [
+    {
+      "findingId": "finding_reverse_evidence_001",
+      "findingType": "reverseEvidenceFinding",
+      "summary": "反向证据显示部分方向可能是自有已覆盖或承接弱项，需进入 optimizer 扣减和动作边界。",
+      "supportingFactRefs": [
+        "fact_02343",
+        "fact_02344",
+        "fact_02345",
+        "fact_02346",
+        "fact_02347",
+        "fact_02348",
+        "fact_02349",
+        "fact_02350"
+      ],
+      "supportingEvidenceRefs": [
+        "ev_02343",
+        "ev_02344",
+        "ev_02345",
+        "ev_02346",
+        "ev_02347",
+        "ev_02348",
+        "ev_02349",
+        "ev_02350"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "context": 0,
+        "proxy": 0,
+        "reverse": 8,
+        "gap": 0
+      },
+      "sampleStats": {
+        "factCount": 8,
+        "evidenceCount": 8,
+        "channelCount": 0,
+        "channels": []
+      },
+      "metricStats": {
+        "competitorCoverageCount": {
+          "count": 8,
+          "sum": 410.0,
+          "max": 97.0
+        },
+        "ownCoverageCount": {
+          "count": 8,
+          "sum": 6.0,
+          "max": 2.0
+        }
+      },
+      "proxyOnly": false,
+      "confidence": "high",
+      "findingStrength": 0.0,
+      "missingProofTasks": [
+        "确认是新机会、承接优化还是补数任务"
+      ],
+      "reverseEvidenceRefs": [
+        "ev_02343",
+        "ev_02344",
+        "ev_02345",
+        "ev_02346",
+        "ev_02347",
+        "ev_02348",
+        "ev_02349",
+        "ev_02350"
+      ]
+    }
+  ],
+  "dataGaps": [],
+  "quality": {
+    "inputAvailable": true,
+    "findingCount": 23,
+    "purchaseBarrierCount": 4,
+    "keywordDemandSignalCount": 5,
+    "proxyOnlyFindingCount": 9,
+    "findingTypeCounts": {
+      "demandConcentration": 1,
+      "scenarioPreference": 1,
+      "audienceProfileSignal": 1,
+      "purchaseBarrier": 4,
+      "negativeExpressionFinding": 4,
+      "keywordTrendProxy": 5,
+      "shelfCoveragePattern": 1,
+      "visualProofGap": 1,
+      "priceBandGap": 1,
+      "competitorBenchmark": 1,
+      "ownCoverageStrength": 1,
+      "ownCoverageWeakness": 1,
+      "reverseEvidenceFinding": 1
+    }
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "ea32b486d3dbfcc876cad7e481a04b1b7241f736166a3b3e8e8a54b849e02328",
+        "generatedAt": "2026-06-15T02:38:34.490451+00:00",
+        "artifactType": "normalized_fact_matrix"
+      }
+    ]
+  }
+}

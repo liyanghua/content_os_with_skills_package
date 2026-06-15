@@ -1,0 +1,80 @@
+{
+  "taskId": "TP-E2E-2g",
+  "runId": "run-20260612-2138",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+  "startedAt": "2026-06-12T21:38:00+08:00",
+  "completedAt": "2026-06-12T21:38:00+08:00",
+  "changedFiles": [
+    "skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py",
+    "tests/test_shelf_collection_runner_contract.py",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md"
+  ],
+  "inputArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json"
+  ],
+  "generatedArtifacts": [
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2138/artifacts_manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_collection_runner_contract.py::test_default_post_json_reports_non_json_response_context -q",
+      "status": "passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_collection_runner_contract.py -q",
+      "status": "passed"
+    },
+    {
+      "command": "python3 skills/adapters/validate_skill_manifests.py",
+      "status": "passed"
+    },
+    {
+      "command": "python3 skills/adapters/hermes_loader.py --check",
+      "status": "passed"
+    },
+    {
+      "command": "python3 skills/adapters/openclaw_loader.py --check",
+      "status": "passed"
+    }
+  ],
+  "metrics": {
+    "weeklyTopGoodsRecovered": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "weeklySpeedEndpointResolved": {
+      "target": true,
+      "actual": false,
+      "status": "pending"
+    },
+    "nonJsonFailureDiagnosticCoverage": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "pass"
+    }
+  },
+  "hashes": {
+    "skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py": "0dd5dc30f1e398f086cceec21a0d8dfdf93428828fab7287d469d28fe46f77f4",
+    "tests/test_shelf_collection_runner_contract.py": "99683ae168384995b9d5102258136adebc925f06ab5b3f124cf818517a5708f5",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json": "bf8939195143a99f095eaf74d568da4048807875d35ea5cb59e2fb3251b78420",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md": "9e6d9908a4b0a59788775ab4082e418547594bdf2cc23bd2cfbae4a72ea38ff3"
+  },
+  "gaps": [
+    "weekly_speed_goods endpoint still failed",
+    "needs one more live rerun after diagnostic enhancement"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2h",
+    "TP-E2E-2i"
+  ]
+}

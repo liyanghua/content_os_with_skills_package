@@ -1,0 +1,5 @@
+{
+  "code": "10005",
+  "msg": "Request parameter error Required parameters:goods_id_list Does not exist",
+  "data": null
+}

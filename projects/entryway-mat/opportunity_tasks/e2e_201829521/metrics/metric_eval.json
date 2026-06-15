@@ -1,0 +1,16 @@
+{
+  "overallPass": false,
+  "score": 70,
+  "checks": {
+    "contentMetricsAvailable": true,
+    "marketMetricsAvailable": true,
+    "ownMetricsAvailable": false,
+    "ownershipConflictsExcluded": true
+  },
+  "issues": [
+    "own product metrics unavailable"
+  ],
+  "warnings": [
+    "缺少企业身份配置，真实竞品指标需要复核。"
+  ]
+}

@@ -84,6 +84,59 @@ python3 scripts/build_reasoning_canvas.py --artifact-root <path>
 python3 scripts/validate_reasoning_canvas.py --artifact-root <path>
 ```
 
+## E2E Runtime Cards
+
+新品类 E2E 链路可以从 P1/P2 真实产物生成运行时业务对象卡和 source mapping：
+
+```text
+reasoning/business_object_cards.json
+reasoning/reasoning_card_graph.json
+reasoning/card_source_mapping.json
+reasoning/card_reasoning_quality_report.json
+reasoning/card_reasoning_quality_report.md
+```
+
+运行：
+
+```bash
+python3 scripts/build_runtime_card_artifacts.py --artifact-root <path>
+python3 scripts/validate_runtime_card_artifacts.py --artifact-root <path>
+```
+
+边界：
+
+- Content OS 生成运行时卡片实例、关系图和 source mapping。
+- open_llm_wiki 只运营规则、wiki 页面、semantic units 和质量巡检。
+- proxy/context 不得被映射成 direct demand。
+- 行业 know-how 只能进入 ruleRefs/proof standard，不能当 evidenceRefs。
+
+## open_llm_wiki Export
+
+E2E-5 将当前 Content OS 项目快照导出成标准 open_llm_wiki project：
+
+```text
+open_llm_wiki_project/
+  purpose.md
+  schema.md
+  SchemaProfile.yaml
+  ExpertGuidanceProfile.yaml
+  EvaluationProfile.yaml
+  StrategyProfile.yaml
+  raw/content_os_artifacts/content_os_export_manifest.json
+  raw/content_os_artifacts/**/*
+  wiki/index.md
+  wiki/overview.md
+```
+
+运行：
+
+```bash
+python3 scripts/export_open_llm_wiki_project.py --artifact-root <path>
+python3 scripts/validate_open_llm_wiki_export.py --artifact-root <path>
+```
+
+导出器只做格式转换、复制、索引和 sourceRef，不改机会分、gate 或 action readiness。
+
 ## 不在范围
 
 - Phase 3 动态画布（Next app + Canvas Overlay）— 列入 P6

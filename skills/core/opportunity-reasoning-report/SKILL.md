@@ -200,6 +200,54 @@ Optional input:
 insight/social_persona_segments.json  # optional SocialPersonaSegments fact input
 ```
 
+## Opportunity Insight Report
+
+When the P1/P2 chain has produced `opportunity_standard_gate` and action quality
+artifacts, this skill can render a deterministic opportunity insight report:
+
+```text
+opportunity/opportunity_insight_report.json
+opportunity/opportunity_insight_report.md
+opportunity/opportunity_insight_report.html
+```
+
+This report explains:
+
+- which scene candidates passed or failed the five-factor opportunity gate;
+- why a low optimizer score should remain `data_needed`;
+- which evidence gaps block formal opportunity promotion;
+- which action candidates are already verifiable and which need data.
+
+Run:
+
+```bash
+python3 skills/core/opportunity-reasoning-report/scripts/build_opportunity_insight_report.py \
+  --artifact-root <artifactRoot>
+
+python3 skills/core/opportunity-reasoning-report/scripts/validate_opportunity_insight_report.py \
+  --artifact-root <artifactRoot>
+```
+
+## E2E Direct Business Brief
+
+For new-category E2E validation, when the standard opportunity gate has no
+formal opportunity but does have `data_needed` opportunity candidates, use the
+direct P1/P2 renderer:
+
+```bash
+python3 skills/core/opportunity-reasoning-report/scripts/build_e2e_business_brief.py \
+  --artifact-root <artifactRoot>
+
+python3 skills/core/opportunity-reasoning-report/scripts/validate_e2e_business_brief.py \
+  --artifact-root <artifactRoot>
+```
+
+It renders:
+
+- candidate opportunity cards instead of pretending they are formal opportunities;
+- ready/proof-ready action cards from P2 action quality;
+- link fission as `裂变依据 + 做法`, not old variable-table wording.
+
 ## Guardrails
 
 - Every card must have stable `id/type/title/summary/sourceRefs/confidence/status`.

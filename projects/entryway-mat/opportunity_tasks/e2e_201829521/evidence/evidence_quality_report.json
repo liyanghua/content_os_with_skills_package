@@ -1,0 +1,107 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "evidence-pack",
+  "createdAt": "2026-06-15T02:38:24.272042+00:00",
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫"
+  },
+  "sourceSummary": {
+    "contentCandidateCount": 138,
+    "shelfCandidateCount": 2212,
+    "rawSupplementCount": 0,
+    "ownGoodsSupplementCount": 0,
+    "personaSegmentCount": 1,
+    "personaEvidenceBlockCount": 3,
+    "candidateCoverageGaps": [],
+    "evidenceBlockCount": 2353
+  },
+  "coverage": "high",
+  "traceability": "high",
+  "byType": {
+    "commentEvidence": 36,
+    "contentEvidence": 51,
+    "engagementEvidence": 56,
+    "enterpriseEvidence": 2,
+    "gapEvidence": 8,
+    "shelfEvidence": 2197,
+    "socialPersonaEvidence": 3
+  },
+  "semanticCoverage": {
+    "totalEvidenceCount": 2353,
+    "classifiedEvidenceCount": 2353,
+    "unclassifiedEvidenceCount": 0,
+    "unclassifiedEvidenceIds": [],
+    "fieldCoverageRate": 1.0,
+    "proxyOnlyFactCount": 2309,
+    "directDemandFactCount": 36,
+    "reverseFactCount": 8,
+    "missingJoinKeyCount": 0,
+    "bySignalRole": {
+      "audienceLaneSupport": 1,
+      "contentExpressionPreference": 52,
+      "ownCoverage": 2,
+      "reverseEvidence": 8,
+      "scenarioPreference": 1,
+      "shelfCoverage": 1814,
+      "trendProxy": 439,
+      "verifiedDemand": 36
+    },
+    "byProofPower": {
+      "context": 56,
+      "direct": 36,
+      "proxy": 2253,
+      "reverse": 8
+    }
+  },
+  "knownGaps": [
+    {
+      "gapType": "target_category_keyword_empty",
+      "source": "sky_tree.market.industry_keywords_7d",
+      "endpoint": "/ind-api/data/ads_industry_keywords_7d",
+      "categoryId": "201829521",
+      "categoryName": "入户地垫",
+      "message": "目标类目近 7 天关键词接口返回 0 条；如有上级/相邻类目 fallback，仅可作为搜索趋势代理。"
+    },
+    {
+      "gapType": "tool_execution_failed",
+      "source": "dataapi.growth.weekly_speed_goods",
+      "message": "Non-JSON response for ads_ind_sycm_category_speed_goods_w (status=200, contentType=application/cbor): responseHead='�dcodea1cmsgxMRequest processing failed; nested exception is java.lang.NullPointerExceptionddata��'"
+    }
+  ],
+  "warnings": [],
+  "lineage": {
+    "upstream": [
+      {
+        "path": "category/content_evidence_candidates.json",
+        "sha256": "8078debba176c31c4467e5c92a710ed7554eb6b670be9000a47853caa21885f3",
+        "generatedAt": "2026-06-14T03:01:34.599790+00:00",
+        "artifactType": "content_evidence_candidates"
+      },
+      {
+        "path": "shelf/shelf_evidence_candidates.json",
+        "sha256": "048ab623a5d5cce29387558c538da5921d9f43bac880e73437adaa1fad3f8028",
+        "generatedAt": "2026-06-15T02:37:53.176111+00:00",
+        "artifactType": "shelf_evidence_candidates"
+      },
+      {
+        "path": "category/category_content_manifest.json",
+        "sha256": "11cd9e25f078c2809a5119b437a7af29d7a3f755606c02127761597ee401bb65",
+        "generatedAt": "2026-06-14T03:01:34.597315+00:00",
+        "artifactType": "category_content_manifest"
+      },
+      {
+        "path": "shelf/raw_shelf_manifest.json",
+        "sha256": "c4f8bef2e996b33cd462656b7d76c53b04ce2663b067773e7a3e435b1327a42b",
+        "generatedAt": "2026-06-15T01:50:06.365185+00:00",
+        "artifactType": "raw_shelf_manifest"
+      },
+      {
+        "path": "insight/social_persona_segments_clean.json",
+        "sha256": "d923486fdf4e9e35b5a53dc8954833ce01e3e662e3a94bff7de0b440149c07db",
+        "generatedAt": "2026-06-14T11:11:39.377167+00:00",
+        "artifactType": "social_persona_segments_clean"
+      }
+    ]
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "insight-report",
+  "createdAt": "2026-06-14T05:39:27.425030+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "evidence": "evidence/evidence_pack.json",
+    "resolved": "strategy/resolved_parameter_pack.json",
+    "trace": "strategy/analysis_strategy_trace.json",
+    "demand": "reasoning/demand_signals.json",
+    "trend": "reasoning/trend_signals.json",
+    "visual": "reasoning/visual_hypotheses.json",
+    "shelf": "reasoning/shelf_fit_report.json"
+  },
+  "metricMatrixRef": "metrics/metric_matrix.json",
+  "preflight": {
+    "status": "failed",
+    "issues": [
+      "missing resolved: projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/resolved_parameter_pack.json",
+      "missing analysis strategy trace: projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/analysis_strategy_trace.json",
+      "missing demand output: projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/demand_signals.json",
+      "missing trend output: projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/trend_signals.json",
+      "missing visual output: projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/visual_hypotheses.json",
+      "missing shelf output: projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/shelf_fit_report.json",
+      "metric matrix qualityEval.overallPass is not true"
+    ],
+    "requiredNextSkill": "parameter-pack-management"
+  },
+  "sourceQuality": {
+    "demand": false,
+    "trend": false,
+    "visual": false,
+    "shelf": false
+  },
+  "strategyContext": {
+    "resolvedPackId": null,
+    "fallbackFlags": {},
+    "activeGates": [],
+    "missingStrategyInputs": []
+  },
+  "evidenceCoverage": {
+    "evidenceBlockCount": 1654,
+    "demandSignalCount": 0,
+    "trendSignalCount": 0,
+    "visualPromiseCount": 0,
+    "shelfSignalCount": 0
+  },
+  "metricSummary": {
+    "status": "available",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "contentEngagement": {
+      "contentCount": 14,
+      "likedCount": 645433,
+      "collectedCount": 195586,
+      "commentCount": 9416,
+      "shareCount": 124985,
+      "interactionCount": 975420,
+      "topContentCount": 5
+    },
+    "marketCompetition": {
+      "ownMarketGoodsCount": 0,
+      "trueCompetitorCount": 0,
+      "ownershipConflictCount": 0,
+      "qualityStatus": "needs_review"
+    },
+    "ownProductPerformance": {
+      "ownGoodsCount": 0,
+      "observationWindow": "",
+      "visitors": 0,
+      "realAmount": 0,
+      "realBuyers": 0,
+      "conversionRate": 0.0,
+      "uvValue": 0.0,
+      "dailyTrend": {
+        "firstDate": "",
+        "lastDate": "",
+        "realAmountDirection": "unknown",
+        "visitorsDirection": "unknown"
+      }
+    },
+    "dataQualityWarnings": [
+      "缺少企业身份配置，真实竞品指标需要复核。"
+    ],
+    "qualityEval": {
+      "overallPass": false,
+      "score": 70,
+      "checks": {
+        "contentMetricsAvailable": true,
+        "marketMetricsAvailable": true,
+        "ownMetricsAvailable": false,
+        "ownershipConflictsExcluded": true
+      },
+      "issues": [
+        "own product metrics unavailable"
+      ],
+      "warnings": [
+        "缺少企业身份配置，真实竞品指标需要复核。"
+      ]
+    }
+  },
+  "executiveSummary": {
+    "oneLineJudgement": "当前证据不足以形成综合洞察",
+    "evidenceState": "需求 0｜趋势 0｜视觉 0｜货架 0",
+    "recommendedPath": "collect_more_evidence"
+  },
+  "crossInsightCandidates": [],
+  "insightThreads": [],
+  "evidenceGaps": [],
+  "risksAndGuardrails": [],
+  "downstreamHandoff": {
+    "readyForOpportunityTranslation": false,
+    "eligibleThreadIds": [],
+    "blockedReasons": [
+      "no eligible full-chain or validated cross insight"
+    ],
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json",
+    "eligibleCandidateOpportunityIds": []
+  },
+  "coreSynthesis": {
+    "coreSummary": {
+      "oneLineInsight": "待验证：当前证据不足以形成综合洞察",
+      "businessMeaning": "当前洞察仍需进一步补证。",
+      "evidenceStrength": "hypothesis",
+      "recommendedNextStep": "collect_more_evidence",
+      "sourceThreadIds": [],
+      "supportingEvidenceIds": []
+    },
+    "coreViewpoints": [],
+    "supportingLogic": {
+      "sourceFacts": {
+        "demand": {
+          "stage": "demand",
+          "title": "需求事实",
+          "summary": "缺少需求事实",
+          "keyFacts": [
+            "用户人群待补",
+            "使用场景待补",
+            "痛点/任务待补",
+            "期待结果待补"
+          ],
+          "detailFacts": [
+            {
+              "label": "用户人群",
+              "value": "待补"
+            },
+            {
+              "label": "典型场景",
+              "value": "待补"
+            },
+            {
+              "label": "痛点/任务",
+              "value": "待补"
+            },
+            {
+              "label": "期待结果",
+              "value": "待补"
+            },
+            {
+              "label": "需求判断",
+              "value": "待补"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "alternativeSignalIds": [],
+          "coverageNote": "",
+          "status": "missing"
+        },
+        "trend": {
+          "stage": "trend",
+          "title": "趋势事实",
+          "summary": "缺少趋势事实",
+          "keyFacts": [
+            "趋势名称待补",
+            "变化方向待补",
+            "生命周期待补",
+            "趋势与需求边界待补"
+          ],
+          "detailFacts": [
+            {
+              "label": "趋势名称",
+              "value": "待补"
+            },
+            {
+              "label": "变化方向",
+              "value": "待补"
+            },
+            {
+              "label": "生命周期",
+              "value": "待补"
+            },
+            {
+              "label": "扩散依据",
+              "value": "待补"
+            },
+            {
+              "label": "边界",
+              "value": "待补"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "status": "missing"
+        },
+        "visual": {
+          "stage": "visual",
+          "title": "视觉事实",
+          "summary": "缺少视觉事实",
+          "keyFacts": [
+            "视觉承诺待补",
+            "证明方式待补",
+            "可见元素待补",
+            "视觉承诺不是需求证明"
+          ],
+          "detailFacts": [
+            {
+              "label": "视觉承诺",
+              "value": "待补"
+            },
+            {
+              "label": "证明方式",
+              "value": "待补"
+            },
+            {
+              "label": "可见元素",
+              "value": "待补"
+            },
+            {
+              "label": "视觉判断",
+              "value": "待补"
+            },
+            {
+              "label": "需求边界",
+              "value": "视觉承诺不是需求证明"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "status": "missing"
+        },
+        "shelf": {
+          "stage": "shelf",
+          "title": "货架事实",
+          "summary": "竞品承接：unknown",
+          "keyFacts": [
+            "承接方向待补",
+            "市场承接待补",
+            "真实竞品：待补",
+            "差异化：待补",
+            ""
+          ],
+          "detailFacts": [
+            {
+              "label": "承接方向",
+              "value": "待补"
+            },
+            {
+              "label": "自有市场表现",
+              "value": "待补"
+            },
+            {
+              "label": "真实竞品",
+              "value": "待补"
+            },
+            {
+              "label": "差异化",
+              "value": "待补"
+            },
+            {
+              "label": "同质化风险",
+              "value": "待补"
+            },
+            {
+              "label": "企业缺口",
+              "value": "待补"
+            },
+            {
+              "label": "货架缺口",
+              "value": "待补"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "status": "missing"
+        }
+      },
+      "sourceCoverage": [],
+      "crossValidationMethods": [],
+      "reasoningSteps": [
+        "先确认真实需求证据，避免把趋势、视觉或货架热度升级成需求。",
+        "再检查趋势增长与需求表达是否指向同一场景或任务。",
+        "用视觉承诺验证前台表达是否能承载该需求，但仍保留视觉假设边界。",
+        "最后用货架与竞品/自有市场证据检查商业化承接和差异化缺口。"
+      ],
+      "keyEvidenceIds": []
+    },
+    "visualEvidenceAssets": [],
+    "referenceFactsByStageTop5": [
+      {
+        "sourceStage": "demand",
+        "sourceLabel": "需求事实",
+        "facts": []
+      },
+      {
+        "sourceStage": "trend",
+        "sourceLabel": "趋势事实",
+        "facts": []
+      },
+      {
+        "sourceStage": "visual",
+        "sourceLabel": "视觉事实",
+        "facts": []
+      },
+      {
+        "sourceStage": "shelf",
+        "sourceLabel": "货架事实",
+        "facts": []
+      }
+    ],
+    "riskAndGapSummary": {
+      "risks": [],
+      "gaps": [
+        "四源事实链覆盖不足，至少需要三组来源才能形成核心摘要",
+        "缺少可展示图片证据"
+      ],
+      "nonUpgradeableClaims": [
+        "视觉承诺不能升级为真实需求",
+        "趋势增长不能替代购买意图",
+        "自有市场表现不能替代真实竞品差异化判断"
+      ]
+    }
+  },
+  "qualityEval": {
+    "overallPass": false,
+    "score": 65,
+    "checks": {
+      "sourceQualityPass": false,
+      "threadCountPass": false,
+      "threadRefsPass": true,
+      "evidenceRefsPass": true,
+      "nextStepsValid": true,
+      "coreSynthesisPass": false,
+      "sourceFactsPass": true,
+      "coreViewpointRefsPass": true,
+      "noOpportunityScore": true
+    },
+    "issues": [
+      "sourceQualityPass",
+      "threadCountPass",
+      "coreSynthesisPass"
+    ]
+  }
+}

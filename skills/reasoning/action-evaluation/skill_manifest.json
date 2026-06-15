@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "0.1.0",
+  "skillId": "action-evaluation",
+  "skillGroup": "reasoning",
+  "stage": "L2.reasoning",
+  "industryAgnostic": true,
+  "tenantAware": true,
+  "summary": "评估机会内生动作意图，并逐步生成动作候选矩阵、动作质量报告和可执行性指标。",
+  "owner": "content-os",
+  "version": "0.1.0",
+  "inputs": [
+    {
+      "alias": "artifactRoot",
+      "argName": "--artifact-root",
+      "required": true,
+      "type": "path",
+      "pathScope": "run-scoped",
+      "description": "Run-scoped artifact root. TP-P2-1 only writes skeleton status; later tasks consume opportunity_optimization_result and evidence artifacts."
+    }
+  ],
+  "outputs": [
+    {
+      "alias": "actionEvaluationStatus",
+      "relativePath": "opportunity/action_evaluation_status.json",
+      "format": "json",
+      "schemaRef": "shared/schemas.md#ActionEvaluationStatus"
+    },
+    {
+      "alias": "actionCandidateMatrix",
+      "relativePath": "opportunity/action_candidate_matrix.json",
+      "format": "json",
+      "schemaRef": "shared/schemas.md#ActionCandidateMatrix"
+    },
+    {
+      "alias": "actionQualityReportJson",
+      "relativePath": "opportunity/action_quality_report.json",
+      "format": "json",
+      "schemaRef": "shared/schemas.md#ActionQualityReport"
+    },
+    {
+      "alias": "actionQualityReportMd",
+      "relativePath": "opportunity/action_quality_report.md",
+      "format": "md",
+      "schemaRef": "shared/schemas.md#ActionQualityReport"
+    }
+  ],
+  "scripts": [
+    {
+      "name": "build",
+      "entry": "scripts/build_action_evaluation.py",
+      "args": ["--artifact-root", "{artifactRoot}"],
+      "blocking": true,
+      "timeoutSec": 30
+    },
+    {
+      "name": "validate",
+      "entry": "scripts/validate_action_evaluation.py",
+      "args": ["--artifact-root", "{artifactRoot}"],
+      "blocking": true,
+      "timeoutSec": 10
+    }
+  ],
+  "consumes": [
+    {"contract": "OpportunityOptimizationResult", "optional": true, "source": "opportunity-vector-optimizer"},
+    {"contract": "EvidencePack", "optional": true, "source": "evidence-pack"},
+    {"contract": "NormalizedFactMatrix", "optional": true, "source": "evidence-pack"},
+    {"contract": "ScoreGateResult", "optional": true, "source": "opportunity-score-gate"}
+  ],
+  "produces": [
+    {"contract": "ActionEvaluationStatus", "multiplicity": "single", "describes": "action-evaluation phase/status"},
+    {"contract": "ActionCandidateMatrix", "multiplicity": "single", "describes": "TP-P2-2 action candidates bound to evidence bundles"},
+    {"contract": "ActionQualityReport", "multiplicity": "single", "describes": "TP-P2-3 readiness and action executability metrics"}
+  ],
+  "preconditions": [
+    "TP-P2-1 has no required business artifact inputs",
+    "TP-P2-2 will require OpportunityOptimizationResult with verifiableActionCandidates"
+  ],
+  "postconditions": [
+    "opportunity/action_evaluation_status.json is written",
+    "opportunity/action_candidate_matrix.json is written when OpportunityOptimizationResult exists",
+    "qualityEval.overallPass=true when skeleton files and status contract are valid",
+    "action_quality_report is written when action_candidate_matrix exists"
+  ],
+  "fallbackPolicy": [
+    "If P1 artifacts are missing during TP-P2-1, write skeleton status instead of action candidates",
+    "Do not fabricate action cards, target objects, evidence bundles, readiness, validation metrics or exit criteria"
+  ],
+  "guardrails": [
+    "Do not rediscover opportunities",
+    "Do not mutate opportunity scores, gates, rankings or action-plan status",
+    "Generate final action quality readiness only in TP-P2-3"
+  ],
+  "tags": ["content-os", "reasoning", "action-evaluation", "p2"],
+  "relatedSkills": ["opportunity-vector-optimizer", "opportunity-execution-blueprint", "opportunity-action-plan", "opportunity-reasoning-report"],
+  "platforms": ["macos", "linux"],
+  "license": "Proprietary",
+  "runtimeHints": {
+    "hermes": {
+      "tags": ["content-os", "reasoning", "action-evaluation", "p2"],
+      "activationHints": ["after opportunity-vector-optimizer emits verifiableActionCandidates", "before action candidate matrix"]
+    },
+    "openclaw": {
+      "toolName": "action-evaluation",
+      "permissions": {"fs": ["read", "write"], "net": []},
+      "workingDirScope": "run"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "taskId": "TP-E2E-2m-c",
+  "runId": "run-20260613-1248",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2m-c",
+  "startedAt": "2026-06-13T12:48:00+08:00",
+  "completedAt": "2026-06-13T12:48:00+08:00",
+  "changedFiles": [
+    "skills/core/shelf-market-intelligence/scripts/probe_shelf_data_completeness.py",
+    "tests/test_shelf_data_completeness_probe_contract.py",
+    "skills/core/shelf-market-intelligence/SKILL.md",
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1248/"
+  ],
+  "generatedArtifacts": [],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_data_completeness_probe_contract.py::test_probe_uses_dim_ind_goods_as_goods_seed_for_agent_goods_core_metrics -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_data_completeness_probe_contract.py -q"
+  ],
+  "metrics": {
+    "ownGoodsSeedResolved": {"target": true, "actual": true, "status": "pass", "basis": "synthetic"},
+    "ownGoodsSeedSourcePresent": {"target": true, "actual": true, "status": "pass", "basis": "synthetic"},
+    "agentGoodsCoreMetricsProbeAvailable": {"target": true, "actual": true, "status": "pass", "basis": "synthetic"},
+    "ownGoodsMarketGoodsMixingCount": {"target": 0, "actual": 0, "status": "pass", "basis": "synthetic"},
+    "rawSecretLeakageCount": {"target": 0, "actual": null, "status": "not_run", "basis": "live"}
+  },
+  "gaps": [
+    "Live DataAPI reprobe not run in this task package.",
+    "dim_ind_goods_m own/benchmark boundary still needs business confirmation if rows include non-owned goods."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2m-c-live",
+    "TP-E2E-2m-c-a"
+  ]
+}

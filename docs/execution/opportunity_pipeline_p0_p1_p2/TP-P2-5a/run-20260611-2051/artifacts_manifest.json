@@ -1,0 +1,72 @@
+{
+  "taskId": "TP-P2-5a",
+  "runId": "run-20260611-2051",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P2-5a",
+  "startedAt": "2026-06-11T20:30:00+08:00",
+  "completedAt": "2026-06-11T20:51:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-reasoning-report/scripts/build_business_brief.py",
+    "tests/test_business_brief_contract.py",
+    "tests/test_tp_p2_5_business_brief_action_readiness.py"
+  ],
+  "generatedArtifacts": [
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/business_brief.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/business_brief.md",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/business_brief.html",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/business_brief_readability_report.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/business_brief_readability_report.md",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json"
+  ],
+  "commands": [
+    "content-os/.venv/bin/python -m pytest tests/test_tp_p2_5_business_brief_action_readiness.py::test_business_brief_renders_visible_actions_directly_from_p2_action_candidates -q",
+    "content-os/.venv/bin/python -m pytest tests/test_tp_p2_5_business_brief_action_readiness.py tests/test_business_brief_contract.py -q",
+    "content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/reasoning/opportunity-execution-blueprint/scripts/build_execution_blueprint.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/core/opportunity-action-plan/scripts/build_opportunity_action_plan.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/build_business_brief.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/validate_business_brief.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation --fixture-id wig_g1",
+    "content-os/.venv/bin/python -m pytest tests/test_action_evaluation_skill_contract.py tests/test_tp_p2_4_action_blueprint_plan.py tests/test_business_brief_contract.py tests/test_tp_p2_5_business_brief_action_readiness.py tests/test_opportunity_l2_business_quality_eval.py -q",
+    "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+    "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+    "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check",
+    "git diff --check"
+  ],
+  "metrics": {
+    "legacyNoActionQualityMatchCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "visibleActionCardCount": {
+      "target": ">0",
+      "actual": 3,
+      "status": "pass"
+    },
+    "jsonActionCardCount": {
+      "target": "informative",
+      "actual": 15,
+      "status": "pass"
+    },
+    "blockedOrDataNeededInActionCardsCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "standaloneActionLeakageCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    "run_eval_report overallPass=false due L0 artifactCoverageRate=0.9091 and L2 ownCoverageFalseOpportunityCount=1",
+    "L2 actionExecutability visibleActionCardCount currently refers to P2 action candidates, while business brief readability visibleActionCardCount refers to HTML/MD visible group actions"
+  ],
+  "derivedTaskPackages": [
+    "TP-P2-5b",
+    "TP-P2-6a",
+    "TP-L2-OwnCoverage-1"
+  ]
+}

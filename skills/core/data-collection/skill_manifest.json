@@ -18,7 +18,9 @@
   ],
   "scripts": [
     {"name": "validate", "entry": "scripts/validate_mediacrawler_manifest.py", "args": ["--manifest", "{manifestPath}"], "blocking": true, "timeoutSec": 10},
-    {"name": "collect_xhs_persona_tikhub", "entry": "scripts/collect_xhs_persona_tikhub.py", "args": ["--artifact-root", "{artifactRoot}", "--keywords", "{keywords}"], "blocking": true, "timeoutSec": 600}
+    {"name": "collect_xhs_content_tikhub", "entry": "scripts/collect_xhs_content_tikhub.py", "args": ["--artifact-root", "{artifactRoot}", "--keywords", "{keywords}"], "blocking": true, "timeoutSec": 600},
+    {"name": "collect_xhs_persona_tikhub", "entry": "scripts/collect_xhs_persona_tikhub.py", "args": ["--artifact-root", "{artifactRoot}", "--keywords", "{keywords}"], "blocking": true, "timeoutSec": 600},
+    {"name": "reconcile_xhs_manifests", "entry": "scripts/reconcile_xhs_manifests.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60}
   ],
   "consumes": [],
   "produces": [
@@ -43,7 +45,7 @@
       {
         "adapter": "tikhub",
         "env": ["TIKHUB_API_KEY"],
-        "requiredFor": ["XHS app_v2 persona collection"],
+        "requiredFor": ["XHS app_v2 content/comment collection", "XHS app_v2 persona collection"],
         "notRequiredFor": ["manifest validation", "reasoning", "business brief rendering"]
       }
     ],

@@ -1,0 +1,1693 @@
+{
+  "taskId": "shelf_data_completeness_probe",
+  "skillName": "shelf-market-intelligence",
+  "artifactType": "shelf_data_completeness_probe",
+  "createdAt": "2026-06-14T01:38:42.015767+00:00",
+  "source": {
+    "provider": "dataapi_growth_v2",
+    "baseUrl": {
+      "envKey": "ZICHEN_BASE_URL",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "tenantId": {
+      "envKey": "ZICHEN_TENANT_ID",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "userId": {
+      "envKey": "ZICHEN_USER_ID",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "auth": {
+      "style": "tenant_user_query_plus_ca_headers",
+      "headers": {
+        "x-ca-appCodeKey": {
+          "envKey": "ZICHEN_APP_CODE_KEY",
+          "present": true,
+          "visibility": "hidden"
+        },
+        "x-ca-appCode": {
+          "envKey": "ZICHEN_APP_CODE",
+          "present": true,
+          "visibility": "hidden"
+        },
+        "Content-Type": {
+          "value": "application/json",
+          "visibility": "safe"
+        }
+      }
+    },
+    "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+  },
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "industryId": "home_decor",
+    "industryName": "家居饰品"
+  },
+  "sampleInputs": {
+    "sampleGoodsIdCount": 2,
+    "sampleGoodsIds": [
+      "896924077268",
+      "983239253951"
+    ],
+    "ownGoodsIdCount": 2,
+    "ownGoodsIds": [
+      "896924077268",
+      "983239253951"
+    ],
+    "ownGoodsSeedSource": "dataapi.shelf.dim_ind_goods_m",
+    "marketSampleGoodsIdCount": 5,
+    "marketSampleGoodsIds": [
+      "896924077268",
+      "709649855332",
+      "848302645985",
+      "1044965099287",
+      "712596253000"
+    ]
+  },
+  "probeExecutions": [
+    {
+      "probeId": "dataapi.shelf.category_analysis_y",
+      "toolName": "dataapi.shelf.category_analysis_y",
+      "group": "category_metric_context",
+      "method": "POST",
+      "endpoint": "ads_category_analysis_y",
+      "docEndpoint": "/data/ads_category_analysis_y",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_category_analysis_y",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "category_context",
+      "proofPower": "diagnostic",
+      "recommendedStage": "now",
+      "warnings": [
+        "Request parameter error Required parameters:business_date Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_category_analysis_y.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.category_analysis_m",
+      "toolName": "dataapi.shelf.category_analysis_m",
+      "group": "category_metric_context",
+      "method": "POST",
+      "endpoint": "ads_category_analysis_m",
+      "docEndpoint": "/data/ads_category_analysis_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_category_analysis_m",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "available",
+      "recordCount": 1,
+      "fieldCoverage": [
+        "business_date",
+        "category_name",
+        "cid",
+        "cid_level",
+        "data_update_time",
+        "is_leaf",
+        "leaf_demand_supply_ratio_level",
+        "leaf_demand_supply_ratio_search",
+        "leaf_demand_supply_ratio_sim",
+        "parent_cid",
+        "parent_name",
+        "secondary_demand_supply_ratio",
+        "taobao_sales_amount",
+        "taobao_sales_volume",
+        "taotian_pay_buyers",
+        "taotian_sales_amount",
+        "taotian_sales_volume",
+        "taotian_yoy_pay_buyers",
+        "taotian_yoy_pay_buyers_rate",
+        "taotian_yoy_sales_amount",
+        "taotian_yoy_sales_amount_rate",
+        "taotian_yoy_sales_volume",
+        "taotian_yoy_sales_volume_rate",
+        "tmall_sales_amount",
+        "tmall_sales_volume",
+        "unit_price"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "category_context",
+      "proofPower": "diagnostic",
+      "recommendedStage": "now",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_category_analysis_m.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.category_growth_stats_y",
+      "toolName": "dataapi.shelf.category_growth_stats_y",
+      "group": "category_metric_context",
+      "method": "POST",
+      "endpoint": "ads_category_growth_stats_y",
+      "docEndpoint": "/data/ads_category_growth_stats_y",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_category_growth_stats_y",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "category_context",
+      "proofPower": "diagnostic",
+      "recommendedStage": "next_phase",
+      "warnings": [
+        "Request parameter error Required parameters:business_date Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_category_growth_stats_y.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.page_module_metric_d",
+      "toolName": "dataapi.shelf.page_module_metric_d",
+      "group": "category_metric_context",
+      "method": "GET",
+      "endpoint": "ads_page_module_metric_d",
+      "docEndpoint": "/data/ads_page_module_metric_d",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_page_module_metric_d",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "page_module": "热销商品",
+        "date_type": "month",
+        "cate_id": "201829521"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "metric_availability",
+      "proofPower": "diagnostic",
+      "recommendedStage": "now",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_page_module_metric_d.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.data_source_cate_trade_d",
+      "toolName": "dataapi.shelf.data_source_cate_trade_d",
+      "group": "category_metric_context",
+      "method": "POST",
+      "endpoint": "ads_data_source_cate_trade_d",
+      "docEndpoint": "/data/ads_data_source_cate_trade_d",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_data_source_cate_trade_d",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "business_date": "2026-05-01",
+        "date_type": "month",
+        "page_module": "热销商品",
+        "cate_id": "201829521"
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "available",
+      "recordCount": 1,
+      "fieldCoverage": [
+        "business_date",
+        "cate_id",
+        "cate_name",
+        "date_type",
+        "page_module",
+        "speed_type_list"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "metric_availability",
+      "proofPower": "diagnostic",
+      "recommendedStage": "now",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_data_source_cate_trade_d.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.competition_pattern_analysis_v3",
+      "toolName": "dataapi.shelf.competition_pattern_analysis_v3",
+      "group": "competition_benchmark",
+      "method": "POST",
+      "endpoint": "competition_pattern_analysis_v3",
+      "docEndpoint": "/data/competition_pattern_analysis_v3",
+      "relativeEndpointWhenBaseUrlIncludesData": "competition_pattern_analysis_v3",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "statist_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "available",
+      "recordCount": 2,
+      "fieldCoverage": [
+        "business_date",
+        "cid",
+        "commodity",
+        "earl_qbt_rank",
+        "first_sale_date",
+        "goods_href",
+        "goods_id",
+        "leaf_category",
+        "main_color",
+        "main_image_url",
+        "main_selling_point",
+        "material_real",
+        "price",
+        "price_range",
+        "price_range_item_cnt",
+        "qbt_rank",
+        "sales_ratio",
+        "sales_total",
+        "selling_point",
+        "shop_name",
+        "statist_date",
+        "sycm_rank",
+        "unit_price",
+        "update_time"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "competitor_benchmark",
+      "proofPower": "proxy",
+      "recommendedStage": "now",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_competition_pattern_analysis_v3.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.shop_competition_pattern_analysis_v3",
+      "toolName": "dataapi.shelf.shop_competition_pattern_analysis_v3",
+      "group": "competition_benchmark",
+      "method": "POST",
+      "endpoint": "shop_competition_pattern_analysis_v3",
+      "docEndpoint": "/data/shop_competition_pattern_analysis_v3",
+      "relativeEndpointWhenBaseUrlIncludesData": "shop_competition_pattern_analysis_v3",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "statist_date": "2026-05-01",
+        "user_id": "<runtime>",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "available",
+      "recordCount": 2000,
+      "fieldCoverage": [
+        "business_date",
+        "cid",
+        "commodity",
+        "core_advantage",
+        "earl_qbt_rank",
+        "first_sale_date",
+        "goods_detail",
+        "goods_href",
+        "goods_id",
+        "leaf_category",
+        "main_color",
+        "main_image_url",
+        "main_selling_point",
+        "main_sku",
+        "material_real",
+        "price",
+        "price_range",
+        "price_range_item_cnt",
+        "price_range_rank",
+        "price_range_rank_sycm",
+        "primary_category",
+        "qbt_rank",
+        "sales_ratio",
+        "sales_total",
+        "secondary_category",
+        "selling_point",
+        "shop_name",
+        "statist_date",
+        "sycm_rank",
+        "unit_price",
+        "update_time"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "competitor_benchmark",
+      "proofPower": "proxy",
+      "recommendedStage": "now",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_shop_competition_pattern_analysis_v3.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.ads_cust_competition_pattern_m",
+      "toolName": "dataapi.shelf.ads_cust_competition_pattern_m",
+      "group": "competition_benchmark",
+      "method": "GET",
+      "endpoint": "ads_cust_competition_pattern_m",
+      "docEndpoint": "/data/ads_cust_competition_pattern_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_cust_competition_pattern_m",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "statist_date": "2026-05-01",
+        "cid": "201829521",
+        "pageNum": "1",
+        "pageSize": "2"
+      },
+      "status": "available",
+      "recordCount": 2,
+      "fieldCoverage": [
+        "business_date",
+        "cid",
+        "commodity",
+        "core_advantage",
+        "goods_id",
+        "leaf_category",
+        "main_color",
+        "main_image_url",
+        "main_selling_point",
+        "material_real",
+        "name",
+        "pic",
+        "price",
+        "price_range",
+        "sales_total",
+        "selling_point",
+        "shop_name",
+        "sort_by",
+        "statist_date",
+        "unit_price"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_competition_position",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_ads_cust_competition_pattern_m.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.dim_ind_goods_m",
+      "toolName": "dataapi.shelf.dim_ind_goods_m",
+      "group": "competition_benchmark",
+      "method": "POST",
+      "endpoint": "dim_ind_goods_m",
+      "docEndpoint": "/data/dim_ind_goods_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "dim_ind_goods_m",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "statist_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "available",
+      "recordCount": 2,
+      "fieldCoverage": [
+        "brand_name",
+        "cid",
+        "cid_level",
+        "commodity",
+        "data_source",
+        "dominant_color",
+        "first_sale_date",
+        "goods_id",
+        "goods_url",
+        "image_layout",
+        "is_leaf",
+        "leaf_category",
+        "main_image_url",
+        "model_image",
+        "nick",
+        "parent_cid",
+        "parent_name",
+        "rank",
+        "region_str",
+        "selling_point",
+        "shooting_angle",
+        "shop_name",
+        "shop_type",
+        "shop_url",
+        "sid",
+        "update_time"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "competitor_goods_dimension",
+      "proofPower": "proxy",
+      "recommendedStage": "next_phase",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.ads_shop_analysis_m",
+      "toolName": "dataapi.shelf.ads_shop_analysis_m",
+      "group": "competition_benchmark",
+      "method": "POST",
+      "endpoint": "ads_shop_analysis_m",
+      "docEndpoint": "/data/ads_shop_analysis_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_shop_analysis_m",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "statist_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "shop_competition_structure",
+      "proofPower": "proxy",
+      "recommendedStage": "next_phase",
+      "warnings": [
+        "Request parameter error Required parameters:business_date Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_ads_shop_analysis_m.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.category_top300_analysis",
+      "toolName": "dataapi.shelf.category_top300_analysis",
+      "group": "competition_benchmark",
+      "method": "POST",
+      "endpoint": "ads_rpt_category_top300_analysis",
+      "docEndpoint": "/data/ads_rpt_category_top300_analysis",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_rpt_category_top300_analysis",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "cid": "201829521",
+        "statist_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "top_goods_structure",
+      "proofPower": "proxy",
+      "recommendedStage": "now",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_category_top300_analysis.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_list_by_user_ids",
+      "toolName": "dataapi.shelf.goods_list_by_user_ids",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "goods/list/byUserIds",
+      "docEndpoint": "/data/goods/list/byUserIds",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/list/byUserIds",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "userIdList": "<runtime>",
+        "pageNum": "1",
+        "pageSize": "2"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_goods_inventory",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [
+        "Request parameter error Required parameters:userIdList Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_list_by_user_ids.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.agent_dim_goods_shop_basic_all",
+      "toolName": "dataapi.shelf.agent_dim_goods_shop_basic_all",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "../agent/dim_goods_shop_basic_all",
+      "docEndpoint": "/agent/dim_goods_shop_basic_all",
+      "relativeEndpointWhenBaseUrlIncludesData": "../agent/dim_goods_shop_basic_all",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "goods_ids": "896924077268,983239253951"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_goods_inventory",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_agent_dim_goods_shop_basic_all.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.mature_plan_agg_nd",
+      "toolName": "dataapi.shelf.mature_plan_agg_nd",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "../goods/ads_mature_plan_agg_nd",
+      "docEndpoint": "/goods/ads_mature_plan_agg_nd",
+      "relativeEndpointWhenBaseUrlIncludesData": "../goods/ads_mature_plan_agg_nd",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {
+        "biz_date": "2026-06-07",
+        "three_level": "入户地垫",
+        "tnd": "7d",
+        "pageNum": 1,
+        "pageSize": 2,
+        "user_id": "<runtime>",
+        "goods_id_list": "896924077268,983239253951"
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_operation_metrics",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_mature_plan_agg_nd.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_fact_item_summary_d",
+      "toolName": "dataapi.shelf.goods_fact_item_summary_d",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "goods/ads_fact_item_summary_d",
+      "docEndpoint": "/data/goods/ads_fact_item_summary_d",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/ads_fact_item_summary_d",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "goods_id_list": "896924077268,983239253951",
+        "start_date": "2026-06-07",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "userIdList": "<runtime>"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_operation_metrics",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [
+        "Request parameter error Required parameters:userIdList Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_fact_item_summary_d.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.agent_goods_id_fact_item_summary_d",
+      "toolName": "dataapi.shelf.agent_goods_id_fact_item_summary_d",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "../agent/goods_id/ads_fact_item_summary_d",
+      "docEndpoint": "/agent/goods_id/ads_fact_item_summary_d",
+      "relativeEndpointWhenBaseUrlIncludesData": "../agent/goods_id/ads_fact_item_summary_d",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "goods_id": "896924077268",
+        "start_time": "2026-06-07",
+        "end_time": "2026-06-07"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_operation_metrics",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_agent_goods_id_fact_item_summary_d.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_fact_item_summary_nd",
+      "toolName": "dataapi.shelf.goods_fact_item_summary_nd",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "goods/ads_fact_item_summary_nd",
+      "docEndpoint": "/data/goods/ads_fact_item_summary_nd",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/ads_fact_item_summary_nd",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "goods_id_list": "'896924077268','983239253951'",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_operation_metrics",
+      "proofPower": "reverse",
+      "recommendedStage": "next_phase",
+      "warnings": [
+        "返回示例为空对象；返回字段说明为空",
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_fact_item_summary_nd.json",
+      "knownDocIssues": [
+        "返回示例为空对象；返回字段说明为空"
+      ],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_task_cm",
+      "toolName": "dataapi.shelf.goods_task_cm",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "goods/ads_goods_shop_goods_task_cm",
+      "docEndpoint": "/data/goods/ads_goods_shop_goods_task_cm",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/ads_goods_shop_goods_task_cm",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "data_type": "商品",
+        "pageNum": "1",
+        "pageSize": "2",
+        "biz_month_list": "'2026-05'",
+        "goods_id_list": "'896924077268','983239253951'"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_operation_metrics",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_task_cm.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_task_cw",
+      "toolName": "dataapi.shelf.goods_task_cw",
+      "group": "own_goods_operation",
+      "method": "POST",
+      "endpoint": "goods/ads_goods_shop_goods_task_cw",
+      "docEndpoint": "/data/goods/ads_goods_shop_goods_task_cw",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/ads_goods_shop_goods_task_cw",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "biz_date_list": "'2026-06-07'",
+        "pageNum": "1",
+        "pageSize": "2",
+        "goods_id_list": "'896924077268','983239253951'"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "own_operation_metrics",
+      "proofPower": "reverse",
+      "recommendedStage": "now",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_task_cw.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.get_main_image_info",
+      "toolName": "dataapi.shelf.get_main_image_info",
+      "group": "product_proof",
+      "method": "POST",
+      "endpoint": "../get_main_image_info",
+      "docEndpoint": "/get_main_image_info",
+      "relativeEndpointWhenBaseUrlIncludesData": "../get_main_image_info",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "goods_id_list": "896924077268,983239253951"
+      },
+      "status": "available",
+      "recordCount": 6,
+      "fieldCoverage": [
+        "goods_id",
+        "goods_image_href",
+        "goods_image_type",
+        "sell_point"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "visual_proof",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_get_main_image_info.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.main_detail_analysis",
+      "toolName": "dataapi.shelf.main_detail_analysis",
+      "group": "product_proof",
+      "method": "POST",
+      "endpoint": "../analysis/main_detail_p",
+      "docEndpoint": "/analysis/main_detail_p",
+      "relativeEndpointWhenBaseUrlIncludesData": "../analysis/main_detail_p",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "goods_ids": "896924077268,983239253951"
+      },
+      "status": "available",
+      "recordCount": 1,
+      "fieldCoverage": [
+        "SKU销售价区间",
+        "主图文案",
+        "商品ID",
+        "商品排版",
+        "商品链接",
+        "图片主色调",
+        "图片文案排版",
+        "模特",
+        "竞品主图",
+        "详情页卖点词",
+        "销售价"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "detail_page_proof",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "返回示例为空对象；返回字段说明为空"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_main_detail_analysis.json",
+      "knownDocIssues": [
+        "返回示例为空对象；返回字段说明为空"
+      ],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.ecommerce_visual_analysis_m",
+      "toolName": "dataapi.shelf.ecommerce_visual_analysis_m",
+      "group": "product_proof",
+      "method": "POST",
+      "endpoint": "cust/ads_ecommerce_visual_analysis_m",
+      "docEndpoint": "/data/cust/ads_ecommerce_visual_analysis_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "cust/ads_ecommerce_visual_analysis_m",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "goods_id": "896924077268"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "visual_proof",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "返回示例为空对象",
+        "Request parameter error Required parameters:top_type Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_ecommerce_visual_analysis_m.json",
+      "knownDocIssues": [
+        "返回示例为空对象"
+      ],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_visual_analysis_m",
+      "toolName": "dataapi.shelf.goods_visual_analysis_m",
+      "group": "product_proof",
+      "method": "GET",
+      "endpoint": "cust/ads_goods_visual_analysis_m",
+      "docEndpoint": "/data/cust/ads_goods_visual_analysis_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "cust/ads_goods_visual_analysis_m",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "goods_id": "896924077268"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "visual_proof",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "返回示例为空对象；返回字段说明为空",
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_visual_analysis_m.json",
+      "knownDocIssues": [
+        "返回示例为空对象；返回字段说明为空"
+      ],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.ec_goods_visual_analysis_m",
+      "toolName": "dataapi.shelf.ec_goods_visual_analysis_m",
+      "group": "product_proof",
+      "method": "GET",
+      "endpoint": "cust/ads_ec_goods_visual_analysis_m",
+      "docEndpoint": "/data/cust/ads_ec_goods_visual_analysis_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "cust/ads_ec_goods_visual_analysis_m",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "goods_id": "896924077268"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "visual_proof",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "返回示例为空对象",
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_ec_goods_visual_analysis_m.json",
+      "knownDocIssues": [
+        "返回示例为空对象"
+      ],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.positive_comment_data",
+      "toolName": "dataapi.shelf.positive_comment_data",
+      "group": "review_question",
+      "method": "POST",
+      "endpoint": "../get_positive_comment_data",
+      "docEndpoint": "/get_positive_comment_data",
+      "relativeEndpointWhenBaseUrlIncludesData": "../get_positive_comment_data",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "goods_id_list": "896924077268,983239253951"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "review_positive_evidence",
+      "proofPower": "direct",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_positive_comment_data.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.product_comment_content2",
+      "toolName": "dataapi.shelf.product_comment_content2",
+      "group": "review_question",
+      "method": "POST",
+      "endpoint": "../product_comment_content2",
+      "docEndpoint": "/product_comment_content2",
+      "relativeEndpointWhenBaseUrlIncludesData": "../product_comment_content2",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "commodity_id_list": "896924077268,983239253951"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "purchase_barrier_review",
+      "proofPower": "direct",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Request parameter error Required parameters:goods_id_list Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_product_comment_content2.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.product_question_content2",
+      "toolName": "dataapi.shelf.product_question_content2",
+      "group": "review_question",
+      "method": "POST",
+      "endpoint": "../product_question_content2",
+      "docEndpoint": "/product_question_content2",
+      "relativeEndpointWhenBaseUrlIncludesData": "../product_question_content2",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "commodity_id_list": "896924077268,983239253951"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "purchase_barrier_question",
+      "proofPower": "direct",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Request parameter error Required parameters:goods_id_list Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_product_question_content2.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.taotian_comment_keywords",
+      "toolName": "dataapi.shelf.taotian_comment_keywords",
+      "group": "review_question",
+      "method": "POST",
+      "endpoint": "../agent/taotian_comment_keywords",
+      "docEndpoint": "/agent/taotian_comment_keywords",
+      "relativeEndpointWhenBaseUrlIncludesData": "../agent/taotian_comment_keywords",
+      "resolvedUrlFamily": "api_root_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "goods_id_list": "896924077268,983239253951"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "review_keyword_evidence",
+      "proofPower": "direct",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_taotian_comment_keywords.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.ads_ad_flow_goods_7d",
+      "toolName": "dataapi.shelf.ads_ad_flow_goods_7d",
+      "group": "traffic_link_validation",
+      "method": "GET",
+      "endpoint": "cust/ads_ad_flow_goods_7d",
+      "docEndpoint": "/data/cust/ads_ad_flow_goods_7d",
+      "relativeEndpointWhenBaseUrlIncludesData": "cust/ads_ad_flow_goods_7d",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "pageNum": "1",
+        "pageSize": "2",
+        "user_id_list": "<runtime>",
+        "category_name": "入户地垫"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "traffic_validation",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_ads_ad_flow_goods_7d.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.ads_ad_flow_plan_goods_promotion_7d",
+      "toolName": "dataapi.shelf.ads_ad_flow_plan_goods_promotion_7d",
+      "group": "traffic_link_validation",
+      "method": "GET",
+      "endpoint": "cust/ads_ad_flow_plan_goods_promotion_7d",
+      "docEndpoint": "/data/cust/ads_ad_flow_plan_goods_promotion_7d",
+      "relativeEndpointWhenBaseUrlIncludesData": "cust/ads_ad_flow_plan_goods_promotion_7d",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "pageNum": "1",
+        "pageSize": "2",
+        "user_id_list": "<runtime>",
+        "category_name": "入户地垫"
+      },
+      "status": "api_error",
+      "recordCount": 0,
+      "fieldCoverage": [],
+      "requiredParamsPresent": true,
+      "downstreamRole": "traffic_validation",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Non-JSON response for cust/ads_ad_flow_plan_goods_promotion_7d (status=200, contentType=application/cbor): responseHead='�dcodea1cmsgxMRequest processing failed; nested exception is java.lang.NullPointerExceptionddata��'"
+      ],
+      "rawResponsePath": "",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.ads_ad_flow_plan_goods_keyword_7d",
+      "toolName": "dataapi.shelf.ads_ad_flow_plan_goods_keyword_7d",
+      "group": "traffic_link_validation",
+      "method": "GET",
+      "endpoint": "cust/ads_ad_flow_plan_goods_keyword_7d",
+      "docEndpoint": "/data/cust/ads_ad_flow_plan_goods_keyword_7d",
+      "relativeEndpointWhenBaseUrlIncludesData": "cust/ads_ad_flow_plan_goods_keyword_7d",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "pageNum": "1",
+        "pageSize": "2",
+        "user_id_list": "<runtime>",
+        "cate_name": "入户地垫"
+      },
+      "status": "available",
+      "recordCount": 2,
+      "fieldCoverage": [
+        "adcrt_rate",
+        "all_pay_ord_cnt",
+        "avg_cost_per_clk",
+        "biz_date",
+        "cate_name",
+        "clk_cnt",
+        "clk_rate",
+        "clk_trans_rate",
+        "cost",
+        "cost_adcrt",
+        "cost_per_tosd_impres",
+        "gd_ptnler_vst_uv",
+        "gd_vst_pv",
+        "gd_vst_uv",
+        "goods_id",
+        "goods_name",
+        "impres_cnt",
+        "in2out_trans_rate",
+        "kw_id",
+        "kw_name",
+        "kw_type",
+        "mbr_tras_amt",
+        "member_cnt",
+        "member_tras_vlm",
+        "membr_frt_prchs_cnt",
+        "pay_cnt",
+        "pay_newer_cnt",
+        "plan_id",
+        "plan_name",
+        "shop_id",
+        "shop_name",
+        "suggest_content",
+        "suggest_type",
+        "total_fvt",
+        "total_shop_crt_cnt",
+        "tras_cost",
+        "ttl_fav_adcrt_cnt",
+        "ttl_fav_adcrt_cost",
+        "ttl_tras_amt",
+        "uv_value"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "traffic_validation",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_ads_ad_flow_plan_goods_keyword_7d.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_ad_data_summary",
+      "toolName": "dataapi.shelf.goods_ad_data_summary",
+      "group": "traffic_link_validation",
+      "method": "POST",
+      "endpoint": "goods/goods_ad_data_summary",
+      "docEndpoint": "/data/goods/goods_ad_data_summary",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/goods_ad_data_summary",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "goods_id": "896924077268",
+        "start_statist_date": "2026-06-01",
+        "end_statist_date": "2026-06-07"
+      },
+      "status": "empty_data",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "traffic_validation",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Response contains no data.result rows."
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_ad_data_summary.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_wxt_goods_ad_data_sr",
+      "toolName": "dataapi.shelf.goods_wxt_goods_ad_data_sr",
+      "group": "traffic_link_validation",
+      "method": "POST",
+      "endpoint": "goods/ads_wxt_goods_ad_data_sr",
+      "docEndpoint": "/data/goods/ads_wxt_goods_ad_data_sr",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/ads_wxt_goods_ad_data_sr",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "goods_id_list": "896924077268,983239253951",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "traffic_validation",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Request parameter error Required parameters:statist_date Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_wxt_goods_ad_data_sr.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "probeId": "dataapi.shelf.goods_promotion_paid_metrics_summary_d",
+      "toolName": "dataapi.shelf.goods_promotion_paid_metrics_summary_d",
+      "group": "traffic_link_validation",
+      "method": "POST",
+      "endpoint": "goods/ads_promotion_paid_metrics_summary_d",
+      "docEndpoint": "/data/goods/ads_promotion_paid_metrics_summary_d",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/ads_promotion_paid_metrics_summary_d",
+      "resolvedUrlFamily": "data_base_relative",
+      "requestBodyParams": {
+        "goods_id_list": "896924077268,983239253951",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 2
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "status": "parameter_error",
+      "recordCount": 0,
+      "fieldCoverage": [
+        "code",
+        "data",
+        "msg"
+      ],
+      "requiredParamsPresent": true,
+      "downstreamRole": "traffic_validation",
+      "proofPower": "diagnostic",
+      "recommendedStage": "action_phase",
+      "warnings": [
+        "Request parameter error Required parameters:goods_id Does not exist"
+      ],
+      "rawResponsePath": "shelf/probe/raw/dataapi_shelf_goods_promotion_paid_metrics_summary_d.json",
+      "knownDocIssues": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    }
+  ],
+  "overallStatus": "partial",
+  "quality": {
+    "probeRunnerImplemented": true,
+    "candidateEndpointCount": 34,
+    "probeAttemptCoverageRate": 1.0,
+    "availableEndpointCount": 9,
+    "emptyEndpointCount": 14,
+    "parameterErrorEndpointCount": 10,
+    "apiErrorEndpointCount": 1,
+    "failedEndpointCount": 0,
+    "skippedMissingDependencyCount": 0,
+    "gapReasonCoverageRate": 1.0,
+    "downstreamRoleCoverageRate": 1.0,
+    "nonDataEndpointUrlCalibrationCoverageRate": 1.0,
+    "parameterErrorMisclassifiedCount": 0,
+    "apiErrorMisclassifiedCount": 0,
+    "ownGoodsSeedResolved": true,
+    "ownGoodsMarketGoodsMixingCount": 1,
+    "probeStatusTaxonomyCoverageRate": 1.0,
+    "sampleDataSubstitutionCount": 0,
+    "rawSecretLeakageCount": 0
+  },
+  "dataGaps": [
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.category_analysis_y",
+      "message": "Request parameter error Required parameters:business_date Does not exist",
+      "downstreamRole": "category_context"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.category_growth_stats_y",
+      "message": "Request parameter error Required parameters:business_date Does not exist",
+      "downstreamRole": "category_context"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.page_module_metric_d",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "metric_availability"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.ads_shop_analysis_m",
+      "message": "Request parameter error Required parameters:business_date Does not exist",
+      "downstreamRole": "shop_competition_structure"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.category_top300_analysis",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "top_goods_structure"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.goods_list_by_user_ids",
+      "message": "Request parameter error Required parameters:userIdList Does not exist",
+      "downstreamRole": "own_goods_inventory"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.agent_dim_goods_shop_basic_all",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "own_goods_inventory"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.mature_plan_agg_nd",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "own_operation_metrics"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.goods_fact_item_summary_d",
+      "message": "Request parameter error Required parameters:userIdList Does not exist",
+      "downstreamRole": "own_operation_metrics"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.agent_goods_id_fact_item_summary_d",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "own_operation_metrics"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.goods_fact_item_summary_nd",
+      "message": "返回示例为空对象；返回字段说明为空; Response contains no data.result rows.",
+      "downstreamRole": "own_operation_metrics"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.goods_task_cm",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "own_operation_metrics"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.goods_task_cw",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "own_operation_metrics"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.ecommerce_visual_analysis_m",
+      "message": "返回示例为空对象; Request parameter error Required parameters:top_type Does not exist",
+      "downstreamRole": "visual_proof"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.goods_visual_analysis_m",
+      "message": "返回示例为空对象；返回字段说明为空; Response contains no data.result rows.",
+      "downstreamRole": "visual_proof"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.ec_goods_visual_analysis_m",
+      "message": "返回示例为空对象; Response contains no data.result rows.",
+      "downstreamRole": "visual_proof"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.positive_comment_data",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "review_positive_evidence"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.product_comment_content2",
+      "message": "Request parameter error Required parameters:goods_id_list Does not exist",
+      "downstreamRole": "purchase_barrier_review"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.product_question_content2",
+      "message": "Request parameter error Required parameters:goods_id_list Does not exist",
+      "downstreamRole": "purchase_barrier_question"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.taotian_comment_keywords",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "review_keyword_evidence"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.ads_ad_flow_goods_7d",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "traffic_validation"
+    },
+    {
+      "gapType": "api_error",
+      "source": "dataapi.shelf.ads_ad_flow_plan_goods_promotion_7d",
+      "message": "Non-JSON response for cust/ads_ad_flow_plan_goods_promotion_7d (status=200, contentType=application/cbor): responseHead='�dcodea1cmsgxMRequest processing failed; nested exception is java.lang.NullPointerExceptionddata��'",
+      "downstreamRole": "traffic_validation"
+    },
+    {
+      "gapType": "empty_data",
+      "source": "dataapi.shelf.goods_ad_data_summary",
+      "message": "Response contains no data.result rows.",
+      "downstreamRole": "traffic_validation"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.goods_wxt_goods_ad_data_sr",
+      "message": "Request parameter error Required parameters:statist_date Does not exist",
+      "downstreamRole": "traffic_validation"
+    },
+    {
+      "gapType": "parameter_error",
+      "source": "dataapi.shelf.goods_promotion_paid_metrics_summary_d",
+      "message": "Request parameter error Required parameters:goods_id Does not exist",
+      "downstreamRole": "traffic_validation"
+    }
+  ]
+}

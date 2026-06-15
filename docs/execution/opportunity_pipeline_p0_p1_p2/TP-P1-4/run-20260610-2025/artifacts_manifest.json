@@ -1,0 +1,179 @@
+{
+  "taskId": "TP-P1-4",
+  "runId": "run-20260610-2025",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P1-4",
+  "startedAt": "2026-06-10T19:31:00+0800",
+  "completedAt": "2026-06-10T20:25:00+0800",
+  "baseCommit": "d1de445",
+  "changedFiles": [
+    "skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py",
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py",
+    "skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_vector_optimizer.py",
+    "skills/core/opportunity-vector-optimizer/skill_manifest.json",
+    "skills/core/opportunity-vector-optimizer/openclaw.yaml",
+    "skills/core/opportunity-vector-optimizer/SKILL.md",
+    "skills/shared/schemas.md",
+    "tests/test_insight_findings.py",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/insight_findings.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/normalized_fact_matrix.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/lane_evidence_matrix.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/lane_opportunity_candidates.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_vector_matrix.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evaluation/opportunity_quality_report.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evaluation/opportunity_quality_report.html"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/insight_findings.json",
+      "sha256": "c1a4f19ab61f368ab14c377c03ad7e48b9bd6883ec54fae6c61bb97ca9ee74e2"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/normalized_fact_matrix.json",
+      "sha256": "de0bf40051d87621b8dc1e3cd57acf5da21b7f13bae9bcaaffceff626f256f51"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+      "sha256": "cc32a667bf68ca33bcf06c5e5fd4e2fb24dd7b650d72f416a1c412a3c798d53a"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_insight_findings.py -q",
+      "status": "red_confirmed",
+      "summary": "failed before implementation because insight/insight_findings.json did not exist"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_insight_findings.py -q",
+      "status": "pass",
+      "summary": "2 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_insight_findings.py tests/test_normalized_fact_matrix.py tests/test_opportunity_vector_optimizer.py -q",
+      "status": "pass",
+      "summary": "14 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "factRowCount=3743 missingJoinKeyCount=0 directDemandFactCount=242 proxyOnlyFactCount=3298 reverseEvidenceCount=140"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "overallPass=True validated=1 duplicateVariants=2"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "OK opportunity vector optimizer outputs valid"
+    },
+    {
+      "cmd": "jq '{purchaseBarriers:(.purchaseBarriers | length), keywordDemandSignals:(.keywordDemandSignals | length), quality:.quality}' projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/insight_findings.json",
+      "status": "pass",
+      "summary": "purchaseBarriers=6 keywordDemandSignals=5 findingCount=27"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+      "status": "pass",
+      "summary": "ok: 42 manifests validated"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "wig.insightFindings.purchaseBarrierCount": {
+      "target": ">=1",
+      "actual": 6,
+      "status": "pass"
+    },
+    "wig.insightFindings.keywordDemandSignalCount": {
+      "target": ">=3",
+      "actual": 5,
+      "status": "pass"
+    },
+    "wig.insightFindings.findingCount": {
+      "target": ">0",
+      "actual": 27,
+      "status": "pass"
+    },
+    "wig.insightFindings.proxyOnlyFindingCount": {
+      "target": ">0",
+      "actual": 9,
+      "status": "pass"
+    },
+    "wig.normalizedFactMatrix.missingJoinKeyCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.optimizer.validatedOpportunities": {
+      "target": "no regression",
+      "actual": 1,
+      "status": "pass"
+    },
+    "wig.optimizer.duplicateVariants": {
+      "target": "no regression",
+      "actual": 2,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-demand-term-cleaning",
+      "blocking": false,
+      "summary": "demandConcentrations currently extracts emoji/emotion tokens such as 流泪、黑脸、捂脸; demand terms need cleaning and business-term prioritization before scoring use."
+    },
+    {
+      "id": "gap-insight-findings-ranking-depth",
+      "blocking": false,
+      "summary": "Finding ranking uses simple interpretable strength; TF-IDF/user/note/negative-rate weighting remains future work."
+    },
+    {
+      "id": "gap-persona-structured-distribution",
+      "blocking": false,
+      "summary": "Synthetic test covers audienceProfileDistribution consumption, but real WIG persona distribution fields are not yet complete."
+    },
+    {
+      "id": "gap-findings-not-consumed-by-discovery",
+      "blocking": false,
+      "summary": "insight_findings is generated but not yet consumed by lane-first discovery; this is TP-P1-5 scope."
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P1-4a-1",
+      "title": "需求词抽取清洗与业务词优先级",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-4a",
+      "title": "Findings TF-IDF Ranking Upgrade",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-4b",
+      "title": "Persona Distribution Consumption",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-5",
+      "title": "Lane-first Discovery Consumes Findings",
+      "blocking": true
+    },
+    {
+      "taskId": "TP-REPORT-1",
+      "title": "Insight Findings Review View",
+      "blocking": false
+    }
+  ]
+}

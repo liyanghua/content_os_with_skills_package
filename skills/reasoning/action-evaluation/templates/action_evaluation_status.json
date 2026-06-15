@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "",
+  "skillName": "action-evaluation",
+  "createdAt": "",
+  "phase": "TP-P2-1-skeleton",
+  "skeletonReady": true,
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "expectedInputsForNextPhase": [
+    "OpportunityOptimizationResult.verifiableActionCandidates[]",
+    "EvidencePack 2.0",
+    "NormalizedFactMatrix",
+    "ScoreGateResult"
+  ],
+  "nextExpectedOutputs": [
+    "opportunity/action_candidate_matrix.json",
+    "opportunity/action_quality_report.json",
+    "opportunity/action_quality_report.md"
+  ],
+  "outputsAvailable": {
+    "actionCandidateMatrix": false,
+    "actionQualityReport": false
+  },
+  "qualityEval": {
+    "overallPass": true,
+    "score": 100,
+    "issues": [],
+    "warnings": [
+      "TP-P2-1 skeleton only; action candidate matrix and action quality report are not generated yet."
+    ]
+  }
+}

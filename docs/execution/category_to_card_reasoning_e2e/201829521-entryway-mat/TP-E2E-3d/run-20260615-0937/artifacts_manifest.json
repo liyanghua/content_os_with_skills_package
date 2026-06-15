@@ -1,0 +1,90 @@
+{
+  "taskId": "TP-E2E-3d",
+  "runId": "run-20260615-0937",
+  "status": "partial_pass",
+  "roadmapRef": "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-4/run-20260614-2258/06_derived_task_packages.md#TP-E2E-3d",
+  "startedAt": "2026-06-15T09:00:00+08:00",
+  "completedAt": "2026-06-15T09:37:00+08:00",
+  "changedFiles": [
+    "skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py",
+    "skills/core/shelf-market-intelligence/scripts/build_shelf_evidence_candidates.py",
+    "skills/core/evidence-pack/scripts/build_evidence_pack.py",
+    "skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py",
+    "tests/test_shelf_collection_runner_contract.py",
+    "tests/test_evidence_pack_mapping.py",
+    "tests/test_normalized_fact_matrix.py",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_evidence_candidates.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_pack.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/normalized_fact_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/insight_findings.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/opportunity_optimization_result.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_candidate_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_quality_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project"
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_normalized_fact_matrix.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_collection_runner_contract.py -q",
+    "python3 skills/core/shelf-market-intelligence/scripts/build_shelf_evidence_candidates.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --shelf-manifest projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json --output projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_evidence_candidates.json",
+    "python3 skills/core/evidence-pack/scripts/build_evidence_pack.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_standard_gate.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-reasoning-report/scripts/build_opportunity_insight_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-reasoning-report/scripts/build_e2e_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-reasoning-canvas/scripts/build_runtime_card_artifacts.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-reasoning-canvas/scripts/export_open_llm_wiki_project.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521"
+  ],
+  "metrics": {
+    "ownCoverageFacts": {
+      "target": ">0",
+      "actual": 2,
+      "status": "pass"
+    },
+    "enterpriseEvidenceCount": {
+      "target": ">0",
+      "actual": 2,
+      "status": "pass"
+    },
+    "ownGoodsExcludedFromCompetitorCount": {
+      "target": ">0",
+      "actual": 9,
+      "status": "pass"
+    },
+    "missingJoinKeyCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "opportunityCandidateCount": {
+      "target": "review",
+      "actual": 0,
+      "status": "unchanged"
+    },
+    "actionSpecificityRate": {
+      "target": "future TP-E2E-3i",
+      "actual": 0.3333,
+      "status": "gap"
+    }
+  },
+  "gaps": [
+    "live top300 raw refresh blocked by environment approval",
+    "business brief still has zero formal opportunities",
+    "action-specific evidence remains weak",
+    "own reverse evidence remains missing"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3i",
+    "TP-E2E-3d-live",
+    "TP-E2E-3d-sku",
+    "TP-E2E-3d-r"
+  ]
+}

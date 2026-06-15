@@ -1,0 +1,16 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "result": [
+      {
+        "date_type": "month",
+        "page_module": "热销商品",
+        "speed_type_list": "1,2",
+        "cate_name": "入户地垫",
+        "cate_id": "201829521",
+        "business_date": "2026-05-01"
+      }
+    ]
+  }
+}

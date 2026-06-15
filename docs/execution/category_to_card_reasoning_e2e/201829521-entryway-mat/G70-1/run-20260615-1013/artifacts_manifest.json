@@ -1,0 +1,97 @@
+{
+  "taskId": "G70-1",
+  "runId": "run-20260615-1013",
+  "status": "passed",
+  "roadmapRef": "docs/specs/entryway_mat_goal_70_opportunity_3_actions_plan.md#task-g70-1-canonical-opportunity-score-contract",
+  "startedAt": "2026-06-15T10:03:00+08:00",
+  "completedAt": "2026-06-15T10:13:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_standard_gate.py",
+    "skills/core/opportunity-reasoning-report/scripts/build_opportunity_insight_report.py",
+    "skills/core/opportunity-reasoning-report/scripts/build_e2e_business_brief.py",
+    "tests/test_opportunity_standard_gate.py",
+    "tests/test_opportunity_insight_report.py",
+    "tests/test_e2e_business_brief_direct_renderer.py"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate_report.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_score_list.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_score_list.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evaluation/goal_70_action_audit.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evaluation/goal_70_action_audit.md"
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_opportunity_standard_gate.py tests/test_opportunity_insight_report.py tests/test_e2e_business_brief_direct_renderer.py tests/test_entryway_goal_70_action_audit.py -q",
+      "exitCode": 0,
+      "summary": "8 passed in 0.31s"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_standard_gate.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "exitCode": 0,
+      "summary": "ok: opportunity standard gate valid"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-report/scripts/validate_opportunity_insight_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "exitCode": 0,
+      "summary": "ok: opportunity insight report valid"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-report/scripts/validate_e2e_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "exitCode": 0,
+      "summary": "ok: e2e business brief valid"
+    },
+    {
+      "cmd": "python3 skills/shared/eval/scripts/build_goal_70_action_audit.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "exitCode": 1,
+      "summary": "Expected overall goal failure after G70-1; canonical contract is fixed but supply/action gaps remain."
+    }
+  ],
+  "metrics": {
+    "firstGateDiagnosticFiveFactorScore": {
+      "actual": 90,
+      "status": "diagnostic"
+    },
+    "firstGateCanonicalScore": {
+      "actual": 69,
+      "target": "< 70 while data_needed",
+      "status": "passed"
+    },
+    "firstGateFormalOpportunityEligible": {
+      "actual": false,
+      "target": false,
+      "status": "passed"
+    },
+    "firstGateBlockingFactor": {
+      "actual": "supplyCarryGap",
+      "status": "passed"
+    },
+    "formalOpportunityCount": {
+      "target": ">= 1",
+      "actual": 0,
+      "status": "failed"
+    },
+    "visibleActionCardsWithSpecificCauseAnalysis": {
+      "target": ">= 3",
+      "actual": 1,
+      "status": "failed"
+    }
+  },
+  "gaps": [
+    "supplyCarryGap remains partial",
+    "formalOpportunityCount below target",
+    "visibleActionCardsWithSpecificCauseAnalysis below target",
+    "actionEvidenceOverlapRate above target"
+  ],
+  "derivedTaskPackages": [
+    "G70-2",
+    "G70-5"
+  ]
+}

@@ -24,6 +24,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+CONTENT_OS_ROOT = Path(__file__).resolve().parents[4]
+if str(CONTENT_OS_ROOT) not in sys.path:
+    sys.path.insert(0, str(CONTENT_OS_ROOT))
+
+from skills.shared.contracts.lineage import with_lineage
+
 # ---------------------------------------------------------------------------
 # Routing table — single source of truth for executionSkill ←→ blueprint
 # ---------------------------------------------------------------------------
@@ -37,6 +43,17 @@ EXECUTION_SKILLS = (
     "link-fission-planner",
     "new-product-validation",
 )
+
+ACTION_TYPE_TO_EXECUTION_SKILL = {
+    "title_optimizer": "title-optimizer",
+    "main_image_spec": "main-image-spec",
+    "detail_page_builder": "detail-page-builder",
+    "video_storyboard": "video-storyboard",
+    "content_script": "content-script",
+    "link_fission": "link-fission-planner",
+    "new_product_validation": "new-product-validation",
+    "modify_product": "new-product-validation",
+}
 
 TRACE_COVERAGE_BY_SKILL: dict[str, dict[str, list[str]]] = {
     "title-optimizer":         {"requiredDimensions": ["demand"],                     "contextDimensions": ["trend", "metric"]},
@@ -169,6 +186,25 @@ def write_text(path: Path, text: str) -> None:
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def action_quality_index(action_quality_report: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    actions = (action_quality_report or {}).get("actions") or []
+    return {
+        str(action.get("actionId")): action
+        for action in actions
+        if isinstance(action, dict) and action.get("actionId")
+    }
+
+
+def action_readiness_to_handoff_status(readiness: Any, gate_decision: str) -> str:
+    if gate_decision == "reject":
+        return "skipped"
+    if readiness in {"action_ready", "proof_ready"}:
+        return "ready"
+    if readiness in {"data_needed", "blocked"}:
+        return "blocked"
+    return "blocked"
 
 
 def detect_content_os_root(start: Path) -> Path:
@@ -666,14 +702,59 @@ def derive_status(score_band: str, gate_decision: str, blocked_reasons: list[str
 def build_handoffs_for_blueprint(blueprint: dict[str, Any],
                                   ranked_meta: dict[str, Any],
                                   gate_base: str,
-                                  gate_client: str) -> list[dict[str, Any]]:
+                                  gate_client: str,
+                                  quality_by_action_id: dict[str, dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     handoffs: list[dict[str, Any]] = []
     opportunity_id = blueprint["opportunityId"]
     score_band = blueprint.get("scoreBand", "medium")
     recommended_path = blueprint.get("recommendedPath") or ranked_meta.get("recommendedPath", "")
     gate_decision = gate_client or gate_base or "evaluate"
+    quality_by_action_id = quality_by_action_id or {}
 
     scenarios = blueprint.get("scenarios", []) or []
+    action_scenarios = [sc for sc in scenarios if isinstance(sc, dict) and sc.get("sourceActionId")]
+    if action_scenarios:
+        for scenario in action_scenarios:
+            action_id = str(scenario.get("sourceActionId") or "")
+            action_type = str(scenario.get("actionType") or "")
+            skill_id = ACTION_TYPE_TO_EXECUTION_SKILL.get(action_type, "new-product-validation")
+            scenario_id = scenario.get("scenarioId", "")
+            action_quality = quality_by_action_id.get(action_id) or {}
+            readiness = action_quality.get("readiness") or scenario.get("actionReadiness") or "data_needed"
+            status = action_readiness_to_handoff_status(readiness, gate_decision)
+            blocked = [] if status == "ready" else list(action_quality.get("readinessReasons") or ["action readiness is not executable"])
+            priority = derive_priority(score_band, recommended_path, gate_decision)
+            source_action = scenario.get("sourceAction") or {}
+            handoffs.append({
+                "handoffId": f"{opportunity_id}__{scenario_id}__{skill_id}",
+                "actionId": action_id,
+                "actionType": action_type,
+                "actionReadiness": readiness,
+                "executionSkill": skill_id,
+                "executionStage": "content" if scenario.get("scenarioType") == "content_side" else "shelf",
+                "scenarioRef": (
+                    f"blueprints/execution_blueprint.json#"
+                    f"{blueprint.get('blueprintId')}/{scenario_id}"
+                ),
+                "sliceKey": scenario.get("scenarioType"),
+                "inputs": {
+                    "scenarioPtr": (
+                        f"$.blueprints[?(@.opportunityId=='{opportunity_id}')]"
+                        f".scenarios[?(@.scenarioId=='{scenario_id}')]"
+                    ),
+                    "actionCandidatePtr": source_action.get("actionCandidatePtr"),
+                    "actionQualityPtr": source_action.get("actionQualityPtr"),
+                    "requires": [
+                        "scenario.sourceAction.actionCandidatePtr",
+                        "scenario.sourceAction.actionQualityPtr",
+                    ],
+                },
+                "status": status,
+                "blockedReasons": blocked,
+                "priorityHint": priority,
+                "traceCoverage": trace_coverage_for(skill_id),
+            })
+        return handoffs
 
     for skill_id, rule in ROUTING_TABLE.items():
         path_filter = rule.get("recommendedPathFilter")
@@ -737,10 +818,17 @@ def build_opportunity_handoff(blueprint: dict[str, Any],
                                 ranked_meta: dict[str, Any],
                                 theme_provenance: dict[str, Any] | None = None,
                                 multi_theme: bool = False,
-                                optimization_hints: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+                                optimization_hints: list[dict[str, Any]] | None = None,
+                                quality_by_action_id: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     gate_base = ((ranked_meta.get("baseScoreTrace") or {}).get("decision") or "")
     gate_client = ((ranked_meta.get("clientAdjustedScoreTrace") or {}).get("decision") or "")
-    handoffs = build_handoffs_for_blueprint(blueprint, ranked_meta, gate_base, gate_client)
+    handoffs = build_handoffs_for_blueprint(
+        blueprint,
+        ranked_meta,
+        gate_base,
+        gate_client,
+        quality_by_action_id=quality_by_action_id,
+    )
     
     # P7-A.X-5: theme-based routing — multi-theme only, single-theme/primary
     # short-circuits with empty weights → preserves insertion order → g1 byte-stable.
@@ -1000,11 +1088,11 @@ def render_md(
     qe = bundle.get("qualityEval") or {}
     tallies = bundle.get("handoffTallies") or {}
     chain_state = "可执行" if qe.get("overallPass") else "存在执行阻断"
-    lines.append(f"机会数：{bundle.get('opportunityCount', 0)}  ")
-    lines.append(f"执行链状态：{chain_state}  ")
+    lines.append(f"机会数：{bundle.get('opportunityCount', 0)}")
+    lines.append(f"执行链状态：{chain_state}")
     lines.append(
-        f"可执行动作：{tallies.get('ready', 0)}  "
-        f"需补证据：{tallies.get('blocked', 0)}  "
+        f"可执行动作：{tallies.get('ready', 0)}；"
+        f"需补证据：{tallies.get('blocked', 0)}；"
         f"暂不执行：{tallies.get('skipped', 0)}\n"
     )
     lines.append("[查看完整机会推理卡片报告](reasoning_card_report.html)\n")
@@ -1408,6 +1496,8 @@ def main() -> None:
         if legacy.exists():
             blueprint_path = legacy
     resolved_path = artifact_root / "strategy" / "resolved_parameter_pack.json"
+    action_candidate_matrix_path = artifact_root / "opportunity" / "action_candidate_matrix.json"
+    action_quality_report_path = artifact_root / "opportunity" / "action_quality_report.json"
 
     json_out = artifact_root / "opportunity" / "opportunity_action_plan.json"
     md_out = artifact_root / "opportunity" / "opportunity_action_plan.md"
@@ -1416,6 +1506,8 @@ def main() -> None:
     if args.dry_run:
         for label, p in [("score_gate", score_gate_path), ("blueprint", blueprint_path),
                           ("resolved_pack", resolved_path),
+                          ("action_candidate_matrix", action_candidate_matrix_path),
+                          ("action_quality_report", action_quality_report_path),
                           ("json_out", json_out), ("md_out", md_out), ("html_out", html_out)]:
             print(f"  {label:14s} {'OK' if p.exists() else 'MISSING':8s} {p}")
         return
@@ -1432,6 +1524,8 @@ def main() -> None:
 
     score_gate = load_json(score_gate_path)
     blueprint_doc = load_json(blueprint_path)
+    action_quality_report = load_json(action_quality_report_path) if action_quality_report_path.exists() else {}
+    quality_by_action_id = action_quality_index(action_quality_report)
     
     # P7-A.X-5: Load candidate cards to retrieve themeProvenance.
     # Optional: missing file or no themeProvenance → single-theme fallback.
@@ -1473,7 +1567,14 @@ def main() -> None:
         theme_provenance = card.get("themeProvenance") if isinstance(card, dict) else None
         optimization_hints = card.get("optimizationHints") if isinstance(card, dict) else None
         
-        opp = build_opportunity_handoff(bp, ranked_meta, theme_provenance, multi_theme, optimization_hints)
+        opp = build_opportunity_handoff(
+            bp,
+            ranked_meta,
+            theme_provenance,
+            multi_theme,
+            optimization_hints,
+            quality_by_action_id=quality_by_action_id,
+        )
         opportunity_handoffs.append(opp)
         for gap in bp.get("materialGaps") or []:
             material_gaps_rollup.append({
@@ -1523,6 +1624,8 @@ def main() -> None:
             "scoreGateRef": str(score_gate_path),
             "blueprintRef": str(blueprint_path),
             "resolvedParameterPackRef": str(resolved_path),
+            "actionCandidateMatrixRef": str(action_candidate_matrix_path) if action_candidate_matrix_path.exists() else "",
+            "actionQualityReportRef": str(action_quality_report_path) if action_quality_report_path.exists() else "",
         },
         "opportunityCount": len(opportunity_handoffs),
         "handoffTallies": tallies,
@@ -1533,7 +1636,24 @@ def main() -> None:
         "handoffGapIndexByOpportunity": handoff_gap_index_by_opportunity,
         "qualityEval": quality_eval,
     }
+    bundle["qualityEval"].setdefault("metrics", {})
+    bundle["qualityEval"]["metrics"]["actionPlanRecomputeReadinessCount"] = 0
 
+    with_lineage(
+        bundle,
+        [
+            score_gate_path,
+            blueprint_path,
+            resolved_path,
+            candidate_cards_path,
+            action_candidate_matrix_path,
+            action_quality_report_path,
+            args.gap_labels or content_os_root / "skills/shared/gap_type_labels.json",
+            args.gap_impact_map or content_os_root / "skills/shared/gap_impact_map.json",
+            content_os_root / "skills/shared/action_plan_render_map.json",
+        ],
+        artifact_root=artifact_root,
+    )
     write_json(json_out, bundle)
     write_text(md_out, render_md(bundle, gap_labels=gap_labels, render_map=render_map))
     write_text(html_out, render_html(bundle, gap_labels=gap_labels, render_map=render_map))

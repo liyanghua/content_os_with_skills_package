@@ -1,0 +1,929 @@
+{
+  "schemaVersion": "0.1.0",
+  "artifactType": "reasoning_card_graph",
+  "createdAt": "2026-06-15T01:35:34.747911+00:00",
+  "inputRefs": {
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "insightFindingsRef": "insight/insight_findings.json",
+    "opportunityStandardGateRef": "opportunity/opportunity_standard_gate.json",
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+    "actionQualityReportRef": "opportunity/action_quality_report.json",
+    "businessBriefRef": "opportunity/business_brief.json",
+    "categoryProfileRef": "strategy/category_profile.json"
+  },
+  "nodes": [
+    {
+      "id": "scene::scene_candidate_001",
+      "type": "scene",
+      "title": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_001",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_001",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_001",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_001",
+      "type": "opportunity",
+      "title": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_002",
+      "type": "scene",
+      "title": "新家装修/玄关软装用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_002",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_002",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_002",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_002",
+      "type": "opportunity",
+      "title": "新家装修/玄关软装用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_003",
+      "type": "scene",
+      "title": "颜值氛围型家居用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_003",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_003",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_003",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_003",
+      "type": "opportunity",
+      "title": "颜值氛围型家居用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_004",
+      "type": "scene",
+      "title": "颜值氛围型家居用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_004",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_004",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_004",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_004",
+      "type": "opportunity",
+      "title": "颜值氛围型家居用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_005",
+      "type": "scene",
+      "title": "浴室/湿区防滑吸水用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_005",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_005",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_005",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_005",
+      "type": "opportunity",
+      "title": "浴室/湿区防滑吸水用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_006",
+      "type": "scene",
+      "title": "浴室/湿区防滑吸水用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_006",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_006",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_006",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_006",
+      "type": "opportunity",
+      "title": "浴室/湿区防滑吸水用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_007",
+      "type": "scene",
+      "title": "宠物家庭入户清洁用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_007",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_007",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_007",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_007",
+      "type": "opportunity",
+      "title": "宠物家庭入户清洁用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_008",
+      "type": "scene",
+      "title": "宠物家庭入户清洁用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_008",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_008",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_008",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_008",
+      "type": "opportunity",
+      "title": "宠物家庭入户清洁用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_009",
+      "type": "scene",
+      "title": "雨雪泥沙清洁用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_009",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_009",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_009",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_009",
+      "type": "opportunity",
+      "title": "雨雪泥沙清洁用户 × 入户门/玄关进门场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "scene::scene_candidate_010",
+      "type": "scene",
+      "title": "雨雪泥沙清洁用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "demand::opportunity_gate_010",
+      "type": "demand",
+      "title": "已验证需求",
+      "status": "pass"
+    },
+    {
+      "id": "trend::opportunity_gate_010",
+      "type": "trend",
+      "title": "趋势/增长信号",
+      "status": "pass"
+    },
+    {
+      "id": "gap::opportunity_gate_010",
+      "type": "gap",
+      "title": "供给承接缺口",
+      "status": "partial"
+    },
+    {
+      "id": "opportunity::opportunity_gate_010",
+      "type": "opportunity",
+      "title": "雨雪泥沙清洁用户 × 雨雪湿鞋吸水场景",
+      "status": "data_needed"
+    },
+    {
+      "id": "action::lane_opportunity_purchase_entry::link_fission",
+      "type": "action",
+      "title": "link_fission",
+      "status": "action_ready"
+    },
+    {
+      "id": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "type": "action",
+      "title": "title_optimizer",
+      "status": "action_ready"
+    },
+    {
+      "id": "action::lane_opportunity_purchase_entry::content_script",
+      "type": "action",
+      "title": "content_script",
+      "status": "action_ready"
+    }
+  ],
+  "edges": [
+    {
+      "edgeId": "edge_0001",
+      "from": "demand::opportunity_gate_001",
+      "to": "opportunity::opportunity_gate_001",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0002",
+      "from": "trend::opportunity_gate_001",
+      "to": "opportunity::opportunity_gate_001",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0003",
+      "from": "gap::opportunity_gate_001",
+      "to": "opportunity::opportunity_gate_001",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0004",
+      "from": "opportunity::opportunity_gate_001",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0005",
+      "from": "opportunity::opportunity_gate_001",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0006",
+      "from": "opportunity::opportunity_gate_001",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0007",
+      "from": "demand::opportunity_gate_002",
+      "to": "opportunity::opportunity_gate_002",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0008",
+      "from": "trend::opportunity_gate_002",
+      "to": "opportunity::opportunity_gate_002",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0009",
+      "from": "gap::opportunity_gate_002",
+      "to": "opportunity::opportunity_gate_002",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0010",
+      "from": "opportunity::opportunity_gate_002",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0011",
+      "from": "opportunity::opportunity_gate_002",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0012",
+      "from": "opportunity::opportunity_gate_002",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0013",
+      "from": "demand::opportunity_gate_003",
+      "to": "opportunity::opportunity_gate_003",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0014",
+      "from": "trend::opportunity_gate_003",
+      "to": "opportunity::opportunity_gate_003",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0015",
+      "from": "gap::opportunity_gate_003",
+      "to": "opportunity::opportunity_gate_003",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0016",
+      "from": "opportunity::opportunity_gate_003",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0017",
+      "from": "opportunity::opportunity_gate_003",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0018",
+      "from": "opportunity::opportunity_gate_003",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0019",
+      "from": "demand::opportunity_gate_004",
+      "to": "opportunity::opportunity_gate_004",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0020",
+      "from": "trend::opportunity_gate_004",
+      "to": "opportunity::opportunity_gate_004",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0021",
+      "from": "gap::opportunity_gate_004",
+      "to": "opportunity::opportunity_gate_004",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0022",
+      "from": "opportunity::opportunity_gate_004",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0023",
+      "from": "opportunity::opportunity_gate_004",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0024",
+      "from": "opportunity::opportunity_gate_004",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0025",
+      "from": "demand::opportunity_gate_005",
+      "to": "opportunity::opportunity_gate_005",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0026",
+      "from": "trend::opportunity_gate_005",
+      "to": "opportunity::opportunity_gate_005",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0027",
+      "from": "gap::opportunity_gate_005",
+      "to": "opportunity::opportunity_gate_005",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0028",
+      "from": "opportunity::opportunity_gate_005",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0029",
+      "from": "opportunity::opportunity_gate_005",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0030",
+      "from": "opportunity::opportunity_gate_005",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0031",
+      "from": "demand::opportunity_gate_006",
+      "to": "opportunity::opportunity_gate_006",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0032",
+      "from": "trend::opportunity_gate_006",
+      "to": "opportunity::opportunity_gate_006",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0033",
+      "from": "gap::opportunity_gate_006",
+      "to": "opportunity::opportunity_gate_006",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0034",
+      "from": "opportunity::opportunity_gate_006",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0035",
+      "from": "opportunity::opportunity_gate_006",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0036",
+      "from": "opportunity::opportunity_gate_006",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0037",
+      "from": "demand::opportunity_gate_007",
+      "to": "opportunity::opportunity_gate_007",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0038",
+      "from": "trend::opportunity_gate_007",
+      "to": "opportunity::opportunity_gate_007",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0039",
+      "from": "gap::opportunity_gate_007",
+      "to": "opportunity::opportunity_gate_007",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0040",
+      "from": "opportunity::opportunity_gate_007",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0041",
+      "from": "opportunity::opportunity_gate_007",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0042",
+      "from": "opportunity::opportunity_gate_007",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0043",
+      "from": "demand::opportunity_gate_008",
+      "to": "opportunity::opportunity_gate_008",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0044",
+      "from": "trend::opportunity_gate_008",
+      "to": "opportunity::opportunity_gate_008",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0045",
+      "from": "gap::opportunity_gate_008",
+      "to": "opportunity::opportunity_gate_008",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0046",
+      "from": "opportunity::opportunity_gate_008",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0047",
+      "from": "opportunity::opportunity_gate_008",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0048",
+      "from": "opportunity::opportunity_gate_008",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0049",
+      "from": "demand::opportunity_gate_009",
+      "to": "opportunity::opportunity_gate_009",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0050",
+      "from": "trend::opportunity_gate_009",
+      "to": "opportunity::opportunity_gate_009",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0051",
+      "from": "gap::opportunity_gate_009",
+      "to": "opportunity::opportunity_gate_009",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0052",
+      "from": "opportunity::opportunity_gate_009",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0053",
+      "from": "opportunity::opportunity_gate_009",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0054",
+      "from": "opportunity::opportunity_gate_009",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0055",
+      "from": "demand::opportunity_gate_010",
+      "to": "opportunity::opportunity_gate_010",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0056",
+      "from": "trend::opportunity_gate_010",
+      "to": "opportunity::opportunity_gate_010",
+      "relationType": "supports",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0057",
+      "from": "gap::opportunity_gate_010",
+      "to": "opportunity::opportunity_gate_010",
+      "relationType": "blocks",
+      "ruleRefs": [
+        "rule:opportunity_path"
+      ]
+    },
+    {
+      "edgeId": "edge_0058",
+      "from": "opportunity::opportunity_gate_010",
+      "to": "action::lane_opportunity_purchase_entry::link_fission",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0059",
+      "from": "opportunity::opportunity_gate_010",
+      "to": "action::lane_opportunity_purchase_entry::title_optimizer",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    },
+    {
+      "edgeId": "edge_0060",
+      "from": "opportunity::opportunity_gate_010",
+      "to": "action::lane_opportunity_purchase_entry::content_script",
+      "relationType": "drives",
+      "ruleRefs": [
+        "rule:opportunity_to_action"
+      ]
+    }
+  ],
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "874e5d953762de0552465ad7f4ab5fd94ec21584fd2f53b880c6767c26360be6",
+        "generatedAt": "2026-06-15T01:31:56.093872+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "2b7c84c7f502f149e2a7d616896ed6a7a00b557209b0bd831b1b78325f62896f",
+        "generatedAt": "2026-06-15T01:32:11.832501+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "insight/insight_findings.json",
+        "sha256": "48935f72486c512e2806744430116911aebc805486b77e4976183ef1e33f2b49",
+        "generatedAt": "2026-06-15T01:34:43.513716+00:00",
+        "artifactType": "insight_findings"
+      },
+      {
+        "path": "opportunity/opportunity_standard_gate.json",
+        "sha256": "21c6ee253cb5954d9788088ecc3441468a416ce00b97bd3f131b864612ec2ac4",
+        "generatedAt": "2026-06-15T01:35:08.710082+00:00",
+        "artifactType": "opportunity_standard_gate"
+      },
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "eb0fc08b1d63a8bc1c24b81edcea8c07f4c2232e8b432eb97dd1f5ccadba9070",
+        "generatedAt": "2026-06-15T01:34:57.259559+00:00",
+        "artifactType": "action_candidate_matrix"
+      },
+      {
+        "path": "opportunity/action_quality_report.json",
+        "sha256": "1ff3fd967c931753b6ceeb6ec3c8b7cf8edfa4353b3df53a1af1b0851b722acb",
+        "generatedAt": "2026-06-15T01:34:57.260583+00:00",
+        "artifactType": "action_quality_report"
+      },
+      {
+        "path": "opportunity/business_brief.json",
+        "sha256": "a56e805835d741e5d1552e4ab07bcef357cee5026c383932ebd5376bf4641227",
+        "generatedAt": "2026-06-15T01:35:25.974505+00:00",
+        "artifactType": "business_brief"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      }
+    ]
+  }
+}

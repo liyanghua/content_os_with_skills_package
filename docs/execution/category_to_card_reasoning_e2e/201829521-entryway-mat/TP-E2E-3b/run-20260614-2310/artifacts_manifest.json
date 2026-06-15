@@ -1,0 +1,56 @@
+{
+  "taskId": "TP-E2E-3b",
+  "runId": "run-20260614-2310",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#E2E-3",
+  "startedAt": "2026-06-14T23:10:00+08:00",
+  "completedAt": "2026-06-14T23:10:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-reasoning-report/scripts/build_opportunity_insight_report.py",
+    "skills/core/opportunity-reasoning-report/scripts/validate_opportunity_insight_report.py",
+    "tests/test_opportunity_insight_report.py",
+    "skills/core/opportunity-reasoning-report/SKILL.md",
+    "skills/core/opportunity-reasoning-report/skill_manifest.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.json",
+      "sha256": "9ab21c8e09b07c93373bec7441bbf6b2e29332d3fc71cfa98d92fe5fad2af679"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.md",
+      "sha256": "f979f1a4bd91f65a4b994c4c756b6e874c5c831fb8bc07f27959c0f897a23a78"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.html",
+      "sha256": "afbae5dfafd3ad3546ae73d2176a30a628245aec4fa564c0f599a18af1aa1e20"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_opportunity_insight_report.py -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-report/scripts/build_opportunity_insight_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-report/scripts/validate_opportunity_insight_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "formalOpportunityCount": {"target": null, "actual": 0, "status": "diagnostic"},
+    "dataNeededOpportunityCount": {"target": null, "actual": 10, "status": "diagnostic"},
+    "lowestVisibleScore": {"target": 36, "actual": 36, "status": "pass"}
+  },
+  "gaps": [
+    "没有正式机会；需要补自有/竞品证明表达拆解。",
+    "动作专属依据仍需收紧。"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3d",
+    "TP-E2E-3i"
+  ]
+}

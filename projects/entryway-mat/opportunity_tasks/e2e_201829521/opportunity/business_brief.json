@@ -1,0 +1,3034 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "e2e_201829521",
+  "briefMode": "e2e_direct_p1_p2",
+  "createdAt": "2026-06-15T04:38:14.380108+00:00",
+  "sourceRefs": {
+    "opportunityInsightReportRef": "opportunity/opportunity_insight_report.json",
+    "opportunityStandardGateRef": "opportunity/opportunity_standard_gate.json",
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+    "actionQualityReportRef": "opportunity/action_quality_report.json",
+    "categoryProfileRef": "strategy/category_profile.json",
+    "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json",
+    "sceneCandidateMatrixRef": "strategy/scene_candidate_matrix.json",
+    "socialPersonaSegmentsRef": "insight/social_persona_segments.json",
+    "insightFindingsRef": "insight/insight_findings.json",
+    "monthlySpeedGoodsRef": "shelf/raw/monthly_speed_goods.json",
+    "weeklyTopGoodsRef": "shelf/raw/weekly_top_goods.json",
+    "keywordMonthlySummaryRef": "keyword/raw/ads_industry_keywords_summary_m.json",
+    "keywordTrendRef": "keyword/raw/bluekeyword_trend_入户地垫.json",
+    "displayHintRefs": {
+      "reasoningCardGraphRef": "reasoning/reasoning_card_graph.json"
+    }
+  },
+  "visibilityPolicy": {
+    "minVisibleOpportunityScore": 70,
+    "hiddenReason": "score_below_threshold"
+  },
+  "oneLineConclusions": [
+    {
+      "opportunityId": "opportunity_gate_001",
+      "category": "入户地垫",
+      "opportunityThemeDescription": "入户地垫｜新家装修/玄关软装用户 × 入户门/玄关进门场景｜购买入口与防滑吸水证明承接",
+      "scenarioDescription": "入户门/玄关进门场景",
+      "personaDescription": "新家装修/玄关软装用户",
+      "personaSegment": "新家装修/玄关软装用户",
+      "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "score": 100,
+      "canonicalScore": 100,
+      "diagnosticFiveFactorScore": 100,
+      "scoreSource": "opportunity_standard_gate.canonicalScore",
+      "formalOpportunityEligible": true,
+      "blockingFactors": [],
+      "scoreBandLabel": "中",
+      "opportunityStrength": "正式机会（100分）",
+      "visibleInBusinessBrief": true,
+      "hiddenReason": "",
+      "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 是正式机会（100分）：XHS 内容/评论中有 36 条直接需求证据；同时 月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728。当前要验证的是 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 能否用 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口 承接购买入口需求。",
+      "sceneDefinition": {
+        "audienceRole": "新家装修/玄关软装用户：62 位 XHS 作者；396 篇历史笔记；女95% / 男5%；高频地域：Zhejiang11%、Shandong11%、Henan10%；典型角色是正在布置入户玄关、需要兼顾家居第一眼、进门清洁和家庭安全的采购/装修决策者。",
+        "taskTrigger": "进门、出门或玄关换鞋时，需要地垫承接灰尘、水渍和第一眼软装效果",
+        "usageContext": "入户门/玄关进门场景；XHS 内容/评论中有 36 条直接需求证据；场景偏好包括 浴室、厨房延展场景、入户门；具体发生在入户门进门、玄关换鞋、雨雪湿鞋、鞋底泥沙带入和新家软装搭配这些时刻。",
+        "constraints": "用户需要购买入口、尺寸和颜色确认，同时自有承接还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，否则点击和加购容易停在咨询阶段。",
+        "desiredOutcome": "让入户动线更干净、安全且符合家居审美",
+        "concernsProofStandard": "必须用商品标题、首屏图、详情页或内容镜头证明 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口；证明不到位时不能把趋势信号当成需求闭环。"
+      },
+      "audienceProfileSummary": {
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "genderRatio": "女95% / 男5%",
+        "regions": [
+          "Zhejiang11%",
+          "Shandong11%",
+          "Henan10%"
+        ],
+        "summary": "62 位 XHS 作者；396 篇历史笔记；女95% / 男5%；高频地域：Zhejiang11%、Shandong11%、Henan10%"
+      },
+      "opportunityFramework": [
+        {
+          "label": "痛点陈述",
+          "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+        },
+        {
+          "label": "已验证需求",
+          "value": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。"
+        },
+        {
+          "label": "趋势/增长信号",
+          "value": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。"
+        },
+        {
+          "label": "当前供给承接缺口",
+          "value": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。"
+        },
+        {
+          "label": "我方可执行性",
+          "value": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。"
+        },
+        {
+          "label": "可验证动作",
+          "value": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。"
+        },
+        {
+          "label": "优化后承接",
+          "value": "围绕 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 先做链接、标题/首屏和内容脚本三类小样验证。"
+        }
+      ],
+      "opportunityStrengthScoreContributors": [
+        {
+          "dimension": "已验证需求",
+          "factorKey": "verifiedDemand",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "summary": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "text": "已验证需求：分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001",
+          "businessBasis": "XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。",
+          "sourceRefs": [
+            "insight/insight_findings.json#finding_demand_concentration_001",
+            "insight/insight_findings.json#finding_scenario_preference_001"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+        },
+        {
+          "dimension": "趋势/增长信号",
+          "factorKey": "trendGrowthSignal",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。",
+          "evidenceRefs": [
+            "ev_02336",
+            "ev_02339",
+            "ev_02338",
+            "ev_02340",
+            "ev_02337"
+          ],
+          "factRefs": [
+            "fact_02336",
+            "fact_02339",
+            "fact_02338",
+            "fact_02340",
+            "fact_02337"
+          ],
+          "text": "趋势/增长信号：分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json",
+          "businessBasis": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。",
+          "sourceRefs": [
+            "shelf/raw/monthly_speed_goods.json",
+            "shelf/raw/weekly_top_goods.json",
+            "insight/insight_findings.json#finding_competitor_benchmark_001",
+            "keyword/raw/ads_industry_keywords_summary_m.json"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+        },
+        {
+          "dimension": "当前供给承接缺口",
+          "factorKey": "supplyCarryGap",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "category_or_supply_level",
+          "summary": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "text": "当前供给承接缺口：分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346",
+          "businessBasis": "动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。",
+          "sourceRefs": [
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+        },
+        {
+          "dimension": "我方可执行性",
+          "factorKey": "ownFeasibility",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "summary": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。",
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346",
+            "ev_02347",
+            "ev_02348"
+          ],
+          "factRefs": [
+            "fact_02341",
+            "fact_02342",
+            "fact_02343",
+            "fact_02344",
+            "fact_02345",
+            "fact_02346",
+            "fact_02347",
+            "fact_02348"
+          ],
+          "text": "我方可执行性：分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003",
+          "businessBasis": "目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。",
+          "sourceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+        },
+        {
+          "dimension": "可验证动作",
+          "factorKey": "verifiableAction",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "summary": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。",
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "factRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003",
+            "ev_00005",
+            "ev_00007",
+            "ev_00009",
+            "ev_00011"
+          ],
+          "text": "可验证动作：分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script",
+          "businessBasis": "动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。",
+          "sourceRefs": [
+            "lane_opportunity_purchase_entry::link_fission",
+            "lane_opportunity_purchase_entry::title_optimizer",
+            "lane_opportunity_purchase_entry::content_script"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+        }
+      ],
+      "ratingBasisSummary": [
+        {
+          "dimension": "已验证需求",
+          "factorKey": "verifiedDemand",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "summary": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "text": "已验证需求：分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001",
+          "businessBasis": "XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。",
+          "sourceRefs": [
+            "insight/insight_findings.json#finding_demand_concentration_001",
+            "insight/insight_findings.json#finding_scenario_preference_001"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+        },
+        {
+          "dimension": "趋势/增长信号",
+          "factorKey": "trendGrowthSignal",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。",
+          "evidenceRefs": [
+            "ev_02336",
+            "ev_02339",
+            "ev_02338",
+            "ev_02340",
+            "ev_02337"
+          ],
+          "factRefs": [
+            "fact_02336",
+            "fact_02339",
+            "fact_02338",
+            "fact_02340",
+            "fact_02337"
+          ],
+          "text": "趋势/增长信号：分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json",
+          "businessBasis": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。",
+          "sourceRefs": [
+            "shelf/raw/monthly_speed_goods.json",
+            "shelf/raw/weekly_top_goods.json",
+            "insight/insight_findings.json#finding_competitor_benchmark_001",
+            "keyword/raw/ads_industry_keywords_summary_m.json"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+        },
+        {
+          "dimension": "当前供给承接缺口",
+          "factorKey": "supplyCarryGap",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "category_or_supply_level",
+          "summary": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "text": "当前供给承接缺口：分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346",
+          "businessBasis": "动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。",
+          "sourceRefs": [
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+        },
+        {
+          "dimension": "我方可执行性",
+          "factorKey": "ownFeasibility",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "summary": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。",
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346",
+            "ev_02347",
+            "ev_02348"
+          ],
+          "factRefs": [
+            "fact_02341",
+            "fact_02342",
+            "fact_02343",
+            "fact_02344",
+            "fact_02345",
+            "fact_02346",
+            "fact_02347",
+            "fact_02348"
+          ],
+          "text": "我方可执行性：分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003",
+          "businessBasis": "目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。",
+          "sourceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+        },
+        {
+          "dimension": "可验证动作",
+          "factorKey": "verifiableAction",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "summary": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。",
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "factRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003",
+            "ev_00005",
+            "ev_00007",
+            "ev_00009",
+            "ev_00011"
+          ],
+          "text": "可验证动作：分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script",
+          "businessBasis": "动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。",
+          "sourceRefs": [
+            "lane_opportunity_purchase_entry::link_fission",
+            "lane_opportunity_purchase_entry::title_optimizer",
+            "lane_opportunity_purchase_entry::content_script"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+        }
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "新家装修/玄关软装用户"
+          },
+          {
+            "label": "场景",
+            "value": "入户门/玄关进门场景"
+          },
+          {
+            "label": "触发任务",
+            "value": "进门、出门或玄关换鞋时，需要地垫承接灰尘、水渍和第一眼软装效果"
+          },
+          {
+            "label": "约束/顾虑",
+            "value": "购买入口/链接询问需求、油问题/顾虑、贵问题/顾虑、退问题/顾虑"
+          },
+          {
+            "label": "证明标准",
+            "value": "需要证明：购买入口/链接询问需求、油问题/顾虑、贵问题/顾虑、退问题/顾虑、油"
+          }
+        ]
+      }
+    }
+  ],
+  "opportunityGroups": {
+    "validatedOpportunities": [
+      {
+        "opportunityId": "opportunity_gate_001",
+        "businessReadiness": "formal_opportunity",
+        "title": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+        "personaDescription": "新家装修/玄关软装用户",
+        "scenarioDescription": "入户门/玄关进门场景",
+        "score": 100,
+        "canonicalScore": 100,
+        "diagnosticFiveFactorScore": 100,
+        "canonicalScoreBand": "formal_high",
+        "formalOpportunityEligible": true,
+        "blockingFactors": [],
+        "visibleInBusinessBrief": true,
+        "hiddenReason": "",
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜新家装修/玄关软装用户 × 入户门/玄关进门场景｜购买入口与防滑吸水证明承接",
+          "scenarioDescription": "入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 100,
+          "canonicalScore": 100,
+          "diagnosticFiveFactorScore": 100,
+          "scoreSource": "opportunity_standard_gate.canonicalScore",
+          "formalOpportunityEligible": true,
+          "blockingFactors": [],
+          "scoreBandLabel": "中",
+          "opportunityStrength": "正式机会（100分）",
+          "visibleInBusinessBrief": true,
+          "hiddenReason": "",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 是正式机会（100分）：XHS 内容/评论中有 36 条直接需求证据；同时 月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728。当前要验证的是 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 能否用 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口 承接购买入口需求。",
+          "sceneDefinition": {
+            "audienceRole": "新家装修/玄关软装用户：62 位 XHS 作者；396 篇历史笔记；女95% / 男5%；高频地域：Zhejiang11%、Shandong11%、Henan10%；典型角色是正在布置入户玄关、需要兼顾家居第一眼、进门清洁和家庭安全的采购/装修决策者。",
+            "taskTrigger": "进门、出门或玄关换鞋时，需要地垫承接灰尘、水渍和第一眼软装效果",
+            "usageContext": "入户门/玄关进门场景；XHS 内容/评论中有 36 条直接需求证据；场景偏好包括 浴室、厨房延展场景、入户门；具体发生在入户门进门、玄关换鞋、雨雪湿鞋、鞋底泥沙带入和新家软装搭配这些时刻。",
+            "constraints": "用户需要购买入口、尺寸和颜色确认，同时自有承接还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，否则点击和加购容易停在咨询阶段。",
+            "desiredOutcome": "让入户动线更干净、安全且符合家居审美",
+            "concernsProofStandard": "必须用商品标题、首屏图、详情页或内容镜头证明 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口；证明不到位时不能把趋势信号当成需求闭环。"
+          },
+          "audienceProfileSummary": {
+            "sampleUserCount": 62,
+            "sampledHistoryNoteCount": 396,
+            "genderRatio": "女95% / 男5%",
+            "regions": [
+              "Zhejiang11%",
+              "Shandong11%",
+              "Henan10%"
+            ],
+            "summary": "62 位 XHS 作者；396 篇历史笔记；女95% / 男5%；高频地域：Zhejiang11%、Shandong11%、Henan10%"
+          },
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "已验证需求",
+              "value": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。"
+            },
+            {
+              "label": "趋势/增长信号",
+              "value": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。"
+            },
+            {
+              "label": "当前供给承接缺口",
+              "value": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。"
+            },
+            {
+              "label": "我方可执行性",
+              "value": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。"
+            },
+            {
+              "label": "可验证动作",
+              "value": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。"
+            },
+            {
+              "label": "优化后承接",
+              "value": "围绕 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 先做链接、标题/首屏和内容脚本三类小样验证。"
+            }
+          ],
+          "opportunityStrengthScoreContributors": [
+            {
+              "dimension": "已验证需求",
+              "factorKey": "verifiedDemand",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "direct",
+              "specificity": "scene_specific",
+              "summary": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。",
+              "evidenceRefs": [
+                "ev_00103",
+                "ev_00104",
+                "ev_00105",
+                "ev_00106",
+                "ev_00107",
+                "ev_00108",
+                "ev_00109",
+                "ev_00110"
+              ],
+              "factRefs": [
+                "fact_00103",
+                "fact_00104",
+                "fact_00105",
+                "fact_00106",
+                "fact_00107",
+                "fact_00108",
+                "fact_00109",
+                "fact_00110"
+              ],
+              "text": "已验证需求：分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001",
+              "businessBasis": "XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。",
+              "sourceRefs": [
+                "insight/insight_findings.json#finding_demand_concentration_001",
+                "insight/insight_findings.json#finding_scenario_preference_001"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+            },
+            {
+              "dimension": "趋势/增长信号",
+              "factorKey": "trendGrowthSignal",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "proxy",
+              "specificity": "category_or_keyword_level",
+              "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。",
+              "evidenceRefs": [
+                "ev_02336",
+                "ev_02339",
+                "ev_02338",
+                "ev_02340",
+                "ev_02337"
+              ],
+              "factRefs": [
+                "fact_02336",
+                "fact_02339",
+                "fact_02338",
+                "fact_02340",
+                "fact_02337"
+              ],
+              "text": "趋势/增长信号：分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json",
+              "businessBasis": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。",
+              "sourceRefs": [
+                "shelf/raw/monthly_speed_goods.json",
+                "shelf/raw/weekly_top_goods.json",
+                "insight/insight_findings.json#finding_competitor_benchmark_001",
+                "keyword/raw/ads_industry_keywords_summary_m.json"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+            },
+            {
+              "dimension": "当前供给承接缺口",
+              "factorKey": "supplyCarryGap",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "category_or_supply_level",
+              "summary": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。",
+              "evidenceRefs": [
+                "ev_00139",
+                "ev_00140",
+                "ev_00141",
+                "ev_00142",
+                "ev_00143",
+                "ev_00144",
+                "ev_00145",
+                "ev_00146"
+              ],
+              "factRefs": [
+                "fact_00139",
+                "fact_00140",
+                "fact_00141",
+                "fact_00142",
+                "fact_00143",
+                "fact_00144",
+                "fact_00145",
+                "fact_00146"
+              ],
+              "text": "当前供给承接缺口：分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346",
+              "businessBasis": "动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。",
+              "sourceRefs": [
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+            },
+            {
+              "dimension": "我方可执行性",
+              "factorKey": "ownFeasibility",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "own_object_level",
+              "summary": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346",
+                "ev_02347",
+                "ev_02348"
+              ],
+              "factRefs": [
+                "fact_02341",
+                "fact_02342",
+                "fact_02343",
+                "fact_02344",
+                "fact_02345",
+                "fact_02346",
+                "fact_02347",
+                "fact_02348"
+              ],
+              "text": "我方可执行性：分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003",
+              "businessBasis": "目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。",
+              "sourceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+            },
+            {
+              "dimension": "可验证动作",
+              "factorKey": "verifiableAction",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "action_specific",
+              "summary": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00002",
+                "ev_00004",
+                "ev_00006",
+                "ev_00008",
+                "ev_00010",
+                "ev_00012"
+              ],
+              "factRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003",
+                "ev_00005",
+                "ev_00007",
+                "ev_00009",
+                "ev_00011"
+              ],
+              "text": "可验证动作：分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script",
+              "businessBasis": "动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。",
+              "sourceRefs": [
+                "lane_opportunity_purchase_entry::link_fission",
+                "lane_opportunity_purchase_entry::title_optimizer",
+                "lane_opportunity_purchase_entry::content_script"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "已验证需求",
+              "factorKey": "verifiedDemand",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "direct",
+              "specificity": "scene_specific",
+              "summary": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。",
+              "evidenceRefs": [
+                "ev_00103",
+                "ev_00104",
+                "ev_00105",
+                "ev_00106",
+                "ev_00107",
+                "ev_00108",
+                "ev_00109",
+                "ev_00110"
+              ],
+              "factRefs": [
+                "fact_00103",
+                "fact_00104",
+                "fact_00105",
+                "fact_00106",
+                "fact_00107",
+                "fact_00108",
+                "fact_00109",
+                "fact_00110"
+              ],
+              "text": "已验证需求：分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001",
+              "businessBasis": "XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。",
+              "sourceRefs": [
+                "insight/insight_findings.json#finding_demand_concentration_001",
+                "insight/insight_findings.json#finding_scenario_preference_001"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+            },
+            {
+              "dimension": "趋势/增长信号",
+              "factorKey": "trendGrowthSignal",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "proxy",
+              "specificity": "category_or_keyword_level",
+              "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。",
+              "evidenceRefs": [
+                "ev_02336",
+                "ev_02339",
+                "ev_02338",
+                "ev_02340",
+                "ev_02337"
+              ],
+              "factRefs": [
+                "fact_02336",
+                "fact_02339",
+                "fact_02338",
+                "fact_02340",
+                "fact_02337"
+              ],
+              "text": "趋势/增长信号：分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json",
+              "businessBasis": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。",
+              "sourceRefs": [
+                "shelf/raw/monthly_speed_goods.json",
+                "shelf/raw/weekly_top_goods.json",
+                "insight/insight_findings.json#finding_competitor_benchmark_001",
+                "keyword/raw/ads_industry_keywords_summary_m.json"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+            },
+            {
+              "dimension": "当前供给承接缺口",
+              "factorKey": "supplyCarryGap",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "category_or_supply_level",
+              "summary": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。",
+              "evidenceRefs": [
+                "ev_00139",
+                "ev_00140",
+                "ev_00141",
+                "ev_00142",
+                "ev_00143",
+                "ev_00144",
+                "ev_00145",
+                "ev_00146"
+              ],
+              "factRefs": [
+                "fact_00139",
+                "fact_00140",
+                "fact_00141",
+                "fact_00142",
+                "fact_00143",
+                "fact_00144",
+                "fact_00145",
+                "fact_00146"
+              ],
+              "text": "当前供给承接缺口：分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346",
+              "businessBasis": "动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。",
+              "sourceRefs": [
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+            },
+            {
+              "dimension": "我方可执行性",
+              "factorKey": "ownFeasibility",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "own_object_level",
+              "summary": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346",
+                "ev_02347",
+                "ev_02348"
+              ],
+              "factRefs": [
+                "fact_02341",
+                "fact_02342",
+                "fact_02343",
+                "fact_02344",
+                "fact_02345",
+                "fact_02346",
+                "fact_02347",
+                "fact_02348"
+              ],
+              "text": "我方可执行性：分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003",
+              "businessBasis": "目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。",
+              "sourceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+            },
+            {
+              "dimension": "可验证动作",
+              "factorKey": "verifiableAction",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "action_specific",
+              "summary": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00002",
+                "ev_00004",
+                "ev_00006",
+                "ev_00008",
+                "ev_00010",
+                "ev_00012"
+              ],
+              "factRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003",
+                "ev_00005",
+                "ev_00007",
+                "ev_00009",
+                "ev_00011"
+              ],
+              "text": "可验证动作：分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script",
+              "businessBasis": "动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。",
+              "sourceRefs": [
+                "lane_opportunity_purchase_entry::link_fission",
+                "lane_opportunity_purchase_entry::title_optimizer",
+                "lane_opportunity_purchase_entry::content_script"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "触发任务",
+                "value": "进门、出门或玄关换鞋时，需要地垫承接灰尘、水渍和第一眼软装效果"
+              },
+              {
+                "label": "约束/顾虑",
+                "value": "购买入口/链接询问需求、油问题/顾虑、贵问题/顾虑、退问题/顾虑"
+              },
+              {
+                "label": "证明标准",
+                "value": "需要证明：购买入口/链接询问需求、油问题/顾虑、贵问题/顾虑、退问题/顾虑、油"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [],
+        "readinessReasons": [
+          "五要素已闭合，可进入正式机会验证"
+        ],
+        "opportunityStrengthScoreContributors": [
+          {
+            "dimension": "已验证需求",
+            "factorKey": "verifiedDemand",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "direct",
+            "specificity": "scene_specific",
+            "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+            "evidenceRefs": [
+              "ev_00103",
+              "ev_00104",
+              "ev_00105",
+              "ev_00106",
+              "ev_00107",
+              "ev_00108",
+              "ev_00109",
+              "ev_00110"
+            ],
+            "factRefs": [
+              "fact_00103",
+              "fact_00104",
+              "fact_00105",
+              "fact_00106",
+              "fact_00107",
+              "fact_00108",
+              "fact_00109",
+              "fact_00110"
+            ],
+            "text": "已验证需求：有场景相关用户原话或负向表达支撑，需求可进入机会门。 状态=pass；分值=1.0；证据力=direct；粒度=scene_specific"
+          },
+          {
+            "dimension": "趋势/增长信号",
+            "factorKey": "trendGrowthSignal",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "proxy",
+            "specificity": "category_or_keyword_level",
+            "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+            "evidenceRefs": [
+              "ev_02336",
+              "ev_02339",
+              "ev_02338",
+              "ev_02340",
+              "ev_02337"
+            ],
+            "factRefs": [
+              "fact_02336",
+              "fact_02339",
+              "fact_02338",
+              "fact_02340",
+              "fact_02337"
+            ],
+            "text": "趋势/增长信号：有关键词/货架代理趋势信号，用于说明为什么现在值得看。 状态=pass；分值=1.0；证据力=proxy；粒度=category_or_keyword_level"
+          },
+          {
+            "dimension": "当前供给承接缺口",
+            "factorKey": "supplyCarryGap",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "diagnostic",
+            "specificity": "category_or_supply_level",
+            "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+            "evidenceRefs": [
+              "ev_00139",
+              "ev_00140",
+              "ev_00141",
+              "ev_00142",
+              "ev_00143",
+              "ev_00144",
+              "ev_00145",
+              "ev_00146"
+            ],
+            "factRefs": [
+              "fact_00139",
+              "fact_00140",
+              "fact_00141",
+              "fact_00142",
+              "fact_00143",
+              "fact_00144",
+              "fact_00145",
+              "fact_00146"
+            ],
+            "text": "当前供给承接缺口：有货架、竞品或反向证据指向当前承接缺口。 状态=pass；分值=1.0；证据力=diagnostic；粒度=category_or_supply_level"
+          },
+          {
+            "dimension": "我方可执行性",
+            "factorKey": "ownFeasibility",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "diagnostic",
+            "specificity": "own_object_level",
+            "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+            "evidenceRefs": [
+              "ev_02341",
+              "ev_02342",
+              "ev_02343",
+              "ev_02344",
+              "ev_02345",
+              "ev_02346",
+              "ev_02347",
+              "ev_02348"
+            ],
+            "factRefs": [
+              "fact_02341",
+              "fact_02342",
+              "fact_02343",
+              "fact_02344",
+              "fact_02345",
+              "fact_02346",
+              "fact_02347",
+              "fact_02348"
+            ],
+            "text": "我方可执行性：自有覆盖和动作目标对象均可追踪，具备承接可行性。 状态=pass；分值=1.0；证据力=diagnostic；粒度=own_object_level"
+          },
+          {
+            "dimension": "可验证动作",
+            "factorKey": "verifiableAction",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "diagnostic",
+            "specificity": "action_specific",
+            "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+            "evidenceRefs": [
+              "ev_02341",
+              "ev_02342",
+              "ev_00002",
+              "ev_00004",
+              "ev_00006",
+              "ev_00008",
+              "ev_00010",
+              "ev_00012"
+            ],
+            "factRefs": [
+              "ev_02341",
+              "ev_02342",
+              "ev_00001",
+              "ev_00003",
+              "ev_00005",
+              "ev_00007",
+              "ev_00009",
+              "ev_00011"
+            ],
+            "text": "可验证动作：已有 ready/proof-ready 动作，并包含验证指标和退出条件。 状态=pass；分值=1.0；证据力=diagnostic；粒度=action_specific"
+          }
+        ],
+        "actionCards": []
+      },
+      {
+        "opportunityId": "opportunity_gate_002",
+        "businessReadiness": "formal_opportunity",
+        "title": "新家装修/玄关软装用户 × 雨雪湿鞋吸水场景",
+        "personaDescription": "新家装修/玄关软装用户",
+        "scenarioDescription": "雨雪湿鞋吸水场景",
+        "score": 100,
+        "canonicalScore": 100,
+        "diagnosticFiveFactorScore": 100,
+        "canonicalScoreBand": "formal_high",
+        "formalOpportunityEligible": true,
+        "blockingFactors": [],
+        "visibleInBusinessBrief": true,
+        "hiddenReason": "",
+        "conclusion": {
+          "opportunityId": "opportunity_gate_001",
+          "category": "入户地垫",
+          "opportunityThemeDescription": "入户地垫｜新家装修/玄关软装用户 × 入户门/玄关进门场景｜购买入口与防滑吸水证明承接",
+          "scenarioDescription": "入户门/玄关进门场景",
+          "personaDescription": "新家装修/玄关软装用户",
+          "personaSegment": "新家装修/玄关软装用户",
+          "painStatement": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+          "score": 100,
+          "canonicalScore": 100,
+          "diagnosticFiveFactorScore": 100,
+          "scoreSource": "opportunity_standard_gate.canonicalScore",
+          "formalOpportunityEligible": true,
+          "blockingFactors": [],
+          "scoreBandLabel": "中",
+          "opportunityStrength": "正式机会（100分）",
+          "visibleInBusinessBrief": true,
+          "hiddenReason": "",
+          "text": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 是正式机会（100分）：XHS 内容/评论中有 36 条直接需求证据；同时 月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728。当前要验证的是 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 能否用 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口 承接购买入口需求。",
+          "sceneDefinition": {
+            "audienceRole": "新家装修/玄关软装用户：62 位 XHS 作者；396 篇历史笔记；女95% / 男5%；高频地域：Zhejiang11%、Shandong11%、Henan10%；典型角色是正在布置入户玄关、需要兼顾家居第一眼、进门清洁和家庭安全的采购/装修决策者。",
+            "taskTrigger": "进门、出门或玄关换鞋时，需要地垫承接灰尘、水渍和第一眼软装效果",
+            "usageContext": "入户门/玄关进门场景；XHS 内容/评论中有 36 条直接需求证据；场景偏好包括 浴室、厨房延展场景、入户门；具体发生在入户门进门、玄关换鞋、雨雪湿鞋、鞋底泥沙带入和新家软装搭配这些时刻。",
+            "constraints": "用户需要购买入口、尺寸和颜色确认，同时自有承接还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，否则点击和加购容易停在咨询阶段。",
+            "desiredOutcome": "让入户动线更干净、安全且符合家居审美",
+            "concernsProofStandard": "必须用商品标题、首屏图、详情页或内容镜头证明 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口；证明不到位时不能把趋势信号当成需求闭环。"
+          },
+          "audienceProfileSummary": {
+            "sampleUserCount": 62,
+            "sampledHistoryNoteCount": 396,
+            "genderRatio": "女95% / 男5%",
+            "regions": [
+              "Zhejiang11%",
+              "Shandong11%",
+              "Henan10%"
+            ],
+            "summary": "62 位 XHS 作者；396 篇历史笔记；女95% / 男5%；高频地域：Zhejiang11%、Shandong11%、Henan10%"
+          },
+          "opportunityFramework": [
+            {
+              "label": "痛点陈述",
+              "value": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单"
+            },
+            {
+              "label": "已验证需求",
+              "value": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。"
+            },
+            {
+              "label": "趋势/增长信号",
+              "value": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。"
+            },
+            {
+              "label": "当前供给承接缺口",
+              "value": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。"
+            },
+            {
+              "label": "我方可执行性",
+              "value": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。"
+            },
+            {
+              "label": "可验证动作",
+              "value": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。"
+            },
+            {
+              "label": "优化后承接",
+              "value": "围绕 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 先做链接、标题/首屏和内容脚本三类小样验证。"
+            }
+          ],
+          "opportunityStrengthScoreContributors": [
+            {
+              "dimension": "已验证需求",
+              "factorKey": "verifiedDemand",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "direct",
+              "specificity": "scene_specific",
+              "summary": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。",
+              "evidenceRefs": [
+                "ev_00103",
+                "ev_00104",
+                "ev_00105",
+                "ev_00106",
+                "ev_00107",
+                "ev_00108",
+                "ev_00109",
+                "ev_00110"
+              ],
+              "factRefs": [
+                "fact_00103",
+                "fact_00104",
+                "fact_00105",
+                "fact_00106",
+                "fact_00107",
+                "fact_00108",
+                "fact_00109",
+                "fact_00110"
+              ],
+              "text": "已验证需求：分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001",
+              "businessBasis": "XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。",
+              "sourceRefs": [
+                "insight/insight_findings.json#finding_demand_concentration_001",
+                "insight/insight_findings.json#finding_scenario_preference_001"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+            },
+            {
+              "dimension": "趋势/增长信号",
+              "factorKey": "trendGrowthSignal",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "proxy",
+              "specificity": "category_or_keyword_level",
+              "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。",
+              "evidenceRefs": [
+                "ev_02336",
+                "ev_02339",
+                "ev_02338",
+                "ev_02340",
+                "ev_02337"
+              ],
+              "factRefs": [
+                "fact_02336",
+                "fact_02339",
+                "fact_02338",
+                "fact_02340",
+                "fact_02337"
+              ],
+              "text": "趋势/增长信号：分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json",
+              "businessBasis": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。",
+              "sourceRefs": [
+                "shelf/raw/monthly_speed_goods.json",
+                "shelf/raw/weekly_top_goods.json",
+                "insight/insight_findings.json#finding_competitor_benchmark_001",
+                "keyword/raw/ads_industry_keywords_summary_m.json"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+            },
+            {
+              "dimension": "当前供给承接缺口",
+              "factorKey": "supplyCarryGap",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "category_or_supply_level",
+              "summary": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。",
+              "evidenceRefs": [
+                "ev_00139",
+                "ev_00140",
+                "ev_00141",
+                "ev_00142",
+                "ev_00143",
+                "ev_00144",
+                "ev_00145",
+                "ev_00146"
+              ],
+              "factRefs": [
+                "fact_00139",
+                "fact_00140",
+                "fact_00141",
+                "fact_00142",
+                "fact_00143",
+                "fact_00144",
+                "fact_00145",
+                "fact_00146"
+              ],
+              "text": "当前供给承接缺口：分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346",
+              "businessBasis": "动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。",
+              "sourceRefs": [
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+            },
+            {
+              "dimension": "我方可执行性",
+              "factorKey": "ownFeasibility",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "own_object_level",
+              "summary": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346",
+                "ev_02347",
+                "ev_02348"
+              ],
+              "factRefs": [
+                "fact_02341",
+                "fact_02342",
+                "fact_02343",
+                "fact_02344",
+                "fact_02345",
+                "fact_02346",
+                "fact_02347",
+                "fact_02348"
+              ],
+              "text": "我方可执行性：分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003",
+              "businessBasis": "目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。",
+              "sourceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+            },
+            {
+              "dimension": "可验证动作",
+              "factorKey": "verifiableAction",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "action_specific",
+              "summary": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00002",
+                "ev_00004",
+                "ev_00006",
+                "ev_00008",
+                "ev_00010",
+                "ev_00012"
+              ],
+              "factRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003",
+                "ev_00005",
+                "ev_00007",
+                "ev_00009",
+                "ev_00011"
+              ],
+              "text": "可验证动作：分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script",
+              "businessBasis": "动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。",
+              "sourceRefs": [
+                "lane_opportunity_purchase_entry::link_fission",
+                "lane_opportunity_purchase_entry::title_optimizer",
+                "lane_opportunity_purchase_entry::content_script"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+            }
+          ],
+          "ratingBasisSummary": [
+            {
+              "dimension": "已验证需求",
+              "factorKey": "verifiedDemand",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "direct",
+              "specificity": "scene_specific",
+              "summary": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。",
+              "evidenceRefs": [
+                "ev_00103",
+                "ev_00104",
+                "ev_00105",
+                "ev_00106",
+                "ev_00107",
+                "ev_00108",
+                "ev_00109",
+                "ev_00110"
+              ],
+              "factRefs": [
+                "fact_00103",
+                "fact_00104",
+                "fact_00105",
+                "fact_00106",
+                "fact_00107",
+                "fact_00108",
+                "fact_00109",
+                "fact_00110"
+              ],
+              "text": "已验证需求：分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001",
+              "businessBasis": "XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。",
+              "sourceRefs": [
+                "insight/insight_findings.json#finding_demand_concentration_001",
+                "insight/insight_findings.json#finding_scenario_preference_001"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+            },
+            {
+              "dimension": "趋势/增长信号",
+              "factorKey": "trendGrowthSignal",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "proxy",
+              "specificity": "category_or_keyword_level",
+              "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。",
+              "evidenceRefs": [
+                "ev_02336",
+                "ev_02339",
+                "ev_02338",
+                "ev_02340",
+                "ev_02337"
+              ],
+              "factRefs": [
+                "fact_02336",
+                "fact_02339",
+                "fact_02338",
+                "fact_02340",
+                "fact_02337"
+              ],
+              "text": "趋势/增长信号：分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json",
+              "businessBasis": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。",
+              "sourceRefs": [
+                "shelf/raw/monthly_speed_goods.json",
+                "shelf/raw/weekly_top_goods.json",
+                "insight/insight_findings.json#finding_competitor_benchmark_001",
+                "keyword/raw/ads_industry_keywords_summary_m.json"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+            },
+            {
+              "dimension": "当前供给承接缺口",
+              "factorKey": "supplyCarryGap",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "category_or_supply_level",
+              "summary": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。",
+              "evidenceRefs": [
+                "ev_00139",
+                "ev_00140",
+                "ev_00141",
+                "ev_00142",
+                "ev_00143",
+                "ev_00144",
+                "ev_00145",
+                "ev_00146"
+              ],
+              "factRefs": [
+                "fact_00139",
+                "fact_00140",
+                "fact_00141",
+                "fact_00142",
+                "fact_00143",
+                "fact_00144",
+                "fact_00145",
+                "fact_00146"
+              ],
+              "text": "当前供给承接缺口：分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346",
+              "businessBasis": "动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。",
+              "sourceRefs": [
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+            },
+            {
+              "dimension": "我方可执行性",
+              "factorKey": "ownFeasibility",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "own_object_level",
+              "summary": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_02343",
+                "ev_02344",
+                "ev_02345",
+                "ev_02346",
+                "ev_02347",
+                "ev_02348"
+              ],
+              "factRefs": [
+                "fact_02341",
+                "fact_02342",
+                "fact_02343",
+                "fact_02344",
+                "fact_02345",
+                "fact_02346",
+                "fact_02347",
+                "fact_02348"
+              ],
+              "text": "我方可执行性：分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003",
+              "businessBasis": "目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。",
+              "sourceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+            },
+            {
+              "dimension": "可验证动作",
+              "factorKey": "verifiableAction",
+              "status": "pass",
+              "points": 1.0,
+              "proofPower": "diagnostic",
+              "specificity": "action_specific",
+              "summary": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。",
+              "evidenceRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00002",
+                "ev_00004",
+                "ev_00006",
+                "ev_00008",
+                "ev_00010",
+                "ev_00012"
+              ],
+              "factRefs": [
+                "ev_02341",
+                "ev_02342",
+                "ev_00001",
+                "ev_00003",
+                "ev_00005",
+                "ev_00007",
+                "ev_00009",
+                "ev_00011"
+              ],
+              "text": "可验证动作：分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script",
+              "businessBasis": "动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。",
+              "sourceRefs": [
+                "lane_opportunity_purchase_entry::link_fission",
+                "lane_opportunity_purchase_entry::title_optimizer",
+                "lane_opportunity_purchase_entry::content_script"
+              ],
+              "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+            }
+          ],
+          "laneSummary": {
+            "displayRows": [
+              {
+                "label": "人群",
+                "value": "新家装修/玄关软装用户"
+              },
+              {
+                "label": "场景",
+                "value": "入户门/玄关进门场景"
+              },
+              {
+                "label": "触发任务",
+                "value": "进门、出门或玄关换鞋时，需要地垫承接灰尘、水渍和第一眼软装效果"
+              },
+              {
+                "label": "约束/顾虑",
+                "value": "购买入口/链接询问需求、油问题/顾虑、贵问题/顾虑、退问题/顾虑"
+              },
+              {
+                "label": "证明标准",
+                "value": "需要证明：购买入口/链接询问需求、油问题/顾虑、贵问题/顾虑、退问题/顾虑、油"
+              }
+            ]
+          }
+        },
+        "missingProofTasks": [],
+        "readinessReasons": [
+          "五要素已闭合，可进入正式机会验证"
+        ],
+        "opportunityStrengthScoreContributors": [
+          {
+            "dimension": "已验证需求",
+            "factorKey": "verifiedDemand",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "direct",
+            "specificity": "scene_specific",
+            "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+            "evidenceRefs": [
+              "ev_00103",
+              "ev_00104",
+              "ev_00105",
+              "ev_00106",
+              "ev_00107",
+              "ev_00108",
+              "ev_00109",
+              "ev_00110"
+            ],
+            "factRefs": [
+              "fact_00103",
+              "fact_00104",
+              "fact_00105",
+              "fact_00106",
+              "fact_00107",
+              "fact_00108",
+              "fact_00109",
+              "fact_00110"
+            ],
+            "text": "已验证需求：有场景相关用户原话或负向表达支撑，需求可进入机会门。 状态=pass；分值=1.0；证据力=direct；粒度=scene_specific"
+          },
+          {
+            "dimension": "趋势/增长信号",
+            "factorKey": "trendGrowthSignal",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "proxy",
+            "specificity": "category_or_keyword_level",
+            "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+            "evidenceRefs": [
+              "ev_02336",
+              "ev_02339",
+              "ev_02338",
+              "ev_02340",
+              "ev_02337"
+            ],
+            "factRefs": [
+              "fact_02336",
+              "fact_02339",
+              "fact_02338",
+              "fact_02340",
+              "fact_02337"
+            ],
+            "text": "趋势/增长信号：有关键词/货架代理趋势信号，用于说明为什么现在值得看。 状态=pass；分值=1.0；证据力=proxy；粒度=category_or_keyword_level"
+          },
+          {
+            "dimension": "当前供给承接缺口",
+            "factorKey": "supplyCarryGap",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "diagnostic",
+            "specificity": "category_or_supply_level",
+            "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+            "evidenceRefs": [
+              "ev_00139",
+              "ev_00140",
+              "ev_00141",
+              "ev_00142",
+              "ev_00143",
+              "ev_00144",
+              "ev_00145",
+              "ev_00146"
+            ],
+            "factRefs": [
+              "fact_00139",
+              "fact_00140",
+              "fact_00141",
+              "fact_00142",
+              "fact_00143",
+              "fact_00144",
+              "fact_00145",
+              "fact_00146"
+            ],
+            "text": "当前供给承接缺口：有货架、竞品或反向证据指向当前承接缺口。 状态=pass；分值=1.0；证据力=diagnostic；粒度=category_or_supply_level"
+          },
+          {
+            "dimension": "我方可执行性",
+            "factorKey": "ownFeasibility",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "diagnostic",
+            "specificity": "own_object_level",
+            "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+            "evidenceRefs": [
+              "ev_02341",
+              "ev_02342",
+              "ev_02343",
+              "ev_02344",
+              "ev_02345",
+              "ev_02346",
+              "ev_02347",
+              "ev_02348"
+            ],
+            "factRefs": [
+              "fact_02341",
+              "fact_02342",
+              "fact_02343",
+              "fact_02344",
+              "fact_02345",
+              "fact_02346",
+              "fact_02347",
+              "fact_02348"
+            ],
+            "text": "我方可执行性：自有覆盖和动作目标对象均可追踪，具备承接可行性。 状态=pass；分值=1.0；证据力=diagnostic；粒度=own_object_level"
+          },
+          {
+            "dimension": "可验证动作",
+            "factorKey": "verifiableAction",
+            "status": "pass",
+            "points": 1.0,
+            "proofPower": "diagnostic",
+            "specificity": "action_specific",
+            "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+            "evidenceRefs": [
+              "ev_02341",
+              "ev_02342",
+              "ev_00002",
+              "ev_00004",
+              "ev_00006",
+              "ev_00008",
+              "ev_00010",
+              "ev_00012"
+            ],
+            "factRefs": [
+              "ev_02341",
+              "ev_02342",
+              "ev_00001",
+              "ev_00003",
+              "ev_00005",
+              "ev_00007",
+              "ev_00009",
+              "ev_00011"
+            ],
+            "text": "可验证动作：已有 ready/proof-ready 动作，并包含验证指标和退出条件。 状态=pass；分值=1.0；证据力=diagnostic；粒度=action_specific"
+          }
+        ],
+        "actionCards": []
+      }
+    ],
+    "candidateOpportunities": [],
+    "duplicateVariants": [],
+    "rejectedOpportunities": []
+  },
+  "marketTrendBrief": [
+    {
+      "sourceClass": "social_media_signal",
+      "title": "社媒需求信号",
+      "summary": "XHS 内容/评论中有 36 条直接需求证据；高频表达集中在 入户地垫、链接、色差；场景偏好包括 浴室、厨房延展场景、入户门",
+      "businessMeaning": "社媒信号用于确认真实表达、场景语言和人群语境；它支撑机会中的已验证需求和场景选择，但不替代货架承接证明。",
+      "evidenceStatus": "available",
+      "sourceRefs": [
+        "insight/insight_findings.json#finding_demand_concentration_001",
+        "insight/insight_findings.json#finding_scenario_preference_001"
+      ],
+      "dataGap": "",
+      "metrics": {
+        "directDemandFactCount": 36,
+        "sampleUserCount": null,
+        "sampledHistoryNoteCount": null,
+        "subCommentCount": null
+      }
+    },
+    {
+      "sourceClass": "shelf_growth_signal",
+      "title": "货架增长信号",
+      "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；美ONE优选地垫入户门进门地毯门口家用防滑新款可爱卡通 月度环比指标 +6.07、销售额 31.3万、排名 3；周度榜单：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 本周排名 1、上周排名 1；入户门地垫新款入户脚垫耐脏防滑门垫进门高级门口地毯入门可裁剪 本周排名 2、上周排名 3",
+      "businessMeaning": "货架增长用于判断供给侧是否已有承接对象和可参考标杆；它解释机会为什么值得进入对象绑定和动作验证。",
+      "evidenceStatus": "available",
+      "sourceRefs": [
+        "shelf/raw/monthly_speed_goods.json",
+        "shelf/raw/weekly_top_goods.json",
+        "insight/insight_findings.json#finding_competitor_benchmark_001"
+      ],
+      "dataGap": "",
+      "metrics": {
+        "monthlySpeedGoodsCount": 383,
+        "weeklyTopGoodsCount": 300,
+        "competitiveFactCount": null
+      }
+    },
+    {
+      "sourceClass": "keyword_trend_signal",
+      "title": "关键词变化信号",
+      "summary": "月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；脚垫 搜索热度 7503、支付买家 1182、供需比 +2.44；入户地垫日趋势：2026-06-01 至 2026-06-07、点击率 1.11-1.21、供需比 0.24-0.33；可继续跟踪关键词：入户地垫、门口地垫、玄关地垫",
+      "businessMeaning": "关键词变化用于选择内容采集和搜索承接切口；它是趋势代理，不能单独证明需求成立，需要与社媒原话和货架承接一起看。",
+      "evidenceStatus": "available",
+      "sourceRefs": [
+        "keyword/raw/ads_industry_keywords_summary_m.json",
+        "keyword/raw/bluekeyword_trend_入户地垫.json",
+        "insight/insight_findings.json#keywordDemandSignals"
+      ],
+      "dataGap": "",
+      "metrics": {
+        "monthlyKeywordCount": 75,
+        "trendPointCount": 7,
+        "keywordFindingCount": 5
+      }
+    }
+  ],
+  "opportunityDetails": [
+    {
+      "opportunityId": "opportunity_gate_001",
+      "title": "正式机会卡：新家装修/玄关软装用户 × 入户门/玄关进门场景",
+      "sections": [
+        {
+          "title": "一句话决策",
+          "rows": [
+            {
+              "label": "结论",
+              "value": "入户地垫·新家装修/玄关软装用户 × 入户门/玄关进门场景 是正式机会（100分）：XHS 内容/评论中有 36 条直接需求证据；同时 月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728。当前要验证的是 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 能否用 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口 承接购买入口需求。"
+            }
+          ]
+        },
+        {
+          "title": "场景定义",
+          "rows": [
+            {
+              "label": "人群/角色",
+              "value": "新家装修/玄关软装用户：62 位 XHS 作者；396 篇历史笔记；女95% / 男5%；高频地域：Zhejiang11%、Shandong11%、Henan10%；典型角色是正在布置入户玄关、需要兼顾家居第一眼、进门清洁和家庭安全的采购/装修决策者。"
+            },
+            {
+              "label": "任务/触发时刻",
+              "value": "进门、出门或玄关换鞋时，需要地垫承接灰尘、水渍和第一眼软装效果"
+            },
+            {
+              "label": "使用情境",
+              "value": "入户门/玄关进门场景；XHS 内容/评论中有 36 条直接需求证据；场景偏好包括 浴室、厨房延展场景、入户门；具体发生在入户门进门、玄关换鞋、雨雪湿鞋、鞋底泥沙带入和新家软装搭配这些时刻。"
+            },
+            {
+              "label": "约束条件",
+              "value": "用户需要购买入口、尺寸和颜色确认，同时自有承接还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，否则点击和加购容易停在咨询阶段。"
+            },
+            {
+              "label": "期望结果",
+              "value": "让入户动线更干净、安全且符合家居审美"
+            },
+            {
+              "label": "顾虑/证明标准",
+              "value": "必须用商品标题、首屏图、详情页或内容镜头证明 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口；证明不到位时不能把趋势信号当成需求闭环。"
+            }
+          ]
+        },
+        {
+          "title": "机会判断维度",
+          "rows": [
+            {
+              "label": "已验证需求",
+              "value": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。"
+            },
+            {
+              "label": "趋势/增长信号",
+              "value": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。"
+            },
+            {
+              "label": "当前供给承接缺口",
+              "value": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。"
+            },
+            {
+              "label": "我方可执行性",
+              "value": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。"
+            },
+            {
+              "label": "可验证动作",
+              "value": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。"
+            }
+          ]
+        },
+        {
+          "title": "机会强度评分",
+          "rows": [
+            {
+              "label": "已验证需求",
+              "value": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+            },
+            {
+              "label": "趋势/增长信号",
+              "value": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+            },
+            {
+              "label": "当前供给承接缺口",
+              "value": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+            },
+            {
+              "label": "我方可执行性",
+              "value": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+            },
+            {
+              "label": "可验证动作",
+              "value": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+            }
+          ]
+        },
+        {
+          "title": "补证待办",
+          "rows": [
+            {
+              "label": "证明标准",
+              "value": "防滑：真实使用场景、材质/底部结构、评价/问大家/客服中的防滑反馈；吸水：雨雪天/湿鞋场景、吸水演示素材、评价/问大家中的吸水反馈；刮泥/除尘：鞋底泥沙场景、表面纹理/材质说明、买家秀或评论反馈；门缝高度：厚度参数、开门不卡门演示、尺寸适配说明；易清洁：冲洗/擦洗演示、材质说明、评价反馈"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "readyTodos": {
+    "shelfSide": [
+      "补自有商品池/店铺/货号边界"
+    ],
+    "contentSide": [
+      "补防滑、吸水、门缝高度证明素材"
+    ]
+  },
+  "actionCards": [
+    {
+      "actionId": "lane_opportunity_purchase_entry::link_fission",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "actionType": "link_fission",
+      "title": "动作卡：链接分流测试",
+      "actionReadiness": "action_ready",
+      "readinessLabel": "可立即行动",
+      "actionSpecificityStatus": "action_specific",
+      "targetScopeLabel": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "actionRationale": "链接分流依据：896924077268、983239253951 已能作为测试对象，但 防滑证明、吸水证明、刮泥除尘证明 会影响不同购买入口的转化效率；按词、价、图、人、场、性拆链接，分别观察点击、加购、成交、退款和咨询关键词。",
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "executionBoundary": "只做小样验证；缺自有商品边界和竞品证明拆解前，不进入正式机会放大",
+      "validationMetric": "链接点击率、加购率、成交率、退款率、咨询关键词",
+      "exitCriteria": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+      "concreteOperations": [
+        {
+          "label": "目标商品",
+          "value": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店"
+        },
+        {
+          "label": "链接组拆法",
+          "value": "用同一目标 SKU 拆 3 组入口：入户/玄关软装组、防滑吸水组、可裁剪不卡门组，每组绑定不同标题、主图和落地链接。"
+        },
+        {
+          "label": "变量控制",
+          "value": "词、价、图、人、场、性每次只改 1-2 个核心变量，避免同一链接同时改标题、图和价格导致无法归因。"
+        },
+        {
+          "label": "验证动作",
+          "value": "每组看点击率、加购率、成交率、退款率和咨询关键词，低点击组先停，退款升高组不放大。"
+        }
+      ],
+      "sections": [
+        {
+          "title": "动作定义",
+          "rows": [
+            {
+              "label": "针对对象",
+              "value": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质"
+            }
+          ]
+        },
+        {
+          "title": "行动依据",
+          "rows": [
+            {
+              "label": "裂变测试依据",
+              "value": "链接分流依据：896924077268、983239253951 已能作为测试对象，但 防滑证明、吸水证明、刮泥除尘证明 会影响不同购买入口的转化效率；按词、价、图、人、场、性拆链接，分别观察点击、加购、成交、退款和咨询关键词。"
+            }
+          ]
+        },
+        {
+          "title": "具体操作",
+          "rows": [
+            {
+              "label": "目标商品",
+              "value": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店"
+            },
+            {
+              "label": "链接组拆法",
+              "value": "用同一目标 SKU 拆 3 组入口：入户/玄关软装组、防滑吸水组、可裁剪不卡门组，每组绑定不同标题、主图和落地链接。"
+            },
+            {
+              "label": "变量控制",
+              "value": "词、价、图、人、场、性每次只改 1-2 个核心变量，避免同一链接同时改标题、图和价格导致无法归因。"
+            },
+            {
+              "label": "验证动作",
+              "value": "每组看点击率、加购率、成交率、退款率和咨询关键词，低点击组先停，退款升高组不放大。"
+            }
+          ]
+        },
+        {
+          "title": "先补什么",
+          "rows": [
+            {
+              "label": "需补数据",
+              "value": "SKU/货号/链接列表；标题变量、主图变量、价格变量；点击、加购、成交、退款指标"
+            }
+          ]
+        },
+        {
+          "title": "做完看什么",
+          "rows": [
+            {
+              "label": "验证指标",
+              "value": "链接点击率、加购率、成交率、退款率、咨询关键词"
+            }
+          ]
+        },
+        {
+          "title": "链接裂变方案",
+          "rows": [
+            {
+              "label": "本机会推荐拆分维度",
+              "value": "词、价、图、人、场、性"
+            },
+            {
+              "label": "裂变依据",
+              "value": "用户已出现购买入口/规格信息需求，但不同场景和卖点承接效率未知"
+            },
+            {
+              "label": "做法",
+              "value": "标题至少 2 个关键词不同；主图/详情错开；SKU 命名不同；真实货号分开；上架错峰"
+            }
+          ]
+        }
+      ],
+      "targetProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店",
+          "imageUrl": "",
+          "roleLabel": "目标对象",
+          "brandName": "斯蒂曼妮",
+          "shopName": "斯蒂曼妮旗舰店"
+        },
+        {
+          "goodsId": "983239253951",
+          "title": "入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店",
+          "imageUrl": "",
+          "roleLabel": "目标对象",
+          "brandName": "BULULOM/布鲁罗曼",
+          "shopName": "布鲁罗曼旗舰店"
+        }
+      ],
+      "contentAssetTargets": [
+        {
+          "goodsId": "ev_00002",
+          "title": "6a251dc30000000017008704",
+          "imageUrl": "",
+          "roleLabel": "内容/脚本对象",
+          "brandName": "",
+          "shopName": ""
+        },
+        {
+          "goodsId": "ev_00004",
+          "title": "6a261c80000000002103eb6d",
+          "imageUrl": "",
+          "roleLabel": "内容/脚本对象",
+          "brandName": "",
+          "shopName": ""
+        },
+        {
+          "goodsId": "ev_00006",
+          "title": "6a2964140000000036003e67",
+          "imageUrl": "",
+          "roleLabel": "内容/脚本对象",
+          "brandName": "",
+          "shopName": ""
+        }
+      ],
+      "referenceEvidence": [
+        {
+          "evidenceRef": "ev_02343",
+          "title": "防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "slip_proof",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02344",
+          "title": "吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "water_absorb",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02345",
+          "title": "刮泥除尘证明 / 竞品/top 商品已有刮泥除尘证明表达（34个样本），当前自有商品文本未覆盖该证明。 / 除尘 / 蹭土 / 刮泥 / 刮沙 / 刮泥除尘证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "mud_scraping",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02346",
+          "title": "尺寸适配证明 / 竞品/top 商品的尺寸适配证明表达样本更多（竞品67个，自有2个），需补强自有承接证明。 / 定制 / 裁剪 / 可裁剪 / 尺寸 / 适配 / 自由裁剪 / 尺寸适配证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "size_fit",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02347",
+          "title": "门缝高度证明 / 竞品/top 商品已有门缝高度证明表达（9个样本），当前自有商品文本未覆盖该证明。 / 厚度 / 门缝高度证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "door_clearance",
+          "roleLabel": "参考证据/证明缺口"
+        }
+      ],
+      "benchmarkProducts": [
+        {
+          "goodsId": "985263899625",
+          "title": "塔山头层牛皮入户门地垫脚垫2026新款门口进门红色地毯耐脏免洗 / 塔山 / 塔山旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "塔山",
+          "shopName": "塔山旗舰店"
+        },
+        {
+          "goodsId": "848302645985",
+          "title": "美ONE优选地垫入户门进门地毯门口家用防滑新款可爱卡通 / 微雨天青 / 美腕优选旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "微雨天青",
+          "shopName": "美腕优选旗舰店"
+        },
+        {
+          "goodsId": "1010387414545",
+          "title": "入户门地垫高级耐脏门垫新款门内进门脚垫室内门口玄关可裁剪地毯 / 银锦 / 银锦旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "银锦",
+          "shopName": "银锦旗舰店"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_02341",
+          "ev_02342",
+          "ev_00002",
+          "ev_00004",
+          "ev_00006",
+          "ev_00008",
+          "ev_00010",
+          "ev_00012",
+          "ev_00014",
+          "ev_00016",
+          "ev_00018",
+          "ev_00020",
+          "ev_00022",
+          "ev_00024",
+          "ev_00026",
+          "ev_00028",
+          "ev_00030",
+          "ev_00032",
+          "ev_00034",
+          "ev_00036"
+        ],
+        "targetObjectRefs": [
+          "ev_02341",
+          "ev_02342"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02343",
+          "ev_02344",
+          "ev_02345",
+          "ev_02346",
+          "ev_02347",
+          "ev_02348",
+          "ev_02349",
+          "ev_02350"
+        ],
+        "missingProofTasks": []
+      },
+      "linkVariantPlan": [
+        {
+          "dimension": "词",
+          "splitBasis": "入户地垫 / 吸水地垫 / 防滑地垫",
+          "method": "标题和链接名分别突出入户、吸水、防滑，不同链接绑定不同主图和 SKU 组"
+        },
+        {
+          "dimension": "价",
+          "splitBasis": "低价承接款 / 标杆价格款",
+          "method": "同一卖点下分价格带链接，观察点击、加购、退款差异"
+        },
+        {
+          "dimension": "图",
+          "splitBasis": "雨雪湿鞋 / 玄关软装 / 防滑底部",
+          "method": "主图分别展示湿鞋吸水、入户效果、底部防滑证明"
+        },
+        {
+          "dimension": "人",
+          "splitBasis": "新家装修 / 宠物家庭 / 雨雪泥沙清洁",
+          "method": "链接名和详情首屏绑定不同人群场景"
+        },
+        {
+          "dimension": "场",
+          "splitBasis": "玄关进门 / 雨雪湿鞋 / 泥沙清洁",
+          "method": "每个场景独立承接标题、主图、详情证明和 SKU 组"
+        },
+        {
+          "dimension": "性",
+          "splitBasis": "防滑 / 吸水 / 易清洁",
+          "method": "卖点不复用同一词，分别绑定 proof standard 和验证指标"
+        }
+      ]
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "actionType": "title_optimizer",
+      "title": "动作卡：标题与首屏表达优化",
+      "actionReadiness": "action_ready",
+      "readinessLabel": "可立即行动",
+      "actionSpecificityStatus": "action_specific",
+      "targetScopeLabel": "自有商品标题、链接名或首屏卖点表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "actionRationale": "标题表达依据：896924077268、983239253951 的标题/首屏需要承接“入户/门口、防滑、吸水、不卡门”等搜索和证明词；对照 985263899625、848302645985 的标题表达，验证点击率、搜索进店率、加购率是否提升。",
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "executionBoundary": "只做小样验证；缺自有商品边界和竞品证明拆解前，不进入正式机会放大",
+      "validationMetric": "点击率、搜索进店率、加购率、咨询率",
+      "exitCriteria": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+      "concreteOperations": [
+        {
+          "label": "目标商品",
+          "value": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店"
+        },
+        {
+          "label": "标题改法",
+          "value": "把 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 的标题优先改成“入户门防滑吸水地垫 / 可裁剪不卡门 / 雨雪湿鞋玄关清洁”结构；保留原品牌、尺寸或材质后缀，避免只堆泛词。"
+        },
+        {
+          "label": "首屏改法",
+          "value": "首屏第一张图同时露出入户门铺设效果、湿鞋踩踏吸水、防滑底部和门缝高度/可裁剪尺寸；证明点优先补 防滑证明、吸水证明、刮泥除尘证明。"
+        },
+        {
+          "label": "对照标杆",
+          "value": "对照 塔山头层牛皮入户门地垫脚垫2026新款门口进门红色地毯耐脏免洗 / 塔山 / 塔山旗舰店、美ONE优选地垫入户门进门地毯门口家用防滑新款可爱卡通 / 微雨天青 / 美腕优选旗舰店 的标题词和首屏证明顺序，验证点击率、搜索进店率、加购率。"
+        }
+      ],
+      "sections": [
+        {
+          "title": "动作定义",
+          "rows": [
+            {
+              "label": "针对对象",
+              "value": "自有商品标题、链接名或首屏卖点表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质"
+            }
+          ]
+        },
+        {
+          "title": "行动依据",
+          "rows": [
+            {
+              "label": "标题表达依据",
+              "value": "标题表达依据：896924077268、983239253951 的标题/首屏需要承接“入户/门口、防滑、吸水、不卡门”等搜索和证明词；对照 985263899625、848302645985 的标题表达，验证点击率、搜索进店率、加购率是否提升。"
+            }
+          ]
+        },
+        {
+          "title": "具体操作",
+          "rows": [
+            {
+              "label": "目标商品",
+              "value": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店"
+            },
+            {
+              "label": "标题改法",
+              "value": "把 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 的标题优先改成“入户门防滑吸水地垫 / 可裁剪不卡门 / 雨雪湿鞋玄关清洁”结构；保留原品牌、尺寸或材质后缀，避免只堆泛词。"
+            },
+            {
+              "label": "首屏改法",
+              "value": "首屏第一张图同时露出入户门铺设效果、湿鞋踩踏吸水、防滑底部和门缝高度/可裁剪尺寸；证明点优先补 防滑证明、吸水证明、刮泥除尘证明。"
+            },
+            {
+              "label": "对照标杆",
+              "value": "对照 塔山头层牛皮入户门地垫脚垫2026新款门口进门红色地毯耐脏免洗 / 塔山 / 塔山旗舰店、美ONE优选地垫入户门进门地毯门口家用防滑新款可爱卡通 / 微雨天青 / 美腕优选旗舰店 的标题词和首屏证明顺序，验证点击率、搜索进店率、加购率。"
+            }
+          ]
+        },
+        {
+          "title": "先补什么",
+          "rows": [
+            {
+              "label": "需补数据",
+              "value": "自有商品标题、主图、价格、点击、加购、成交数据；竞品标题、搜索词和价格带参照"
+            }
+          ]
+        },
+        {
+          "title": "做完看什么",
+          "rows": [
+            {
+              "label": "验证指标",
+              "value": "点击率、搜索进店率、加购率、咨询率"
+            }
+          ]
+        }
+      ],
+      "targetProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店",
+          "imageUrl": "",
+          "roleLabel": "目标对象",
+          "brandName": "斯蒂曼妮",
+          "shopName": "斯蒂曼妮旗舰店"
+        },
+        {
+          "goodsId": "983239253951",
+          "title": "入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店",
+          "imageUrl": "",
+          "roleLabel": "目标对象",
+          "brandName": "BULULOM/布鲁罗曼",
+          "shopName": "布鲁罗曼旗舰店"
+        }
+      ],
+      "contentAssetTargets": [],
+      "referenceEvidence": [
+        {
+          "evidenceRef": "ev_02343",
+          "title": "防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "slip_proof",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02344",
+          "title": "吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "water_absorb",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02345",
+          "title": "刮泥除尘证明 / 竞品/top 商品已有刮泥除尘证明表达（34个样本），当前自有商品文本未覆盖该证明。 / 除尘 / 蹭土 / 刮泥 / 刮沙 / 刮泥除尘证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "mud_scraping",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02346",
+          "title": "尺寸适配证明 / 竞品/top 商品的尺寸适配证明表达样本更多（竞品67个，自有2个），需补强自有承接证明。 / 定制 / 裁剪 / 可裁剪 / 尺寸 / 适配 / 自由裁剪 / 尺寸适配证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "size_fit",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02347",
+          "title": "门缝高度证明 / 竞品/top 商品已有门缝高度证明表达（9个样本），当前自有商品文本未覆盖该证明。 / 厚度 / 门缝高度证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "door_clearance",
+          "roleLabel": "参考证据/证明缺口"
+        }
+      ],
+      "benchmarkProducts": [
+        {
+          "goodsId": "985263899625",
+          "title": "塔山头层牛皮入户门地垫脚垫2026新款门口进门红色地毯耐脏免洗 / 塔山 / 塔山旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "塔山",
+          "shopName": "塔山旗舰店"
+        },
+        {
+          "goodsId": "848302645985",
+          "title": "美ONE优选地垫入户门进门地毯门口家用防滑新款可爱卡通 / 微雨天青 / 美腕优选旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "微雨天青",
+          "shopName": "美腕优选旗舰店"
+        },
+        {
+          "goodsId": "1010387414545",
+          "title": "入户门地垫高级耐脏门垫新款门内进门脚垫室内门口玄关可裁剪地毯 / 银锦 / 银锦旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "银锦",
+          "shopName": "银锦旗舰店"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_02341",
+          "ev_02342",
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146",
+          "ev_00147",
+          "ev_00148",
+          "ev_00149",
+          "ev_00150",
+          "ev_00151",
+          "ev_00152",
+          "ev_00153",
+          "ev_00154",
+          "ev_00155",
+          "ev_00156"
+        ],
+        "targetObjectRefs": [
+          "ev_02341",
+          "ev_02342"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02343",
+          "ev_02344",
+          "ev_02345",
+          "ev_02346",
+          "ev_02347",
+          "ev_02348",
+          "ev_02349",
+          "ev_02350"
+        ],
+        "missingProofTasks": []
+      }
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::content_script",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "actionType": "content_script",
+      "title": "动作卡：内容种草脚本",
+      "actionReadiness": "action_ready",
+      "readinessLabel": "可立即行动",
+      "actionSpecificityStatus": "action_specific",
+      "targetScopeLabel": "XHS/DY 内容脚本框架、场景证明任务和购买入口表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "actionRationale": "脚本结构依据：6a251dc30000000017008704、6a261c80000000002103eb6d 已有玄关、湿鞋或进门场景素材，脚本要把用户原话、证明镜头和购买入口串起来；用完播率、互动率、评论购买询问和链接点击判断内容是否能把需求带到商品。",
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "executionBoundary": "只做小样验证；缺自有商品边界和竞品证明拆解前，不进入正式机会放大",
+      "validationMetric": "完播率、互动率、评论购买询问、链接点击率",
+      "exitCriteria": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+      "concreteOperations": [
+        {
+          "label": "目标素材",
+          "value": "6a251dc30000000017008704、6a261c80000000002103eb6d"
+        },
+        {
+          "label": "脚本开头",
+          "value": "前 3 秒用入户门/玄关进门场景切入：湿鞋、泥沙、换鞋动线或新家玄关第一眼。"
+        },
+        {
+          "label": "证明镜头",
+          "value": "中段连续给出吸水、防滑、刮泥、不卡门、可擦洗/可裁剪镜头，每个镜头对应一个用户顾虑。"
+        },
+        {
+          "label": "收口动作",
+          "value": "结尾把购买入口、尺寸选择和目标商品 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 说清楚，用评论购买询问和链接点击验证。"
+        }
+      ],
+      "sections": [
+        {
+          "title": "动作定义",
+          "rows": [
+            {
+              "label": "针对对象",
+              "value": "XHS/DY 内容脚本框架、场景证明任务和购买入口表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质"
+            }
+          ]
+        },
+        {
+          "title": "行动依据",
+          "rows": [
+            {
+              "label": "脚本结构依据",
+              "value": "脚本结构依据：6a251dc30000000017008704、6a261c80000000002103eb6d 已有玄关、湿鞋或进门场景素材，脚本要把用户原话、证明镜头和购买入口串起来；用完播率、互动率、评论购买询问和链接点击判断内容是否能把需求带到商品。"
+            }
+          ]
+        },
+        {
+          "title": "具体操作",
+          "rows": [
+            {
+              "label": "目标素材",
+              "value": "6a251dc30000000017008704、6a261c80000000002103eb6d"
+            },
+            {
+              "label": "脚本开头",
+              "value": "前 3 秒用入户门/玄关进门场景切入：湿鞋、泥沙、换鞋动线或新家玄关第一眼。"
+            },
+            {
+              "label": "证明镜头",
+              "value": "中段连续给出吸水、防滑、刮泥、不卡门、可擦洗/可裁剪镜头，每个镜头对应一个用户顾虑。"
+            },
+            {
+              "label": "收口动作",
+              "value": "结尾把购买入口、尺寸选择和目标商品 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店 说清楚，用评论购买询问和链接点击验证。"
+            }
+          ]
+        },
+        {
+          "title": "先补什么",
+          "rows": [
+            {
+              "label": "需补数据",
+              "value": "用户原话和评论场景；镜头素材；购买入口/CTA 证据；互动指标"
+            }
+          ]
+        },
+        {
+          "title": "做完看什么",
+          "rows": [
+            {
+              "label": "验证指标",
+              "value": "完播率、互动率、评论购买询问、链接点击率"
+            }
+          ]
+        }
+      ],
+      "targetProducts": [
+        {
+          "goodsId": "896924077268",
+          "title": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店",
+          "imageUrl": "",
+          "roleLabel": "目标对象",
+          "brandName": "斯蒂曼妮",
+          "shopName": "斯蒂曼妮旗舰店"
+        },
+        {
+          "goodsId": "983239253951",
+          "title": "入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店",
+          "imageUrl": "",
+          "roleLabel": "目标对象",
+          "brandName": "BULULOM/布鲁罗曼",
+          "shopName": "布鲁罗曼旗舰店"
+        }
+      ],
+      "contentAssetTargets": [
+        {
+          "goodsId": "ev_00001",
+          "title": "6a251dc30000000017008704",
+          "imageUrl": "",
+          "roleLabel": "内容/脚本对象",
+          "brandName": "",
+          "shopName": ""
+        },
+        {
+          "goodsId": "ev_00003",
+          "title": "6a261c80000000002103eb6d",
+          "imageUrl": "",
+          "roleLabel": "内容/脚本对象",
+          "brandName": "",
+          "shopName": ""
+        },
+        {
+          "goodsId": "ev_00005",
+          "title": "6a2964140000000036003e67",
+          "imageUrl": "",
+          "roleLabel": "内容/脚本对象",
+          "brandName": "",
+          "shopName": ""
+        }
+      ],
+      "referenceEvidence": [
+        {
+          "evidenceRef": "ev_02343",
+          "title": "防滑证明 / 竞品/top 商品已有防滑证明表达（79个样本），当前自有商品文本未覆盖该证明。 / 防滑 / 防滑证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "slip_proof",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02344",
+          "title": "吸水证明 / 竞品/top 商品已有吸水证明表达（10个样本），当前自有商品文本未覆盖该证明。 / 吸水 / 吸水证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "water_absorb",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02345",
+          "title": "刮泥除尘证明 / 竞品/top 商品已有刮泥除尘证明表达（34个样本），当前自有商品文本未覆盖该证明。 / 除尘 / 蹭土 / 刮泥 / 刮沙 / 刮泥除尘证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "mud_scraping",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02346",
+          "title": "尺寸适配证明 / 竞品/top 商品的尺寸适配证明表达样本更多（竞品67个，自有2个），需补强自有承接证明。 / 定制 / 裁剪 / 可裁剪 / 尺寸 / 适配 / 自由裁剪 / 尺寸适配证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "size_fit",
+          "roleLabel": "参考证据/证明缺口"
+        },
+        {
+          "evidenceRef": "ev_02347",
+          "title": "门缝高度证明 / 竞品/top 商品已有门缝高度证明表达（9个样本），当前自有商品文本未覆盖该证明。 / 厚度 / 门缝高度证明是入户地垫供给承接证明，不可直接当作需求成立证据。",
+          "proofKey": "door_clearance",
+          "roleLabel": "参考证据/证明缺口"
+        }
+      ],
+      "benchmarkProducts": [
+        {
+          "goodsId": "985263899625",
+          "title": "塔山头层牛皮入户门地垫脚垫2026新款门口进门红色地毯耐脏免洗 / 塔山 / 塔山旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "塔山",
+          "shopName": "塔山旗舰店"
+        },
+        {
+          "goodsId": "848302645985",
+          "title": "美ONE优选地垫入户门进门地毯门口家用防滑新款可爱卡通 / 微雨天青 / 美腕优选旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "微雨天青",
+          "shopName": "美腕优选旗舰店"
+        },
+        {
+          "goodsId": "1010387414545",
+          "title": "入户门地垫高级耐脏门垫新款门内进门脚垫室内门口玄关可裁剪地毯 / 银锦 / 银锦旗舰店",
+          "imageUrl": "",
+          "roleLabel": "竞品/标杆参照",
+          "brandName": "银锦",
+          "shopName": "银锦旗舰店"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_02351",
+          "ev_02352",
+          "ev_00001",
+          "ev_00003",
+          "ev_00005",
+          "ev_00007",
+          "ev_00009",
+          "ev_00011",
+          "ev_00013",
+          "ev_00015",
+          "ev_00017",
+          "ev_00019",
+          "ev_00021",
+          "ev_00023",
+          "ev_00025",
+          "ev_00027",
+          "ev_00029",
+          "ev_00031",
+          "ev_00033",
+          "ev_00035"
+        ],
+        "targetObjectRefs": [
+          "ev_00001",
+          "ev_00003",
+          "ev_00005",
+          "ev_00007",
+          "ev_00009",
+          "ev_00011",
+          "ev_00013",
+          "ev_00015",
+          "ev_00017",
+          "ev_00019",
+          "ev_00021",
+          "ev_00023",
+          "ev_00025",
+          "ev_00027",
+          "ev_00029",
+          "ev_00031",
+          "ev_00033",
+          "ev_00035"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02343",
+          "ev_02344",
+          "ev_02345",
+          "ev_02346",
+          "ev_02347",
+          "ev_02348",
+          "ev_02349",
+          "ev_02350"
+        ],
+        "missingProofTasks": []
+      }
+    }
+  ],
+  "hiddenActionCards": [],
+  "blockedTodos": [],
+  "materialTodos": [
+    {
+      "title": "自有/竞品证明拆解",
+      "items": [
+        "防滑证明",
+        "吸水证明",
+        "门缝高度",
+        "易清洁",
+        "尺寸适配"
+      ]
+    },
+    {
+      "title": "动作专属证据",
+      "items": [
+        "标题点击/加购/成交数据",
+        "内容互动与链接点击",
+        "链接分组转化指标"
+      ]
+    }
+  ],
+  "ratingBasis": [
+    {
+      "opportunityId": "opportunity_gate_001",
+      "overallLabel": "中",
+      "score": 100,
+      "dimensions": [
+        {
+          "dimension": "已验证需求",
+          "factorKey": "verifiedDemand",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "summary": "XHS 内容/评论中有 36 条直接需求证据，因此本机会不是只靠搜索趋势信号。",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "text": "已验证需求：分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001",
+          "businessBasis": "XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。",
+          "sourceRefs": [
+            "insight/insight_findings.json#finding_demand_concentration_001",
+            "insight/insight_findings.json#finding_scenario_preference_001"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：direct；粒度：scene_specific；依据：XHS 内容/评论中有 36 条直接需求证据；该信号来自社媒原话和评论互动。；来源：insight/insight_findings.json#finding_demand_concentration_001、insight/insight_findings.json#finding_scenario_preference_001"
+        },
+        {
+          "dimension": "趋势/增长信号",
+          "factorKey": "trendGrowthSignal",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "summary": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728，说明该机会同时有货架增长信号和关键词变化信号。",
+          "evidenceRefs": [
+            "ev_02336",
+            "ev_02339",
+            "ev_02338",
+            "ev_02340",
+            "ev_02337"
+          ],
+          "factRefs": [
+            "fact_02336",
+            "fact_02339",
+            "fact_02338",
+            "fact_02340",
+            "fact_02337"
+          ],
+          "text": "趋势/增长信号：分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json",
+          "businessBasis": "月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。",
+          "sourceRefs": [
+            "shelf/raw/monthly_speed_goods.json",
+            "shelf/raw/weekly_top_goods.json",
+            "insight/insight_findings.json#finding_competitor_benchmark_001",
+            "keyword/raw/ads_industry_keywords_summary_m.json"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：proxy；粒度：category_or_keyword_level；依据：月度增速商品：入户门地垫门垫进门室内外玄关可裁剪耐脏脚垫2026新款入门地毯 月度环比指标 +16.44、销售额 8.9万、排名 213；月度关键词：pvc地垫 搜索热度 1.3万、支付买家 1728；趋势只解释为什么现在值得看，不单独证明需求。；来源：shelf/raw/monthly_speed_goods.json、shelf/raw/weekly_top_goods.json、insight/insight_findings.json#finding_competitor_benchmark_001、keyword/raw/ads_industry_keywords_summary_m.json"
+        },
+        {
+          "dimension": "当前供给承接缺口",
+          "factorKey": "supplyCarryGap",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "category_or_supply_level",
+          "summary": "竞品/标杆已有承接表达，但自有商品还要补 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口。",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "text": "当前供给承接缺口：分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346",
+          "businessBasis": "动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。",
+          "sourceRefs": [
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：category_or_supply_level；依据：动作证据包识别到 防滑证明缺口、吸水证明缺口、刮泥除尘证明缺口、尺寸适配证明缺口，这些缺口会影响标题、首屏、详情页和链接分流转化。；来源：ev_02343、ev_02344、ev_02345、ev_02346"
+        },
+        {
+          "dimension": "我方可执行性",
+          "factorKey": "ownFeasibility",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "summary": "已绑定自有目标对象 入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店，可以从小样动作验证开始。",
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346",
+            "ev_02347",
+            "ev_02348"
+          ],
+          "factRefs": [
+            "fact_02341",
+            "fact_02342",
+            "fact_02343",
+            "fact_02344",
+            "fact_02345",
+            "fact_02346",
+            "fact_02347",
+            "fact_02348"
+          ],
+          "text": "我方可执行性：分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003",
+          "businessBasis": "目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。",
+          "sourceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：own_object_level；依据：目标商品/链接组已进入动作卡：入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制 / 斯蒂曼妮 / 斯蒂曼妮旗舰店、入户门地垫2026新款室内进门地毯大门口门垫玄关脚垫自由可裁剪 / BULULOM/布鲁罗曼 / 布鲁罗曼旗舰店。；来源：ev_02341、ev_02342、ev_00001、ev_00003"
+        },
+        {
+          "dimension": "可验证动作",
+          "factorKey": "verifiableAction",
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "summary": "已有 3 张可执行动作卡：链接分流测试、标题与首屏表达优化、内容种草脚本，每张都有验证指标和退出条件。",
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "factRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003",
+            "ev_00005",
+            "ev_00007",
+            "ev_00009",
+            "ev_00011"
+          ],
+          "text": "可验证动作：分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script",
+          "businessBasis": "动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。",
+          "sourceRefs": [
+            "lane_opportunity_purchase_entry::link_fission",
+            "lane_opportunity_purchase_entry::title_optimizer",
+            "lane_opportunity_purchase_entry::content_script"
+          ],
+          "scoringBasis": "分值：1.0；状态：pass；证据力：diagnostic；粒度：action_specific；依据：动作卡覆盖 链接分流测试、标题与首屏表达优化、内容种草脚本，可用点击率、加购率、成交率、评论购买询问等指标验证。；来源：lane_opportunity_purchase_entry::link_fission、lane_opportunity_purchase_entry::title_optimizer、lane_opportunity_purchase_entry::content_script"
+        }
+      ]
+    }
+  ],
+  "lineage": {
+    "upstream": [
+      {
+        "path": "opportunity/opportunity_insight_report.json",
+        "sha256": "bf7086fbb9a89d006bd0dfcf6a80f3d836423dcbf05a4701aea09fb6e03737c8",
+        "generatedAt": "2026-06-15T03:21:44.803889+00:00",
+        "artifactType": "opportunity_insight_report"
+      },
+      {
+        "path": "opportunity/opportunity_standard_gate.json",
+        "sha256": "3b6e1c5911904527c5528ba7d4296ec300309d5af215ee041548686c5fc48fc7",
+        "generatedAt": "2026-06-15T03:21:29.640674+00:00",
+        "artifactType": "opportunity_standard_gate"
+      },
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "8b9b4f19997ba20c1069f221615afd2ecc159d0a485fb48fabdd319df1123954",
+        "generatedAt": "2026-06-15T03:21:12.588841+00:00",
+        "artifactType": "action_candidate_matrix"
+      },
+      {
+        "path": "opportunity/action_quality_report.json",
+        "sha256": "334c48c430fb192dc83c55a9f563f25e6459181adbd96970cadb4923bccc9810",
+        "generatedAt": "2026-06-15T03:21:12.589953+00:00",
+        "artifactType": "action_quality_report"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/lane_taxonomy_resolved.json",
+        "sha256": "80fd9601e2d4f17fa869f4c922b6cb82d411c60a19f94a8cc94a4c344011151d",
+        "generatedAt": "2026-06-15T02:38:48.832739+00:00",
+        "artifactType": "lane_taxonomy_resolved"
+      },
+      {
+        "path": "strategy/scene_candidate_matrix.json",
+        "sha256": "33c3f9ba2c1681fb91b36ccc0b06ae73960909080b0f46b7c0f9db95e1aa90b4",
+        "generatedAt": "2026-06-15T03:20:44.720258+00:00",
+        "artifactType": "scene_candidate_matrix"
+      },
+      {
+        "path": "insight/social_persona_segments.json",
+        "sha256": "89ade7fd8cc0d76661866ffd54e3f63d4c82b435dc34d0c239c39a95a410d984",
+        "generatedAt": "2026-06-14T05:38:29.353086+00:00",
+        "artifactType": "social_persona_segments"
+      },
+      {
+        "path": "insight/insight_findings.json",
+        "sha256": "c177af900770522228771da32f0965656e022184b159e36aabff3cd5545eb0c8",
+        "generatedAt": "2026-06-15T02:38:48.833311+00:00",
+        "artifactType": "insight_findings"
+      },
+      {
+        "path": "shelf/raw/monthly_speed_goods.json",
+        "sha256": "a71ca1cdeda325338f6311b522c14a4ce59907de155e392d2124f6fdc38a6cad",
+        "generatedAt": "2026-06-15T01:49:10.215305+00:00",
+        "artifactType": "monthly_speed_goods"
+      },
+      {
+        "path": "shelf/raw/weekly_top_goods.json",
+        "sha256": "2c0ec18da777f0eda0fcf63587577cc6972624d873362e57275158c2e0671c20",
+        "generatedAt": "2026-06-15T01:49:11.503941+00:00",
+        "artifactType": "weekly_top_goods"
+      },
+      {
+        "path": "keyword/raw/ads_industry_keywords_summary_m.json",
+        "sha256": "000d0e751bbb944c4a51d2bce6553c9aad8dfb36905035a328967feba3e6d176",
+        "generatedAt": "2026-06-12T14:30:07.893630+00:00",
+        "artifactType": "ads_industry_keywords_summary_m"
+      },
+      {
+        "path": "keyword/raw/bluekeyword_trend_入户地垫.json",
+        "sha256": "2993f891bf8d5f0546060bb7f620d5a8a7fb1173945dff87f2a79e6e53349f63",
+        "generatedAt": "2026-06-12T14:30:08.481961+00:00",
+        "artifactType": "bluekeyword_trend_入户地垫"
+      }
+    ]
+  }
+}

@@ -12,10 +12,18 @@
     {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
   ],
   "outputs": [
-    {"alias": "socialPersonaSegments", "relativePath": "insight/social_persona_segments.json", "format": "json", "schemaRef": "shared/schemas.md#SocialPersonaSegments"}
+    {"alias": "socialPersonaSegments", "relativePath": "insight/social_persona_segments.json", "format": "json", "schemaRef": "shared/schemas.md#SocialPersonaSegments"},
+    {"alias": "socialPersonaSegmentsClean", "relativePath": "insight/social_persona_segments_clean.json", "format": "json", "schemaRef": "shared/schemas.md#SocialPersonaSegments"},
+    {"alias": "socialPersonaRelevanceReport", "relativePath": "insight/social_persona_relevance_report.json", "format": "json", "schemaRef": "shared/schemas.md#SocialPersonaSegments"},
+    {"alias": "audiencePersonaGroups", "relativePath": "insight/audience_persona_groups.json", "format": "json", "schemaRef": "shared/schemas.md#SocialPersonaSegments"},
+    {"alias": "audiencePersonaGroupsReport", "relativePath": "insight/audience_persona_groups_report.md", "format": "markdown", "schemaRef": "shared/schemas.md#SocialPersonaSegments"}
   ],
   "scripts": [
     {"name": "build", "entry": "scripts/build_social_persona_segments.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60},
+    {"name": "cleanup", "entry": "scripts/build_xhs_persona_relevance_cleanup.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validateCleanup", "entry": "scripts/validate_xhs_persona_relevance_cleanup.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
+    {"name": "buildAudiencePersonaGroups", "entry": "scripts/build_audience_persona_groups.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validateAudiencePersonaGroups", "entry": "scripts/validate_audience_persona_groups.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
     {"name": "validate", "entry": "scripts/validate_social_persona_segments.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
   ],
   "consumes": [
@@ -25,7 +33,7 @@
     {"contract": "SocialPersonaSegments", "multiplicity": "single"}
   ],
   "preconditions": ["collection/raw_data_manifest.json 已声明 XHS userProfileFiles 和 userPostedNoteFiles"],
-  "postconditions": ["insight/social_persona_segments.json 写入成功；缺数据时写入 dataGaps 而不编造画像"],
+  "postconditions": ["insight/social_persona_segments.json 写入成功；缺数据时写入 dataGaps 而不编造画像", "如用于 emergent lane discovery，先运行 cleanup 生成 insight/social_persona_segments_clean.json 和 insight/social_persona_relevance_report.json", "如需要 data-driven audience lane，运行 buildAudiencePersonaGroups 生成 insight/audience_persona_groups.json"],
   "fallbackPolicy": ["无 XHS 用户画像 raw 时输出空 segments 和 data gap，不阻塞下游"],
   "guardrails": ["只聚合画像；不进入 demandStrength；不改变机会评分、排序、GAP 或 action status"],
   "tags": ["content-os", "persona", "xhs"],

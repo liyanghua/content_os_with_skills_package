@@ -1,7 +1,7 @@
 {
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-score-gate-display",
-  "createdAt": "2026-06-07T14:21:35.070905+00:00",
+  "createdAt": "2026-06-10T08:38:08.788729+00:00",
   "scoreProfile": {
     "defaultRankingBasis": "client_adjusted",
     "rankingLabel": "客户适配排序",
@@ -519,5 +519,33 @@
     "score": 100,
     "issues": [],
     "warnings": []
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "insight/candidate_opportunity_cards.json",
+        "sha256": "4b8f25b4d730aaa9c0a55d6273b131cff2f374cfb213170da79bf1b91ea45c3a",
+        "generatedAt": "2026-06-08T05:28:41.851923+00:00",
+        "artifactType": "candidate_opportunity_cards"
+      },
+      {
+        "path": "insight/opportunity_evaluation_matrix.json",
+        "sha256": "2a14c563075452009ef56d8e11f121a6e5d66fbb2cbf4cca09cf85d8a95b840f",
+        "generatedAt": "2026-06-07T14:21:26.899810+00:00",
+        "artifactType": "opportunity_evaluation_matrix"
+      },
+      {
+        "path": "insight/insight_report.json",
+        "sha256": "23c46b9629e1cac42877ef4eb633a19ece3e9a4f39a904e1a23d534fbfd49baf",
+        "generatedAt": "2026-06-08T05:28:40.210818+00:00",
+        "artifactType": "insight_report"
+      },
+      {
+        "path": "strategy/resolved_parameter_pack.json",
+        "sha256": "3a0fe04c3b6055dc34084fcf0a72d4303fc3c455685ad116adb6c3a3bfdf69b8",
+        "generatedAt": "2026-06-09T02:45:15.611007+00:00",
+        "artifactType": "resolved_parameter_pack"
+      }
+    ]
   }
 }

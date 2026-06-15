@@ -1,0 +1,186 @@
+{
+  "taskId": "TP-P1-3",
+  "runId": "run-20260610-1927",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P1-3",
+  "startedAt": "2026-06-10T19:04:00+0800",
+  "completedAt": "2026-06-10T19:27:44+0800",
+  "changedFiles": [
+    "skills/core/evidence-pack/scripts/build_evidence_pack.py",
+    "skills/shared/contracts/evidence_pack.py",
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py",
+    "skills/core/opportunity-vector-optimizer/SKILL.md",
+    "tests/test_evidence_pack_mapping.py",
+    "tests/test_normalized_fact_matrix.py",
+    "tests/test_opportunity_vector_optimizer.py",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_pack.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_quality_report.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/normalized_fact_matrix.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/lane_evidence_matrix.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/lane_opportunity_candidates.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_vector_matrix.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evaluation/opportunity_quality_report.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evaluation/opportunity_quality_report.html"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_pack.json",
+      "sha256": "af481952a3b901d135f73ce57212e590bd31005f8944b0879465ea8625f7efe5"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_quality_report.json",
+      "sha256": "14bca065728969ac05364ebde946b958b783846c976ae754f1a345e18a438f2c"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/normalized_fact_matrix.json",
+      "sha256": "4ff9d4b1390ce8125de54306a2982dc809ca1ec9f8dc56ce8531518302b6b67e"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/lane_evidence_matrix.json",
+      "sha256": "4091594ad26ec3e7ff5209fff8013d9473c2a87dfe31c57fb61c3136af6afef2"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+      "sha256": "d9bc3e7beb6d81108c1304be9d83ba4d1379d1328220a1befa32a5ad70cf97e4"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py::test_build_pack_ingests_social_persona_segments_as_aggregate_evidence -q",
+      "status": "red_confirmed",
+      "summary": "failed before implementation because EvidencePack did not ingest persona"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_normalized_fact_matrix.py::test_normalized_fact_matrix_groups_persona_ingested_by_evidence_pack -q",
+      "status": "red_confirmed",
+      "summary": "failed before implementation because personaFactCount was 0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_opportunity_vector_optimizer.py::test_optimizer_uses_evidence_pack_persona_blocks_for_audience_lanes -q",
+      "status": "red_confirmed",
+      "summary": "failed before implementation because optimizer only side-loaded persona artifact"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py tests/test_normalized_fact_matrix.py -q",
+      "status": "pass",
+      "summary": "22 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_opportunity_vector_optimizer.py -q",
+      "status": "pass",
+      "summary": "8 passed"
+    },
+    {
+      "cmd": "rg '_load_persona|social_persona_segments\\.json' skills/core/opportunity-vector-optimizer | wc -l",
+      "status": "pass",
+      "summary": "0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_evidence_pack.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "evidenceBlockCount=3743; socialPersonaEvidence=3"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "factRowCount=3743 missingJoinKeyCount=0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "validated=1 duplicateVariants=2"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+      "status": "pass",
+      "summary": "ok: 42 manifests validated"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "vectorOptimizerPersonaSideloadCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.evidencePack.personaSegmentCount": {
+      "target": ">=1",
+      "actual": 1,
+      "status": "pass"
+    },
+    "wig.evidencePack.personaEvidenceBlockCount": {
+      "target": ">=3",
+      "actual": 3,
+      "status": "pass"
+    },
+    "wig.normalizedFactMatrix.personaFactCount": {
+      "target": ">=3",
+      "actual": 3,
+      "status": "pass"
+    },
+    "wig.normalizedFactMatrix.missingJoinKeyCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.laneMatrix.personaBackedAudienceLaneCount": {
+      "target": ">0",
+      "actual": 3,
+      "status": "pass"
+    },
+    "wig.laneMatrix.personaBackedScenarioLaneCount": {
+      "target": ">0",
+      "actual": 4,
+      "status": "pass"
+    },
+    "wig.optimizer.validatedOpportunities": {
+      "target": "no regression",
+      "actual": 1,
+      "status": "pass"
+    },
+    "wig.optimizer.duplicateVariants": {
+      "target": "no regression",
+      "actual": 2,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-persona-per-lane-expansion",
+      "blocking": false,
+      "summary": "Persona is represented as three aggregate evidence blocks, not one block per lane term."
+    },
+    {
+      "id": "gap-business-brief-persona-expression",
+      "blocking": false,
+      "summary": "Business brief does not yet render persona summary; defer until findings/opportunity vector consumption is stable."
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P1-4-persona-tfidf",
+      "title": "Consume persona TF/IDF in insight findings",
+      "blocking": true
+    },
+    {
+      "taskId": "TP-P1-3a",
+      "title": "Persona per-lane expansion",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-5-persona-summary",
+      "title": "Business brief persona summary",
+      "blocking": false
+    }
+  ]
+}

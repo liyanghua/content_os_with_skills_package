@@ -20,6 +20,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+CONTENT_OS_ROOT = Path(__file__).resolve().parents[4]
+if str(CONTENT_OS_ROOT) not in sys.path:
+    sys.path.insert(0, str(CONTENT_OS_ROOT))
+
+from skills.shared.contracts.lineage import with_lineage
+
 
 def derive_gap_id(opportunity_id: str, gap_type: str, *parts: Any) -> str:
     """Deterministic gapId = <opp>__<gapType>__<sha1[:8]>.
@@ -57,6 +63,53 @@ def write_json(path: Path, data: dict[str, Any]) -> None:
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+ACTION_TYPE_TO_SCENARIO_TYPE = {
+    "title_optimizer": "shelf_side",
+    "main_image_spec": "shelf_side",
+    "detail_page_builder": "shelf_side",
+    "link_fission": "shelf_side",
+    "new_product_validation": "shelf_side",
+    "modify_product": "shelf_side",
+    "content_script": "content_side",
+    "video_storyboard": "content_side",
+}
+
+
+def safe_id(value: Any) -> str:
+    text = str(value or "unknown")
+    cleaned = "".join(ch if ch.isalnum() or ch == "_" else "_" for ch in text)
+    while "__" in cleaned:
+        cleaned = cleaned.replace("__", "_")
+    return cleaned.strip("_") or "unknown"
+
+
+def first_non_empty(*values: Any) -> str:
+    for value in values:
+        if value not in (None, "", []):
+            return str(value)
+    return ""
+
+
+def group_actions_by_opportunity(actions: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for action in actions:
+        oid = action.get("opportunityId")
+        aid = action.get("actionId")
+        if not oid or not aid:
+            continue
+        grouped.setdefault(str(oid), []).append(action)
+    return grouped
+
+
+def action_quality_index(action_quality_report: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    actions = (action_quality_report or {}).get("actions") or []
+    return {
+        str(action.get("actionId")): action
+        for action in actions
+        if isinstance(action, dict) and action.get("actionId")
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1130,6 +1183,244 @@ def _resolve_slot_templates(resolved_pack: dict | None) -> tuple[list[str], list
     return list(main_tpl), list(detail_tpl)
 
 
+def _action_evidence_pool(action: dict[str, Any]) -> list[str]:
+    bundle = action.get("actionEvidenceBundle") or {}
+    refs: list[str] = []
+    for key in (
+        "actionSpecificEvidenceRefs",
+        "opportunityEvidenceRefs",
+        "targetObjectRefs",
+        "benchmarkObjectRefs",
+        "reverseEvidenceRefs",
+    ):
+        for ref in string_list(bundle.get(key)):
+            if ref not in refs:
+                refs.append(ref)
+    return refs
+
+
+def _action_slot_refs(
+    evidence_pool: list[str],
+    index: int,
+    action_id: str,
+    kind: str,
+    slot_key: str,
+) -> tuple[list[str], list[str]]:
+    if evidence_pool:
+        return [evidence_pool[index % len(evidence_pool)]], []
+    return [], [f"{safe_id(action_id)}__missing_{kind}__{slot_key}"]
+
+
+def build_action_main_image_slot_plan(action: dict[str, Any], slot_template: list[str] | None = None) -> dict[str, Any]:
+    template = list(slot_template or DEFAULT_MAIN_IMAGE_SLOT_TEMPLATE)
+    action_id = str(action.get("actionId") or "unknown_action")
+    evidence_pool = _action_evidence_pool(action)
+    slots: list[dict[str, Any]] = []
+    for i, purpose in enumerate(template):
+        evidence_refs, gap_refs = _action_slot_refs(evidence_pool, i, action_id, "main_image", purpose)
+        slots.append({
+            "slotIndex": i + 1,
+            "slotPurpose": purpose,
+            "sellingPoint": first_non_empty(action.get("reasonFromOpportunity"), action.get("actionType"), purpose),
+            "requiredAssetKey": PURPOSE_TO_ASSET_KEY.get(purpose, "shot_close_up"),
+            "evidenceRefs": evidence_refs,
+            "gapRefs": gap_refs,
+        })
+    return {
+        "slotCount": len(template),
+        "slots": slots,
+        "templateSource": "action_candidate_matrix.mainImageSlots.template",
+    }
+
+
+def build_action_detail_page_slot_plan(action: dict[str, Any], slot_template: list[str] | None = None) -> dict[str, Any]:
+    template = list(slot_template or DEFAULT_DETAIL_PAGE_SLOT_TEMPLATE)
+    action_id = str(action.get("actionId") or "unknown_action")
+    evidence_pool = _action_evidence_pool(action)
+    slots: list[dict[str, Any]] = []
+    for i, block_type in enumerate(template):
+        evidence_refs, gap_refs = _action_slot_refs(evidence_pool, i, action_id, "detail_page", block_type)
+        slots.append({
+            "slotIndex": i + 1,
+            "blockType": block_type,
+            "contentRef": first_non_empty(action.get("reasonFromOpportunity"), action.get("actionType"), block_type),
+            "evidenceRefs": evidence_refs,
+            "gapRefs": gap_refs,
+        })
+    return {
+        "slotCount": len(template),
+        "slots": slots,
+        "templateSource": "action_candidate_matrix.detailPageSlots.template",
+    }
+
+
+def five_dimension_trace_from_action_candidates(actions: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    evidence_refs: list[str] = []
+    for action in actions:
+        for ref in _action_evidence_pool(action):
+            if ref not in evidence_refs:
+                evidence_refs.append(ref)
+    status = "partial" if evidence_refs else "missing"
+    return {
+        "demand": {"qualityStatus": status, "signalIds": [], "evidenceIds": evidence_refs, "dimensionFactRefs": []},
+        "trend": {"qualityStatus": "missing", "signalIds": [], "evidenceIds": [], "dimensionFactRefs": []},
+        "visual": {"qualityStatus": status, "promiseIds": [], "evidenceIds": evidence_refs, "dimensionFactRefs": []},
+        "metric": {"qualityStatus": status, "sourceMetricRefs": [], "metricGroups": [], "evidenceIds": evidence_refs, "dimensionFactRefs": []},
+        "shelf": {"qualityStatus": status, "signalIds": [], "evidenceIds": evidence_refs, "dimensionFactRefs": []},
+    }
+
+
+def build_action_driven_scenario(
+    action: dict[str, Any],
+    action_quality: dict[str, Any] | None,
+    scenario_index: int,
+    resolved_pack: dict | None,
+) -> dict[str, Any]:
+    action_id = str(action.get("actionId") or f"action_{scenario_index}")
+    action_type = str(action.get("actionType") or "unknown_action")
+    scenario_type = ACTION_TYPE_TO_SCENARIO_TYPE.get(action_type, "shelf_side")
+    scenario_id = f"{safe_id(action.get('opportunityId'))}_{safe_id(action_type)}_{scenario_index + 1}_{scenario_type}"
+    _, detail_slot_template = _resolve_slot_templates(resolved_pack)
+    main_slot_template, _ = _resolve_slot_templates(resolved_pack)
+    scenario_policy = (resolved_pack or {}).get("scenarioPolicy", {})
+    readiness = (action_quality or {}).get("readiness")
+    action_matrix_index = action.get("_matrixIndex")
+    quality_index = (action_quality or {}).get("_qualityIndex")
+    action_candidate_ptr = (
+        f"opportunity/action_candidate_matrix.json#actions/{action_matrix_index}"
+        if isinstance(action_matrix_index, int)
+        else f"opportunity/action_candidate_matrix.json#{action_id}"
+    )
+    action_quality_ptr = (
+        f"opportunity/action_quality_report.json#actions/{quality_index}"
+        if isinstance(quality_index, int)
+        else f"opportunity/action_quality_report.json#{action_id}"
+    )
+
+    return {
+        "scenarioId": scenario_id,
+        "scenarioType": scenario_type,
+        "scenarioSource": "action_candidate_matrix",
+        "sourceActionId": action_id,
+        "actionType": action_type,
+        "actionReadiness": readiness,
+        "actionSpecificityStatus": (action_quality or {}).get("actionSpecificityStatus"),
+        "sourceAction": {
+            "actionCandidatePtr": action_candidate_ptr,
+            "actionQualityPtr": action_quality_ptr,
+            "sourceActionIntentRef": action.get("sourceActionIntentRef"),
+        },
+        "firstScreen": {
+            "headlinePtr": {
+                "sourceField": "action_candidate_matrix.reasonFromOpportunity",
+                "sourceRef": action_id,
+            },
+            "sublinePtr": {
+                "sourceField": "action_candidate_matrix.targetObjectIntent",
+                "sourceRef": action_id,
+            },
+            "objectionHookPtr": None,
+            "proofAssetPtr": None,
+            "keyTerms": string_list(action.get("requiredEvidenceRoles"))[:6],
+        },
+        "shotList": [],
+        "detailPageBlocks": [],
+        "shelfRepair": {"repairNeeded": False, "directives": []},
+        "contentVariants": [
+            {
+                "variantKey": "action_candidate",
+                "scriptFramePtr": {
+                    "sourceField": "action_candidate_matrix.reasonFromOpportunity",
+                    "sourceRef": action_id,
+                },
+            }
+        ] if scenario_type == "content_side" else [],
+        "renderEnums": build_render_enums_for_scenario(scenario_type, {}, scenario_policy),
+        "targetItemSelection": {
+            "source": "action_candidate_matrix",
+            "targetObjects": action.get("targetObjects") or [],
+            "benchmarkObjects": action.get("benchmarkObjects") or [],
+        },
+        "mainImageSlotPlan": build_action_main_image_slot_plan(action, main_slot_template),
+        "detailPageSlotPlan": build_action_detail_page_slot_plan(action, detail_slot_template),
+        "actionRequirements": {
+            "dataRequirements": string_list(action.get("dataRequirements")),
+            "analysisNeeded": string_list(action.get("analysisNeeded")),
+            "validationMetric": action.get("validationMetric") or {},
+            "exitCriteria": action.get("exitCriteria") or {},
+            "readinessReasons": string_list((action_quality or {}).get("readinessReasons")),
+        },
+    }
+
+
+def build_blueprint_from_action_candidates(
+    opportunity_id: str,
+    actions: list[dict[str, Any]],
+    quality_by_action_id: dict[str, dict[str, Any]],
+    ranked_card_meta: dict[str, Any],
+    resolved_pack: dict | None,
+    score_snapshot_index: int | None = None,
+) -> dict[str, Any]:
+    scenario_blueprints = [
+        build_action_driven_scenario(
+            action,
+            quality_by_action_id.get(str(action.get("actionId") or "")),
+            idx,
+            resolved_pack,
+        )
+        for idx, action in enumerate(actions)
+    ]
+    if isinstance(score_snapshot_index, int) and score_snapshot_index >= 0:
+        score_snapshot_ref = f"opportunity/score_gate_result.json#rankedOpportunityCards/{score_snapshot_index}"
+    else:
+        first_idx = actions[0].get("_matrixIndex") if actions else None
+        score_snapshot_ref = (
+            f"opportunity/action_candidate_matrix.json#actions/{first_idx}"
+            if isinstance(first_idx, int)
+            else "opportunity/action_candidate_matrix.json#actions"
+        )
+    source_trace = {
+        "blueprintSource": "action_candidate_matrix",
+        "scoreGateRef": f"opportunity/score_gate_result.json#{opportunity_id}",
+        "scoreSnapshotRef": score_snapshot_ref,
+        "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+        "actionQualityReportRef": "opportunity/action_quality_report.json",
+        "primarySignals": {
+            "demandSignalId": None,
+            "visualPromiseId": None,
+            "shelfFitSignalId": None,
+        },
+        "signalResolution": {
+            "demand": {"selectedId": None, "matchMode": "action_candidate_matrix", "expectedIds": [], "evidenceOverlap": [], "unresolvedIds": []},
+            "trend": {"selectedId": None, "matchMode": "action_candidate_matrix", "expectedIds": [], "evidenceOverlap": [], "unresolvedIds": []},
+            "visual": {"selectedId": None, "matchMode": "action_candidate_matrix", "expectedIds": [], "evidenceOverlap": [], "unresolvedIds": []},
+            "shelf": {"selectedId": None, "matchMode": "action_candidate_matrix", "expectedIds": [], "evidenceOverlap": [], "unresolvedIds": []},
+        },
+        "metricResolution": {"matchMode": "action_candidate_matrix"},
+        "fiveDimensionTrace": five_dimension_trace_from_action_candidates(actions),
+    }
+    return {
+        "blueprintId": f"blueprint_{opportunity_id}",
+        "opportunityId": opportunity_id,
+        "opportunityTitle": first_non_empty(
+            ranked_card_meta.get("title"),
+            actions[0].get("reasonFromOpportunity") if actions else "",
+            opportunity_id,
+        ),
+        "scoreBand": ranked_card_meta.get("scoreBand") or "medium",
+        "recommendedPath": ranked_card_meta.get("recommendedPath") or "action_candidate_matrix",
+        "sideRouting": {
+            "shelfSide": any(s.get("scenarioType") == "shelf_side" for s in scenario_blueprints),
+            "contentSide": any(s.get("scenarioType") == "content_side" for s in scenario_blueprints),
+        },
+        "scenarios": scenario_blueprints,
+        "linkFissionHints": {},
+        "newProductHypothesis": {},
+        "materialGaps": [],
+        "sourceTrace": source_trace,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Main builder
 # ---------------------------------------------------------------------------
@@ -1334,6 +1625,8 @@ def main() -> None:
     metric_path = artifact_root / "metrics" / "metric_matrix.json"
     evaluation_matrix_path = artifact_root / "insight" / "opportunity_evaluation_matrix.json"
     resolved_pack_path = artifact_root / "strategy" / "resolved_parameter_pack.json"
+    action_candidate_matrix_path = artifact_root / "opportunity" / "action_candidate_matrix.json"
+    action_quality_report_path = artifact_root / "opportunity" / "action_quality_report.json"
 
     # Output path
     output_path = artifact_root / "blueprints" / "execution_blueprint.json"
@@ -1350,6 +1643,8 @@ def main() -> None:
             ("metric_matrix", metric_path),
             ("evaluation_matrix", evaluation_matrix_path),
             ("resolved_pack", resolved_pack_path),
+            ("action_candidate_matrix", action_candidate_matrix_path),
+            ("action_quality_report", action_quality_report_path),
             ("output", output_path),
         ]:
             status = "OK" if p.exists() else "MISSING"
@@ -1366,6 +1661,8 @@ def main() -> None:
     metric_data = load_optional_json(metric_path) or {}
     evaluation_matrix_data = load_optional_json(evaluation_matrix_path) or {}
     resolved_pack = load_optional_json(resolved_pack_path)
+    action_candidate_matrix = load_optional_json(action_candidate_matrix_path) or {}
+    action_quality_report = load_optional_json(action_quality_report_path) or {}
 
     all_ranked_cards = score_gate.get("rankedOpportunityCards", [])
     ranked_position_by_id = {
@@ -1392,28 +1689,63 @@ def main() -> None:
 
     blueprints = []
     warnings = []
+    matrix_actions = [
+        action
+        for action in (action_candidate_matrix.get("actions") or [])
+        if isinstance(action, dict) and action.get("actionId") and action.get("opportunityId")
+    ]
+    for idx, action in enumerate(matrix_actions):
+        action["_matrixIndex"] = idx
+    quality_actions = [
+        action
+        for action in (action_quality_report.get("actions") or [])
+        if isinstance(action, dict) and action.get("actionId")
+    ]
+    for idx, action in enumerate(quality_actions):
+        action["_qualityIndex"] = idx
+    quality_by_action_id = action_quality_index({"actions": quality_actions})
 
-    for ranked_meta in ranked_cards:
-        oid = ranked_meta["opportunityId"]
-        full_card = find_card(all_cards, oid)
-        if not full_card:
-            warnings.append(f"WARNING: {oid} not found in candidate_opportunity_cards.json — skipped")
-            continue
+    if matrix_actions:
+        grouped_actions = group_actions_by_opportunity(matrix_actions)
+        requested_or_ranked_ids = [str(item.get("opportunityId")) for item in ranked_cards if item.get("opportunityId")]
+        ordered_oids = [oid for oid in requested_or_ranked_ids if oid in grouped_actions]
+        ordered_oids.extend(oid for oid in grouped_actions if oid not in ordered_oids)
+        for oid in ordered_oids:
+            actions = grouped_actions.get(oid) or []
+            if not actions:
+                continue
+            ranked_meta = next((item for item in ranked_cards if str(item.get("opportunityId")) == oid), {})
+            blueprint = build_blueprint_from_action_candidates(
+                opportunity_id=oid,
+                actions=actions,
+                quality_by_action_id=quality_by_action_id,
+                ranked_card_meta=ranked_meta,
+                resolved_pack=resolved_pack,
+                score_snapshot_index=ranked_position_by_id.get(str(oid)),
+            )
+            blueprints.append(blueprint)
+    else:
+        for ranked_meta in ranked_cards:
+            oid = ranked_meta["opportunityId"]
+            full_card = find_card(all_cards, oid)
+            if not full_card:
+                warnings.append(f"WARNING: {oid} not found in candidate_opportunity_cards.json — skipped")
+                continue
 
-        blueprint = build_blueprint_for_opportunity(
-            opportunity_id=oid,
-            ranked_card_meta=ranked_meta,
-            full_card=full_card,
-            demand_signals_data=demand_data,
-            visual_hypotheses_data=visual_data,
-            shelf_fit_data=shelf_data,
-            trend_signals_data=trend_data,
-            metric_matrix_data=metric_data,
-            evaluation_matrix_data=evaluation_matrix_data,
-            resolved_pack=resolved_pack,
-            score_snapshot_index=ranked_position_by_id.get(str(oid)),
-        )
-        blueprints.append(blueprint)
+            blueprint = build_blueprint_for_opportunity(
+                opportunity_id=oid,
+                ranked_card_meta=ranked_meta,
+                full_card=full_card,
+                demand_signals_data=demand_data,
+                visual_hypotheses_data=visual_data,
+                shelf_fit_data=shelf_data,
+                trend_signals_data=trend_data,
+                metric_matrix_data=metric_data,
+                evaluation_matrix_data=evaluation_matrix_data,
+                resolved_pack=resolved_pack,
+                score_snapshot_index=ranked_position_by_id.get(str(oid)),
+            )
+            blueprints.append(blueprint)
 
     gap_labels = load_gap_labels(content_os_root)
     impact_rules = load_gap_impact_rules(content_os_root)
@@ -1482,6 +1814,8 @@ def main() -> None:
             "metricMatrixRef": str(metric_path),
             "opportunityEvaluationMatrixRef": str(evaluation_matrix_path),
             "resolvedParameterPackRef": str(resolved_pack_path),
+            "actionCandidateMatrixRef": str(action_candidate_matrix_path) if action_candidate_matrix_path.exists() else "",
+            "actionQualityReportRef": str(action_quality_report_path) if action_quality_report_path.exists() else "",
         },
         "blueprintCount": len(blueprints),
         "blueprints": blueprints,
@@ -1493,9 +1827,50 @@ def main() -> None:
             "issueCount": len(quality_issues),
             "issues": quality_issues,
             "warnings": quality_warnings,
+            "metrics": {
+                "blueprintFromCandidateMatrixRate": (
+                    round(
+                        sum(
+                            1
+                            for bp in blueprints
+                            for sc in (bp.get("scenarios") or [])
+                            if sc.get("sourceActionId")
+                        )
+                        / sum(len(bp.get("scenarios") or []) for bp in blueprints),
+                        4,
+                    )
+                    if blueprints and sum(len(bp.get("scenarios") or []) for bp in blueprints)
+                    else 0.0
+                ),
+                "actionCandidateScenarioCount": sum(
+                    1
+                    for bp in blueprints
+                    for sc in (bp.get("scenarios") or [])
+                    if sc.get("sourceActionId")
+                ),
+            },
         },
     }
 
+    with_lineage(
+        output,
+        [
+            score_gate_path,
+            cards_path,
+            demand_path,
+            visual_path,
+            shelf_path,
+            trend_path,
+            metric_path,
+            evaluation_matrix_path,
+            resolved_pack_path,
+            action_candidate_matrix_path,
+            action_quality_report_path,
+            content_os_root / "skills/shared/gap_type_labels.json",
+            content_os_root / "skills/shared/gap_impact_map.json",
+        ],
+        artifact_root=artifact_root,
+    )
     write_json(output_path, output)
     print(f"OK  wrote {output_path}  ({len(blueprints)} blueprint(s), {len(warnings)} warning(s))")
     for w in warnings:

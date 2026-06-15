@@ -1,0 +1,154 @@
+{
+  "taskId": "TP-E2E-3f-c",
+  "runId": "run-20260614-1343",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-3f-c",
+  "startedAt": "2026-06-14T13:43:00+0800",
+  "completedAt": "2026-06-14T13:43:00+0800",
+  "changedFiles": [
+    "skills/core/data-collection/scripts/reconcile_xhs_manifests.py",
+    "skills/core/data-collection/skill_manifest.json",
+    "skills/core/social-persona-segments/scripts/build_social_persona_segments.py",
+    "tests/test_data_collection_optional_runtime_contract.py",
+    "tests/test_social_persona_segments.py",
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3f-c/run-20260614-1343"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_segments.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_pack.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/normalized_fact_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/insight_findings.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/opportunity_optimization_result.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/score_gate_result.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_candidate_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_quality_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/eval/run_eval_report.json"
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_data_collection_optional_runtime_contract.py tests/test_xhs_content_collection_tikhub.py -q",
+      "status": "pass",
+      "summary": "17 passed"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/data-collection/scripts/reconcile_xhs_manifests.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass",
+      "summary": "unified raw manifest written"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/data-collection/scripts/validate_mediacrawler_manifest.py --raw-manifest projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+      "status": "pass",
+      "summary": "MediaCrawler manifest validation passed"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/social-persona-segments/scripts/build_social_persona_segments.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass",
+      "summary": "social_persona_segments.json generated"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/social-persona-segments/scripts/validate_social_persona_segments.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass",
+      "summary": "social persona validator passed"
+    },
+    {
+      "cmd": "P1/P2 downstream rebuild through business brief and run eval",
+      "status": "partial",
+      "summary": "artifacts generated; business brief validator and L2 overall still fail due known category/legacy gaps"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_data_collection_optional_runtime_contract.py tests/test_xhs_content_collection_tikhub.py tests/test_social_persona_segments.py tests/test_action_evaluation_skill_contract.py tests/test_tp_p2_5_business_brief_action_readiness.py -q",
+      "status": "pass",
+      "summary": "28 passed"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py && hermes/openclaw checks",
+      "status": "pass",
+      "summary": "43 manifests validated; hermes/openclaw drift=0"
+    }
+  ],
+  "metrics": {
+    "contentCommentSourcePresent": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "personaSourcePresent": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "contentCommentPersonaUnified": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "socialPersonaSegmentCount": {
+      "target": "> 0",
+      "actual": 1,
+      "status": "pass"
+    },
+    "sampleUserCount": {
+      "target": "> 0",
+      "actual": 62,
+      "status": "pass"
+    },
+    "sampledHistoryNoteCount": {
+      "target": ">= 8",
+      "actual": 396,
+      "status": "pass"
+    },
+    "socialPersonaEvidenceCount": {
+      "target": "> 0",
+      "actual": 3,
+      "status": "pass"
+    },
+    "audienceFactsCount": {
+      "target": "> 0",
+      "actual": 3,
+      "status": "pass"
+    },
+    "scenarioFactsCount": {
+      "target": "> 0",
+      "actual": 1,
+      "status": "pass"
+    },
+    "personaEvidenceDemandStrengthLeakageCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "validatedOpportunityCount": {
+      "target": "not lower than previous direct-demand run",
+      "actual": 1,
+      "status": "pass"
+    },
+    "actionSpecificityRate": {
+      "target": ">= 0.70",
+      "actual": 0.3333,
+      "status": "fail"
+    },
+    "overallPass": {
+      "target": true,
+      "actual": false,
+      "status": "partial"
+    }
+  },
+  "gaps": [
+    "category_aware_business_brief_validator_missing",
+    "old_category_material_todo_leakage_in_business_brief_json",
+    "action_specificity_rate_low",
+    "input_freshness_pass_false",
+    "reverse_evidence_fact_layer_empty"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3g",
+    "TP-E2E-3h",
+    "TP-E2E-3i",
+    "TP-E2E-3f-d"
+  ]
+}

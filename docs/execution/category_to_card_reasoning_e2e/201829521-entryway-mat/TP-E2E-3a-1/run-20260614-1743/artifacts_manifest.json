@@ -1,0 +1,38 @@
+{
+  "taskId": "TP-E2E-3a-1",
+  "runId": "run-20260614-1743",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-3a-1",
+  "startedAt": "2026-06-14T17:43:00+08:00",
+  "completedAt": "2026-06-14T18:05:00+08:00",
+  "changedFiles": [],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_segments_clean.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_relevance_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_relevance_report.md"
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_xhs_persona_relevance_cleanup.py tests/test_social_persona_segments.py -q",
+    "python3 skills/core/social-persona-segments/scripts/validate_xhs_persona_relevance_cleanup.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/adapters/validate_skill_manifests.py",
+    "python3 skills/adapters/hermes_loader.py --check",
+    "python3 skills/adapters/openclaw_loader.py --check"
+  ],
+  "metrics": {
+    "personaRawAvailable": {"target": true, "actual": true, "status": "pass"},
+    "personaJoinKeyCoverageRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "oldCategoryPersonaLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "personaDemandStrengthLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "categoryRelevantUserRate": {"target": "diagnostic", "actual": 1.0, "status": "diagnostic"},
+    "categoryRelevantHistoryNoteRate": {"target": "diagnostic", "actual": 0.0202, "status": "weak"},
+    "cleanPersonaSegmentCount": {"target": 1, "actual": 1, "status": "pass"},
+    "merchantFilteredCount": {"target": "present", "actual": 13, "status": "pass"}
+  },
+  "gaps": [
+    "Clean persona retained keywords only; coreNeeds/scenes/purchaseBarriers are empty after filtering old-category and low-relevance labels."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3a-1a",
+    "TP-E2E-3a-2"
+  ]
+}

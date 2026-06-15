@@ -1,0 +1,10 @@
+{
+  "taskId": "e2e_201829521",
+  "toolAdapter": "tikhub",
+  "gaps": [],
+  "resolvedGaps": [],
+  "noGaps": [
+    "xhs_content_comments_tikhub_collection_available"
+  ],
+  "canAdvanceToEvidencePack": true
+}

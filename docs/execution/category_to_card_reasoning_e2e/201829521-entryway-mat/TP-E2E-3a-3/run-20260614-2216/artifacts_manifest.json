@@ -1,0 +1,85 @@
+{
+  "taskId": "TP-E2E-3a-3",
+  "runId": "run-20260614-2216",
+  "status": "partial_pass",
+  "roadmapRef": "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-2/run-20260614-2155/06_derived_task_packages.md#TP-E2E-3a-3",
+  "startedAt": "2026-06-14T22:16:00+08:00",
+  "completedAt": "2026-06-14T22:40:57+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-vector-optimizer/scripts/build_scene_candidate_matrix.py",
+    "skills/core/opportunity-vector-optimizer/scripts/validate_scene_candidate_matrix.py",
+    "skills/core/opportunity-vector-optimizer/skill_manifest.json",
+    "skills/core/opportunity-vector-optimizer/SKILL.md",
+    "tests/test_scene_candidate_assembler.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/scene_candidate_matrix.json",
+      "sha256": "0787780ad766613de64836fc884730da96563b5688eab1d2ab598d36da290cc9"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/scene_candidate_review_report.md",
+      "sha256": "3d645999217cafc04fffce72a88ce8a8b758bbf1fa1357f020c4adc495087fe5"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_scene_candidate_assembler.py -q",
+      "status": "passed",
+      "summary": "1 passed"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/build_scene_candidate_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/validate_scene_candidate_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "ok: scene candidate matrix valid"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_scene_candidate_assembler.py tests/test_emergent_lane_candidate_builder.py tests/test_opportunity_vector_optimizer.py tests/test_audience_persona_groups.py -q",
+      "status": "passed",
+      "summary": "17 passed"
+    },
+    {
+      "cmd": "python3 skills/adapters/validate_skill_manifests.py",
+      "status": "passed",
+      "summary": "ok: 43 manifests validated"
+    },
+    {
+      "cmd": "python3 skills/adapters/hermes_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "python3 skills/adapters/openclaw_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "rg -n \"opportunityScore|opportunityFactors|scoreBand|action_ready|proof_ready|business_brief|发量|发缝|网底|试戴|假发|高颅顶|遮白发|demandStrength\" projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/scene_candidate_matrix.json projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/scene_candidate_review_report.md",
+      "status": "passed",
+      "summary": "no matches"
+    }
+  ],
+  "metrics": {
+    "sceneCandidateCount": {"target": 1, "actual": 10, "status": "pass"},
+    "sixDimensionCompletenessRate": {"target": 0.8, "actual": 1.0, "status": "pass"},
+    "sceneDimensionTraceCoverageRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "singleLaneAsCompleteSceneViolationCount": {"target": 0, "actual": 0, "status": "pass"},
+    "opportunityGateLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "oldCategorySceneLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "directDemandLinkedSceneCandidateCount": {"target": null, "actual": 10, "status": "diagnostic"}
+  },
+  "gaps": [
+    "Direct demand support is broad, not yet scene-specific.",
+    "Some scene candidates reuse similar constraints and proof standards, so diversity still needs review.",
+    "No trend, supply gap, own feasibility, or verifiable action evaluation is run in this TP."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3a-4: Opportunity Standard Gate",
+    "TP-E2E-3a-3a: Scene-Specific Demand Refiner",
+    "TP-E2E-3a-3b: Scene Diversity Deduplication"
+  ]
+}

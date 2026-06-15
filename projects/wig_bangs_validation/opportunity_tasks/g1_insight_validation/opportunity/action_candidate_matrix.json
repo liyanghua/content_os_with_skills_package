@@ -1,0 +1,4942 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "g1_insight_validation",
+  "skillName": "action-evaluation",
+  "createdAt": "2026-06-11T12:47:48.237785+00:00",
+  "phase": "TP-P2-2-action-candidate-matrix",
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "summary": {
+    "validatedOpportunityCount": 5,
+    "actionIntentCount": 15,
+    "actionCandidateCount": 15
+  },
+  "actions": [
+    {
+      "actionId": "lane_opportunity_purchase_entry::link_fission",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::link_fission",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "链接裂变/分流测试用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+      "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00002",
+          "ev_00024",
+          "ev_00046",
+          "ev_00068",
+          "ev_00090",
+          "ev_00112",
+          "ev_00134",
+          "ev_00156",
+          "ev_00159",
+          "ev_00162",
+          "ev_00184",
+          "ev_00206",
+          "ev_00228",
+          "ev_00250",
+          "ev_00571",
+          "ev_00572",
+          "ev_00573",
+          "ev_00574",
+          "ev_00575",
+          "ev_00576"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "trendProxy",
+        "verifiedDemand",
+        "ownCoverage",
+        "metricEvidence",
+        "reverseEvidence"
+      ],
+      "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力"
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "title_optimizer",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::title_optimizer",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "标题/首屏表达优化用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+      "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010",
+          "ev_00011",
+          "ev_00012",
+          "ev_00013",
+          "ev_00014",
+          "ev_00015",
+          "ev_00016",
+          "ev_00017",
+          "ev_00018",
+          "ev_00019",
+          "ev_00020",
+          "ev_00021",
+          "ev_00022"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "点击率、搜索进店率、加购率、咨询率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "trendProxy",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率"
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::content_script",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "content_script",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::content_script",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "内容种草脚本框架用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+      "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010",
+          "ev_00011",
+          "ev_00012",
+          "ev_00013",
+          "ev_00014",
+          "ev_00015",
+          "ev_00016",
+          "ev_00017",
+          "ev_00018",
+          "ev_00019",
+          "ev_00020",
+          "ev_00021",
+          "ev_00022"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "完播率、互动率、评论购买询问、链接点击率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "scenarioPreference",
+        "contentExpressionPreference",
+        "visualProof"
+      ],
+      "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化"
+    },
+    {
+      "actionId": "lane_opportunity_price_barrier::title_optimizer",
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "actionType": "title_optimizer",
+      "sourceActionIntentRef": "lane_opportunity_price_barrier::title_optimizer",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_price_barrier",
+      "reasonFromOpportunity": "标题/首屏表达优化用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+      "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010",
+          "ev_00011",
+          "ev_00012",
+          "ev_00013",
+          "ev_00014",
+          "ev_00015",
+          "ev_00016",
+          "ev_00017",
+          "ev_00018",
+          "ev_00019",
+          "ev_00020",
+          "ev_00021",
+          "ev_00022"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "点击率、搜索进店率、加购率、咨询率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "trendProxy",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率"
+    },
+    {
+      "actionId": "lane_opportunity_price_barrier::link_fission",
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_price_barrier::link_fission",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_price_barrier",
+      "reasonFromOpportunity": "链接裂变/分流测试用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+      "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00002",
+          "ev_00024",
+          "ev_00046",
+          "ev_00068",
+          "ev_00090",
+          "ev_00112",
+          "ev_00134",
+          "ev_00156",
+          "ev_00159",
+          "ev_00162",
+          "ev_00184",
+          "ev_00206",
+          "ev_00228",
+          "ev_00250",
+          "ev_00571",
+          "ev_00572",
+          "ev_00573",
+          "ev_00574",
+          "ev_00575",
+          "ev_00576"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "trendProxy",
+        "verifiedDemand",
+        "ownCoverage",
+        "metricEvidence",
+        "reverseEvidence"
+      ],
+      "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力"
+    },
+    {
+      "actionId": "lane_opportunity_price_barrier::detail_page_builder",
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "lane_opportunity_price_barrier::detail_page_builder",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_price_barrier",
+      "reasonFromOpportunity": "详情页证明顺序用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+      "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603",
+          "ev_03604",
+          "ev_03605",
+          "ev_03606",
+          "ev_03607",
+          "ev_03608",
+          "ev_03609",
+          "ev_03610",
+          "ev_03611",
+          "ev_03612",
+          "ev_03613",
+          "ev_03614",
+          "ev_03615"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "purchaseBarrier",
+        "visualProof",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "补齐从痛点到购买决策的证明链"
+    },
+    {
+      "actionId": "lane_opportunity_naturalness_quality::main_image_spec",
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "main_image_spec",
+      "sourceActionIntentRef": "lane_opportunity_naturalness_quality::main_image_spec",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_naturalness_quality",
+      "reasonFromOpportunity": "主图/视觉证明素材用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+      "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00001",
+          "ev_00023",
+          "ev_00045",
+          "ev_00067",
+          "ev_00089",
+          "ev_00111",
+          "ev_00133",
+          "ev_00155",
+          "ev_00158",
+          "ev_00161",
+          "ev_00183",
+          "ev_00205",
+          "ev_00227",
+          "ev_00249",
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有主图/素材",
+        "竞品主图/买家秀/前后对比样本",
+        "视觉相关咨询和评价"
+      ],
+      "analysisNeeded": [
+        "拆解假发感/厚重/自然度顾虑对应的视觉证明",
+        "对比自有和竞品主图证明强度"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "visualProof",
+        "purchaseBarrier",
+        "ownCoverage",
+        "competitorBenchmark"
+      ],
+      "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑"
+    },
+    {
+      "actionId": "lane_opportunity_naturalness_quality::detail_page_builder",
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "lane_opportunity_naturalness_quality::detail_page_builder",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_naturalness_quality",
+      "reasonFromOpportunity": "详情页证明顺序用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+      "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603",
+          "ev_03604",
+          "ev_03605",
+          "ev_03606",
+          "ev_03607",
+          "ev_03608",
+          "ev_03609",
+          "ev_03610",
+          "ev_03611",
+          "ev_03612",
+          "ev_03613",
+          "ev_03614",
+          "ev_03615"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "purchaseBarrier",
+        "visualProof",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "补齐从痛点到购买决策的证明链"
+    },
+    {
+      "actionId": "lane_opportunity_naturalness_quality::content_script",
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "content_script",
+      "sourceActionIntentRef": "lane_opportunity_naturalness_quality::content_script",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_naturalness_quality",
+      "reasonFromOpportunity": "内容种草脚本框架用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+      "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010",
+          "ev_00011",
+          "ev_00012",
+          "ev_00013",
+          "ev_00014",
+          "ev_00015",
+          "ev_00016",
+          "ev_00017",
+          "ev_00018",
+          "ev_00019",
+          "ev_00020",
+          "ev_00021",
+          "ev_00022"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "完播率、互动率、评论购买询问、链接点击率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "scenarioPreference",
+        "contentExpressionPreference",
+        "visualProof"
+      ],
+      "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化"
+    },
+    {
+      "actionId": "lane_opportunity_hair_problem::main_image_spec",
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "main_image_spec",
+      "sourceActionIntentRef": "lane_opportunity_hair_problem::main_image_spec",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_hair_problem",
+      "reasonFromOpportunity": "主图/视觉证明素材用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+      "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00001",
+          "ev_00023",
+          "ev_00045",
+          "ev_00067",
+          "ev_00089",
+          "ev_00111",
+          "ev_00133",
+          "ev_00155",
+          "ev_00158",
+          "ev_00161",
+          "ev_00183",
+          "ev_00205",
+          "ev_00227",
+          "ev_00249",
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有主图/素材",
+        "竞品主图/买家秀/前后对比样本",
+        "视觉相关咨询和评价"
+      ],
+      "analysisNeeded": [
+        "拆解假发感/厚重/自然度顾虑对应的视觉证明",
+        "对比自有和竞品主图证明强度"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "visualProof",
+        "purchaseBarrier",
+        "ownCoverage",
+        "competitorBenchmark"
+      ],
+      "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑"
+    },
+    {
+      "actionId": "lane_opportunity_hair_problem::detail_page_builder",
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "lane_opportunity_hair_problem::detail_page_builder",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_hair_problem",
+      "reasonFromOpportunity": "详情页证明顺序用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+      "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603",
+          "ev_03604",
+          "ev_03605",
+          "ev_03606",
+          "ev_03607",
+          "ev_03608",
+          "ev_03609",
+          "ev_03610",
+          "ev_03611",
+          "ev_03612",
+          "ev_03613",
+          "ev_03614",
+          "ev_03615"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "purchaseBarrier",
+        "visualProof",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "补齐从痛点到购买决策的证明链"
+    },
+    {
+      "actionId": "lane_opportunity_hair_problem::link_fission",
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_hair_problem::link_fission",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_hair_problem",
+      "reasonFromOpportunity": "链接裂变/分流测试用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+      "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00002",
+          "ev_00024",
+          "ev_00046",
+          "ev_00068",
+          "ev_00090",
+          "ev_00112",
+          "ev_00134",
+          "ev_00156",
+          "ev_00159",
+          "ev_00162",
+          "ev_00184",
+          "ev_00206",
+          "ev_00228",
+          "ev_00250",
+          "ev_00571",
+          "ev_00572",
+          "ev_00573",
+          "ev_00574",
+          "ev_00575",
+          "ev_00576"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": ""
+      },
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "trendProxy",
+        "verifiedDemand",
+        "ownCoverage",
+        "metricEvidence",
+        "reverseEvidence"
+      ],
+      "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力"
+    },
+    {
+      "actionId": "opportunity_001::modify_product",
+      "opportunityId": "opportunity_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "actionType": "modify_product",
+      "sourceActionIntentRef": "opportunity_001::modify_product",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#opportunity_001",
+      "reasonFromOpportunity": "自有商品承接优化/改品用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "targetObjectIntent": "已承接但转化、退款或评价存在弱项的自有 SKU；优先围绕高颅顶、遮白发、裸感",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603",
+          "ev_03604",
+          "ev_03605",
+          "ev_03606",
+          "ev_03607",
+          "ev_03608",
+          "ev_03609",
+          "ev_03610",
+          "ev_03611",
+          "ev_03612",
+          "ev_03613",
+          "ev_03614",
+          "ev_03615"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "可改自有 SKU",
+        "评价、退款、客服咨询原因",
+        "竞品结构和自有高销款参照"
+      ],
+      "analysisNeeded": [
+        "定位自有承接弱项",
+        "对比改前改后退款、差评、咨询原因"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "medium"
+      },
+      "validationMetric": {
+        "intent": "转化率、退款率、差评原因、客服咨询原因、复购/加购",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "评价/退款/客服弱项未定位前不放大；改后弱项不下降时停止",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "ownCoverageWeakness",
+        "purchaseBarrier",
+        "metricEvidence",
+        "competitorBenchmark"
+      ],
+      "expectedBusinessEffect": "把自有已覆盖方向从伪新机会转为承接优化"
+    },
+    {
+      "actionId": "opportunity_001::detail_page_builder",
+      "opportunityId": "opportunity_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "opportunity_001::detail_page_builder",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#opportunity_001",
+      "reasonFromOpportunity": "详情页证明顺序用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕高颅顶、遮白发、裸感",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603",
+          "ev_03604",
+          "ev_03605",
+          "ev_03606",
+          "ev_03607",
+          "ev_03608",
+          "ev_03609",
+          "ev_03610",
+          "ev_03611",
+          "ev_03612",
+          "ev_03613",
+          "ev_03614",
+          "ev_03615"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "medium"
+      },
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "purchaseBarrier",
+        "visualProof",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "补齐从痛点到购买决策的证明链"
+    },
+    {
+      "actionId": "opportunity_001::main_image_spec",
+      "opportunityId": "opportunity_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "actionType": "main_image_spec",
+      "sourceActionIntentRef": "opportunity_001::main_image_spec",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#opportunity_001",
+      "reasonFromOpportunity": "主图/视觉证明素材用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕高颅顶、遮白发、裸感",
+      "targetObjects": [
+        {
+          "objectRef": "ev_01532",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858945669535",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858945669535",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01533",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1007497424887",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1007497424887",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01534",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1041004727308",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1041004727308",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01535",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1043262497869",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "1043262497869",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01536",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858793395631",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858793395631",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01537",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "858333044254",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "858333044254",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01538",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "869501366841",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "869501366841",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_01539",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "865489563355",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/own_goods.json",
+            "rankPeriod": "current",
+            "dateRange": "current",
+            "channel": "淘宝-天猫"
+          },
+          "label": "865489563355",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00271",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "886079113731",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "886079113731",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00272",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "734691003235",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "734691003235",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00273",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009983449772",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009983449772",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00274",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "898147663136",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "898147663136",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00275",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1033187011110",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1033187011110",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00276",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "566822442443",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "566822442443",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00277",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1009388372430",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1009388372430",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00278",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1005961990846",
+            "categoryId": "50023285",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-04-01",
+            "dateRange": "month:2026-04-01"
+          },
+          "label": "1005961990846",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00001",
+          "ev_00023",
+          "ev_00045",
+          "ev_00067",
+          "ev_00089",
+          "ev_00111",
+          "ev_00133",
+          "ev_00155",
+          "ev_00158",
+          "ev_00161",
+          "ev_00183",
+          "ev_00205",
+          "ev_00227",
+          "ev_00249",
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601"
+        ],
+        "targetObjectRefs": [
+          "ev_01532",
+          "ev_01533",
+          "ev_01534",
+          "ev_01535",
+          "ev_01536",
+          "ev_01537",
+          "ev_01538",
+          "ev_01539"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00271",
+          "ev_00272",
+          "ev_00273",
+          "ev_00274",
+          "ev_00275",
+          "ev_00276",
+          "ev_00277",
+          "ev_00278"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_03596",
+          "ev_03597",
+          "ev_03598",
+          "ev_03599",
+          "ev_03600",
+          "ev_03601",
+          "ev_03602",
+          "ev_03603"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有主图/素材",
+        "竞品主图/买家秀/前后对比样本",
+        "视觉相关咨询和评价"
+      ],
+      "analysisNeeded": [
+        "拆解假发感/厚重/自然度顾虑对应的视觉证明",
+        "对比自有和竞品主图证明强度"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "medium"
+      },
+      "validationMetric": {
+        "intent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "visualProof",
+        "purchaseBarrier",
+        "ownCoverage",
+        "competitorBenchmark"
+      ],
+      "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑"
+    }
+  ],
+  "quality": {
+    "overallPass": true,
+    "issues": [],
+    "warnings": [
+      "Final action readiness is deferred to TP-P2-3."
+    ],
+    "actionEvidenceBundleCompleteRate": 1.0,
+    "readinessFinalized": false,
+    "missingActionIntentOpportunityIds": []
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "insight/opportunity_optimization_result.json",
+        "sha256": "75df545bb2f6c0f45ed3e0ff47f1eeb848e8c8b63c7f20a4e05c6937e62eb9b1",
+        "generatedAt": "2026-06-11T01:24:56.150558+00:00",
+        "artifactType": "opportunity_optimization_result"
+      },
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "af481952a3b901d135f73ce57212e590bd31005f8944b0879465ea8625f7efe5",
+        "generatedAt": "2026-06-10T11:25:47.710310+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "de0bf40051d87621b8dc1e3cd57acf5da21b7f13bae9bcaaffceff626f256f51",
+        "generatedAt": "2026-06-10T12:24:13.130920+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "opportunity/score_gate_result.json",
+        "sha256": "c3304ea84d72d7f51e837619b0a6a49fd52ca5fdb3d7310d696a101a0f2284ee",
+        "generatedAt": "2026-06-10T08:38:08.791190+00:00",
+        "artifactType": "score_gate_result"
+      }
+    ]
+  }
+}

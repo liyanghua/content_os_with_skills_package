@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "0.1.0",
+  "artifactType": "shelf_collection_plan",
+  "runId": "run-20260612-1712",
+  "status": "runner_adapter_implemented_pending_live_network_rerun",
+  "generatedAt": "2026-06-12T18:29:04.572158+08:00",
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "industryId": "home_decor",
+    "industryName": "家居饰品",
+    "tenantCategoryPath": [
+      {
+        "id": "122852001",
+        "name": "居家布艺",
+        "level": 1
+      },
+      {
+        "id": "201832302",
+        "name": "地垫(新)",
+        "level": 2
+      },
+      {
+        "id": "201829521",
+        "name": "入户地垫",
+        "level": 3
+      }
+    ]
+  },
+  "tenantProfile": {
+    "tenantId": {
+      "envKey": "ZICHEN_TENANT_ID",
+      "present": true,
+      "materializeAtRuntime": true,
+      "visibility": "hidden"
+    },
+    "userId": {
+      "envKey": "ZICHEN_USER_ID",
+      "present": true,
+      "materializeAtRuntime": true,
+      "visibility": "hidden"
+    }
+  },
+  "sourceConfig": {
+    "interfaceFamily": "dataapi_growth_v2",
+    "baseUrl": {
+      "envKey": "ZICHEN_BASE_URL",
+      "present": true,
+      "materializeAtRuntime": true,
+      "visibility": "hidden"
+    },
+    "auth": {
+      "style": "tenant_user_query_plus_ca_headers",
+      "queryParams": {
+        "tenantId": {
+          "envKey": "ZICHEN_TENANT_ID",
+          "present": true,
+          "visibility": "hidden"
+        },
+        "userId": {
+          "envKey": "ZICHEN_USER_ID",
+          "present": true,
+          "visibility": "hidden"
+        }
+      },
+      "headers": {
+        "x-ca-appCodeKey": {
+          "envKey": "ZICHEN_APP_CODE_KEY",
+          "present": true,
+          "materializeAtRuntime": true,
+          "visibility": "hidden"
+        },
+        "x-ca-appCode": {
+          "envKey": "ZICHEN_APP_CODE",
+          "present": true,
+          "materializeAtRuntime": true,
+          "visibility": "hidden"
+        },
+        "Content-Type": {
+          "value": "application/json",
+          "visibility": "safe"
+        }
+      },
+      "exampleRef": "user_provided_curl_2026-06-12",
+      "secretPolicy": "Do not commit raw appCodeKey/appCode values; store them in content-os/.env or runtime secret manager."
+    },
+    "baseUrlContract": {
+      "docStyleBaseUrl": "BASE_URL ending before /data",
+      "configuredBaseUrlMayIncludeDataPrefix": true,
+      "urlBuildRule": "If configured baseUrl already ends with /data, call relativeEndpointWhenBaseUrlIncludesData. Otherwise call docEndpoint."
+    },
+    "categoryTreeRef": "DataAPI/category-tree.json",
+    "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+  },
+  "dateRange": {
+    "businessDate": "2026-05-01",
+    "monthStartDate": "2026-05-01",
+    "monthEndDate": "2026-05-01",
+    "weekStartDate": "2026-06-01",
+    "weekEndDate": "2026-06-07",
+    "dateSelectionReason": "bootstrap_latest_completed_month_and_latest_completed_week_needs_dataapi_validation"
+  },
+  "toolCalls": [
+    {
+      "toolName": "dataapi.growth.monthly_top_goods",
+      "legacyToolName": "sky_tree.market.monthly_top_goods",
+      "enabled": true,
+      "method": "POST",
+      "docEndpoint": "/data/ads_rpt_category_top300_analysis",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_rpt_category_top300_analysis",
+      "queryParams": [
+        "userId",
+        "tenantId"
+      ],
+      "params": {
+        "cid": "201829521",
+        "statist_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/monthly_top_goods.json"
+    },
+    {
+      "toolName": "dataapi.growth.monthly_speed_goods",
+      "legacyToolName": "sky_tree.market.monthly_speed_goods",
+      "enabled": true,
+      "method": "POST",
+      "docEndpoint": "/data/ads_ind_sycm_speed_category_goods_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_ind_sycm_speed_category_goods_m",
+      "queryParams": [
+        "userId",
+        "tenantId"
+      ],
+      "params": {
+        "cid": "201829521",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "goods_name": "",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/monthly_speed_goods.json"
+    },
+    {
+      "toolName": "dataapi.growth.weekly_top_goods",
+      "legacyToolName": "sky_tree.market.weekly_top_goods",
+      "enabled": true,
+      "method": "POST",
+      "docEndpoint": "/data/ads_ind_trade_category_goods_w",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_ind_trade_category_goods_w",
+      "queryParams": [
+        "userId",
+        "tenantId"
+      ],
+      "params": {
+        "cid": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/weekly_top_goods.json"
+    },
+    {
+      "toolName": "dataapi.growth.weekly_speed_goods",
+      "legacyToolName": "sky_tree.market.weekly_speed_goods",
+      "enabled": true,
+      "method": "POST",
+      "docEndpoint": "/data/ads_ind_sycm_category_speed_goods_w",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_ind_sycm_category_speed_goods_w",
+      "queryParams": [
+        "userId",
+        "tenantId"
+      ],
+      "params": {
+        "cid": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/weekly_speed_goods.json"
+    },
+    {
+      "toolName": "dataapi.growth.price_band_summary",
+      "legacyToolName": "sky_tree.market.price_band_summary",
+      "enabled": true,
+      "method": "POST",
+      "docEndpoint": "/data/ads_price_range_rank_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_price_range_rank_m",
+      "queryParams": [],
+      "params": {
+        "cid": 201829521,
+        "business_date": "2026-05-01",
+        "keywords": ""
+      },
+      "outputPath": "shelf/raw/price_band_summary.json"
+    },
+    {
+      "toolName": "dataapi.growth.industry_keywords_7d",
+      "legacyToolName": "sky_tree.market.industry_keywords_7d",
+      "enabled": true,
+      "method": "POST",
+      "docEndpoint": "/data/ads_industry_keywords_7d",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_industry_keywords_7d",
+      "queryParams": [
+        "userId",
+        "tenantId"
+      ],
+      "params": {
+        "category_id": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "keywords": "",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/industry_keywords_7d.json"
+    },
+    {
+      "toolName": "dataapi.growth.price_band_goods",
+      "legacyToolName": "sky_tree.market.price_band_goods",
+      "enabled": true,
+      "method": "POST",
+      "docEndpoint": "/data/ads_goods_price_range_rank_m_cust_price",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_goods_price_range_rank_m_cust_price",
+      "queryParams": [
+        "pageNum",
+        "pageSize"
+      ],
+      "params": {
+        "cid": 201829521,
+        "business_date": "2026-05-01",
+        "min_price": "__FROM_PRICE_BAND_SUMMARY__",
+        "max_price": "__FROM_PRICE_BAND_SUMMARY__"
+      },
+      "outputPath": "shelf/raw/price_band_goods_*.json",
+      "dependsOn": [
+        "dataapi.growth.price_band_summary"
+      ]
+    },
+    {
+      "toolName": "dataapi.growth.category_tree",
+      "enabled": false,
+      "method": "POST",
+      "docEndpoint": "/data/goods/dim_ea_tb_cate",
+      "relativeEndpointWhenBaseUrlIncludesData": "goods/dim_ea_tb_cate",
+      "params": {},
+      "outputPath": "strategy/category_tree_from_api.json",
+      "note": "Already materialized as DataAPI/category-tree.json for this run; enable only when refreshing tenant category scope."
+    }
+  ],
+  "quality": {
+    "categoryTreeValidated": true,
+    "endpointFamilyValidForTenant": true,
+    "legacySkyTreeEndpointFamilyAllowed": false,
+    "sampleDataSubstitutionCount": 0,
+    "dataApiHeaderAuthConfigured": true,
+    "runnerAdapterStatus": "implemented",
+    "dataApiToolRegistryRunnerReady": true
+  },
+  "lineage": {
+    "categoryTreeRef": "DataAPI/category-tree.json",
+    "apiDocRefs": [
+      "DataAPI/智能体数仓完整接口文档_整理版.md:92",
+      "DataAPI/智能体数仓完整接口文档_整理版.md:99",
+      "DataAPI/智能体数仓完整接口文档_整理版.md:112",
+      "DataAPI/智能体数仓完整接口文档_整理版.md:131",
+      "DataAPI/智能体数仓完整接口文档_整理版.md:136",
+      "DataAPI/智能体数仓完整接口文档_整理版.md:137",
+      "DataAPI/智能体数仓完整接口文档_整理版.md:138",
+      "DataAPI/智能体数仓完整接口文档_整理版.md:139"
+    ],
+    "supersedes": [
+      "shelf/shelf_collection_plan_runtime.json"
+    ]
+  }
+}

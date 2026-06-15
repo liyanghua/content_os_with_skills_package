@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "canonical-opportunity-score-list/v1",
+  "createdAt": "2026-06-15T04:38:14.380108+00:00",
+  "source": "business_brief.canonical_opportunity_groups",
+  "summary": {
+    "itemCount": 2,
+    "validatedCount": 2,
+    "candidateCount": 0,
+    "formalEligibleCount": 2
+  },
+  "items": [
+    {
+      "opportunityId": "opportunity_gate_001",
+      "title": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+      "score": 100,
+      "canonicalScore": 100,
+      "diagnosticFiveFactorScore": 100,
+      "formalOpportunityEligible": true,
+      "visibleInBusinessBrief": true,
+      "hiddenReason": "",
+      "statusGroup": "validated",
+      "canonicalScoreBand": "formal_high",
+      "blockingFactors": []
+    },
+    {
+      "opportunityId": "opportunity_gate_002",
+      "title": "新家装修/玄关软装用户 × 雨雪湿鞋吸水场景",
+      "score": 100,
+      "canonicalScore": 100,
+      "diagnosticFiveFactorScore": 100,
+      "formalOpportunityEligible": true,
+      "visibleInBusinessBrief": true,
+      "hiddenReason": "",
+      "statusGroup": "validated",
+      "canonicalScoreBand": "formal_high",
+      "blockingFactors": []
+    }
+  ]
+}

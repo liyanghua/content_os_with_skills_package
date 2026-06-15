@@ -2,11 +2,14 @@
   "schemaVersion": "0.1.0",
   "fixtureId": "children_desk_mat",
   "artifactRoot": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/kids-desk-mat/opportunity_tasks/opp-20260528-001",
-  "createdAt": "2026-06-09T05:11:54+00:00",
+  "createdAt": "2026-06-10T10:31:04+00:00",
   "skillVersionsRef": {},
+  "inputFreshnessPass": true,
+  "staleArtifactCount": 0,
+  "staleArtifacts": [],
   "L0": {
     "chainExitCodeAllZero": true,
-    "artifactCoverageRate": 0.1,
+    "artifactCoverageRate": 0.0909,
     "artifactPresence": {
       "task_brief": true,
       "evidence_pack": false,
@@ -15,6 +18,7 @@
       "score_gate_result": false,
       "candidate_opportunity_cards": false,
       "opportunity_optimization_result": false,
+      "opportunity_vector_matrix": false,
       "opportunity_cards": false,
       "execution_blueprint": false,
       "opportunity_action_plan": false
@@ -24,7 +28,7 @@
     "crossTenantInvariantsPass": null
   },
   "L1": {
-    "schemaConformanceRate": 1.0,
+    "schemaConformanceRate": 0.0,
     "schemaConformanceDetail": {
       "task_brief": {
         "path": "task_brief.json",
@@ -47,10 +51,17 @@
       "validatedOpportunityCount": 0,
       "candidateOpportunityCount": 0,
       "duplicateVariantCount": 0,
+      "trueDeduplicateCount": 0,
+      "undifferentiatedVariantCount": 0,
       "rejectedOpportunityCount": 0,
       "duplicateOpportunityRate": 0.0,
       "duplicateByLaneOverlapRate": 0.0,
+      "reverseEvidenceCoverageRate": 0.0,
       "reverseEvidenceAttachedRate": 0.0,
+      "reverseEvidenceShouldHaveCount": 0,
+      "reverseEvidenceAttachedCount": 0,
+      "reverseEvidenceMissingCount": 0,
+      "reverseCoverageConsistencyPass": true,
       "ownCoverageFalseOpportunityCount": 0,
       "proxyOnlyCandidateCount": 0
     },
@@ -76,22 +87,42 @@
       "emergentRate": 0.0,
       "mixedRate": 0.0,
       "candidatesWithProvenance": 0
+    },
+    "briefQuality": {
+      "available": false,
+      "hasConclusionCard": false,
+      "hasPainStatement": false,
+      "hasOpportunityFramework": false,
+      "actionCardCount": 0,
+      "allActionsHaveStatus": 0.0,
+      "allActionsHaveExecBoundary": 0.0,
+      "allActionsHaveDataRequirements": 0.0,
+      "materialCardCount": 0,
+      "productCardCount": 0
     }
   },
   "verdicts": [
     {
+      "layer": "Freshness",
+      "passed": true,
+      "redFlags": [],
+      "warnings": []
+    },
+    {
       "layer": "L0",
       "passed": false,
       "redFlags": [
-        "artifactCoverageRate=0.1<1.0",
+        "artifactCoverageRate=0.0909<1.0",
         "qualityEvalOverallPassRate=0.0<1.0"
       ],
       "warnings": []
     },
     {
       "layer": "L1",
-      "passed": true,
-      "redFlags": [],
+      "passed": false,
+      "redFlags": [
+        "schemaConformanceRate=0.0<1.0"
+      ],
       "warnings": []
     },
     {
@@ -101,7 +132,7 @@
         "validatedOpportunityCount=0<1"
       ],
       "warnings": [
-        "reverseEvidenceAttachedRate=0.0<0.50"
+        "reverseEvidenceCoverageRate=0.0<0.50"
       ]
     }
   ],

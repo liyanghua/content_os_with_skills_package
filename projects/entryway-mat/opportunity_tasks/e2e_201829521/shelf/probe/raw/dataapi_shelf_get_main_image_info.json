@@ -1,0 +1,44 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "result": [
+      {
+        "goods_id": "896924077268",
+        "goods_image_href": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i1/1043982460/O1CN01OULYyk1U2jMLWDCHo_!!4611686018427381884-0-item_pic.jpg",
+        "sell_point": "",
+        "goods_image_type": "1:1主图"
+      },
+      {
+        "goods_id": "896924077268",
+        "goods_image_href": "https://img.alicdn.com/imgextra/i3/1043982460/O1CN017FJkmA1U2jMSdLzAG_!!4611686018427381884-0-item_pic.jpg",
+        "sell_point": "",
+        "goods_image_type": "3:4主图"
+      },
+      {
+        "goods_id": "896924077268",
+        "goods_image_href": "https://img.alicdn.com/imgextra/i4/1043982460/O1CN01UhI4631U2jMQQ32er_!!1043982460.jpg",
+        "sell_point": "",
+        "goods_image_type": "3:4主图"
+      },
+      {
+        "goods_id": "896924077268",
+        "goods_image_href": "https://img.alicdn.com/imgextra/i1/1043982460/O1CN01ozSX4z1U2jMRVzbZm_!!1043982460.jpg",
+        "sell_point": "随心定制 打破死角 DUST REMOVAL AND SAND SCRAPING POWER 无需定制 快速发货 联系客服 免费定制",
+        "goods_image_type": "3:4主图"
+      },
+      {
+        "goods_id": "896924077268",
+        "goods_image_href": "https://img.alicdn.com/imgextra/i2/1043982460/O1CN01kU0ZPu1U2jMRjL6LM_!!1043982460.jpg",
+        "sell_point": "升级加密圈绒 不藏灰 超好打理 NOT HIDING DUST, SUPER EASY TO MAINTAIN",
+        "goods_image_type": "3:4主图"
+      },
+      {
+        "goods_id": "896924077268",
+        "goods_image_href": "https://img.alicdn.com/imgextra/i4/1043982460/O1CN01nbmIdd1U2jMLUAa2J_!!1043982460.jpg",
+        "sell_point": "杜邦-仙护盾™护航 无甲醛 深层抑菌 MULTIPLE PROTECTION, SAFETY AND WORRY FREE 甲醛含量：未检出 ≥92%抑菌率",
+        "goods_image_type": "3:4主图"
+      }
+    ]
+  }
+}

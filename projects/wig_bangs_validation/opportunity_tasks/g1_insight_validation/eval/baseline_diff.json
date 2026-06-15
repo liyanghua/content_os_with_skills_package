@@ -1,0 +1,36 @@
+{
+  "fixtureId": "wig",
+  "baselineDir": "skills/shared/eval/golden_baselines/wig",
+  "currentReport": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+  "passed": true,
+  "reverseCoverageConsistencyPass": true,
+  "regressions": [],
+  "improvements": [],
+  "unchanged": [
+    {
+      "metric": "opportunityCountDelta",
+      "baseline": 1.0,
+      "current": 1.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "threshold": null
+    },
+    {
+      "metric": "duplicateRateDelta",
+      "baseline": 0.6667,
+      "current": 0.6667,
+      "delta": 0.0,
+      "status": "unchanged",
+      "threshold": "<= +0.1"
+    },
+    {
+      "metric": "validatedRateDelta",
+      "baseline": 1.0,
+      "current": 1.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "threshold": ">= -0.1"
+    }
+  ],
+  "warnings": []
+}

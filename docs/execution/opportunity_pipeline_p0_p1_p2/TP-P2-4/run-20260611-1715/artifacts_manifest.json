@@ -1,0 +1,104 @@
+{
+  "taskId": "TP-P2-4",
+  "runId": "run-20260611-1715",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P2-4",
+  "startedAt": "2026-06-11T17:15:00+08:00",
+  "completedAt": "2026-06-11T17:15:00+08:00",
+  "commitHash": "d1de445",
+  "changedFiles": [
+    "skills/reasoning/opportunity-execution-blueprint/scripts/build_execution_blueprint.py",
+    "skills/reasoning/opportunity-execution-blueprint/scripts/validate_execution_blueprint.py",
+    "skills/core/opportunity-action-plan/scripts/build_opportunity_action_plan.py",
+    "skills/core/opportunity-action-plan/scripts/validate_opportunity_action_plan.py",
+    "tests/test_tp_p2_4_action_blueprint_plan.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+      "sha256": "d81f00c8c36843e65b05bed570f4577d49b7d3de1ae761761777d7e6446e2c37"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json",
+      "sha256": "fcf59124e5324f913af21fda27e9d109124b2ed67020678613e509a944bc3a37"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.md",
+      "sha256": "b5e69f4b9a2918d6e24f86b130df93ab8be22cf8a3985828229e5b4c375a8f93"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.html",
+      "sha256": "ab1bca47e008b67641231aa5272516a4264e739f3021fd8fecc24ee053fee935"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_tp_p2_4_action_blueprint_plan.py -q",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/reasoning/opportunity-execution-blueprint/scripts/build_execution_blueprint.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/reasoning/opportunity-execution-blueprint/scripts/validate_execution_blueprint.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-action-plan/scripts/build_opportunity_action_plan.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-action-plan/scripts/validate_opportunity_action_plan.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_tp_p2_4_action_blueprint_plan.py tests/test_opportunity_action_plan_contract.py tests/test_action_plan_quality_eval_validator.py tests/test_action_evaluation_skill_contract.py tests/test_main_image_slot_plan_completeness.py tests/test_detail_page_slot_plan_completeness.py tests/test_lineage_contract.py -q",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+      "status": "passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check",
+      "status": "passed"
+    }
+  ],
+  "metrics": {
+    "blueprintFromCandidateMatrixRate": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "passed"
+    },
+    "actionPlanRecomputeReadinessCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "passed"
+    },
+    "blueprintCount": {
+      "actual": 5
+    },
+    "scenarioCount": {
+      "actual": 15
+    },
+    "handoffCount": {
+      "actual": 15
+    }
+  },
+  "gaps": [
+    "modify_product 暂映射到 new-product-validation execution skill",
+    "action-driven fiveDimensionTrace 是 action evidence projection",
+    "readiness 严格度仍继承 TP-P2-3"
+  ],
+  "derivedTaskPackages": [
+    "TP-P2-4a-modify-product-routing",
+    "TP-P2-4b-action-blueprint-trace-depth",
+    "TP-P2-3c-action-specific-evidence-separation",
+    "TP-P2-3d-readiness-strictness-calibration"
+  ]
+}

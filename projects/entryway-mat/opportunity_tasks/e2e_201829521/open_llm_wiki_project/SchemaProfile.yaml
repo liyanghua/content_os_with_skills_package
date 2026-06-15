@@ -1,0 +1,9 @@
+profile: ContentOSOpportunitySchema
+factBoundary:
+  fields: [evidenceId, signalRole, proofPower, lineage, visibilityPolicy]
+reasoningObjects:
+  fields: [demand, scenario, audience, shelfGap, ownCoverage, reverseEvidence, opportunity, gap, action, experiment]
+opportunityFields:
+  fields: [opportunityIdentityKey, laneSummary, evidenceGrounding, reverseEvidence, missingProofTasks]
+actionFields:
+  fields: [actionId, actionType, targetObjects, actionSpecificEvidence, validationMetric, exitCriteria, readiness]

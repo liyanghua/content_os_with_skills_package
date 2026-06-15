@@ -1,0 +1,82 @@
+{
+  "taskId": "TP-E2E-3f-d",
+  "runId": "run-20260614-2350",
+  "status": "passed",
+  "roadmapRef": "derived-from-E2E-5-review",
+  "startedAt": "2026-06-14T23:50:00+08:00",
+  "completedAt": "2026-06-14T23:50:00+08:00",
+  "changedFiles": [
+    "skills/core/evidence-pack/scripts/build_evidence_pack.py",
+    "tests/test_evidence_pack_mapping.py"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_pack.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_quality_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/normalized_fact_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/insight_findings.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/opportunity_optimization_result.json"
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py::test_artifact_root_prefers_clean_social_persona_segments -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/evidence-pack/scripts/build_evidence_pack.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_vector_optimizer.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "cleanPersonaPreferred": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "oldPersonaLeakageCountInEvidence": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "oldPersonaLeakageCountInMatrix": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "oldPersonaLeakageCountInFindings": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "oldPersonaLeakageCountInOptimizer": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    "Purchase barrier term quality still needs category-aware cleanup.",
+    "Action target-object and own/competitor proof binding are not fixed in this task."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3f-e",
+    "TP-E2E-4a",
+    "TP-E2E-3d",
+    "TP-E2E-3i"
+  ]
+}

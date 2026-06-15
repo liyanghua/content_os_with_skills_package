@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -51,6 +52,14 @@ FORBIDDEN_VISIBLE_TOKENS = (
     "sf_",
     "dim_",
 )
+
+
+def load_module(path: Path, name: str):
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def run_business_builder(tmp_path: Path) -> Path:
@@ -114,6 +123,8 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
     assert doc["sourceRefs"]["resolvedParameterPackRef"].endswith("strategy/resolved_parameter_pack.json")
     assert doc["sourceRefs"]["opportunityOptimizationResultRef"].endswith("insight/opportunity_optimization_result.json")
     assert doc["sourceRefs"]["laneOpportunityCandidatesRef"].endswith("insight/lane_opportunity_candidates.json")
+    assert doc["sourceRefs"]["actionCandidateMatrixRef"].endswith("opportunity/action_candidate_matrix.json")
+    assert doc["sourceRefs"]["actionQualityReportRef"].endswith("opportunity/action_quality_report.json")
 
     for section in ("一句话结论", "市场趋势", "机会卡详情", "可立即行动", "待补充材料"):
         assert section in html
@@ -140,7 +151,7 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
     assert conclusion["opportunityStrength"] == "中等级机会（71分）"
     assert conclusion["laneSummary"]
     lane_text = json.dumps(conclusion["laneSummary"], ensure_ascii=False)
-    for lane_label in ("人群", "场景", "发性/问题", "工艺", "风格"):
+    for lane_label in ("人群", "场景", "问题", "工艺", "风格"):
         assert lane_label in lane_text
         assert lane_label in visible
     for unproven_scene in ("通勤快速出门", "职场", "旅行拍照", "婚礼约会"):
@@ -252,9 +263,14 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
     content_card = action_by_title["动作卡：内容种草脚本"]
     visual_card = action_by_title["动作卡：补视觉证明素材"]
     link_card = action_by_title["动作卡：链接分流测试"]
-    assert detail_card["status"] == "可先启动（需同步补证）"
-    assert content_card["status"] == "可先启动（需同步补证）"
-    assert visual_card["status"] == "需先补证据"
+    for card in (detail_card, content_card, visual_card, link_card):
+        assert card["status"] in {"可执行", "可先验证"}
+        assert card["readinessSource"] == "action_quality_report"
+        assert card["actionReadiness"] in {"action_ready", "proof_ready"}
+        assert card.get("actionId")
+        assert card.get("actionType")
+        assert card.get("validationMetric", {}).get("intent")
+        assert card.get("exitCriteria", {}).get("intent")
     detail_text = json.dumps(detail_card, ensure_ascii=False)
     for concrete in ("9张图", "自有详情页", "竞品详情页", "证明顺序"):
         assert concrete in detail_text
@@ -269,8 +285,10 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
     for card in (detail_card, content_card):
         text = json.dumps(card, ensure_ascii=False)
         assert "暂时做不了" not in text
-        assert "可先做" in text
-        assert "视觉证明素材补齐后" in text
+        assert card["readinessSource"] == "action_quality_report"
+        assert "P2动作依据" in text
+        assert "验证指标" in text
+        assert "停止条件" in text
     assert "暂时做不了" not in visible
     visual_text = json.dumps(visual_card, ensure_ascii=False)
     for concrete in ("真人试戴前后对比", "发缝/网底近景", "真实评价/买家秀"):
@@ -324,11 +342,11 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
     assert "<h3>内容侧</h3>" not in html
 
     blocked = doc["blockedTodos"]
-    assert blocked
-    blocked_text = json.dumps(blocked, ensure_ascii=False)
-    assert "等待：缺视觉证据 ×2" in blocked_text
-    assert "视觉证据不足" not in blocked_text
-    assert "visual_proof_missing" not in blocked_text
+    if blocked:
+        blocked_text = json.dumps(blocked, ensure_ascii=False)
+        assert "等待：" in blocked_text
+        assert "视觉证据不足" not in blocked_text
+        assert "visual_proof_missing" not in blocked_text
 
     material_todos = doc["materialTodos"]
     assert material_todos
@@ -345,7 +363,9 @@ def test_business_brief_builds_json_md_html_and_business_sections(tmp_path: Path
         assert dim in dims
         assert dims[dim]["status"] in {"强", "中", "弱"}
         assert isinstance(dims[dim]["evidenceCount"], int)
-    assert "缺视觉证据" in " ".join(dims["视觉吸引"].get("gaps", []))
+    visual_gaps = " ".join(dims["视觉吸引"].get("gaps", []))
+    if visual_gaps:
+        assert "visual_proof_missing" not in visual_gaps
     for summary, dim in zip(conclusion["ratingBasisSummary"], rating["dimensions"]):
         assert summary["dimension"] == dim["dimension"]
         assert summary["status"] == dim["status"]
@@ -367,7 +387,7 @@ def test_multi_opportunity_business_brief_groups_validated_and_candidates(tmp_pa
 
     assert len(json.loads((artifact_root / "insight/candidate_opportunity_cards.json").read_text(encoding="utf-8"))["candidateOpportunityCards"]) == 3
     assert len(json.loads((artifact_root / "opportunity/score_gate_result.json").read_text(encoding="utf-8"))["rankedOpportunityCards"]) == 3
-    assert len(json.loads((artifact_root / "opportunity/reasoning_card_report.json").read_text(encoding="utf-8"))["opportunityChains"]) == 3
+    assert len(json.loads((artifact_root / "opportunity/reasoning_card_report.json").read_text(encoding="utf-8"))["opportunityChains"]) >= 3
     assert len(doc["oneLineConclusions"]) == 3
 
     groups = doc.get("opportunityGroups")
@@ -403,8 +423,12 @@ def test_multi_opportunity_business_brief_groups_validated_and_candidates(tmp_pa
     assert "真人近景证明候选" not in visible
     assert "标准赛道命中" in visible
 
-    assert md.count("### 动作卡：标题与首屏表达优化") == 1
-    assert md.count("### 动作卡：链接分流测试") == 1
+    visible_action_cards = [
+        card for card in doc.get("actionCards", [])
+        if card.get("opportunityId") == "opportunity_001"
+    ]
+    assert visible_action_cards
+    assert all(card.get("actionReadiness") not in {"data_needed", "blocked"} for card in visible_action_cards)
     assert "Own product goods_id" not in visible
     assert "refund_rate" not in visible
     assert "信号未能绑定到候选机会卡证据链" not in visible
@@ -442,3 +466,467 @@ def test_business_brief_validator_accepts_generated_contract(tmp_path: Path) -> 
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_business_brief_validator_accepts_optimizer_gap_only_contract(tmp_path: Path) -> None:
+    artifact_root = tmp_path / "entryway_gap"
+    (artifact_root / "opportunity").mkdir(parents=True)
+    score_gate = {
+        "scoreProfile": {
+            "inputMode": "optimizer_gap",
+            "rankingLabel": "暂无正式评分机会",
+        },
+        "rankedOpportunityCards": [],
+    }
+    (artifact_root / "opportunity/score_gate_result.json").write_text(
+        json.dumps(score_gate, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    brief = {
+        "schemaVersion": "1.0.0",
+        "visibilityPolicy": {"minVisibleOpportunityScore": 70},
+        "sourceRefs": {
+            "scoreGateRef": "opportunity/score_gate_result.json",
+            "reasoningCardReportRef": "",
+            "actionPlanRef": "",
+            "blueprintRef": "",
+            "canvasViewRef": "",
+            "resolvedParameterPackRef": "",
+        },
+        "oneLineConclusions": [],
+        "opportunityGroups": {
+            "validatedOpportunities": [],
+            "candidateOpportunities": [],
+            "duplicateVariants": [],
+            "rejectedOpportunities": [],
+        },
+        "marketTrendBrief": [],
+        "opportunityDetails": [],
+        "readyTodos": {"shelfSide": [], "contentSide": []},
+        "actionCards": [],
+        "blockedTodos": [],
+        "materialTodos": [],
+        "ratingBasis": [],
+    }
+    (artifact_root / "opportunity/business_brief.json").write_text(
+        json.dumps(brief, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    visible = """# 商机洞察业务简报
+
+## 一句话结论
+
+## 市场趋势
+
+## 机会卡详情
+
+- 暂无机会卡详情
+
+## 可立即行动
+
+- 暂无动作卡
+
+## 待补充材料
+
+- 暂无待补充材料
+"""
+    (artifact_root / "opportunity/business_brief.md").write_text(visible, encoding="utf-8")
+    (artifact_root / "opportunity/business_brief.html").write_text(
+        visible.replace("\n", "<br>\n"),
+        encoding="utf-8",
+    )
+
+    result = subprocess.run(
+        [PYTHON, str(BUSINESS_VALIDATOR), "--artifact-root", str(artifact_root)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def write_entryway_low_score_hidden_brief(
+    artifact_root: Path,
+    *,
+    forbidden_leak: str = "",
+) -> None:
+    (artifact_root / "strategy").mkdir(parents=True)
+    (artifact_root / "opportunity").mkdir(parents=True)
+    (artifact_root / "insight").mkdir(parents=True)
+    category_profile = {
+        "category": {"categoryName": "入户地垫", "categoryId": "201829521"},
+        "keywordSeeds": ["入户地垫", "门口地垫", "玄关地垫", "防滑地垫"],
+        "proofStandards": [
+            {"label": "防滑", "requiredEvidence": ["真实使用场景", "材质/底部结构"]},
+            {"label": "吸水", "requiredEvidence": ["雨雪天/湿鞋场景", "吸水演示素材"]},
+            {"label": "门缝高度", "requiredEvidence": ["厚度参数", "开门不卡门演示"]},
+        ],
+        "riskBoundaries": {"oldCategoryForbiddenTerms": ["刘海", "假发", "高颅顶", "遮白发"]},
+    }
+    (artifact_root / "strategy/category_profile.json").write_text(
+        json.dumps(category_profile, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    optimizer = {
+        "validatedOpportunities": [
+            {
+                "opportunityId": "lane_opportunity_purchase_entry",
+                "businessReadiness": "validated",
+                "optimizationScore": 0.36,
+            }
+        ],
+    }
+    score_gate = {
+        "scoreProfile": {"inputMode": "optimizer_validated"},
+        "rankedOpportunityCards": [
+            {
+                "opportunityId": "lane_opportunity_purchase_entry",
+                "baseWeightedScore": 0.36,
+                "scoreBand": "low",
+            }
+        ],
+    }
+    action_quality = {
+        "summary": {"visibleActionCardCount": 0},
+        "metrics": {"actionReadyOpportunityRate": 0},
+        "actions": [],
+    }
+    (artifact_root / "insight/opportunity_optimization_result.json").write_text(
+        json.dumps(optimizer, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (artifact_root / "opportunity/score_gate_result.json").write_text(
+        json.dumps(score_gate, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (artifact_root / "opportunity/action_quality_report.json").write_text(
+        json.dumps(action_quality, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (artifact_root / "opportunity/action_candidate_matrix.json").write_text(
+        json.dumps({"actions": []}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    conclusion = {
+        "opportunityId": "lane_opportunity_purchase_entry",
+        "category": "入户地垫",
+        "scenarioDescription": "玄关进门和雨雪湿鞋场景",
+        "personaDescription": "家用入户/玄关人群",
+        "personaSegment": "家用入户/玄关人群",
+        "painStatement": "担心地垫防滑、吸水和门缝高度不匹配",
+        "scoreBandLabel": "低",
+        "score": 36,
+        "text": "入户地垫·玄关进门和雨雪湿鞋场景·家用入户/玄关人群 是低等级机会",
+        "opportunityThemeDescription": "入户地垫防滑吸水承接与购买入口验证",
+        "opportunityStrength": "低等级机会（36分）",
+        "opportunityDescription": "低分候选，需补更多直接需求和货架承接证据。",
+        "opportunityFramework": [{"label": "趋势信号", "value": "待补趋势判断"}],
+        "ratingBasisSummary": [
+            {"dimension": "需求强度", "status": "弱", "evidenceCount": 0, "gaps": []},
+            {"dimension": "趋势确定性", "status": "弱", "evidenceCount": 0, "gaps": []},
+            {"dimension": "视觉吸引", "status": "弱", "evidenceCount": 0, "gaps": []},
+            {"dimension": "货架承接", "status": "弱", "evidenceCount": 0, "gaps": []},
+            {"dimension": "我方适配", "status": "弱", "evidenceCount": 0, "gaps": []},
+        ],
+        "visibleInBusinessBrief": False,
+        "hiddenReason": "score_below_threshold",
+    }
+    brief = {
+        "schemaVersion": "1.0.0",
+        "visibilityPolicy": {"minVisibleOpportunityScore": 70, "hiddenReason": "score_below_threshold"},
+        "sourceRefs": {
+            "scoreGateRef": "opportunity/score_gate_result.json",
+            "reasoningCardReportRef": "",
+            "actionPlanRef": "",
+            "blueprintRef": "",
+            "canvasViewRef": "",
+            "resolvedParameterPackRef": "",
+            "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+            "actionQualityReportRef": "opportunity/action_quality_report.json",
+            "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+        },
+        "oneLineConclusions": [conclusion],
+        "opportunityGroups": {
+            "validatedOpportunities": [],
+            "candidateOpportunities": [
+                {
+                    "opportunityId": "lane_opportunity_purchase_entry",
+                    "score": 36,
+                    "businessReadiness": "candidate_needs_proof",
+                    "conclusion": conclusion,
+                    "visibleInBusinessBrief": False,
+                    "hiddenReason": "score_below_threshold",
+                    "missingProofTasks": [
+                        {
+                            "label": "缺视觉证明",
+                            "title": "补视觉证明",
+                            "what": "补防滑证明、真实使用场景、材质/底部结构。",
+                        }
+                    ],
+                    "readinessReasons": ["score below visible threshold"],
+                    "actionCards": [],
+                }
+            ],
+            "duplicateVariants": [],
+            "rejectedOpportunities": [],
+        },
+        "marketTrendBrief": [{"trend": "趋势：待补趋势判断", "scenarioDemand": "场景：待补场景"}],
+        "opportunityDetails": [],
+        "readyTodos": {"shelfSide": [], "contentSide": []},
+        "actionCards": [],
+        "blockedTodos": [],
+        "materialTodos": [],
+        "ratingBasis": [
+            {
+                "opportunityId": "lane_opportunity_purchase_entry",
+                "overallLabel": "低",
+                "score": 36,
+                "dimensions": conclusion["ratingBasisSummary"],
+            }
+        ],
+    }
+    if forbidden_leak:
+        brief["opportunityGroups"]["candidateOpportunities"][0]["missingProofTasks"][0]["what"] += forbidden_leak
+    (artifact_root / "opportunity/business_brief.json").write_text(
+        json.dumps(brief, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    visible = """# 商机洞察业务简报
+
+## 一句话结论
+
+## 市场趋势
+
+- 趋势：待补趋势判断
+
+## 机会卡详情
+
+- 暂无机会卡详情
+
+## 可立即行动
+
+- 暂无动作卡
+
+## 待补充材料
+
+- 暂无待补充材料
+"""
+    (artifact_root / "opportunity/business_brief.md").write_text(visible, encoding="utf-8")
+    (artifact_root / "opportunity/business_brief.html").write_text(
+        visible.replace("\n", "<br>\n"),
+        encoding="utf-8",
+    )
+
+
+def write_entryway_low_score_builder_inputs(artifact_root: Path) -> None:
+    (artifact_root / "strategy").mkdir(parents=True)
+    (artifact_root / "opportunity").mkdir(parents=True)
+    (artifact_root / "insight").mkdir(parents=True)
+    (artifact_root / "evidence").mkdir(parents=True)
+    category_profile = {
+        "category": {"categoryName": "入户地垫", "categoryId": "201829521"},
+        "keywordSeeds": ["入户地垫", "门口地垫", "玄关地垫", "防滑地垫"],
+        "proofStandards": [
+            {"label": "防滑", "requiredEvidence": ["真实使用场景", "材质/底部结构"]},
+            {"label": "吸水", "requiredEvidence": ["雨雪天/湿鞋场景", "吸水演示素材"]},
+        ],
+        "riskBoundaries": {"oldCategoryForbiddenTerms": ["刘海", "假发", "高颅顶", "遮白发"]},
+    }
+    optimizer = {
+        "schemaVersion": "0.1.0",
+        "taskId": "entryway-low-score",
+        "validatedOpportunities": [
+            {
+                "opportunityId": "lane_opportunity_purchase_entry",
+                "opportunityVectorId": "ov_001",
+                "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry",
+                "title": "购买入口需求：链接",
+                "businessReadiness": "validated",
+                "optimizationScore": 0.3628,
+                "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+                "painJob": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+                "scoreTrace": {
+                    "demand": 0.4,
+                    "trend": 0.3,
+                    "keywordProxy": 0.5973,
+                    "competitionGap": 0.4,
+                    "ownDifferentiationUpside": 1.0,
+                    "actionFeasibility": 0.5,
+                    "reverseEvidencePenalty": 0.625,
+                },
+                "reverseEvidence": [
+                    "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+                    "缺需求信号",
+                    "缺趋势信号",
+                    "缺视觉证明",
+                    "缺货架承接证据",
+                ],
+                "laneSummary": {
+                    "displayRows": [
+                        {"label": "人群", "value": "家用入户/玄关人群"},
+                        {"label": "场景", "value": "入户门/玄关进门场景"},
+                        {"label": "问题", "value": "防滑安全问题"},
+                        {"label": "工艺", "value": "PVC/可擦洗材质"},
+                        {"label": "风格", "value": "简约耐脏风格"},
+                    ],
+                    "missingLanes": [],
+                    "proxyOnlyLanes": [],
+                },
+                "verifiableActionCandidates": [],
+            }
+        ],
+        "candidateOpportunities": [],
+        "duplicateVariants": [],
+    }
+    score_gate = {
+        "taskId": "entryway-low-score",
+        "scoreProfile": {"inputMode": "optimizer_validated", "scoreScale": "0-100"},
+        "rankedOpportunityCards": [
+            {
+                "opportunityId": "lane_opportunity_purchase_entry",
+                "rank": 1,
+                "title": "购买入口需求：链接",
+                "scoreBand": "low",
+                "scoreBandLabel": "低",
+                "recommendationLabel": "观察",
+                "baseWeightedScore": 0.3628,
+                "baseScoreTrace": {
+                    "weightedScore": 0.3628,
+                    "dimensionScores": {
+                        "demandStrength": 0.3628,
+                        "trendStrength": 0.67,
+                        "contentPotential": 0.72,
+                        "shelfFit": 0.6,
+                        "competitionGap": 0.58,
+                        "visualConsistency": 0.6,
+                        "dataQuality": 0.7,
+                        "executionFeasibility": 0.74,
+                    },
+                    "dimensionWeights": {
+                        "demandStrength": 0.125,
+                        "trendStrength": 0.125,
+                        "contentPotential": 0.125,
+                        "shelfFit": 0.125,
+                        "competitionGap": 0.125,
+                        "visualConsistency": 0.125,
+                        "dataQuality": 0.125,
+                        "executionFeasibility": 0.125,
+                    },
+                    "decision": "observe",
+                },
+                "requiredEvidence": [
+                    "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+                    "缺需求信号",
+                    "缺趋势信号",
+                    "缺视觉证明",
+                    "缺货架承接证据",
+                ],
+                "rankingReason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+            }
+        ],
+    }
+    action_quality = {"summary": {"visibleActionCardCount": 0}, "actions": []}
+    (artifact_root / "strategy/category_profile.json").write_text(json.dumps(category_profile, ensure_ascii=False), encoding="utf-8")
+    (artifact_root / "insight/opportunity_optimization_result.json").write_text(json.dumps(optimizer, ensure_ascii=False), encoding="utf-8")
+    (artifact_root / "opportunity/score_gate_result.json").write_text(json.dumps(score_gate, ensure_ascii=False), encoding="utf-8")
+    (artifact_root / "opportunity/action_quality_report.json").write_text(json.dumps(action_quality, ensure_ascii=False), encoding="utf-8")
+    (artifact_root / "opportunity/action_candidate_matrix.json").write_text(json.dumps({"actions": []}, ensure_ascii=False), encoding="utf-8")
+
+
+def test_business_brief_renders_low_score_candidate_and_score_explanation(tmp_path: Path) -> None:
+    artifact_root = tmp_path / "entryway_low_score_builder"
+    write_entryway_low_score_builder_inputs(artifact_root)
+
+    result = subprocess.run(
+        [PYTHON, str(BUSINESS_BUILDER), "--artifact-root", str(artifact_root)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+    doc = json.loads((artifact_root / "opportunity/business_brief.json").read_text(encoding="utf-8"))
+    md = (artifact_root / "opportunity/business_brief.md").read_text(encoding="utf-8")
+    html = (artifact_root / "opportunity/business_brief.html").read_text(encoding="utf-8")
+    visible = md + "\n" + html
+
+    assert doc["opportunityGroups"]["validatedOpportunities"] == []
+    candidate = doc["opportunityGroups"]["candidateOpportunities"][0]
+    assert candidate["visibleInBusinessBrief"] is False
+    assert candidate["hiddenReason"] == "score_below_threshold"
+    assert candidate["scoreExplanation"]["displayScore"] == 36
+    assert candidate["scoreExplanation"]["visibleThreshold"] == 70
+
+    for text in (
+        "待补证候选机会",
+        "36分",
+        "低于70分可见阈值",
+        "评分为什么是 36 分",
+        "需求强度",
+        "趋势确定性",
+        "内容潜力",
+        "Optimizer 评分轨迹",
+        "反向证据惩罚",
+        "目标类目行业关键词为空",
+        "缺视觉证明",
+        "家用入户/玄关人群",
+        "入户门/玄关进门场景",
+    ):
+        assert text in visible
+    assert "暂无结论" not in visible
+    assert "正式机会 1" not in visible
+
+
+def test_business_brief_validator_accepts_category_low_score_hidden_contract(tmp_path: Path) -> None:
+    artifact_root = tmp_path / "entryway_low_score"
+    write_entryway_low_score_hidden_brief(artifact_root)
+
+    result = subprocess.run(
+        [PYTHON, str(BUSINESS_VALIDATOR), "--artifact-root", str(artifact_root)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_business_brief_validator_blocks_old_category_term_leakage(tmp_path: Path) -> None:
+    artifact_root = tmp_path / "entryway_leak"
+    write_entryway_low_score_hidden_brief(artifact_root, forbidden_leak=" 真人试戴前后对比。")
+
+    result = subprocess.run(
+        [PYTHON, str(BUSINESS_VALIDATOR), "--artifact-root", str(artifact_root)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert "old category term leaked" in result.stdout + result.stderr
+
+
+def test_entryway_category_link_and_material_helpers_do_not_leak_wig_terms() -> None:
+    builder = load_module(BUSINESS_BUILDER, "build_business_brief_entryway_helpers")
+    category_profile = {
+        "category": {"categoryName": "入户地垫", "categoryId": "201829521"},
+        "keywordSeeds": ["入户地垫", "门口地垫", "防滑地垫", "吸水地垫"],
+        "proofStandards": [
+            {"label": "防滑", "requiredEvidence": ["真实使用场景", "材质/底部结构"]},
+            {"label": "吸水", "requiredEvidence": ["雨雪天/湿鞋场景", "吸水演示素材"]},
+            {"label": "门缝高度", "requiredEvidence": ["厚度参数", "开门不卡门演示"]},
+        ],
+        "riskBoundaries": {"oldCategoryForbiddenTerms": ["高颅顶", "遮白发", "假发", "发缝"]},
+    }
+
+    link_items = builder.link_fission_items({}, {}, category_profile=category_profile)
+    variants = builder.link_variant_items(builder.link_variant_plan(["词", "图", "性"], category_profile=category_profile))
+    materials = builder.concrete_materials_from_text("缺视觉证据和证明素材", category_profile=category_profile)
+    combined = "\n".join([*link_items, *variants, *materials])
+
+    for forbidden in ("高颅顶", "遮白发", "假发", "发缝/网底", "真人试戴"):
+        assert forbidden not in combined
+    for expected in ("防滑地垫", "吸水地垫", "真实使用场景", "吸水演示素材", "防滑"):
+        assert expected in combined

@@ -1,0 +1,55 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 2,
+    "totalNum": 1955,
+    "result": [
+      {
+        "commodity": "入户门地垫2026新款耐脏免洗大门地毯脚垫门垫进门家用除尘脚踏垫",
+        "main_image_url": "https://img.alicdn.com/bao/uploaded/i4/665298756/O1CN01N1dghb2EYIw5xSf49_!!665298756.jpg",
+        "main_color": "灰色",
+        "main_selling_point": "10年踩不坏,吸水除尘防滑,耐脏免洗,条纹加厚设计增强摩擦力,进门即清洁脚底",
+        "goods_id": "696770439835",
+        "price_range": "0-60",
+        "business_date": "2026-05-01",
+        "pic": "https://img.alicdn.com/bao/uploaded/i4/665298756/O1CN01N1dghb2EYIw5xSf49_!!665298756.jpg",
+        "sort_by": "5",
+        "shop_name": "TM-ZCQJD",
+        "unit_price": "49.22",
+        "leaf_category": "入户地垫",
+        "core_advantage": null,
+        "sales_total": "26084.37",
+        "price": "49.22",
+        "material_real": "化纤",
+        "name": "入户门地垫2026新款耐脏免洗大门地毯脚垫门垫进门家用除尘脚踏垫",
+        "selling_point": "10年踩不坏,吸水除尘防滑,耐脏免洗,条纹加厚设计增强摩擦力,进门即清洁脚底",
+        "cid": "201829521",
+        "statist_date": "2026-05-01"
+      },
+      {
+        "commodity": "2026新款入户门地垫进门门垫玄关大门口脚垫耐脏防滑地毯可裁剪",
+        "main_image_url": "https://img.alicdn.com/bao/uploaded/i3/2068607660/O1CN01Vi6eVD26SKzkHEJ1t_!!2068607660.jpg",
+        "main_color": "米色",
+        "main_selling_point": "卡通可爱设计适合儿童家庭,欢迎回家中英双语温馨氛围,耐脏防滑实用性强,可裁剪适配不同门厅尺寸,玄关大门口加厚脚垫易清洁",
+        "goods_id": "1017780752660",
+        "price_range": "0-60",
+        "business_date": "2026-05-01",
+        "pic": "https://img.alicdn.com/bao/uploaded/i3/2068607660/O1CN01Vi6eVD26SKzkHEJ1t_!!2068607660.jpg",
+        "sort_by": "5",
+        "shop_name": "TM-LGQJD",
+        "unit_price": "47.26",
+        "leaf_category": "入户地垫",
+        "core_advantage": null,
+        "sales_total": "17628.94",
+        "price": "47.26",
+        "material_real": null,
+        "name": "2026新款入户门地垫进门门垫玄关大门口脚垫耐脏防滑地毯可裁剪",
+        "selling_point": "卡通可爱设计适合儿童家庭,欢迎回家中英双语温馨氛围,耐脏防滑实用性强,可裁剪适配不同门厅尺寸,玄关大门口加厚脚垫易清洁",
+        "cid": "201829521",
+        "statist_date": "2026-05-01"
+      }
+    ]
+  }
+}

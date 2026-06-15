@@ -1,0 +1,145 @@
+{
+  "taskId": "TP-P1-4a-1",
+  "runId": "run-20260610-2042",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P1-4",
+  "derivedFrom": "docs/execution/opportunity_pipeline_p0_p1_p2/TP-P1-4/run-20260610-2025/06_derived_task_packages.md#TP-P1-4a-1",
+  "startedAt": "2026-06-10T20:26:00+0800",
+  "completedAt": "2026-06-10T20:42:00+0800",
+  "baseCommit": "d1de445",
+  "changedFiles": [
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py",
+    "tests/test_insight_findings.py",
+    "skills/shared/schemas.md",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/insight_findings.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/insight_findings.json",
+      "sha256": "62fc7979013c0c6b69b90c49ce1fb8adcc34f982e9ca988a99762906515f5288"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+      "sha256": "26e6c12cc005925c596724eda87ed125189fbedc7300c7e9375aaa2e7270cc9e"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_insight_findings.py::test_demand_concentration_filters_emotion_tokens_and_prioritizes_business_terms -q",
+      "status": "red_confirmed",
+      "summary": "failed before implementation with KeyError: businessDemandTerms"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_insight_findings.py::test_demand_concentration_filters_emotion_tokens_and_prioritizes_business_terms -q",
+      "status": "pass",
+      "summary": "1 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_insight_findings.py tests/test_normalized_fact_matrix.py tests/test_opportunity_vector_optimizer.py -q",
+      "status": "pass",
+      "summary": "15 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "overallPass=True validated=1 duplicateVariants=2"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "OK opportunity vector optimizer outputs valid"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+      "status": "pass",
+      "summary": "ok: 42 manifests validated"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "demandSummaryNoiseLeakageCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "businessDemandTermsCount": {
+      "target": ">=3",
+      "actual": 11,
+      "status": "pass"
+    },
+    "filteredNoiseTermsCount": {
+      "target": ">0",
+      "actual": 10,
+      "status": "pass"
+    },
+    "termEvidenceStatsCount": {
+      "target": ">0",
+      "actual": 11,
+      "status": "pass"
+    },
+    "wig.insightFindings.purchaseBarrierCount": {
+      "target": ">=1",
+      "actual": 6,
+      "status": "pass"
+    },
+    "wig.insightFindings.keywordDemandSignalCount": {
+      "target": ">=3",
+      "actual": 5,
+      "status": "pass"
+    },
+    "wig.optimizer.validatedOpportunities": {
+      "target": "no regression",
+      "actual": 1,
+      "status": "pass"
+    },
+    "wig.optimizer.duplicateVariants": {
+      "target": "no regression",
+      "actual": 2,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-demand-term-bucketing",
+      "blocking": false,
+      "summary": "Clean demand terms still mix purchase entry, price, quality barriers, and hair problem needs."
+    },
+    {
+      "id": "gap-demand-term-idf",
+      "blocking": false,
+      "summary": "Term score uses hit count, engagement, and priority list; IDF/cross-corpus specificity remains future work."
+    },
+    {
+      "id": "gap-cross-channel-term-stats",
+      "blocking": false,
+      "summary": "Direct demand stats are mostly DY comments; channel-level XHS/DY breakdown should be added later."
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P1-4a",
+      "title": "Findings TF-IDF Ranking Upgrade",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-4a-2",
+      "title": "Demand Term Bucketing",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-5",
+      "title": "Lane-first Discovery Consumes Clean Demand Terms",
+      "blocking": true
+    }
+  ]
+}

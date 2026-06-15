@@ -1,0 +1,18 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "content-category-aggregation",
+  "createdAt": "2026-06-14T03:01:34.592819+00:00",
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫"
+  },
+  "sourceSummary": {
+    "contentCount": 51,
+    "commentCount": 36,
+    "candidateCount": 138
+  },
+  "coverage": "medium",
+  "traceability": "high",
+  "knownGaps": [],
+  "warnings": []
+}

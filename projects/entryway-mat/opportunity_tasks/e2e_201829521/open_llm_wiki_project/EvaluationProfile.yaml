@@ -1,0 +1,12 @@
+profile: ContentOSEvaluation
+metrics:
+  - cardTraceCoverageRate
+  - rawTraceCoverageRate
+  - semanticUnitCoverageRate
+  - taskActionMatchRate
+  - proxyMisuseViolationCount
+  - unsupportedClaimCount
+  - knowhowAsEvidenceViolationCount
+  - categoryRuleLeakageCount
+  - actionSpecificityReviewRate
+  - qualityReportImportableRate

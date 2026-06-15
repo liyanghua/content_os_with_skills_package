@@ -1,0 +1,2835 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "social-persona-segments",
+  "createdAt": "2026-06-14T05:38:29.346993+00:00",
+  "sourcePlatform": "xhs",
+  "inputRefs": {
+    "rawDataManifestRef": "collection/raw_data_manifest.json",
+    "categoryProfileRef": "strategy/category_profile.json"
+  },
+  "historyNoteSelection": {
+    "mode": "hybrid",
+    "topN": 20,
+    "timeWindowDays": 180,
+    "sortBy": "relevance_then_engagement",
+    "fallback": "if_not_enough_notes_use_recent_topN",
+    "minNotesForPersona": 8
+  },
+  "segments": [
+    {
+      "personaId": "persona_xhs_category_relevant_users",
+      "name": "XHS 品类相关用户画像",
+      "grade": "A",
+      "share": "",
+      "genderRatio": "女95% / 男5%",
+      "ageRange": "Age 33、Age 30、Age 25、Age 29、Age 27、Age 39",
+      "regions": [
+        "Zhejiang11%",
+        "Shandong11%",
+        "Henan10%",
+        "Sichuan10%",
+        "Beijing8%",
+        "Hebei6%",
+        "Anhui6%",
+        "Guangdong5%"
+      ],
+      "coreNeeds": [
+        "发量焦虑"
+      ],
+      "scenes": [
+        "旅行拍照",
+        "购买入口询问"
+      ],
+      "purchaseBarriers": [
+        "怕厚重",
+        "担心不自然"
+      ],
+      "keywords": [
+        "入户地垫",
+        "玄关地垫"
+      ],
+      "dimensionDistributions": {
+        "coreNeeds": [
+          {
+            "label": "发量焦虑",
+            "terms": [
+              "发量焦虑",
+              "发量",
+              "高颅顶",
+              "发缝",
+              "发际线",
+              "头顶"
+            ],
+            "userCount": 1,
+            "userShare": 0.0161,
+            "noteCount": 1,
+            "noteShare": 0.0025,
+            "tf": 1,
+            "idf": 6.2908,
+            "tfIdfScore": 6.2908,
+            "interactionTotal": 355,
+            "averageInteractionPerNote": 355.0,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [],
+              "regions": [
+                {
+                  "label": "Hebei",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a1c4cb0000000003700f516"
+            ]
+          }
+        ],
+        "scenes": [
+          {
+            "label": "购买入口询问",
+            "terms": [
+              "链接",
+              "哪里买",
+              "购买入口",
+              "价格",
+              "色号"
+            ],
+            "userCount": 5,
+            "userShare": 0.0806,
+            "noteCount": 5,
+            "noteShare": 0.0126,
+            "tf": 5,
+            "idf": 5.1922,
+            "tfIdfScore": 25.961,
+            "interactionTotal": 253,
+            "averageInteractionPerNote": 50.6,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 5,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [],
+              "regions": [
+                {
+                  "label": "Zhejiang",
+                  "userCount": 2,
+                  "userShare": 0.4
+                },
+                {
+                  "label": "Sichuan",
+                  "userCount": 1,
+                  "userShare": 0.2
+                },
+                {
+                  "label": "Hebei",
+                  "userCount": 1,
+                  "userShare": 0.2
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 1,
+                  "userShare": 0.2
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a1bbe73000000000701211a",
+              "6a2dceff000000001702ba17",
+              "6a1507fe00000000380343ed",
+              "6a1fcd070000000007028aef",
+              "694aa028000000001d03889a"
+            ]
+          },
+          {
+            "label": "旅行拍照",
+            "terms": [
+              "旅行",
+              "拍照",
+              "上镜"
+            ],
+            "userCount": 4,
+            "userShare": 0.0645,
+            "noteCount": 4,
+            "noteShare": 0.0101,
+            "tf": 4,
+            "idf": 5.3745,
+            "tfIdfScore": 21.498,
+            "interactionTotal": 1977,
+            "averageInteractionPerNote": 494.25,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 4,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [],
+              "regions": [
+                {
+                  "label": "Beijing",
+                  "userCount": 1,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Jiangsu",
+                  "userCount": 1,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 1,
+                  "userShare": 0.25
+                },
+                {
+                  "label": "Zhejiang",
+                  "userCount": 1,
+                  "userShare": 0.25
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a257d85000000003502bfc8",
+              "69b39a3e000000001a02455b",
+              "6a0eaaba0000000007010eb0",
+              "69bacc52000000001d01d477"
+            ]
+          }
+        ],
+        "purchaseBarriers": [
+          {
+            "label": "怕厚重",
+            "terms": [
+              "厚重",
+              "太厚",
+              "闷",
+              "不透气"
+            ],
+            "userCount": 6,
+            "userShare": 0.0968,
+            "noteCount": 6,
+            "noteShare": 0.0152,
+            "tf": 6,
+            "idf": 5.038,
+            "tfIdfScore": 30.228,
+            "interactionTotal": 282,
+            "averageInteractionPerNote": 47.0,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 6,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [
+                {
+                  "label": "Age 30",
+                  "userCount": 1,
+                  "userShare": 0.1667
+                }
+              ],
+              "regions": [
+                {
+                  "label": "Zhejiang",
+                  "userCount": 2,
+                  "userShare": 0.3333
+                },
+                {
+                  "label": "Yunnan",
+                  "userCount": 1,
+                  "userShare": 0.1667
+                },
+                {
+                  "label": "Guangdong",
+                  "userCount": 1,
+                  "userShare": 0.1667
+                },
+                {
+                  "label": "Shandong",
+                  "userCount": 1,
+                  "userShare": 0.1667
+                },
+                {
+                  "label": "Henan",
+                  "userCount": 1,
+                  "userShare": 0.1667
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a1e9d1b00000002210377ac",
+              "6a259d570000000217001dc9",
+              "6a113dd4000000003502d8d8",
+              "6a18258b0000000008031f08",
+              "6a2bc59f000000002202088d",
+              "6a277f8d0000000008032ad0"
+            ]
+          },
+          {
+            "label": "担心不自然",
+            "terms": [
+              "不自然",
+              "不服帖",
+              "色差"
+            ],
+            "userCount": 1,
+            "userShare": 0.0161,
+            "noteCount": 1,
+            "noteShare": 0.0025,
+            "tf": 1,
+            "idf": 6.2908,
+            "tfIdfScore": 6.2908,
+            "interactionTotal": 79,
+            "averageInteractionPerNote": 79.0,
+            "audienceProfileDistribution": {
+              "gender": [
+                {
+                  "label": "女",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ],
+              "ageTags": [],
+              "regions": [
+                {
+                  "label": "Henan",
+                  "userCount": 1,
+                  "userShare": 1.0
+                }
+              ]
+            },
+            "sampleNoteIds": [
+              "6a0a890200000000070296ce"
+            ]
+          }
+        ]
+      },
+      "attributeDistributions": {
+        "gender": [
+          {
+            "label": "女",
+            "userCount": 59,
+            "userShare": 0.9516
+          },
+          {
+            "label": "男",
+            "userCount": 3,
+            "userShare": 0.0484
+          }
+        ],
+        "ageTags": [
+          {
+            "label": "Age 30",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Age 29",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Age 33",
+            "userCount": 1,
+            "userShare": 0.0161
+          },
+          {
+            "label": "Age 25",
+            "userCount": 1,
+            "userShare": 0.0161
+          },
+          {
+            "label": "Age 27",
+            "userCount": 1,
+            "userShare": 0.0161
+          },
+          {
+            "label": "Age 39",
+            "userCount": 1,
+            "userShare": 0.0161
+          }
+        ],
+        "regions": [
+          {
+            "label": "Zhejiang",
+            "userCount": 7,
+            "userShare": 0.1129
+          },
+          {
+            "label": "Shandong",
+            "userCount": 7,
+            "userShare": 0.1129
+          },
+          {
+            "label": "Henan",
+            "userCount": 6,
+            "userShare": 0.0968
+          },
+          {
+            "label": "Sichuan",
+            "userCount": 6,
+            "userShare": 0.0968
+          },
+          {
+            "label": "Beijing",
+            "userCount": 5,
+            "userShare": 0.0806
+          },
+          {
+            "label": "Hebei",
+            "userCount": 4,
+            "userShare": 0.0645
+          },
+          {
+            "label": "Anhui",
+            "userCount": 4,
+            "userShare": 0.0645
+          },
+          {
+            "label": "Guangdong",
+            "userCount": 3,
+            "userShare": 0.0484
+          },
+          {
+            "label": "Shanghai",
+            "userCount": 3,
+            "userShare": 0.0484
+          },
+          {
+            "label": "Hunan",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Fujian",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Hubei",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Tianjin",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Xinjiang",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Shaanxi",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Jiangsu",
+            "userCount": 2,
+            "userShare": 0.0323
+          },
+          {
+            "label": "Yunnan",
+            "userCount": 1,
+            "userShare": 0.0161
+          },
+          {
+            "label": "Liaoning",
+            "userCount": 1,
+            "userShare": 0.0161
+          },
+          {
+            "label": "Jilin",
+            "userCount": 1,
+            "userShare": 0.0161
+          }
+        ]
+      },
+      "engagementSummary": {
+        "userCount": 62,
+        "noteCount": 396,
+        "totalInteraction": 33820,
+        "averageInteractionPerNote": 85.4,
+        "maxInteractionNote": 3784
+      },
+      "keywordStats": [
+        {
+          "term": "入户地垫",
+          "tf": 9,
+          "documentFrequency": 7,
+          "noteShare": 0.0177,
+          "idf": 4.9045,
+          "tfIdfScore": 44.1405,
+          "interactionTotal": 167,
+          "sampleNoteIds": [
+            "6a27bb6d000000020800bce7",
+            "6a2675ca00000002170253f8",
+            "6a2591b40000000217026f15",
+            "6a2514f10000000022015017",
+            "6a2be7b600000002350214e6",
+            "6a28f94b000000001503e0dd",
+            "6a281b070000000007021dff"
+          ]
+        },
+        {
+          "term": "玄关地垫",
+          "tf": 1,
+          "documentFrequency": 1,
+          "noteShare": 0.0025,
+          "idf": 6.2908,
+          "tfIdfScore": 6.2908,
+          "interactionTotal": 31,
+          "sampleNoteIds": [
+            "6a28f2f10000000017009c66"
+          ]
+        }
+      ],
+      "negativeExpressionStats": [
+        {
+          "label": "怕厚重",
+          "terms": [
+            "厚重",
+            "太厚",
+            "闷",
+            "不透气"
+          ],
+          "userCount": 6,
+          "userShare": 0.0968,
+          "noteCount": 6,
+          "noteShare": 0.0152,
+          "tf": 6,
+          "idf": 5.038,
+          "tfIdfScore": 30.228,
+          "interactionTotal": 282,
+          "averageInteractionPerNote": 47.0,
+          "audienceProfileDistribution": {
+            "gender": [
+              {
+                "label": "女",
+                "userCount": 6,
+                "userShare": 1.0
+              }
+            ],
+            "ageTags": [
+              {
+                "label": "Age 30",
+                "userCount": 1,
+                "userShare": 0.1667
+              }
+            ],
+            "regions": [
+              {
+                "label": "Zhejiang",
+                "userCount": 2,
+                "userShare": 0.3333
+              },
+              {
+                "label": "Yunnan",
+                "userCount": 1,
+                "userShare": 0.1667
+              },
+              {
+                "label": "Guangdong",
+                "userCount": 1,
+                "userShare": 0.1667
+              },
+              {
+                "label": "Shandong",
+                "userCount": 1,
+                "userShare": 0.1667
+              },
+              {
+                "label": "Henan",
+                "userCount": 1,
+                "userShare": 0.1667
+              }
+            ]
+          },
+          "sampleNoteIds": [
+            "6a1e9d1b00000002210377ac",
+            "6a259d570000000217001dc9",
+            "6a113dd4000000003502d8d8",
+            "6a18258b0000000008031f08",
+            "6a2bc59f000000002202088d",
+            "6a277f8d0000000008032ad0"
+          ],
+          "sourceType": "history_note"
+        },
+        {
+          "label": "担心不自然",
+          "terms": [
+            "不自然",
+            "不服帖",
+            "色差"
+          ],
+          "userCount": 1,
+          "userShare": 0.0161,
+          "noteCount": 1,
+          "noteShare": 0.0025,
+          "tf": 1,
+          "idf": 6.2908,
+          "tfIdfScore": 6.2908,
+          "interactionTotal": 79,
+          "averageInteractionPerNote": 79.0,
+          "audienceProfileDistribution": {
+            "gender": [
+              {
+                "label": "女",
+                "userCount": 1,
+                "userShare": 1.0
+              }
+            ],
+            "ageTags": [],
+            "regions": [
+              {
+                "label": "Henan",
+                "userCount": 1,
+                "userShare": 1.0
+              }
+            ]
+          },
+          "sampleNoteIds": [
+            "6a0a890200000000070296ce"
+          ],
+          "sourceType": "history_note"
+        }
+      ],
+      "priceBands": [],
+      "actionHints": [
+        "作为 audience lane 和 scenario lane 支持信号，不作为需求强度证据。"
+      ],
+      "historyNoteSelection": {
+        "mode": "hybrid",
+        "topN": 20,
+        "timeWindowDays": 180,
+        "sortBy": "relevance_then_engagement",
+        "fallback": "if_not_enough_notes_use_recent_topN",
+        "minNotesForPersona": 8
+      },
+      "quality": {
+        "sampleUserCount": 62,
+        "sampledHistoryNoteCount": 396,
+        "filteredMerchantCount": 13,
+        "filteredOutOfWindowCount": 530,
+        "filteredLowRelevanceCount": 1179,
+        "dataGaps": []
+      },
+      "evidenceRoles": [
+        "audienceLaneSupport",
+        "scenarioPreference",
+        "contentExpressionPreference"
+      ],
+      "sampledUsers": [
+        {
+          "userId": "6667a7820000000003032264",
+          "nickname": "momo（软装中）",
+          "region": "Hebei",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2a894b0000000215036087",
+              "title": "新中式｜落地",
+              "createdAt": "2026-06-11T10:09:15+00:00",
+              "likedCount": "28"
+            },
+            {
+              "noteId": "6a251dc3000000021700023e",
+              "title": "我也有严丝合缝的玄关垫啦",
+              "createdAt": "2026-06-07T07:29:07+00:00",
+              "likedCount": "17"
+            }
+          ]
+        },
+        {
+          "userId": "5fcb279a000000000101e29d",
+          "nickname": "小洋自装日记",
+          "region": "Hunan",
+          "historyNoteCount": 5,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a263bbe00000000060341a4",
+              "title": "大门口，这鞋垫也太有氛围感了",
+              "createdAt": "2026-06-08T03:49:18+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a0f27980000000006036a64",
+              "title": "被婆婆夸的无油烟锅🔥",
+              "createdAt": "2026-05-21T15:41:12+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "69d46719000000001e00dfeb",
+              "title": "这双筷子直接把餐桌氛围感拉满了✨",
+              "createdAt": "2026-04-07T02:08:25+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6982dafe000000001a02b7bc",
+              "title": "烤火桌准备好啦！！！！",
+              "createdAt": "2026-02-04T05:37:02+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "69613e27000000001a02b588",
+              "title": "谁懂啊！小厨房被这锅硬控了！",
+              "createdAt": "2026-01-09T17:43:04+00:00",
+              "likedCount": "1"
+            }
+          ]
+        },
+        {
+          "userId": "593a834450c4b4615fc386a8",
+          "nickname": "土豆泥美",
+          "region": "Fujian",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27bb6d000000020800bce7",
+              "title": "新家礼物No.11｜谁懂！定制宠物🐶地垫超简单",
+              "createdAt": "2026-06-09T10:06:02+00:00",
+              "likedCount": "13"
+            },
+            {
+              "noteId": "6a224b2100000002210345f3",
+              "title": "新家礼物No.10｜用装修废料⭐️DIY星星相框",
+              "createdAt": "2026-06-05T05:07:00+00:00",
+              "likedCount": "60"
+            },
+            {
+              "noteId": "6a1ea4f8000000022102acfe",
+              "title": "新家礼物No.9｜howto落地🥹IKEA博阿克塞衣柜",
+              "createdAt": "2026-06-02T09:40:08+00:00",
+              "likedCount": "70"
+            },
+            {
+              "noteId": "6a196bc7000000020802e25f",
+              "title": "新家礼物No.8｜把我画的🍎裱起来就变成了…",
+              "createdAt": "2026-05-29T10:34:47+00:00",
+              "likedCount": "13"
+            },
+            {
+              "noteId": "6a15521000000000080252de",
+              "title": "新家礼物No.7｜给小狗🐶手绘一个专属灯箱✨",
+              "createdAt": "2026-05-26T08:54:01+00:00",
+              "likedCount": "42"
+            }
+          ]
+        },
+        {
+          "userId": "67f728f4000000000e02d960",
+          "nickname": "欣欣向阳🌻",
+          "region": "Zhejiang",
+          "historyNoteCount": 5,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2675ca00000002170253f8",
+              "title": "好看又实用的入户玄关门垫！",
+              "createdAt": "2026-06-08T07:56:58+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2bc549000000021502e11b",
+              "title": "卫生间果然越简单越高❗️",
+              "createdAt": "2026-06-12T08:37:29+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a290f9e000000021c02f307",
+              "title": "救命！浴室门口被4只小猫咪“排队偷看”啦",
+              "createdAt": "2026-06-10T07:17:50+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a1a8ae9000000023802afb6",
+              "title": "Word妈！真的后悔没早有点给娃买……",
+              "createdAt": "2026-05-30T06:59:53+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a194efe00000002370169c6",
+              "title": "玄关改造的点睛之笔✨",
+              "createdAt": "2026-05-29T08:31:58+00:00",
+              "likedCount": "7"
+            }
+          ]
+        },
+        {
+          "userId": "606ae2600000000001005c5a",
+          "nickname": "困困小胡💤",
+          "region": "Anhui",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a26c594000000000802579e",
+              "title": "好清透的浴室地垫啊！！！",
+              "createdAt": "2026-06-08T13:37:24+00:00",
+              "likedCount": "1109"
+            },
+            {
+              "noteId": "6a26c5480000000022014b2f",
+              "title": "奶呼呼的入户丝圈地垫",
+              "createdAt": "2026-06-08T13:36:08+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a0c68a3000000000702e1c6",
+              "title": "好物分享 | 超大超厚的搬家打包袋",
+              "createdAt": "2026-05-19T13:41:55+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "69eec183000000001e00f259",
+              "title": "好可爱的小西红柿",
+              "createdAt": "2026-04-27T01:53:07+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "69d5fa36000000002003b873",
+              "title": "好一个有爱的电动车挡风被",
+              "createdAt": "2026-04-08T06:48:22+00:00",
+              "likedCount": "1"
+            }
+          ]
+        },
+        {
+          "userId": "65ec3cc1000000000b03056b",
+          "nickname": "依依的装修日记",
+          "region": "Yunnan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d0d140000000007010714",
+              "title": "莫奈花园款客厅窗帘",
+              "createdAt": "2026-06-13T07:56:04+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a2a2129000000000603334b",
+              "title": "入户买的小架子",
+              "createdAt": "2026-06-11T02:44:57+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a277991000000020603bdf8",
+              "title": "小次卧的衣柜和巧克力床",
+              "createdAt": "2026-06-09T02:25:21+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2644b400000000070119df",
+              "title": "飘窗改为梳妆台",
+              "createdAt": "2026-06-08T04:27:32+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2578250000000006022810",
+              "title": "家里新到的几个踩脚垫～",
+              "createdAt": "2026-06-07T13:54:45+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5b01583f6b58b71588879a4d",
+          "nickname": "yummy",
+          "region": "Beijing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a26bc29000000022102b72e",
+              "title": "终于把玄关收拾成了自己喜欢的样子✨",
+              "createdAt": "2026-06-08T12:57:13+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a1ec2ad000000022201c2cd",
+              "title": "干干净净的2m²小厨房～",
+              "createdAt": "2026-06-02T11:46:53+00:00",
+              "likedCount": "73"
+            },
+            {
+              "noteId": "6a19a07c000000020603e198",
+              "title": "宅家幸福感，都在这张小床上✨",
+              "createdAt": "2026-05-29T14:19:40+00:00",
+              "likedCount": "44"
+            },
+            {
+              "noteId": "6a15a17c000000020603dcaf",
+              "title": "1㎡迷你干区🪞也能成为我心爱的小角落",
+              "createdAt": "2026-05-26T13:34:52+00:00",
+              "likedCount": "336"
+            },
+            {
+              "noteId": "6a11bf2a000000020800836f",
+              "title": "INFP的松弛感卧室｜我的精神保护区",
+              "createdAt": "2026-05-23T14:52:26+00:00",
+              "likedCount": "46"
+            }
+          ]
+        },
+        {
+          "userId": "60c1b9d7000000000100a72c",
+          "nickname": "哟哟哟哟",
+          "region": "Hubei",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a28f2f10000000017009c66",
+              "title": "10元的玄关地垫",
+              "createdAt": "2026-06-10T05:15:29+00:00",
+              "likedCount": "13"
+            },
+            {
+              "noteId": "6a2be3d800000000150276fd",
+              "title": "11元改造小户型厨房置物挂架",
+              "createdAt": "2026-06-12T10:47:52+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2be350000000001503d1de",
+              "title": "20元低成本改造1平方米阳台地面",
+              "createdAt": "2026-06-12T10:45:36+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a2a401e0000000015025313",
+              "title": "6.8元的涤纶双层纱床单",
+              "createdAt": "2026-06-11T04:57:02+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2a3f81000000001c024794",
+              "title": "16元厨房改造轨道垃圾桶",
+              "createdAt": "2026-06-11T04:54:25+00:00",
+              "likedCount": "7"
+            }
+          ]
+        },
+        {
+          "userId": "6a01494d000000000103cc00",
+          "nickname": "椰椰",
+          "region": "Tianjin",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a280be600000002350304be",
+              "title": "分享新到手的入户门垫！",
+              "createdAt": "2026-06-09T12:49:42+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a1d170f00000002350169ec",
+              "title": "车坐垫选哪个🎀",
+              "createdAt": "2026-06-01T05:22:23+00:00",
+              "likedCount": "21"
+            }
+          ]
+        },
+        {
+          "userId": "66cfe00d000000001d020c59",
+          "nickname": "来杯咖啡",
+          "region": "Shandong",
+          "historyNoteCount": 4,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27f9510000000035029ecf",
+              "title": "一梯一户的快乐🎉",
+              "createdAt": "2026-06-09T11:30:25+00:00",
+              "likedCount": "15"
+            },
+            {
+              "noteId": "6a1e262c000000003502afab",
+              "title": "找人组装了一台电脑，高配置，搭配新口扫，使用流畅，感觉电脑搭配口扫有点大材小用了",
+              "createdAt": "2026-06-02T00:39:08+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a14e4a500000000350386bb",
+              "title": "神经抽出来了",
+              "createdAt": "2026-05-26T00:09:09+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a13e8750000000036003813",
+              "title": "二百多补的牙，感觉还挺好看呢",
+              "createdAt": "2026-05-25T06:13:10+00:00",
+              "likedCount": "3"
+            }
+          ]
+        },
+        {
+          "userId": "5d1f75a0000000001601a44a",
+          "nickname": "Tina🐑",
+          "region": "Guangdong",
+          "historyNoteCount": 7,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2591b40000000217026f15",
+              "title": "入户地垫｜提升居家整洁度小能手",
+              "createdAt": "2026-06-07T15:43:48+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2adba1000000021c02d6d3",
+              "title": "端午奔赴凤凰传奇！应援红色发夹也太可爱啦～",
+              "createdAt": "2026-06-11T16:00:33+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2689f3000000021c02ce48",
+              "title": "养宠多年一直在买，这款鸡胸肉薄片赢麻了",
+              "createdAt": "2026-06-08T09:22:59+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a26865c000000021c02f616",
+              "title": "回购三年的鸡肉冻干碎！我家猫猫从小吃到大",
+              "createdAt": "2026-06-08T09:07:40+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2680b90000000215037919",
+              "title": "端午奔赴凤凰传奇！应援扇也太好看啦✨",
+              "createdAt": "2026-06-08T08:43:37+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5b62b1f511be100e3bbec2ae",
+          "nickname": "李乔伊JOY",
+          "region": "Henan",
+          "historyNoteCount": 4,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a262fde000000000803c6d9",
+              "title": "拼接地毯通铺",
+              "createdAt": "2026-06-08T02:58:38+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a125f950000000006023d9b",
+              "title": "记录一下软装进场前的样子",
+              "createdAt": "2026-05-24T02:16:53+00:00",
+              "likedCount": "29"
+            },
+            {
+              "noteId": "69f4b5ee000000002301d326",
+              "title": "不懂就问",
+              "createdAt": "2026-05-01T14:17:18+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "69e6155a0000000023015cc8",
+              "title": "精装房改造",
+              "createdAt": "2026-04-20T12:00:26+00:00",
+              "likedCount": "3"
+            }
+          ]
+        },
+        {
+          "userId": "5acf75a1e8ac2b754aeb6e5b",
+          "nickname": "杏仁豆腐心",
+          "region": "Beijing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d22f1000000003501cf8d",
+              "title": "廊桥遗梦看得我心神俱碎",
+              "createdAt": "2026-06-13T09:29:21+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2c12c0000000003502b311",
+              "title": "购入一件夯货🌞🛒",
+              "createdAt": "2026-06-12T14:08:00+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2be5a6000000002202d7a2",
+              "title": "感觉自己是彩虹圣体🌈",
+              "createdAt": "2026-06-12T10:55:34+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a2a9ccd0000000035022186",
+              "title": "生活的很多角",
+              "createdAt": "2026-06-11T11:32:29+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a290e45000000002202bcb7",
+              "title": "Artek | stool k65🪑力竭",
+              "createdAt": "2026-06-10T07:12:05+00:00",
+              "likedCount": "4"
+            }
+          ]
+        },
+        {
+          "userId": "60a53fb30000000001000199",
+          "nickname": "黛译兮涩",
+          "region": "Xinjiang",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27937a0000000007027b5c",
+              "title": "回家的温馨一刻～",
+              "createdAt": "2026-06-09T04:15:54+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "67641dda0000000018015621",
+          "nickname": "Yi的自装日记",
+          "region": "Hubei",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d8db100000000150274d5",
+              "title": "这个燃气灶真的太爱了 雪晶钢极简感拉满",
+              "createdAt": "2026-06-13T17:04:49+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a29160e00000000160275f5",
+              "title": "家人们 地毯到了 留还是退啊",
+              "createdAt": "2026-06-10T07:45:18+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a286534000000001702982c",
+              "title": "外平内开铝木门怎么这么好看",
+              "createdAt": "2026-06-09T19:10:44+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a1eb04500000000370361f8",
+              "title": "完犊子，洗烘套装安装上了",
+              "createdAt": "2026-06-02T10:28:21+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a180c86000000003700efac",
+              "title": "请问家人们 我家开间3.2米",
+              "createdAt": "2026-05-28T09:36:06+00:00",
+              "likedCount": "15"
+            }
+          ]
+        },
+        {
+          "userId": "643029aa00000000120123ba",
+          "nickname": "不爱吃糖",
+          "region": "Shaanxi",
+          "historyNoteCount": 3,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2a910f000000021700335d",
+              "title": "谁懂啊，小花地垫真的好显质感！😍",
+              "createdAt": "2026-06-11T10:42:23+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2a8eb20000000217026d35",
+              "title": "好美的花花，我将永远追随粉色",
+              "createdAt": "2026-06-11T10:32:18+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2a8b8f0000000217021317",
+              "title": "我被这粉色的婚房布置甜到了～",
+              "createdAt": "2026-06-11T10:18:55+00:00",
+              "likedCount": "3"
+            }
+          ]
+        },
+        {
+          "userId": "5b152d25e8ac2b78e117f8f4",
+          "nickname": "zz.zhangzhe",
+          "region": "Shanghai",
+          "historyNoteCount": 3,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d3f60000000001702fc3b",
+              "title": "谁说隐藏式收纳不实用？简直越用越爽",
+              "createdAt": "2026-06-13T11:30:40+00:00",
+              "likedCount": "27"
+            },
+            {
+              "noteId": "6a2be94a00000000150257c7",
+              "title": "托灿灿的福，我研究生顺利毕业了",
+              "createdAt": "2026-06-12T11:11:06+00:00",
+              "likedCount": "133"
+            },
+            {
+              "noteId": "6a2b837d000000001702eada",
+              "title": "🏠实用主义的入户门玄关布置（超详细版",
+              "createdAt": "2026-06-12T03:56:45+00:00",
+              "likedCount": "10"
+            }
+          ]
+        },
+        {
+          "userId": "57e3902f6a6a6963a9efaf9d",
+          "nickname": "不在早上也请morning",
+          "region": "Zhejiang",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a29e4a6000000001702b044",
+              "title": "多了它，让家里不一样一点",
+              "createdAt": "2026-06-10T22:26:46+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a28016700000002160360f7",
+              "title": "小家小改造之换·地·垫",
+              "createdAt": "2026-06-09T12:04:55+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a28004f0000000017028ac7",
+              "title": "数码设备换新之手机壳篇",
+              "createdAt": "2026-06-09T12:00:15+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a27dfe40000000217020541",
+              "title": "闪暖五三答题来啦！请输入你的昵称",
+              "createdAt": "2026-06-09T09:41:56+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "69faf27d0000000236011a02",
+              "title": "来定海古城体验宋代点茶啦！一刀未剪版",
+              "createdAt": "2026-05-06T07:49:17+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5a3676a54eacab5eeea15f07",
+          "nickname": "胖嘟嘟的可可（软装ing）",
+          "region": "Zhejiang",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2b5a27000000003503369c",
+              "title": "救命这个地垫也太乖了吧！复古小狗",
+              "createdAt": "2026-06-12T01:00:23+00:00",
+              "likedCount": "65"
+            },
+            {
+              "noteId": "6a1e74240000000035025344",
+              "title": "三餐烟火暖，岁岁皆平安🍻",
+              "createdAt": "2026-06-02T06:11:49+00:00",
+              "likedCount": "120"
+            },
+            {
+              "noteId": "6a1bac99000000003501d2ef",
+              "title": "我的小公举正在认真营业中✨",
+              "createdAt": "2026-05-31T03:35:53+00:00",
+              "likedCount": "150"
+            },
+            {
+              "noteId": "6a18ee2e00000000360033b0",
+              "title": "🌟 救命！这个床头靠垫也太会选了吧！",
+              "createdAt": "2026-05-29T01:38:54+00:00",
+              "likedCount": "99"
+            },
+            {
+              "noteId": "6a17bb05000000003501f494",
+              "title": "📍 一年一普陀山🪷 一山一寺一禅心",
+              "createdAt": "2026-05-28T03:48:21+00:00",
+              "likedCount": "97"
+            }
+          ]
+        },
+        {
+          "userId": "5acb6be24eacab3299a3d1b4",
+          "nickname": "五花の家",
+          "region": "Shandong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d05f3000000020702263f",
+              "title": "养娃3个月，终于挖到让我安心的宝宝洗衣液",
+              "createdAt": "2026-06-13T07:25:39+00:00",
+              "likedCount": "10"
+            },
+            {
+              "noteId": "6a2bca6e000000002103fc62",
+              "title": "50㎡小家｜普通家庭低成本养娃的真实客厅",
+              "createdAt": "2026-06-12T08:59:26+00:00",
+              "likedCount": "15"
+            },
+            {
+              "noteId": "6a265f660000000207026783",
+              "title": "进门就是厅的小户型，没有玄关怎么设计",
+              "createdAt": "2026-06-08T06:21:26+00:00",
+              "likedCount": "29"
+            },
+            {
+              "noteId": "6a227e29000000022201eb1c",
+              "title": "看看来自小月龄👶🏻睡渣的逆袭",
+              "createdAt": "2026-06-05T07:43:37+00:00",
+              "likedCount": "32"
+            },
+            {
+              "noteId": "6a211e2b000000020602a76a",
+              "title": "育儿干货｜宝宝睡觉，夜灯到底能不能整夜开",
+              "createdAt": "2026-06-04T06:41:47+00:00",
+              "likedCount": "19"
+            }
+          ]
+        },
+        {
+          "userId": "58f8ce496a6a694bb43bb290",
+          "nickname": "哇塞是淼淼喵",
+          "region": "Tianjin",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2b8f55000000001603f4d2",
+              "title": "进门不换鞋！救救我吧",
+              "createdAt": "2026-06-12T04:47:17+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a1e5f95000000023802b5ef",
+              "title": "家里的小角落｜猫咪的家",
+              "createdAt": "2026-06-02T04:44:05+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a1e4a540000000036031af2",
+              "title": "小葫芦挂钩可可爱爱",
+              "createdAt": "2026-06-02T03:13:24+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a1bb81d000000003701e394",
+              "title": "我也拥有了漂亮的挂画",
+              "createdAt": "2026-05-31T04:25:01+00:00",
+              "likedCount": "24"
+            },
+            {
+              "noteId": "6a16ab1b000000003701c3c4",
+              "title": "可爱猫咪吸水地毯",
+              "createdAt": "2026-05-27T08:28:11+00:00",
+              "likedCount": "113"
+            }
+          ]
+        },
+        {
+          "userId": "63aae95b0000000026004339",
+          "nickname": "嘻嘻吖的家",
+          "region": "Hebei",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2dfde7000000001603c421",
+              "title": "赛波斯全系列地毯图鉴|不同空间怎么选？",
+              "createdAt": "2026-06-14T01:03:35+00:00",
+              "likedCount": "36"
+            },
+            {
+              "noteId": "6a2bb181000000001702e6c3",
+              "title": "纠结床头灯？这款极简吊灯太绝了",
+              "createdAt": "2026-06-12T08:11:23+00:00",
+              "likedCount": "93"
+            },
+            {
+              "noteId": "6a2a207b000000001702a49a",
+              "title": "纯大白话 |教你挑出高扭力不卡机的厨房神器",
+              "createdAt": "2026-06-11T03:26:21+00:00",
+              "likedCount": "131"
+            },
+            {
+              "noteId": "6a1f7d06000000003701f7e8",
+              "title": "分区洗烘二选一，美的可爱多or统帅？纠结！",
+              "createdAt": "2026-06-06T22:02:37+00:00",
+              "likedCount": "126"
+            },
+            {
+              "noteId": "6a22653b000000003601d8ec",
+              "title": "新中式地毯怎么选❓看这一篇就够了",
+              "createdAt": "2026-06-05T06:06:30+00:00",
+              "likedCount": "132"
+            }
+          ]
+        },
+        {
+          "userId": "67e92539000000000d009950",
+          "nickname": "周周的小屋",
+          "region": "Liaoning",
+          "historyNoteCount": 5,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2e03440000000221013a5a",
+              "title": "新家落成",
+              "createdAt": "2026-06-14T01:26:28+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a264f05000000020603f04a",
+              "title": "喜欢我的蝴蝶地毯",
+              "createdAt": "2026-06-08T05:11:34+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a2107eb000000022201ca3f",
+              "title": "入手了人生的第一套房子🏠",
+              "createdAt": "2026-06-04T05:06:51+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6943a15b000000021e029e70",
+              "title": "周周的小屋｜装修ing",
+              "createdAt": "2025-12-18T06:38:19+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6942acb1000000021f002f1d",
+              "title": "周周的小屋｜装修ing",
+              "createdAt": "2025-12-17T13:14:25+00:00",
+              "likedCount": "4"
+            }
+          ]
+        },
+        {
+          "userId": "6536899b000000000301c92c",
+          "nickname": "猪大哥的家🏠",
+          "region": "Anhui",
+          "historyNoteCount": 5,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2df72e0000000020039182",
+              "title": "养宠家庭必抄！我家餐厅的“软萌+极简”双buff",
+              "createdAt": "2026-06-14T00:34:55+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2d2da00000000022009289",
+              "title": "▫️ 玄关的一抹蓝，是家的温柔底色",
+              "createdAt": "2026-06-13T10:14:56+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a2a9cba000000002003810f",
+              "title": "我家厨房夜晚的小角落🎑",
+              "createdAt": "2026-06-11T11:32:10+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a28d2240000000006034434",
+              "title": "1150三室一厅两卫合肥租房房东个人",
+              "createdAt": "2026-06-10T02:55:32+00:00",
+              "likedCount": "11"
+            },
+            {
+              "noteId": "6a220a8f000000000803375e",
+              "title": "合肥个人转租1150整租",
+              "createdAt": "2026-06-04T23:30:23+00:00",
+              "likedCount": "37"
+            }
+          ]
+        },
+        {
+          "userId": "69132c2f000000003702a3a5",
+          "nickname": "晚晴的小窝",
+          "region": "Henan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2bf072000000020702de56",
+              "title": "海信100寸电视选购！各段位适配人群汇总",
+              "createdAt": "2026-06-12T12:13:39+00:00",
+              "likedCount": "42"
+            },
+            {
+              "noteId": "6a253b43000000020701a3eb",
+              "title": "玄关的小小心思，让回家的仪式感拉满",
+              "createdAt": "2026-06-07T09:34:59+00:00",
+              "likedCount": "72"
+            },
+            {
+              "noteId": "6a2169e700000002070197cf",
+              "title": "极净魔盒5.0西门子洗碗机，618安全下车了",
+              "createdAt": "2026-06-04T12:13:37+00:00",
+              "likedCount": "55"
+            },
+            {
+              "noteId": "6a1fd763000000002003b277",
+              "title": "净水器纯矿双出水到底有没有必要？",
+              "createdAt": "2026-06-03T07:41:51+00:00",
+              "likedCount": "29"
+            },
+            {
+              "noteId": "6a1267b9000000020602a624",
+              "title": "我家里的一角。",
+              "createdAt": "2026-05-24T02:51:37+00:00",
+              "likedCount": "38"
+            }
+          ]
+        },
+        {
+          "userId": "6a092a730000000002001802",
+          "nickname": "木木林的家🏠",
+          "region": "Hunan",
+          "historyNoteCount": 5,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a253a9d000000001700b19a",
+              "title": "求助‼️‼️养宠家庭入户底垫推荐",
+              "createdAt": "2026-06-07T09:32:13+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a21429e000000003703411e",
+              "title": "历时10个月，终于入住啦🎉👏",
+              "createdAt": "2026-06-04T09:17:18+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a1402b000000000360300fe",
+              "title": "装修小白可参考，不专业，纯经验分析加复盘",
+              "createdAt": "2026-05-25T08:05:04+00:00",
+              "likedCount": "33"
+            },
+            {
+              "noteId": "6a0e738a000000003700fb5b",
+              "title": "求🙏装修大神指点",
+              "createdAt": "2026-05-21T02:52:58+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a09372d000000003601bc18",
+              "title": "我也终于有家啦",
+              "createdAt": "2026-05-17T03:34:05+00:00",
+              "likedCount": "31"
+            }
+          ]
+        },
+        {
+          "userId": "67d02a5d000000000e01e497",
+          "nickname": "藏风纳气",
+          "region": "Shandong",
+          "historyNoteCount": 6,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d365f000000020802f983",
+              "title": "🛏️卧室尽量别放这5样东西",
+              "createdAt": "2026-06-13T10:52:16+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a2c0b250000000207025a11",
+              "title": "🚪门厅入口就放这5样东西！",
+              "createdAt": "2026-06-12T13:35:33+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2a7dab00000002170273c0",
+              "title": "衣柜里放这5样东西，悄悄守护你！",
+              "createdAt": "2026-06-11T09:19:39+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a291fe6000000020602987d",
+              "title": "手机壳这5种状态，会影响你的能量场",
+              "createdAt": "2026-06-10T08:27:18+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a27dad3000000020802e085",
+              "title": "客厅旺人气好物合集✨",
+              "createdAt": "2026-06-09T09:20:19+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5930141650c4b435555a726d",
+          "nickname": "哈哈哈日记📔",
+          "region": "Sichuan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a263dc900000000070262d8",
+              "title": "烤箱安装完毕！",
+              "createdAt": "2026-06-08T03:58:02+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a263c38000000002200a064",
+              "title": "进门垫二选一",
+              "createdAt": "2026-06-08T03:51:20+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a2511460000000006036591",
+              "title": "分享我家的十字冰箱～十字更适合母婴家庭",
+              "createdAt": "2026-06-07T06:35:50+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a1f9f38000000000702d9cd",
+              "title": "单人沙发极限三选一！！",
+              "createdAt": "2026-06-03T03:27:52+00:00",
+              "likedCount": "9"
+            },
+            {
+              "noteId": "6a1ce37400000000070113a1",
+              "title": "纠结的姐妹可以看看视频参考",
+              "createdAt": "2026-06-01T01:42:12+00:00",
+              "likedCount": "7"
+            }
+          ]
+        },
+        {
+          "userId": "63832bb1000000001f01fb06",
+          "nickname": "蛋黄小家",
+          "region": "Beijing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a291a9d000000003501dc34",
+              "title": "干干净净的小家玄关布置🤍",
+              "createdAt": "2026-06-10T08:04:45+00:00",
+              "likedCount": "131"
+            },
+            {
+              "noteId": "6a27c84b000000003503bd2f",
+              "title": "🏠普通人小家｜推门就看到的小餐厅布置🍴",
+              "createdAt": "2026-06-09T08:01:15+00:00",
+              "likedCount": "15"
+            },
+            {
+              "noteId": "6a23b7ab000000003502fcf8",
+              "title": "🌧️雨天｜🥣周末｜🏠独居｜乱七八糟的角落",
+              "createdAt": "2026-06-06T06:01:15+00:00",
+              "likedCount": "34"
+            },
+            {
+              "noteId": "6a15535c00000000350393de",
+              "title": "普通人小家｜入户布置🌫️",
+              "createdAt": "2026-05-26T08:01:32+00:00",
+              "likedCount": "33"
+            },
+            {
+              "noteId": "6a0ebcad000000003501f9cc",
+              "title": "小家入户玄关布置⚪️",
+              "createdAt": "2026-05-21T08:05:01+00:00",
+              "likedCount": "236"
+            }
+          ]
+        },
+        {
+          "userId": "60057e640000000001001a4c",
+          "nickname": "黄油红豆贝果",
+          "region": "Jiangsu",
+          "historyNoteCount": 4,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a279fb5000000001702b6e8",
+              "title": "这个地垫，累？好累？一点也不累！#现实版星露谷",
+              "createdAt": "2026-06-09T05:08:05+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "69e8deb70000000222008859",
+              "title": "这爱的城市虽然拥挤",
+              "createdAt": "2026-04-22T14:44:07+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "69b39a3e000000001a02455b",
+              "title": "南京乐见潮向音乐节4.11有姐妹一起去嘛",
+              "createdAt": "2026-03-13T05:01:50+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "69b17ab3000000021d0184c2",
+              "title": "帅气女人喝伤心苹果不伤心",
+              "createdAt": "2026-03-11T14:22:43+00:00",
+              "likedCount": "8"
+            }
+          ]
+        },
+        {
+          "userId": "624c4e6b00000000100094db",
+          "nickname": "糯米团子（软装中）",
+          "region": "Zhejiang",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2cf0b500000000170290e1",
+              "title": "家的1%幸福效应 ｜云参观我家的意式玄关",
+              "createdAt": "2026-06-13T05:55:01+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "6a26f9ea000000001c02592a",
+              "title": "玄关地毯千万别瞎买｜这3种材质谁买谁后悔❌",
+              "createdAt": "2026-06-08T17:20:42+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a257f450000000017008f50",
+              "title": "才100➕？这块入户地毯是不是有点太卷了...",
+              "createdAt": "2026-06-07T14:25:09+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a213da3000000003701c073",
+              "title": "花了200个买了全网劝退的二楼｜直到这一刻..",
+              "createdAt": "2026-06-04T08:56:03+00:00",
+              "likedCount": "14"
+            },
+            {
+              "noteId": "6a13119b000000003701d021",
+              "title": "入住半年｜亲测好用，实木拼接床",
+              "createdAt": "2026-05-24T14:56:27+00:00",
+              "likedCount": "21"
+            }
+          ]
+        },
+        {
+          "userId": "69fa9fa40000000001007400",
+          "nickname": "星河纳禄",
+          "region": "Sichuan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2a06b0000000001700a94e",
+              "title": "家里这3处越干净，真的会越富💸",
+              "createdAt": "2026-06-11T00:52:00+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a261c800000000221036e57",
+              "title": "门口红地垫+硬币，踩出暴富✨",
+              "createdAt": "2026-06-08T01:36:00+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a1ce547000000020702142c",
+              "title": "🚫床头矿泉水别喝！开盖招偏财",
+              "createdAt": "2026-06-01T01:49:59+00:00",
+              "likedCount": "67"
+            },
+            {
+              "noteId": "6a18fb22000000000702a4b5",
+              "title": "知网会议=职称绿卡？✅秒懂！",
+              "createdAt": "2026-05-29T02:34:10+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a1654280000000038022bc2",
+              "title": "发国际期刊，谁还死磕SCI啊🤯",
+              "createdAt": "2026-05-27T02:17:12+00:00",
+              "likedCount": "1"
+            }
+          ]
+        },
+        {
+          "userId": "5cb1e78b00000000110246de",
+          "nickname": "GAP在惠州第三年",
+          "region": "Guangdong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2b86e10000000221036825",
+              "title": "#剧 《Off Campus》Hannah做错了什么？",
+              "createdAt": "2026-06-12T04:11:13+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2acf42000000020701b565",
+              "title": "租房修修补补-打玻璃胶技能get",
+              "createdAt": "2026-06-11T15:07:46+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a295ba1000000002103f3b8",
+              "title": "胡思乱想——收到富桂",
+              "createdAt": "2026-06-10T12:42:09+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a295760000000000803c797",
+              "title": "#剧 《努力克服自卑的我们》看到第八集",
+              "createdAt": "2026-06-10T12:24:00+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2956940000000207019bd0",
+              "title": "租房xx快递-植物篇",
+              "createdAt": "2026-06-10T12:20:36+00:00",
+              "likedCount": "1"
+            }
+          ]
+        },
+        {
+          "userId": "5a767ca84eacab3b1a2d4a0e",
+          "nickname": "猫猫最可爱✨💫🌟",
+          "region": "Beijing",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d85e80000000235028b19",
+              "title": "📅2026.06.13膳食打卡📝4200千卡🌿",
+              "createdAt": "2026-06-13T16:31:36+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2cc3830000000035027f07",
+              "title": "小猫咪的两种午睡场景🌊🖼️",
+              "createdAt": "2026-06-13T02:51:01+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2c239a0000000222011a6e",
+              "title": "这小兄弟俩🤣💤🐾",
+              "createdAt": "2026-06-12T15:19:55+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2bfb6b0000000222021ae3",
+              "title": "📅2026.06.12膳食打卡📝2500千卡🌿",
+              "createdAt": "2026-06-12T12:28:27+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2ad3ff000000022202c479",
+              "title": "📅2026.06.11膳食打卡📝2500千卡🌿",
+              "createdAt": "2026-06-11T15:27:59+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5bd78a485af0c4000147a3cc",
+          "nickname": "炸毛柚子",
+          "region": "Beijing",
+          "historyNoteCount": 6,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a28b6a7000000001c0266c3",
+              "title": "姐妹们，入户门地垫有必要铺吗？",
+              "createdAt": "2026-06-10T00:58:15+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a014211000000003701eac7",
+              "title": "我到底是老了",
+              "createdAt": "2026-05-11T02:42:25+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "69db67720000000021012be8",
+              "title": "看完父母爱情了，有什么经典耐看的电视剧推荐一下#剧荒 #看剧 #下饭剧 #电视剧",
+              "createdAt": "2026-04-12T09:35:46+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "69d31808000000001a028770",
+              "title": "啥时候能有花苞啊😭",
+              "createdAt": "2026-04-06T02:18:48+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "69c2004c000000001a030605",
+              "title": "大家有知道的吗？鱼缸总起沫沫，还有股腥味，是该换水了吗#养鱼的乐趣 #无过滤养鱼",
+              "createdAt": "2026-03-24T03:09:00+00:00",
+              "likedCount": "8"
+            }
+          ]
+        },
+        {
+          "userId": "5bfe634a00000000080095a7",
+          "nickname": "温柔",
+          "region": "Shandong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2514f10000000022015017",
+              "title": "好喜欢我的入户垫🤍🤍🤍",
+              "createdAt": "2026-06-07T06:51:29+00:00",
+              "likedCount": "49"
+            },
+            {
+              "noteId": "6a2a82850000000221010703",
+              "title": "听小红书的建议，窗帘真的要选奶茶色！",
+              "createdAt": "2026-06-11T09:40:21+00:00",
+              "likedCount": "112"
+            },
+            {
+              "noteId": "6a1fd124000000022102837c",
+              "title": "27 岁，靠老公拥有了第一套 Dream house！",
+              "createdAt": "2026-06-03T07:00:52+00:00",
+              "likedCount": "60"
+            },
+            {
+              "noteId": "6a1e26970000000008024b13",
+              "title": "婆婆说：你家太温馨了，怪不得你不爱出门",
+              "createdAt": "2026-06-02T11:10:03+00:00",
+              "likedCount": "65"
+            },
+            {
+              "noteId": "6a1681360000000007025e58",
+              "title": "我儿子说，这个家也太舒服了吧🤩",
+              "createdAt": "2026-05-27T05:29:26+00:00",
+              "likedCount": "18"
+            }
+          ]
+        },
+        {
+          "userId": "67bd93f0000000000a03c5d0",
+          "nickname": "momo",
+          "region": "Jiangsu",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a28fc9c0000000221037b06",
+              "title": "入户花花地毯推荐",
+              "createdAt": "2026-06-10T05:56:44+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a26f14200000000070279a8",
+              "title": "入户花花地毯推荐",
+              "createdAt": "2026-06-08T16:43:46+00:00",
+              "likedCount": "7"
+            },
+            {
+              "noteId": "6a26f06d0000000220031775",
+              "title": "持久耐用的洁厕宝",
+              "createdAt": "2026-06-08T16:40:13+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a26edcf000000022201f1a1",
+              "title": "便宜好穿的拖鞋",
+              "createdAt": "2026-06-08T16:29:03+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a25b8ad000000000603661d",
+              "title": "青海湖盐🧂",
+              "createdAt": "2026-06-07T18:30:05+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "66c6007e000000001d02227a",
+          "nickname": "达总旺家记",
+          "region": "Sichuan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2be33b000000020702eaa0",
+              "title": "家的1%幸福效应｜左滑解锁！3款高颜值地垫",
+              "createdAt": "2026-06-12T10:50:05+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2a7a2a000000020800ba64",
+              "title": "家的1%幸福效应：藏在日常里的治愈瞬间",
+              "createdAt": "2026-06-11T09:30:41+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a29391100000000060341d7",
+              "title": "什么样的角落，适合在放空一整天",
+              "createdAt": "2026-06-10T10:14:41+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a27d251000000002200bd85",
+              "title": "儿童房空气系统搭建｜三招让你再也不担心",
+              "createdAt": "2026-06-09T09:30:40+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a269709000000000701191e",
+              "title": "38岁的生日礼物🎁用了两年依然心动",
+              "createdAt": "2026-06-08T10:18:49+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5b99d058591d9d00018f51d8",
+          "nickname": "momo",
+          "region": "Xinjiang",
+          "historyNoteCount": 6,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d14c6000000002200ba5f",
+              "title": "日系凉感凉席",
+              "createdAt": "2026-06-13T08:28:54+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a284b53000000000702c62e",
+              "title": "吹爆这款婴儿车防晒罩",
+              "createdAt": "2026-06-09T17:20:19+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a2656c30000000022016676",
+              "title": "入户门脚垫我悟了",
+              "createdAt": "2026-06-08T05:44:35+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2655b10000000006032d73",
+              "title": "就没有好用的宝宝衣架",
+              "createdAt": "2026-06-08T05:40:01+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2507d20000000008026fb5",
+              "title": "奶嘴防掉链实用性一百分",
+              "createdAt": "2026-06-07T05:55:31+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "66f4d245000000001d02335b",
+          "nickname": "大可de抠搜日常🌟",
+          "region": "Shandong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2ac3a800000000350303ee",
+              "title": "很适合夏天的表带",
+              "createdAt": "2026-06-11T14:18:16+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2ac2a80000000035022c44",
+              "title": "很有趣的一把尺子",
+              "createdAt": "2026-06-11T14:14:00+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2ac1c2000000002202a4b4",
+              "title": "超贴心的内裤边边",
+              "createdAt": "2026-06-11T14:10:10+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2ac0ba000000003503395d",
+              "title": "内裤裆部抑菌棉布",
+              "createdAt": "2026-06-11T14:05:46+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2ac01a0000000035025762",
+              "title": "质量超好的腰带边边",
+              "createdAt": "2026-06-11T14:03:06+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "531bd141b4c4d6740880d040",
+          "nickname": "_某某某很忙",
+          "region": "Sichuan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d9e14000000000702a54e",
+              "title": "人生真的是一个逐渐看开的过程",
+              "createdAt": "2026-06-13T18:14:44+00:00",
+              "likedCount": "9"
+            },
+            {
+              "noteId": "6a2c5736000000000800134d",
+              "title": "养育小剧场：如何面对孩子不端正的学习态度",
+              "createdAt": "2026-06-12T19:00:06+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2b63e70000000007025b4c",
+              "title": "育儿小剧场：关于补习班的小故事",
+              "createdAt": "2026-06-12T01:41:59+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2b561f0000000008024ac6",
+              "title": "劝人善良天打雷劈",
+              "createdAt": "2026-06-12T00:43:11+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a29cd5a00000000220143b2",
+              "title": "20年前的英专生看高考英语",
+              "createdAt": "2026-06-10T20:47:22+00:00",
+              "likedCount": "3"
+            }
+          ]
+        },
+        {
+          "userId": "679b80e5000000000d00956d",
+          "nickname": "粿条是只小奶牛",
+          "region": "Guangdong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2e26a70000000035022ef8",
+              "title": "人，来听《答案》吉他弹唱",
+              "createdAt": "2026-06-14T03:57:27+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a2e0d22000000002201806e",
+              "title": "人，猫就是窝窝囊囊",
+              "createdAt": "2026-06-14T02:08:34+00:00",
+              "likedCount": "17"
+            },
+            {
+              "noteId": "6a2e0b0c0000000022028bdf",
+              "title": "人，地垫长猫了",
+              "createdAt": "2026-06-14T01:59:40+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2e0967000000003501fe73",
+              "title": "人，想猫就给猫打视频呀呀呀！！",
+              "createdAt": "2026-06-14T01:52:39+00:00",
+              "likedCount": "30"
+            },
+            {
+              "noteId": "6a282640000000003503a14a",
+              "title": "人，来看九头身猫咪",
+              "createdAt": "2026-06-09T14:42:08+00:00",
+              "likedCount": "31"
+            }
+          ]
+        },
+        {
+          "userId": "5c6ce8cb000000001203d6a7",
+          "nickname": "栀栀",
+          "region": "Henan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2cb94b0000000017009473",
+              "title": "一个新家从0到有感觉要买好多好多好多的东西啊! 头都大了",
+              "createdAt": "2026-06-13T01:58:35+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2962c4000000021502c51c",
+              "title": "#新家的100个快递 #抽纸盒",
+              "createdAt": "2026-06-10T13:12:36+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a28c63a000000001603c151",
+              "title": "#高颜值又实用的垃圾桶 #新家的100个快递",
+              "createdAt": "2026-06-10T02:04:42+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a27986a00000000170093fb",
+              "title": "入户玄关的快乐是这个波点小狗地垫给的，三只趴趴腊肠狗太戳少女心，边框英文设计简约",
+              "createdAt": "2026-06-09T04:36:58+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a211100000000023603928a",
+              "title": "急急急！商家寄的木百叶色卡帮我选个颜色",
+              "createdAt": "2026-06-04T05:45:36+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "5f6ffea20000000001008ffb",
+          "nickname": "毛嘻嘻🏠",
+          "region": "Shandong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a28f145000000021602ee05",
+              "title": "谁懂啊！门外这块地垫我真的用一次夸一次！",
+              "createdAt": "2026-06-10T05:08:21+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a204219000000003601955b",
+              "title": "小户型纠结｜客厅不装电视可以用啥代替😭",
+              "createdAt": "2026-06-03T15:02:49+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a1be324000000023703f791",
+              "title": "谁懂！进门就是厨房的户型，终于被我改明白了",
+              "createdAt": "2026-05-31T07:28:36+00:00",
+              "likedCount": "10"
+            },
+            {
+              "noteId": "69df246e0000000021012eba",
+              "title": "给小家装了吸顶灯，被邻居追着问🔗",
+              "createdAt": "2026-04-15T05:38:54+00:00",
+              "likedCount": "37"
+            },
+            {
+              "noteId": "69de5792000000001a0279f5",
+              "title": "小户型茶几真的有必要吗？",
+              "createdAt": "2026-04-14T15:04:50+00:00",
+              "likedCount": "13"
+            }
+          ]
+        },
+        {
+          "userId": "58c1ec7c37cec91c10122c1b",
+          "nickname": "Cyan3.0",
+          "region": "Zhejiang",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2dceff000000001702ba17",
+              "title": "新中式地毯",
+              "createdAt": "2026-06-13T21:43:27+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "60ca99bf0000000001008304",
+          "nickname": "奇妙的装修日记🏠",
+          "region": "Hebei",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2e1643000000001702b019",
+              "title": "新家的100件快递｜🚿浴室地垫",
+              "createdAt": "2026-06-14T02:47:31+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2cfef1000000021503455c",
+              "title": "救命！这个浴室窗贴可爱到犯规🐱🐭",
+              "createdAt": "2026-06-13T06:55:45+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a286a12000000001602714f",
+              "title": "✨硬装毕业| 108㎡装修回忆录✨",
+              "createdAt": "2026-06-09T19:31:30+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a256f12000000021c02d9bf",
+              "title": "现代极简风｜沙发四选一神仙技巧",
+              "createdAt": "2026-06-07T13:16:02+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2298ad000000023603aaec",
+              "title": "射灯返工前后对比｜小山丘从翻车到爆赞✨",
+              "createdAt": "2026-06-06T22:21:00+00:00",
+              "likedCount": "6"
+            }
+          ]
+        },
+        {
+          "userId": "6a10728c0000000002001000",
+          "nickname": "小红薯6A117219",
+          "region": "Henan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2c41e8000000001603eb30",
+              "title": "超喜欢线条小狗",
+              "createdAt": "2026-06-12T17:29:12+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a29992a000000001c0272e5",
+              "title": "一眼就爱上的地垫长什么样",
+              "createdAt": "2026-06-10T17:04:42+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a29321b000000001702d7dc",
+              "title": "终于挖到宝了，这款吹风机架真的太实用了，简直是浴室的收纳神器！#吹风机置物架",
+              "createdAt": "2026-06-10T09:44:59+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a276339000000001503ec57",
+              "title": "小猫咪的图案真的太可爱了😍吸水性很强👍太有氛围感了～#提高幸福感的卫生间好物",
+              "createdAt": "2026-06-09T00:50:01+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a237c140000000015027462",
+              "title": "一进门就爱上的家🏠",
+              "createdAt": "2026-06-06T01:47:00+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "6a083407000000000d035c06",
+          "nickname": "贝贝呀",
+          "region": "Sichuan",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2a78e7000000000e031401",
+              "title": "旋切术后两周，我把家里所有地垫都洗了一遍",
+              "createdAt": "2026-06-11T08:59:19+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a1eb2190000000013020400",
+              "title": "最近一年鼻窦炎没有再犯了#鼻炎",
+              "createdAt": "2026-06-02T10:36:09+00:00",
+              "likedCount": "1"
+            }
+          ]
+        },
+        {
+          "userId": "6707ef69000000001d023453",
+          "nickname": "苹果丝儿🍎",
+          "region": "Hebei",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2ce8a8000000022202855a",
+              "title": "画了一组格纹地垫",
+              "createdAt": "2026-06-13T05:20:40+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2bccbf0000000035026514",
+              "title": "画了一组浴室地垫🍎✨",
+              "createdAt": "2026-06-12T09:09:19+00:00",
+              "likedCount": "38"
+            },
+            {
+              "noteId": "69c4093e000000022302d5a1",
+              "title": "林娜琏🐰",
+              "createdAt": "2026-03-26T00:35:02+00:00",
+              "likedCount": "6"
+            },
+            {
+              "noteId": "69c39aec000000021d014abd",
+              "title": "🦌请查收你的小鹭卓拍立得",
+              "createdAt": "2026-03-25T08:21:00+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "69bfe0ae000000022301a966",
+              "title": "强女樊长玉",
+              "createdAt": "2026-03-22T12:29:34+00:00",
+              "likedCount": "31"
+            }
+          ]
+        },
+        {
+          "userId": "5e2e7df30000000001001b46",
+          "nickname": "小饼干装修日记🍪（软装版）",
+          "region": "Henan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2a16da0000000008025910",
+              "title": "卫生间再也不怕踩水了！",
+              "createdAt": "2026-06-11T02:00:58+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a237afc0000000006022d4e",
+              "title": "复古风餐边柜桌垫：颜值和实用性双双在线！",
+              "createdAt": "2026-06-06T01:42:20+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a17b12d000000000702b662",
+              "title": "800元拿下小米2pro🛒",
+              "createdAt": "2026-05-28T03:06:21+00:00",
+              "likedCount": "41"
+            },
+            {
+              "noteId": "6a1580c90000000007022c76",
+              "title": "2000元搞定全屋灯具💡附开关灯对比🆚",
+              "createdAt": "2026-05-26T11:15:21+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a13fd1f0000000007021bb5",
+              "title": "罗浮威尔木纹砖豪赌成功🏆",
+              "createdAt": "2026-05-25T07:41:19+00:00",
+              "likedCount": "100"
+            }
+          ]
+        },
+        {
+          "userId": "567ddf9b82ec3917fade36a9",
+          "nickname": "好🌲谦",
+          "region": "Fujian",
+          "historyNoteCount": 6,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a28000300000000210140a1",
+              "title": "新家喜欢的椅子",
+              "createdAt": "2026-06-09T11:58:59+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a27fed0000000022101f9a9",
+              "title": "自己装修的家—儿童房",
+              "createdAt": "2026-06-09T11:53:52+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2774e20000000008030c62",
+              "title": "中古窗帘",
+              "createdAt": "2026-06-09T02:05:22+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a26db970000000008033a11",
+              "title": "吊灯颜值爆满",
+              "createdAt": "2026-06-08T15:11:19+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a26dab30000000221029565",
+              "title": "虽然普通，但喜欢很👌",
+              "createdAt": "2026-06-08T15:07:31+00:00",
+              "likedCount": "3"
+            }
+          ]
+        },
+        {
+          "userId": "64e1fdf10000000001005ca0",
+          "nickname": "姜小白的家~",
+          "region": "Shandong",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a27cc7c00000000200382e6",
+              "title": "小户型装修｜一盏灯搞定全屋氛围感🕯️",
+              "createdAt": "2026-06-09T08:19:08+00:00",
+              "likedCount": "24"
+            },
+            {
+              "noteId": "6a2550b2000000000602268b",
+              "title": "装修灯具避坑｜中古风吊灯选购心得💡",
+              "createdAt": "2026-06-07T11:06:26+00:00",
+              "likedCount": "12"
+            },
+            {
+              "noteId": "6a250df000000000070276ef",
+              "title": "✨玄关改造｜把入户区变成回家的治愈第一站",
+              "createdAt": "2026-06-07T06:21:36+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a1fcd070000000007028aef",
+              "title": "中古风装修｜跑断腿才挖到的本命客厅吊灯💡",
+              "createdAt": "2026-06-03T06:43:19+00:00",
+              "likedCount": "29"
+            },
+            {
+              "noteId": "6a1e907600000000210224e1",
+              "title": "中古风吊灯落地｜装修选灯终于没踩坑✨",
+              "createdAt": "2026-06-02T08:12:38+00:00",
+              "likedCount": "13"
+            }
+          ]
+        },
+        {
+          "userId": "6012e8b30000000001007ccf",
+          "nickname": "爱家的小佳（萌宠版）",
+          "region": "Henan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2cfb1c000000003502beb4",
+              "title": "🆘这个地垫夯爆了‼️",
+              "createdAt": "2026-06-13T06:39:24+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2bc59f000000002202088d",
+              "title": "我的阳台小吧台，是家里的“快乐自留地”",
+              "createdAt": "2026-06-12T08:38:55+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a2a7b590000000036001a80",
+              "title": "infp：小家干净，窗户明亮🪟",
+              "createdAt": "2026-06-11T09:09:45+00:00",
+              "likedCount": "9"
+            },
+            {
+              "noteId": "6a2a6ce6000000003503b4fb",
+              "title": "谁懂啊！卫生间的kt玻璃膜的氛围感！！",
+              "createdAt": "2026-06-11T08:08:07+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6a294d7c0000000022022767",
+              "title": "厨房地垫选对真的能提升幸福感！",
+              "createdAt": "2026-06-10T11:41:48+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5df4b5ed0000000001007b6a",
+          "nickname": "野生Sunday💭（软装中ing）",
+          "region": "Shaanxi",
+          "historyNoteCount": 2,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a296406000000001c027dec",
+              "title": "新家快递之2/100 📦",
+              "createdAt": "2026-06-10T13:17:58+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a25304e000000001702ae38",
+              "title": "新家的100个快递📦",
+              "createdAt": "2026-06-07T08:48:14+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "6522c2d8000000002a019be6",
+          "nickname": "小小",
+          "region": "Zhejiang",
+          "historyNoteCount": 6,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2b66220000000035020012",
+              "title": "玄关小改造｜一块绿地垫氛围感直接拉满✨",
+              "createdAt": "2026-06-12T01:51:30+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "69f7fd8f000000003501fb34",
+              "title": "水相汤泉，体验非遗漆扇，小姐姐很温柔，态度也非常好",
+              "createdAt": "2026-05-04T01:59:43+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "69d3c65b000000002302408a",
+              "title": "重庆这红油锅，我先吃为敬！",
+              "createdAt": "2026-04-06T14:42:35+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "69bacc52000000001d01d477",
+              "title": "澳门有哪些值得逛值得买的，比如说大陆很贵澳门很便宜的、大陆没有澳门有的，能够赚钱",
+              "createdAt": "2026-03-18T16:01:22+00:00",
+              "likedCount": "569"
+            },
+            {
+              "noteId": "696776a1000000000a03efb8",
+              "title": "来长白山必吃的美食！",
+              "createdAt": "2026-01-14T10:57:37+00:00",
+              "likedCount": "13"
+            }
+          ]
+        },
+        {
+          "userId": "5b722ca90bfff70001188ed3",
+          "nickname": "小美潘",
+          "region": "Anhui",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2be7b600000002350214e6",
+              "title": "这入户地垫真的耐脏😉",
+              "createdAt": "2026-06-12T11:04:22+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "69db953f000000021b00856a",
+              "title": "因喜欢｜因适合｜因刚好｜买了一套房子",
+              "createdAt": "2026-04-12T12:51:11+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "69c9209e000000001d01d127",
+              "title": "好温馨的家呢！能拥有这样的家真的太幸福啦",
+              "createdAt": "2026-03-29T12:52:46+00:00",
+              "likedCount": "3"
+            },
+            {
+              "noteId": "6999328e000000000c034550",
+              "title": "你们过年养的百合花都怎么样了？",
+              "createdAt": "2026-02-21T04:20:30+00:00",
+              "likedCount": "65"
+            },
+            {
+              "noteId": "696356aa000000000903aea9",
+              "title": "很逼真的假花～",
+              "createdAt": "2026-01-11T07:52:10+00:00",
+              "likedCount": "4"
+            }
+          ]
+        },
+        {
+          "userId": "6a1fb4250000000001007c01",
+          "nickname": "泡泡在家（软装中）",
+          "region": "Shanghai",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2d3ba30000000206029dc5",
+              "title": "95s！沉浸式整理粉色铁皮柜🔥",
+              "createdAt": "2026-06-13T11:14:43+00:00",
+              "likedCount": "12"
+            },
+            {
+              "noteId": "6a2c02d7000000020603a3d8",
+              "title": "90s沉浸式冰箱补货🛒冰箱就是要整整齐齐",
+              "createdAt": "2026-06-12T13:00:07+00:00",
+              "likedCount": "27"
+            },
+            {
+              "noteId": "6a2ab93e00000000060369f1",
+              "title": "欢迎参观我的互联网小家🫶",
+              "createdAt": "2026-06-11T13:33:50+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "6a2ab571000000022003144f",
+              "title": "避坑‼️装修忘记预留窗帘位😭",
+              "createdAt": "2026-06-11T13:17:37+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a2a6c05000000022003189f",
+              "title": "🔥问爆的满墙书柜，有人吐槽压抑？",
+              "createdAt": "2026-06-11T08:04:21+00:00",
+              "likedCount": "9"
+            }
+          ]
+        },
+        {
+          "userId": "69205f980000000037029604",
+          "nickname": "一只小小鱼",
+          "region": "Shanghai",
+          "historyNoteCount": 7,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a28f94b000000001503e0dd",
+              "title": "新家的100个快递（2/100）门口的地垫有啦",
+              "createdAt": "2026-06-10T05:42:35+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2d5538000000001c027888",
+              "title": "新家的100个快递（4/100）是布灵布灵的化妆镜",
+              "createdAt": "2026-06-13T13:03:52+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2c02d8000000001702b99c",
+              "title": "地下室也能拥有天空🌌谁懂这地毯的含金量啊",
+              "createdAt": "2026-06-12T13:00:08+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2a3a78000000001c026f66",
+              "title": "新家的100个快递（3/100）实木长桌桌垫",
+              "createdAt": "2026-06-11T04:32:56+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2a37d4000000001702e7a5",
+              "title": "衣帽间的角落在慢慢填满",
+              "createdAt": "2026-06-11T04:21:40+00:00",
+              "likedCount": "7"
+            }
+          ]
+        },
+        {
+          "userId": "68a8276c000000001901a99e",
+          "nickname": "麻里homie",
+          "region": "Zhejiang",
+          "historyNoteCount": 6,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2bcb01000000001c0241a1",
+              "title": "急急急 不小心把酱油倒在了剑麻地毯上了",
+              "createdAt": "2026-06-12T09:01:53+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a2a76ef000000000603332c",
+              "title": "这块黄麻，风格自己说了算🌾",
+              "createdAt": "2026-06-11T08:50:55+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a290347000000001503d540",
+              "title": "618买剑麻地毯先看这篇",
+              "createdAt": "2026-06-10T06:25:11+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a277f8d0000000008032ad0",
+              "title": "how to|夏天最适合剑麻地毯的3个理由☀️",
+              "createdAt": "2026-06-09T02:50:53+00:00",
+              "likedCount": "4"
+            },
+            {
+              "noteId": "6a2683df000000002101a28e",
+              "title": "阴雨连绵 剑麻地毯怎么护理",
+              "createdAt": "2026-06-08T08:57:03+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "5780ea726a6a696797c76496",
+          "nickname": "多米的装修日记",
+          "region": "Jilin",
+          "historyNoteCount": 4,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a281b070000000007021dff",
+              "title": "新家的（1/100）快递📦之入户地垫",
+              "createdAt": "2026-06-09T13:54:15+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "6a2111df000000002200a03f",
+              "title": "终于把家装好了～🤍🤍🤍",
+              "createdAt": "2026-06-04T05:49:19+00:00",
+              "likedCount": "5"
+            },
+            {
+              "noteId": "6a0487cf000000000702c49f",
+              "title": "记录一下软装进场前的样子",
+              "createdAt": "2026-05-13T14:16:47+00:00",
+              "likedCount": "2"
+            },
+            {
+              "noteId": "69737eb7000000001a02a949",
+              "title": "#装修日记 #装修 不知不觉房子有了雏形 等待年后继续装修 冲冲冲",
+              "createdAt": "2026-01-23T13:59:19+00:00",
+              "likedCount": "2"
+            }
+          ]
+        },
+        {
+          "userId": "6a06e3490000000002002000",
+          "nickname": "John Mario",
+          "region": "Anhui",
+          "historyNoteCount": 1,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a29ffb0000000001c025159",
+              "title": "✨玄关点睛之笔｜氛围感全靠这块地垫撑住",
+              "createdAt": "2026-06-11T00:22:08+00:00",
+              "likedCount": "0"
+            }
+          ]
+        },
+        {
+          "userId": "578cf0e13460941574ec558e",
+          "nickname": "雀斑亨亨",
+          "region": "Sichuan",
+          "historyNoteCount": 8,
+          "topHistoryNotes": [
+            {
+              "noteId": "6a2cfcf000000002070200b4",
+              "title": "入户厅",
+              "createdAt": "2026-06-13T06:47:12+00:00",
+              "likedCount": "0"
+            },
+            {
+              "noteId": "6a16b36b00000000080318ff",
+              "title": "洞洞板做哪种好？",
+              "createdAt": "2026-05-27T09:03:39+00:00",
+              "likedCount": "1"
+            },
+            {
+              "noteId": "6a0d3ae70000000207028c9e",
+              "title": "终于把浴室置物架搞定了",
+              "createdAt": "2026-05-20T04:39:03+00:00",
+              "likedCount": "9"
+            },
+            {
+              "noteId": "69fbe98a000000001a02fd2f",
+              "title": "求助:这面墙应该怎么装饰",
+              "createdAt": "2026-05-07T01:23:22+00:00",
+              "likedCount": "8"
+            },
+            {
+              "noteId": "697455ee000000001a01c9dd",
+              "title": "灯具进场",
+              "createdAt": "2026-01-24T05:17:34+00:00",
+              "likedCount": "2"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "collection/raw_data_manifest.json#xhs_user_profile"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "quality": {
+    "sampleUserCount": 62,
+    "sampledHistoryNoteCount": 396,
+    "filteredMerchantCount": 13,
+    "filteredOutOfWindowCount": 530,
+    "filteredLowRelevanceCount": 1179,
+    "dataGaps": [],
+    "maxPersonaUsers": 100,
+    "postedNotesMaxPages": 3,
+    "maxPostedNotesPerUser": 60
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "collection/raw_data_manifest.json",
+        "sha256": "63485a6a48ac5fad51a87b717dd68944108e1dc61c88e58cc3b4d214e5169b85",
+        "generatedAt": "2026-06-14T05:35:05.587329+00:00",
+        "artifactType": "raw_data_manifest"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      }
+    ]
+  }
+}

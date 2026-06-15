@@ -44,7 +44,7 @@ normalized_fact_matrix
 insight_findings
 lane_evidence_matrix
 opportunity_vector_matrix
-score_gate_result
+score_gate_result            # 跨「可计算层」与「洞察推理层」，freshness 检查需对两段 lineage
 opportunity_optimization_result
 action_candidate_matrix
 action_quality_report
@@ -81,6 +81,7 @@ businessReadiness = validated
 evidenceGroundingPass = true
 无 fatal reverse evidence
 不是 duplicateVariant
+audience 与 scenario lane 至少有一边非 unknown        # 与 P1 §9 对齐：audience/scenario 全 unknown 不计入 valid distinct
 ```
 
 `opportunityIdentityKey` 组成：
@@ -118,31 +119,33 @@ validDistinctOpportunityCount = 1
 
 ```text
 actionReadyOpportunityRate =
-valid opportunities with at least one rendered action card
-where readiness in {action_ready, proof_ready}
+count(distinct opportunityIdentityKey of valid opportunities
+      where ∃ rendered action card with readiness ∈ {action_ready, proof_ready})
 /
 validDistinctOpportunityCount
 ```
 
-`action_ready` 条件：
+> 分母与 `validDistinctOpportunityCount` 同源，按 `opportunityIdentityKey` 去重；duplicateVariant 不计分母也不计分子。P2 spec §9.1 公式以本节为准。
+
+`action_ready` 条件（与 P2 §12 P2-C 验收一致，全部满足）：
 
 ```text
-有明确动作对象
-有明确动作类型
-有动作专属 evidenceBundle
-有执行边界
-有验证指标或退出条件
+有明确动作对象          targetObjectRefs ≠ ∅
+有明确动作类型          actionType ∈ 枚举集
+有动作专属 evidenceBundle  actionSpecificEvidenceRefs ≠ ∅
+有执行边界              executionBoundary 非空
+有验证指标 AND 退出条件  validationMetric ≠ ∅ AND exitCriteria ≠ ∅
 ```
 
-`proof_ready` 条件：
+`proof_ready` 条件（全部满足）：
 
 ```text
-有明确动作对象
+有明确动作对象          targetObjectRefs ≠ ∅
 有明确动作类型
-有动作专属 evidenceBundle 或明确 missingProofTasks
-有需补数据或补素材清单
+actionSpecificEvidenceRefs ≠ ∅ OR missingProofTasks ≠ ∅
+有需补数据或补素材清单  dataRequirements ≠ ∅ OR missingProofTasks ≠ ∅
 有可先推进的小样本验证边界
-不能包装成可放大动作
+不能包装成可放大动作    禁止用于 link_fission 全量放大、新品上架决策
 ```
 
 阈值：
@@ -170,12 +173,46 @@ actionReadyOpportunityRate = 0
 | `qualifiedOpportunityRate` | 有效机会是否足够 | `qualifiedOpportunityCount / candidateOpportunityCount` | `1/3 = 0.333` |
 | `distinctOpportunityRate` | 机会是否重复 | `distinct opportunityIdentityKey count / candidateOpportunityCount` | `1/3 = 0.333` |
 | `evidenceGroundingRate` | 证据是否完整 | `groundedOpportunityCount / qualifiedOpportunityCount` | `1/1 = 1.0*` |
-| `reverseEvidenceCoverageRate` | 风险是否可见 | `opportunitiesWithReverseEvidence / opportunitiesExpectedToHaveReverseEvidence` | `1/1 = 1.0*` |
-| `actionSpecificityRate` | 动作依据是否专属 | `actionCardsWithActionEvidenceBundle / visibleActionCardCount` | `0/6 = 0` |
+| `reverseEvidenceCoverageRate` | 风险是否可见 | 见 §2.5 canonical 定义 | `1/1 = 1.0*` |
+| `actionSpecificityRate` | 动作依据是否专属 | `count(visible action cards with non-empty actionSpecificEvidenceRefs) / visibleActionCardCount` | `0/6 = 0` |
+| `targetObjectSpecificityRate` | 动作对象是否具体 | 见 P2 §9.2 | observability 下钻时引用 |
+| `validationMetricCoverageRate` | 动作是否有验证指标和退出条件 | 见 P2 §9.2 | observability 下钻时引用 |
+| `missingDataExplicitRate` | 待补数据是否显式 | 见 P2 §9.2 | observability 下钻时引用 |
+| `reusedRationaleRate` | 行动依据是否复用 | 见 P2 §9.2 | observability 下钻时引用 |
+| `standaloneActionLeakageCount` | 无机会绑定的动作卡数 | 见 P2 §9.2 | observability 下钻时引用 |
+
+> 后 5 项由 P2 spec §9.2 定义并写入 `action_quality_report`；L2 主红绿灯不直接判定它们，但 `actionReadyOpportunityRate / actionSpecificityRate` 失分时必须在 `l2_business_quality_report.md` 引用其值做根因。
+
+### 2.5 `reverseEvidenceCoverageRate` canonical 定义
+
+P1 spec §1、§14 与本规范共用此定义；run_eval_report 与 optimizer 必须以本节口径为准。
+
+公式：
+
+```text
+reverseEvidenceCoverageRate =
+count(opportunity ∈ shouldHaveReverseSet : reverseEvidenceRefs ≠ ∅)
+/
+max(|shouldHaveReverseSet|, 1)
+```
+
+`shouldHaveReverseSet`（应有反向证据的机会集合）：
+
+```text
+opportunity ∈ visible ∪ candidate
+AND opportunity 至少命中以下一条：
+  - 含 ownCoverage signal
+  - 含 trendProxy / shelfCoverage 但缺 verifiedDemand
+  - score ≥ 70 且方向涉及放大投入（new_product / link_fission 全量）
+```
+
+`reverseEvidenceRefs ≠ ∅`：动作或机会卡上挂有 `signalRole = reverseEvidence` 或 `proofPower = reverse` 的证据 ≥ 1 条。
+
+实现入口：`build_run_eval_report.py::_compute_reverse_coverage(root)` 与 `opportunity-vector-optimizer` 必须复用同一段 helper，禁止在两边各算一次。
 
 `*`：当前 `inputFreshnessPass=false`，所以这些值只能作为旧轮次诊断值。
 
-### 2.4 Observability：仅观测指标
+### 2.6 Observability：仅观测指标
 
 以下指标仍可写入 `run_eval_report.json`，但不参与 L2 主红绿灯：
 
@@ -195,14 +232,11 @@ mixedRate
 scoreExplainabilityRate
 personaTfIdfCoverageRate
 linkVariantOrthogonalityRate
-targetObjectSpecificityRate
-validationMetricCoverageRate
-missingDataExplicitRate
-reusedRationaleRate
-standaloneActionLeakageCount
 ```
 
 其中 `executableActionRate` 降级为结构诊断：它只能说明动作卡结构完整，不能证明动作卡已有动作级专属依据。
+
+> 范围说明：L2 仅评 `actionCandidate.readiness ∈ {action_ready, proof_ready, data_needed, blocked}`，不评机会内生的 `actionIntent.readinessSeed`（P1 §4 定义，仅用于 vector_matrix 内部初筛）。
 
 ## 3. 当前 WIG 一轮结论
 

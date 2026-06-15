@@ -1,0 +1,138 @@
+{
+  "taskId": "TP-P2-3",
+  "runId": "run-20260611-1321",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P2-3",
+  "startedAt": "2026-06-11T13:21:00+08:00",
+  "completedAt": "2026-06-11T13:21:00+08:00",
+  "changedFiles": [
+    {
+      "path": "skills/reasoning/action-evaluation/scripts/build_action_evaluation.py",
+      "sha256": "70c484ea0eba133c8fa81cdf9b090233ab0a0ac48d15e3b7e67296df8f03dffa"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/scripts/validate_action_evaluation.py",
+      "sha256": "b139e18c62509691c39a2c65c9163ffc31f1159bac9c3072bd7dd85c0ed3e4f8"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/skill_manifest.json",
+      "sha256": "8c8fe8a34fce913d1845a9c32804b4e2a902dae344b19e86d7dfbb5ec52a7f7f"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/SKILL.md",
+      "sha256": "7fb9f209c35422776662c714ea651a8924166f7c92c4a69e20b9b4a00ff80f98"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/openclaw.yaml",
+      "sha256": "f577d3ea7bf6e9e115e98dd3fa0a8253b9e6884fe3fd90d78906437f531bc367"
+    },
+    {
+      "path": "skills/shared/schemas.md",
+      "sha256": "e7530df9fa7cb7630fa4c261f55bd83e335d672b2535e01d595c321a67e88011"
+    },
+    {
+      "path": "tests/test_action_evaluation_skill_contract.py",
+      "sha256": "e1b8edb3200dd83b19000765fb0f2f4bb242a516cd9ff28cac457212564a6f3b"
+    }
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_candidate_matrix.json",
+      "sha256": "0ce5223089dc5d3ffa2d827cc6a71e86b8e05894b3d1bdb56a383c36df89d5a3"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_evaluation_status.json",
+      "sha256": "d4aff5c96e8df433ab1663fb940a0bfad3a306b9ee63161e60089805ec638203"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_quality_report.json",
+      "sha256": "0370227da1bb92ab8dc54c7a2d4d17895e4ceef2392e10bb710a11f0f2b62fb4"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_quality_report.md",
+      "sha256": "38f27019103022173bdeb2a21bbed81535d7aa96c9261720cdf937cd2b8c3c13"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_action_evaluation_skill_contract.py -q",
+      "result": "5 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "result": "passed; actionReadyOpportunityRate=1.0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/validate_action_evaluation.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "result": "overallPass=True phase=TP-P2-3-action-quality-report actionReadyOpportunityRate=1.0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_action_evaluation_skill_contract.py tests/test_opportunity_vector_optimizer.py tests/test_opportunity_l2_business_quality_eval.py tests/test_insight_findings.py tests/test_normalized_fact_matrix.py -q",
+      "result": "24 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+      "result": "ok: 43 manifests validated"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+      "result": "ok (check); drift=0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check",
+      "result": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "actionReadyOpportunityRate": {
+      "target": 0.7,
+      "actual": 1.0,
+      "status": "passed"
+    },
+    "actionSpecificityRate": {
+      "target": 0.7,
+      "actual": 0.7333,
+      "status": "passed"
+    },
+    "standaloneActionLeakageCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "passed"
+    },
+    "reusedRationaleRate": {
+      "target": 0.3,
+      "actual": 0.0,
+      "status": "passed"
+    },
+    "targetObjectSpecificityRate": {
+      "target": "diagnostic",
+      "actual": 1.0,
+      "status": "recorded"
+    },
+    "validationMetricCoverageRate": {
+      "target": "diagnostic",
+      "actual": 1.0,
+      "status": "recorded"
+    },
+    "missingDataExplicitRate": {
+      "target": "diagnostic",
+      "actual": 0.0,
+      "status": "recorded"
+    },
+    "actionEvidenceOverlapRate": {
+      "target": "diagnostic",
+      "actual": 0.2667,
+      "status": "recorded"
+    }
+  },
+  "gaps": [
+    "4/15 action candidates still overlap opportunityEvidenceRefs and actionSpecificEvidenceRefs.",
+    "15/15 WIG actions are action_ready, so readiness strictness needs calibration before business brief rendering.",
+    "Detail page 9-image proof depth is not yet an action_ready blocker."
+  ],
+  "derivedTaskPackages": [
+    "TP-P2-3c-action-specific-evidence-separation",
+    "TP-P2-3d-readiness-strictness-calibration",
+    "TP-P2-3b-detail-page-proof-depth"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "0.1.0",
+  "runId": "run-20260612-1439",
+  "artifactType": "category_runtime_config_check",
+  "generatedAt": "2026-06-12T18:29:04.572158+08:00",
+  "category": {
+    "categoryName": "入户地垫",
+    "categoryId": "201829521",
+    "industryName": "家居饰品",
+    "industryId": "home_decor"
+  },
+  "runtimeConfig": {
+    "envFile": "content-os/.env",
+    "tenantId": {
+      "envKey": "ZICHEN_TENANT_ID",
+      "present": true,
+      "valueMaterialized": false,
+      "visibility": "hidden"
+    },
+    "userId": {
+      "envKey": "ZICHEN_USER_ID",
+      "present": true,
+      "valueMaterialized": false,
+      "visibility": "hidden"
+    },
+    "baseUrl": {
+      "envKey": "ZICHEN_BASE_URL",
+      "present": true,
+      "valueMaterialized": false,
+      "visibility": "hidden"
+    },
+    "appCodeKey": {
+      "envKey": "ZICHEN_APP_CODE_KEY",
+      "present": true,
+      "valueMaterialized": false,
+      "visibility": "hidden"
+    },
+    "appCode": {
+      "envKey": "ZICHEN_APP_CODE",
+      "present": true,
+      "valueMaterialized": false,
+      "visibility": "hidden"
+    }
+  },
+  "checks": {
+    "categoryIdentityPresent": true,
+    "tenantRuntimeConfigPresent": true,
+    "dataApiHeaderAuthPresent": true,
+    "businessGoalDefined": true,
+    "ownCompetitorBoundaryReviewed": false,
+    "forbiddenClaimListPresent": true
+  },
+  "gaps": [
+    {
+      "gapId": "gap_own_boundary_pending",
+      "severity": "blocking_before_e2e_3",
+      "description": "自有品牌、店铺和商品候选尚未人工确认，不能计算稳定 ownCoverage 或 action targetObjects。"
+    },
+    {
+      "gapId": "gap_competitor_boundary_pending",
+      "severity": "non_blocking_for_e2e_1",
+      "description": "必须纳入和必须排除的竞品边界尚未确认，E2E-1 只能生成竞品采集计划。"
+    }
+  ],
+  "privacyPolicy": {
+    "businessBriefShowRuntimeIds": false,
+    "executionDocsShowRawRuntimeValues": false
+  },
+  "notes": [
+    "TP-E2E-2e: DataAPI v2 runner adapter implemented; header env keys are present but raw values are not materialized."
+  ]
+}

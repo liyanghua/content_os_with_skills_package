@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "0.1.0",
+  "artifactType": "shelf_collection_plan",
+  "runId": "run-20260612-1439",
+  "status": "runner_adapter_implemented_pending_live_network_rerun",
+  "generatedAt": "2026-06-12T18:29:04.572158+08:00",
+  "tenantProfile": {
+    "tenantId": {
+      "envKey": "ZICHEN_TENANT_ID",
+      "present": true,
+      "materializeAtRuntime": true,
+      "visibility": "hidden"
+    },
+    "userId": {
+      "envKey": "ZICHEN_USER_ID",
+      "present": true,
+      "materializeAtRuntime": true,
+      "visibility": "hidden"
+    }
+  },
+  "sourceConfig": {
+    "baseUrl": {
+      "envKey": "ZICHEN_BASE_URL",
+      "present": true,
+      "materializeAtRuntime": true,
+      "visibility": "hidden"
+    },
+    "configSource": "content-os/.env",
+    "interfaceFamily": "dataapi_growth_v2",
+    "categoryTreeRef": "DataAPI/category-tree.json",
+    "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md",
+    "endpointPlanRef": "shelf/shelf_collection_plan_dataapi_v2.json",
+    "legacySkyTreeEndpointFamilyAllowed": false,
+    "authStyle": "tenant_user_query_plus_ca_headers",
+    "requiredAuthHeaderEnvKeys": [
+      "ZICHEN_APP_CODE_KEY",
+      "ZICHEN_APP_CODE"
+    ]
+  },
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "industryId": "home_decor",
+    "industryName": "家居饰品",
+    "tenantCategoryPath": [
+      {
+        "id": "122852001",
+        "name": "居家布艺",
+        "level": 1
+      },
+      {
+        "id": "201832302",
+        "name": "地垫(新)",
+        "level": 2
+      },
+      {
+        "id": "201829521",
+        "name": "入户地垫",
+        "level": 3
+      }
+    ]
+  },
+  "collectionTargets": [
+    {
+      "targetId": "keyword_metrics",
+      "status": "planned_not_called",
+      "keywords": [
+        "入户地垫",
+        "防滑地垫",
+        "吸水地垫",
+        "门口地垫"
+      ],
+      "expectedOutput": "keyword trend and proxy metrics"
+    },
+    {
+      "targetId": "hot_goods",
+      "status": "planned_not_called",
+      "expectedOutput": "monthly/weekly top goods"
+    },
+    {
+      "targetId": "speed_goods",
+      "status": "planned_not_called",
+      "expectedOutput": "monthly/weekly speed goods"
+    },
+    {
+      "targetId": "price_band",
+      "status": "planned_not_called",
+      "expectedOutput": "price band summary and price band goods"
+    },
+    {
+      "targetId": "own_goods",
+      "status": "blocked_by_human_boundary_review",
+      "expectedOutput": "own goods and own performance"
+    },
+    {
+      "targetId": "reviews_and_qa",
+      "status": "planned_not_called",
+      "expectedOutput": "reviews, buyer show and Q&A if API supports"
+    }
+  ],
+  "proofStandardsForDetailAndAction": [
+    "防滑",
+    "吸水",
+    "刮泥/除尘",
+    "耐磨",
+    "尺寸适配",
+    "门缝高度",
+    "易清洁",
+    "材质与异味"
+  ],
+  "quality": {
+    "shelfCollectionPlanExecutableRate": 0.9,
+    "endpointFamilyValidForTenant": true,
+    "legacySkyTreeEndpointFamilyAllowed": false,
+    "runnerAdapterStatus": "implemented",
+    "dataApiHeaderAuthConfigured": true,
+    "blockedTargets": [
+      "own_goods"
+    ],
+    "notCalledTargets": [
+      "keyword_metrics",
+      "hot_goods",
+      "speed_goods",
+      "price_band",
+      "reviews_and_qa"
+    ],
+    "sampleDataSubstitutionCount": 0
+  },
+  "lineage": {
+    "categoryProfileRef": "strategy/category_profile.json",
+    "triggerKeywordPlanRef": "strategy/trigger_keyword_plan.json",
+    "categoryTreeRef": "DataAPI/category-tree.json",
+    "endpointPlanRef": "shelf/shelf_collection_plan_dataapi_v2.json",
+    "dataApiCalled": true,
+    "lastRunnerAttemptRef": "shelf/raw_shelf_manifest.json"
+  }
+}

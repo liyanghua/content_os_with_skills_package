@@ -1,0 +1,76 @@
+{
+  "taskId": "TP-P1-6",
+  "runId": "run-20260611-0923",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P1-6",
+  "startedAt": "2026-06-11T09:23:00+08:00",
+  "completedAt": "2026-06-11T09:23:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py",
+    "skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_vector_optimizer.py",
+    "skills/shared/eval/metrics_schema.py",
+    "skills/shared/eval/scripts/build_run_eval_report.py",
+    "skills/shared/contracts/opportunity_optimization_result.py",
+    "tests/test_opportunity_vector_optimizer.py",
+    "tests/test_opportunity_l2_business_quality_eval.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+      "sha256": "75df545bb2f6c0f45ed3e0ff47f1eeb848e8c8b63c7f20a4e05c6937e62eb9b1"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_vector_matrix.json",
+      "sha256": "ff4da234c3e8d5e389a6b2426e694fc09f884b51c77fa294af776941c89de79c"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+      "sha256": "113caf53d150496bc99f94e0d0c3c1f9ac569420c81be5ab8c3a4519922615a7"
+    }
+  ],
+  "commands": [
+    "content-os/.venv/bin/python -m pytest tests/test_opportunity_vector_optimizer.py::test_tp_p1_6_validated_opportunities_have_verifiable_action_candidates -q",
+    "content-os/.venv/bin/python -m pytest tests/test_opportunity_vector_optimizer.py::test_tp_p1_6_action_intents_are_bucket_specific -q",
+    "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation --fixture-id wig",
+    "content-os/.venv/bin/python -m pytest tests/test_opportunity_vector_optimizer.py tests/test_opportunity_l2_business_quality_eval.py tests/test_insight_findings.py tests/test_normalized_fact_matrix.py -q",
+    "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+    "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+    "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check"
+  ],
+  "metrics": {
+    "validatedOpportunityWithCandidateRate": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "passed"
+    },
+    "validatedOpportunityCount": {
+      "target": 1,
+      "actual": 5,
+      "status": "passed"
+    },
+    "distinctOpportunityRate": {
+      "target": 0.7,
+      "actual": 1.0,
+      "status": "passed"
+    },
+    "qualifiedOpportunityRate": {
+      "target": 0.3,
+      "actual": 0.625,
+      "status": "passed"
+    }
+  },
+  "gaps": [
+    "business_brief.json stale after optimizer rebuild",
+    "ownCoverageFalseOpportunityCount=1",
+    "lane labels remain broad across validated opportunities",
+    "P2 action cards not generated yet"
+  ],
+  "derivedTaskPackages": [
+    "TP-P1-6a",
+    "TP-P1-5c",
+    "TP-P1-5a",
+    "TP-P2-1"
+  ]
+}

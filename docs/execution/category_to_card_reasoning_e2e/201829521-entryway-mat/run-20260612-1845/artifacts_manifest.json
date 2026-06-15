@@ -1,0 +1,36 @@
+{
+  "taskId": "TP-E2E-2e-followup-record-count-zero",
+  "runId": "run-20260612-1845",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2e",
+  "changedFiles": [
+    "skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py",
+    "tests/test_shelf_collection_runner_contract.py",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md"
+  ],
+  "metrics": {
+    "dataApiRawFileCount": {
+      "actual": 21,
+      "status": "partial_pass"
+    },
+    "priceBandGoodsRecordCount": {
+      "actual": 669,
+      "status": "partial_pass"
+    },
+    "tests": {
+      "actual": "8 passed",
+      "status": "passed"
+    }
+  },
+  "gaps": [
+    "weekly_speed_goods needs rerun after decode fallback",
+    "price_band_goods has partial 502 gap",
+    "content raw not collected"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2h",
+    "TP-E2E-2i"
+  ]
+}

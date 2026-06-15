@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "0.1.0",
+  "exportedAt": "2026-06-15T01:35:43.682422+00:00",
+  "contentOsProject": {
+    "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "industryId": "home_decor",
+    "industryName": "家居饰品"
+  },
+  "exportMode": "export_only",
+  "artifacts": [
+    {
+      "artifactId": "strategy.category_profile",
+      "artifactType": "category_profile",
+      "sourcePath": "strategy/category_profile.json",
+      "exportPath": "raw/content_os_artifacts/strategy/category_profile.json",
+      "sha256": "sha256:7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+      "lineageAvailable": false,
+      "businessRole": "category_context",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/category_profile.json#/"
+    },
+    {
+      "artifactId": "strategy.lane_taxonomy_resolved",
+      "artifactType": "lane_taxonomy",
+      "sourcePath": "strategy/lane_taxonomy_resolved.json",
+      "exportPath": "raw/content_os_artifacts/strategy/lane_taxonomy_resolved.json",
+      "sha256": "sha256:3df9cdf50c848c55f890354cc0aa3dcf6184cc2d856a72c8bf8a5356106339fd",
+      "lineageAvailable": true,
+      "businessRole": "category_context",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/lane_taxonomy_resolved.json#/"
+    },
+    {
+      "artifactId": "strategy.trigger_keyword_plan",
+      "artifactType": "trigger_keyword_plan",
+      "sourcePath": "strategy/trigger_keyword_plan.json",
+      "exportPath": "raw/content_os_artifacts/strategy/trigger_keyword_plan.json",
+      "sha256": "sha256:3d794227e673a05298b3f38bd0dc713323dcc30f833383de6336af590b0acbd8",
+      "lineageAvailable": false,
+      "businessRole": "collection_context",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/trigger_keyword_plan.json#/"
+    },
+    {
+      "artifactId": "evidence.evidence_pack",
+      "artifactType": "evidence_pack",
+      "sourcePath": "evidence/evidence_pack.json",
+      "exportPath": "raw/content_os_artifacts/evidence/evidence_pack.json",
+      "sha256": "sha256:874e5d953762de0552465ad7f4ab5fd94ec21584fd2f53b880c6767c26360be6",
+      "lineageAvailable": true,
+      "businessRole": "fact_boundary",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_pack.json#/"
+    },
+    {
+      "artifactId": "insight.normalized_fact_matrix",
+      "artifactType": "normalized_fact_matrix",
+      "sourcePath": "insight/normalized_fact_matrix.json",
+      "exportPath": "raw/content_os_artifacts/insight/normalized_fact_matrix.json",
+      "sha256": "sha256:2b7c84c7f502f149e2a7d616896ed6a7a00b557209b0bd831b1b78325f62896f",
+      "lineageAvailable": true,
+      "businessRole": "compute_view",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/normalized_fact_matrix.json#/"
+    },
+    {
+      "artifactId": "insight.insight_findings",
+      "artifactType": "insight_findings",
+      "sourcePath": "insight/insight_findings.json",
+      "exportPath": "raw/content_os_artifacts/insight/insight_findings.json",
+      "sha256": "sha256:48935f72486c512e2806744430116911aebc805486b77e4976183ef1e33f2b49",
+      "lineageAvailable": true,
+      "businessRole": "machine_insight",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/insight_findings.json#/"
+    },
+    {
+      "artifactId": "opportunity.opportunity_standard_gate",
+      "artifactType": "opportunity_standard_gate",
+      "sourcePath": "opportunity/opportunity_standard_gate.json",
+      "exportPath": "raw/content_os_artifacts/opportunity/opportunity_standard_gate.json",
+      "sha256": "sha256:21c6ee253cb5954d9788088ecc3441468a416ce00b97bd3f131b864612ec2ac4",
+      "lineageAvailable": true,
+      "businessRole": "opportunity_gate",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate.json#/"
+    },
+    {
+      "artifactId": "opportunity.opportunity_insight_report",
+      "artifactType": "opportunity_insight_report",
+      "sourcePath": "opportunity/opportunity_insight_report.json",
+      "exportPath": "raw/content_os_artifacts/opportunity/opportunity_insight_report.json",
+      "sha256": "sha256:6e8e4093d5ca47a2e4fcc0f541eab524e8df37029d9aaaae343bcd19cf0d68c3",
+      "lineageAvailable": true,
+      "businessRole": "business_explanation",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.json#/"
+    },
+    {
+      "artifactId": "action.action_candidate_matrix",
+      "artifactType": "action_candidate_matrix",
+      "sourcePath": "opportunity/action_candidate_matrix.json",
+      "exportPath": "raw/content_os_artifacts/opportunity/action_candidate_matrix.json",
+      "sha256": "sha256:eb0fc08b1d63a8bc1c24b81edcea8c07f4c2232e8b432eb97dd1f5ccadba9070",
+      "lineageAvailable": true,
+      "businessRole": "action_computation",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_candidate_matrix.json#/"
+    },
+    {
+      "artifactId": "action.action_quality_report",
+      "artifactType": "action_quality_report",
+      "sourcePath": "opportunity/action_quality_report.json",
+      "exportPath": "raw/content_os_artifacts/opportunity/action_quality_report.json",
+      "sha256": "sha256:1ff3fd967c931753b6ceeb6ec3c8b7cf8edfa4353b3df53a1af1b0851b722acb",
+      "lineageAvailable": true,
+      "businessRole": "action_quality",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_quality_report.json#/"
+    },
+    {
+      "artifactId": "brief.business_brief",
+      "artifactType": "business_brief",
+      "sourcePath": "opportunity/business_brief.json",
+      "exportPath": "raw/content_os_artifacts/opportunity/business_brief.json",
+      "sha256": "sha256:a56e805835d741e5d1552e4ab07bcef357cee5026c383932ebd5376bf4641227",
+      "lineageAvailable": true,
+      "businessRole": "business_report",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json#/"
+    },
+    {
+      "artifactId": "brief.business_brief_md",
+      "artifactType": "business_brief_md",
+      "sourcePath": "opportunity/business_brief.md",
+      "exportPath": "raw/content_os_artifacts/opportunity/business_brief.md",
+      "sha256": "sha256:a9f5f436fa5f761278a3d86e286812f3795b4034eabedee2ab68cf9c45757029",
+      "lineageAvailable": false,
+      "businessRole": "business_report",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.md#/"
+    },
+    {
+      "artifactId": "reasoning.business_object_cards",
+      "artifactType": "business_object_cards",
+      "sourcePath": "reasoning/business_object_cards.json",
+      "exportPath": "raw/content_os_artifacts/reasoning/business_object_cards.json",
+      "sha256": "sha256:7840613a9e293da22ec3f60d519abe47b41c0dc14fd0ad95b8c3d7897a0f2a90",
+      "lineageAvailable": true,
+      "businessRole": "runtime_cards",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/business_object_cards.json#/"
+    },
+    {
+      "artifactId": "reasoning.reasoning_card_graph",
+      "artifactType": "reasoning_card_graph",
+      "sourcePath": "reasoning/reasoning_card_graph.json",
+      "exportPath": "raw/content_os_artifacts/reasoning/reasoning_card_graph.json",
+      "sha256": "sha256:c016bfeadb4b0da3a5ed2563eb35c08d56a4a23dfdf55514b36bc0290e650c28",
+      "lineageAvailable": true,
+      "businessRole": "runtime_graph",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/reasoning_card_graph.json#/"
+    },
+    {
+      "artifactId": "reasoning.card_source_mapping",
+      "artifactType": "card_source_mapping",
+      "sourcePath": "reasoning/card_source_mapping.json",
+      "exportPath": "raw/content_os_artifacts/reasoning/card_source_mapping.json",
+      "sha256": "sha256:dd247b60481f01a068dd039fb1c4048a0d137df0447d627c2893e920f7d0da39",
+      "lineageAvailable": true,
+      "businessRole": "trace_mapping",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/card_source_mapping.json#/"
+    },
+    {
+      "artifactId": "reasoning.card_reasoning_quality_report",
+      "artifactType": "card_reasoning_quality_report",
+      "sourcePath": "reasoning/card_reasoning_quality_report.json",
+      "exportPath": "raw/content_os_artifacts/reasoning/card_reasoning_quality_report.json",
+      "sha256": "sha256:a9447cbbf30d2aa4685dbcb526e88256cd00f5e061a95a7190a24770cbc8e04e",
+      "lineageAvailable": true,
+      "businessRole": "reasoning_quality",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/card_reasoning_quality_report.json#/"
+    },
+    {
+      "artifactId": "reasoning.card_reasoning_quality_report_md",
+      "artifactType": "card_reasoning_quality_report_md",
+      "sourcePath": "reasoning/card_reasoning_quality_report.md",
+      "exportPath": "raw/content_os_artifacts/reasoning/card_reasoning_quality_report.md",
+      "sha256": "sha256:4ec0d0c5a6248555df016b380f60c07a46b19348590205ab39d8886bcefcdb3c",
+      "lineageAvailable": false,
+      "businessRole": "reasoning_quality",
+      "sourceRef": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/card_reasoning_quality_report.md#/"
+    }
+  ],
+  "traceNamespace": "content_os://projects/entryway-mat/opportunity_tasks/e2e_201829521",
+  "privacyPolicy": {
+    "businessFacingReportsHideRawIds": true,
+    "tenantRuntimeIdsHidden": true,
+    "consumerUserIdsHidden": true
+  },
+  "artifactExportCoverageRate": 1.0,
+  "sourceRefCoverageRate": 1.0,
+  "profileGenerationPass": true,
+  "privacyRedactionPass": true,
+  "contentOsSourceRefUriPass": true,
+  "openLlmWikiProjectPath": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project"
+}

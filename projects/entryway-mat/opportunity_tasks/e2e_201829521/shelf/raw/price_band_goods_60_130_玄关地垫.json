@@ -1,0 +1,49 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 10,
+    "totalNum": 1,
+    "result": [
+      {
+        "num_total": "153",
+        "category_name": "入户地垫",
+        "keywords": "裁剪\n自由\n加厚",
+        "pay_buyers": "250 ~ 500",
+        "business_date": "2026-05-01",
+        "previous_uv_value": null,
+        "is_top_300": "0",
+        "conver_rate_previous_pay": null,
+        "last_month_rank": null,
+        "sales_revenue": "13923.00",
+        "by_order": "1",
+        "shop_url": "http://shop151758185.taobao.com",
+        "rank": "223",
+        "sales_ratio": "0.0000",
+        "visual_analysis": "通过卷轴式的微距特写，将产品的“厚度感”与“背面防滑颗粒”同框展示。利用强侧光刻画丝圈纹理的立体感，传递出一种扎实、耐用、高性能的工业质感。",
+        "sycm_rank": "223",
+        "goods_name": "可裁剪地毯加厚防滑钉底丝圈脚垫入户门口地垫汽车垫定制巨厚25mm",
+        "goods_url": "https://item.taobao.com/item.htm?id=756731331324&mi_id=PcKT6B5JuIs1xZXVzmyk5kNgVfSVmX5B9S-_D2_RTqMJKaeRwGGkkMhf0y2dI76bbcMWuYBvux5yQ-ryUIVy9w",
+        "sycm_last_rank": null,
+        "shop_region": "广东广州",
+        "goods_id": "756731331324",
+        "brand_name": "",
+        "previous_customer_unit_price": null,
+        "unit_price": "100.67",
+        "shop_name": "大泰友佳地毯 五冠标杆",
+        "sales_revenue_month_month": null,
+        "data_source": "sycm",
+        "visitors": "2500 ~ 5000",
+        "max_price": "130",
+        "min_price": "60",
+        "sales_revenue_yearonyear": null,
+        "first_sale_date": null,
+        "selling_point": "极致厚度（25mm）与防滑抓地力。主打“加厚丝圈”易打理、隐藏沙尘功能，结合“防滑钉底”解决地垫易位移的痛点，满足入户及车载多场景定制需求。",
+        "ai_goods_keywords": "\n\n丝圈地垫\n\n \n玄关地垫\n\n \n入门地垫\n\n",
+        "goods_img": "https://img.alicdn.com/bao/uploaded/i2/2848786339/O1CN01c4vjV61whJZQtosc2_!!2848786339.jpg",
+        "cid": "201829521"
+      }
+    ]
+  }
+}

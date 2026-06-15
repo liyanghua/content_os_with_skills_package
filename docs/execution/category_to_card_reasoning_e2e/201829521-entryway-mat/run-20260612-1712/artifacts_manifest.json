@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "0.1.0",
+  "runId": "run-20260612-1712",
+  "taskIds": [
+    "E2E-2-correction"
+  ],
+  "status": "blocked",
+  "categoryId": "201829521",
+  "categoryName": "入户地垫",
+  "industryId": "home_decor",
+  "startedAt": "2026-06-12T17:12:12+08:00",
+  "completedAt": "2026-06-12T17:12:12+08:00",
+  "contentOsArtifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+  "changedFiles": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json"
+  ],
+  "generatedArtifacts": [
+    "shelf/shelf_collection_plan_dataapi_v2.json"
+  ],
+  "metrics": {
+    "categoryTreeCategoryValidated": true,
+    "rawManifestPresent": true,
+    "shelfManifestPresent": true,
+    "shelfEndpointFamilyValid": false,
+    "dataApiHeaderAuthPresent": false,
+    "sampleDataSubstitutionCount": 0,
+    "readyForE2E3": false
+  },
+  "hashes": {
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json": "0d569de80cb6ec046ab0a41fb102ee806f4b9dad5c216a34df973ed8d77512d8",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md": "f852fe655b34b374b98e89d705ac9ad6ed70eca7ef2453122f4b79a308ed0c68",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json": "12b1a11b2e115f7854784ac7e4cb0fdf804c8d31379bf3384e0681fd67268248",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan.json": "015a1b3a01719b8c2395ab39ab1f2c44ca99f84312d440880ec7ab7ccfc898d3",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json": "d924cac98dadb99384c5f051427755ce6a42298c5408f70922b16842c1d94f01"
+  },
+  "gaps": [
+    "DataAPI v2 shelf runner adapter missing",
+    "DataAPI x-ca header auth env keys missing",
+    "no real shelf raw rows yet",
+    "content raw not executed",
+    "own goods boundary pending"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2e",
+    "TP-E2E-2b"
+  ]
+}

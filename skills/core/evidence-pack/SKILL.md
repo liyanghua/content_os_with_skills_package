@@ -54,6 +54,7 @@ DataSourceProfile[] optional
 ```text
 evidence/evidence_pack.json
 evidence/evidence_quality_report.json
+insight/normalized_fact_matrix.json optional
 evidence/evidence_pack_report.html optional
 ```
 
@@ -127,6 +128,18 @@ python3 skills/core/shelf-market-intelligence/scripts/build_shelf_evidence_candi
 python3 skills/core/evidence-pack/scripts/build_evidence_pack.py \
   --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation
 ```
+
+To derive the computation-facing fact matrix from EvidencePack 2.0:
+
+```bash
+python3 skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py \
+  --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation
+```
+
+This writes `insight/normalized_fact_matrix.json`. It is a derived view of
+`evidence/evidence_pack.json`: it groups by `signalRole`, `proofPower`,
+`joinKeys`, entity, and candidate lane terms, but it must not reclassify fact
+truth or promote proxy evidence into direct demand evidence.
 
 In the sample outer skills package, `category/` and `shelf/` inputs live at the repository root, while the generated `EvidencePack` is written under the project artifact root. The builder falls back to root `category/` and `shelf/` only when the project artifact root has no local evidence inputs.
 
@@ -212,12 +225,17 @@ When running via Hermes terminal:
 - Visual evidence can support hypotheses but cannot verify demand alone.
 - Shelf revenue, rank, and price band can support shelf and product evidence, not final opportunity judgment.
 - Missing data must be preserved in the quality report.
+- `normalized_fact_matrix.json` is not a new fact source. It must only regroup
+  EvidencePack facts. `quality.missingJoinKeyCount` should be 0 for complete P1
+  fixtures, and proxy rows must not be placed into direct `demandFacts`.
 
 ## Verification Checklist
 
 - [ ] Every block has `evidenceId`.
 - [ ] Every block has source and sourceRef.
 - [ ] Every block has categoryRef.
+- [ ] Every block has `signalRole`, `proofPower`, `joinKeys`, `quality`, and `visibilityPolicy`.
+- [ ] `insight/normalized_fact_matrix.json.quality.missingJoinKeyCount == 0` after matrix build.
 - [ ] Evidence types are assigned.
 - [ ] Content and shelf candidates with matching category are merged into one pack.
 - [ ] Known gaps are exposed.

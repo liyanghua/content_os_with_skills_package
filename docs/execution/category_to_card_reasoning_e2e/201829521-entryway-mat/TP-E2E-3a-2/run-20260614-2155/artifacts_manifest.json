@@ -1,0 +1,99 @@
+{
+  "taskId": "TP-E2E-3a-2",
+  "runId": "run-20260614-2155",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-3a-2",
+  "startedAt": "2026-06-14T21:55:00+08:00",
+  "completedAt": "2026-06-14T22:08:40+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-vector-optimizer/scripts/build_emergent_lane_candidates.py",
+    "skills/core/opportunity-vector-optimizer/scripts/validate_emergent_lane_candidates.py",
+    "skills/core/opportunity-vector-optimizer/skill_manifest.json",
+    "skills/core/opportunity-vector-optimizer/SKILL.md",
+    "tests/test_emergent_lane_candidate_builder.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/emergent_lane_candidates.json",
+      "sha256": "cdec591d7f9c3728cc9a7388704b5d70efb7d08a4236aab145241132ce56db66"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/emergent_lane_review_report.md",
+      "sha256": "90cd421d124610cb63e2a30037e1b755463aeae48adfd1bfd4b3f27647c471b3"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/lane_taxonomy_merge_suggestions.json",
+      "sha256": "72d8aa67ebbbb54d875e1426dd843042969e924fda88fae9ac89ec2d21c23e60"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/lane_taxonomy_gap_report.md",
+      "sha256": "0e9dc9a66fbb089f8f7e55d229d733fe0fdce5746e4546e4b590843afee7e67b"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_emergent_lane_candidate_builder.py -q",
+      "status": "passed",
+      "summary": "1 passed"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/build_emergent_lane_candidates.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/validate_emergent_lane_candidates.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "ok: emergent lane candidates valid"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_emergent_lane_candidate_builder.py tests/test_opportunity_vector_optimizer.py tests/test_audience_persona_groups.py -q",
+      "status": "passed",
+      "summary": "16 passed"
+    },
+    {
+      "cmd": "python3 skills/adapters/validate_skill_manifests.py",
+      "status": "passed",
+      "summary": "ok: 43 manifests validated"
+    },
+    {
+      "cmd": "python3 skills/adapters/hermes_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "python3 skills/adapters/openclaw_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "rg -n \"发量|发缝|网底|试戴|假发|高颅顶|遮白发|demandStrength\" projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/emergent_lane_candidates.json projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/emergent_lane_review_report.md projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/lane_taxonomy_merge_suggestions.json projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/lane_taxonomy_gap_report.md",
+      "status": "passed",
+      "summary": "no matches"
+    }
+  ],
+  "metrics": {
+    "emergentLaneCandidateCount": {"target": 1, "actual": 21, "status": "pass"},
+    "emergentLaneTraceCoverageRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "candidateEvidenceGroundingRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "candidateWithoutEvidenceCount": {"target": 0, "actual": 0, "status": "pass"},
+    "oldCategoryLaneLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "emergentLaneHumanReviewRequiredRate": {"target": 1.0, "actual": 1.0, "status": "pass"},
+    "directSupportedEmergentLaneRate": {"target": null, "actual": 0.0952, "status": "diagnostic"},
+    "proxyOnlyEmergentLaneCount": {"target": null, "actual": 5, "status": "diagnostic"},
+    "dataDrivenLanePromotionRate": {"target": null, "actual": 0.0, "status": "expected"}
+  },
+  "gaps": [
+    "Context-only candidates dominate and require human review before promotion.",
+    "Generic persona-history terms such as 不自然、厚重、油、贵 require category-specific cleanup.",
+    "Direct-supported emergent lane rate is low; formal opportunity generation still needs stronger direct evidence combinations.",
+    "Emergent lane candidates are atomic materials only; they do not yet satisfy the v2 six-dimensional scene definition.",
+    "No opportunity standard gate has verified the five required factors: demand, trend, supply gap, own feasibility, and verifiable action."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3a-3: Scene Candidate Assembler",
+    "TP-E2E-3a-4: Opportunity Standard Gate",
+    "TP-E2E-3a-5: Emergent Lane Human Review + Promotion Plan",
+    "TP-E2E-3a-2a: Category-specific Generic Persona Term Filter",
+    "TP-E2E-3a-6: Opportunity Optimizer Consumption Of Reviewed Emergent Lanes"
+  ]
+}

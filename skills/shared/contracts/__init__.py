@@ -17,6 +17,7 @@ if TYPE_CHECKING:
 
 # Populated lazily to avoid import cost when only one schema is needed.
 def get_registry() -> "dict[str, Any]":
+    from .evidence_pack import EvidencePack
     from .score_gate_result import ScoreGateResult
     from .opportunity_evaluation_matrix import OpportunityEvaluationMatrix
     from .opportunity_optimization_result import OpportunityOptimizationResult
@@ -24,6 +25,7 @@ def get_registry() -> "dict[str, Any]":
     from .candidate_opportunity_cards import CandidateOpportunityCards
 
     return {
+        "evidence_pack": EvidencePack,
         "score_gate_result": ScoreGateResult,
         "opportunity_evaluation_matrix": OpportunityEvaluationMatrix,
         "opportunity_optimization_result": OpportunityOptimizationResult,

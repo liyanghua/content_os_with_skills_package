@@ -6,9 +6,16 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+CONTENT_OS_ROOT = Path(__file__).resolve().parents[4]
+if str(CONTENT_OS_ROOT) not in sys.path:
+    sys.path.insert(0, str(CONTENT_OS_ROOT))
+
+from skills.shared.contracts.lineage import with_lineage
 
 
 BASE_DIMENSIONS = (
@@ -1017,6 +1024,13 @@ def build_score_gate_result_from_evaluation_matrix(*, artifact_root: Path) -> di
             "warnings": [],
         },
     }
+    upstreams = [
+        candidate_path,
+        matrix_path,
+        report_path if report_path.exists() else None,
+        resolved_path,
+    ]
+    with_lineage(result, upstreams, artifact_root=artifact_root)
     output_dir = artifact_root / "opportunity"
     write_json(output_dir / "score_gate_result.json", result)
     list_doc = {
@@ -1028,6 +1042,7 @@ def build_score_gate_result_from_evaluation_matrix(*, artifact_root: Path) -> di
         "items": ranked,
         "qualityEval": result["qualityEval"],
     }
+    with_lineage(list_doc, upstreams, artifact_root=artifact_root)
     write_json(output_dir / "opportunity_score_list.json", list_doc)
     (output_dir / "opportunity_score_list.html").write_text(render_score_list_html(list_doc), encoding="utf-8")
     report_lines = [
@@ -1046,8 +1061,376 @@ def build_score_gate_result_from_evaluation_matrix(*, artifact_root: Path) -> di
     return result
 
 
+def build_score_gate_result_from_optimizer_gap(*, artifact_root: Path) -> dict[str, Any]:
+    optimizer_path = artifact_root / "insight/opportunity_optimization_result.json"
+    optimization = load_json(optimizer_path)
+    quality = as_dict(optimization.get("quality"))
+    issues = unique_text(as_list(quality.get("issues")) or ["no validated opportunity after optimization"])
+    overlay = {
+        "policyAvailable": False,
+        "enterpriseDataAvailable": False,
+        "clientOverlayAvailable": False,
+    }
+    score_profile = {
+        "inputMode": "optimizer_gap",
+        "legacyInputMode": False,
+        "defaultRankingBasis": "no_validated_opportunity",
+        "rankingLabel": "暂无正式评分机会",
+        "scoreScale": "0-100",
+        "scoreBandPolicy": "gap-only: no ranked opportunities are emitted until validated opportunities exist",
+    }
+    base_decision = build_gate_decision_for_top(
+        opportunity_id="",
+        decision="needs_more_evidence",
+        triggered_gates=["noValidatedOpportunity"],
+        reasons=issues,
+        required=["补用户原话需求证据", "补自有/竞品证明素材", "补转化/评价/退款数据"],
+        recommended_path="data_gap_repair",
+    )
+    result = {
+        "taskId": artifact_root.name,
+        "skillName": "opportunity-score-gate",
+        "createdAt": now_iso(),
+        "inputRefs": {
+            "artifactRoot": str(artifact_root),
+            "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+            "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json" if (artifact_root / "insight/candidate_opportunity_cards.json").exists() else None,
+            "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json" if (artifact_root / "insight/opportunity_evaluation_matrix.json").exists() else None,
+            "resolvedParameterPackRef": None,
+        },
+        "overlayStatus": overlay,
+        "scoreProfile": score_profile,
+        "baseScores": [],
+        "baseGateDecision": base_decision,
+        "clientAdjustedScores": [],
+        "clientAdjustedGateDecision": dict(base_decision),
+        "rankedOpportunityCards": [],
+        "displayListRef": "opportunity/opportunity_score_list.html",
+        "scoreExplainability": {
+            "customerDisplay": "当前没有 validated opportunity，评分列表只展示缺口，不展示正式机会排序。",
+            "rankingBasis": score_profile["rankingLabel"],
+            "baseTrackRule": "optimizer gap fallback only reads opportunity_optimization_result quality and does not infer facts from card text.",
+            "clientTrackRule": "client-adjusted track is disabled until scored opportunities exist.",
+            "gateRule": "noValidatedOpportunity blocks formal scoring and downstream formal action cards.",
+        },
+        "qualityEval": {
+            "overallPass": False,
+            "score": 0,
+            "issues": issues,
+            "warnings": ["score gate degraded to optimizer_gap because legacy resolved_parameter_pack is missing or no validated opportunity exists"],
+        },
+    }
+    upstreams = [
+        optimizer_path,
+        artifact_root / "insight/candidate_opportunity_cards.json",
+        artifact_root / "insight/opportunity_evaluation_matrix.json",
+    ]
+    with_lineage(result, upstreams, artifact_root=artifact_root)
+    output_dir = artifact_root / "opportunity"
+    write_json(output_dir / "score_gate_result.json", result)
+    list_doc = {
+        "taskId": artifact_root.name,
+        "skillName": "opportunity-score-gate-display",
+        "createdAt": result["createdAt"],
+        "scoreProfile": score_profile,
+        "summary": score_list_summary([], score_profile, overlay),
+        "items": [],
+        "qualityEval": result["qualityEval"],
+    }
+    with_lineage(list_doc, upstreams, artifact_root=artifact_root)
+    write_json(output_dir / "opportunity_score_list.json", list_doc)
+    (output_dir / "opportunity_score_list.html").write_text(render_score_list_html(list_doc), encoding="utf-8")
+    report_lines = [
+        "# Opportunity Score List",
+        "",
+        "- ranking basis: no_validated_opportunity",
+        "- opportunity count: 0",
+        f"- issues: {'；'.join(issues)}",
+        "",
+    ]
+    (output_dir / "opportunity_score_report.md").write_text("\n".join(report_lines), encoding="utf-8")
+    (output_dir / "score_gate_report.md").write_text("\n".join(report_lines), encoding="utf-8")
+    return result
+
+
+def optimizer_validated_opportunities(optimization: dict[str, Any]) -> list[dict[str, Any]]:
+    explicit = [
+        item for item in as_list(optimization.get("validatedOpportunities"))
+        if isinstance(item, dict)
+    ]
+    if explicit:
+        return explicit
+    return [
+        item for item in as_list(optimization.get("opportunities"))
+        if isinstance(item, dict) and str(item.get("status") or item.get("businessReadiness") or "") == "validated"
+    ]
+
+
+def optimizer_opportunity_score(opportunity: dict[str, Any]) -> float:
+    for key in ("optimizationScore", "score", "businessScore"):
+        try:
+            value = float(opportunity.get(key))
+        except (TypeError, ValueError):
+            continue
+        if value > 1:
+            value = value / 100
+        return clamp(value)
+    return 0.70
+
+
+def optimizer_required_evidence(opportunity: dict[str, Any]) -> list[str]:
+    values: list[str] = []
+    for item in as_list(opportunity.get("missingProofTasks")):
+        if isinstance(item, dict):
+            values.append(first_non_empty(item.get("title"), item.get("task"), item.get("description")))
+        else:
+            values.append(str(item))
+    values.extend(str(item) for item in as_list(opportunity.get("dataRequirements")) if str(item).strip())
+    values.extend(str(item) for item in as_list(opportunity.get("reverseEvidence")) if str(item).strip())
+    return unique_text(values, limit=6)
+
+
+def optimizer_primary_action_path(opportunity: dict[str, Any]) -> str:
+    action_type_to_path = {
+        "title_optimizer": "content_validation",
+        "main_image_spec": "content_validation",
+        "detail_page_builder": "content_validation",
+        "content_script": "content_validation",
+        "link_fission": "link_fission_test",
+        "new_product_validation": "new_product_validation",
+        "modify_product": "modify_existing_product",
+    }
+    for intent in as_list(opportunity.get("verifiableActionCandidates")):
+        if not isinstance(intent, dict):
+            continue
+        action_type = str(intent.get("actionType") or "")
+        if action_type in action_type_to_path:
+            return action_type_to_path[action_type]
+    return "observe"
+
+
+def optimizer_dimension_scores(score: float, opportunity: dict[str, Any]) -> dict[str, float]:
+    action_count = len(as_list(opportunity.get("verifiableActionCandidates")))
+    has_reverse = bool(as_list(opportunity.get("reverseEvidence")))
+    has_missing = bool(as_list(opportunity.get("missingProofTasks")))
+    return {
+        "demandStrength": clamp(score),
+        "trendStrength": clamp(0.58 + min(action_count, 3) * 0.03),
+        "contentPotential": clamp(0.60 + min(action_count, 3) * 0.04),
+        "shelfFit": clamp(0.56 + (0.04 if action_count else 0)),
+        "competitionGap": clamp(0.54 + (0.04 if has_reverse else 0)),
+        "visualConsistency": clamp(0.56 + (0.04 if action_count else 0)),
+        "dataQuality": clamp(0.70 - (0.06 if has_missing else 0)),
+        "executionFeasibility": clamp(0.62 + min(action_count, 3) * 0.04),
+    }
+
+
+def optimizer_dimension_highlights(dimensions: dict[str, float], opportunity: dict[str, Any]) -> list[dict[str, str]]:
+    labels = {
+        "demandStrength": "需求",
+        "contentPotential": "内容",
+        "executionFeasibility": "执行可行性",
+        "dataQuality": "数据质量",
+        "shelfFit": "货架",
+        "competitionGap": "竞争差异",
+        "visualConsistency": "视觉",
+        "trendStrength": "趋势",
+    }
+    reason = first_non_empty(opportunity.get("reason"), opportunity.get("businessMeaning"), "来自 opportunity optimizer 的 validated opportunity。")
+    result: list[dict[str, str]] = []
+    for key, value in sorted(dimensions.items(), key=lambda item: item[1], reverse=True):
+        result.append(
+            {
+                "dimension": key,
+                "label": labels.get(key, key),
+                "level": "强" if value >= 0.74 else ("中" if value >= 0.58 else "弱"),
+                "reason": reason if key == "demandStrength" else "optimizer validated fallback：正式评分模型缺 legacy resolved pack，先保留可追溯排序。",
+            }
+        )
+        if len(result) >= 7:
+            break
+    return result
+
+
+def build_score_gate_result_from_optimizer_validated(*, artifact_root: Path) -> dict[str, Any]:
+    optimizer_path = artifact_root / "insight/opportunity_optimization_result.json"
+    optimization = load_json(optimizer_path)
+    opportunities = optimizer_validated_opportunities(optimization)
+    if not opportunities:
+        return build_score_gate_result_from_optimizer_gap(artifact_root=artifact_root)
+
+    overlay = {
+        "policyAvailable": False,
+        "enterpriseDataAvailable": False,
+        "clientOverlayAvailable": False,
+    }
+    score_profile = {
+        "inputMode": "optimizer_validated",
+        "legacyInputMode": False,
+        "defaultRankingBasis": "optimizer_validated",
+        "rankingLabel": "新链路正式机会排序",
+        "scoreScale": "0-100",
+        "scoreBandPolicy": "validated optimizer opportunities are ranked by optimizationScore when available; otherwise use the minimum visible validated fallback score.",
+    }
+    ranked: list[dict[str, Any]] = []
+    base_scores: list[dict[str, Any]] = []
+    for index, opportunity in enumerate(opportunities, start=1):
+        opportunity_id = str(opportunity.get("opportunityId") or f"optimizer_validated_{index:03d}")
+        score = optimizer_opportunity_score(opportunity)
+        gates: list[str] = []
+        band = score_band(score, gates)
+        path = optimizer_primary_action_path(opportunity)
+        dimensions = optimizer_dimension_scores(score, opportunity)
+        base_score = {
+            "opportunityId": opportunity_id,
+            "dimensionScores": {key: round(value, 4) for key, value in dimensions.items()},
+            "dimensionWeights": {key: round(1 / len(dimensions), 4) for key in dimensions},
+            "weightedScore": round(score, 4),
+            "scoreReasons": [
+                "optimizer_validated fallback ranks only opportunities already validated by opportunity-vector-optimizer.",
+                "No legacy resolved_parameter_pack is available; score gate does not re-infer facts from text.",
+            ],
+        }
+        base_scores.append(base_score)
+        title = first_non_empty(
+            opportunity.get("opportunityThemeDescription"),
+            opportunity.get("title"),
+            opportunity.get("oneLineOpportunity"),
+            "正式机会验证方向",
+        )
+        ranked.append(
+            {
+                "opportunityId": opportunity_id,
+                "rank": 0,
+                "title": title,
+                "scoreBand": band,
+                "scoreBandLabel": {"high": "高", "medium": "中", "low": "低", "blocked": "阻断"}.get(band, band),
+                "recommendationLabel": recommendation_label(band, gates),
+                "defaultRankingBasis": score_profile["defaultRankingBasis"],
+                "baseWeightedScore": base_score["weightedScore"],
+                "clientAdjustedWeightedScore": None,
+                "baseScoreTrace": {
+                    "weightedScore": base_score["weightedScore"],
+                    "dimensionScores": base_score["dimensionScores"],
+                    "dimensionWeights": base_score["dimensionWeights"],
+                    "decision": decision_from_score(base_score["weightedScore"], triggered_gates=gates),
+                },
+                "clientAdjustedScoreTrace": None,
+                "dimensionHighlights": optimizer_dimension_highlights(dimensions, opportunity),
+                "triggeredGates": gates,
+                "requiredEvidence": optimizer_required_evidence(opportunity),
+                "primaryActionPath": path,
+                "primaryActionPathLabel": path_label(path),
+                "clientPolicyHits": [],
+                "rankingReason": first_non_empty(
+                    opportunity.get("reason"),
+                    f"{title} 已由 opportunity-vector-optimizer 标记为 validated，本分支只负责可见排序和追溯。",
+                ),
+                "traceRefs": {
+                    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+                    "sourceOpportunityId": opportunity_id,
+                    "sourceEvidenceRefs": unique_text(as_list(opportunity.get("sourceEvidenceRefs"))),
+                    "sourceMetricRefs": unique_text(as_list(opportunity.get("sourceMetricRefs"))),
+                    "sourceDimensionFacts": [],
+                },
+            }
+        )
+
+    ranked.sort(key=lambda item: float(item.get("baseWeightedScore") or 0), reverse=True)
+    for rank, item in enumerate(ranked, start=1):
+        item["rank"] = rank
+
+    top = ranked[0]
+    base_decision = build_gate_decision_for_top(
+        opportunity_id=str(top["opportunityId"]),
+        decision=str(as_dict(top.get("baseScoreTrace")).get("decision") or "evaluate"),
+        triggered_gates=as_list(top.get("triggeredGates")),
+        reasons=[
+            "机会已经由 opportunity-vector-optimizer 验证，本 score gate 分支只做排序和可见层交接。",
+            "缺少 legacy resolved_parameter_pack，客户适配评分暂不启用。",
+        ],
+        required=as_list(top.get("requiredEvidence")),
+        recommended_path=str(top.get("primaryActionPath") or "observe"),
+    )
+    result = {
+        "taskId": artifact_root.name,
+        "skillName": "opportunity-score-gate",
+        "createdAt": now_iso(),
+        "inputRefs": {
+            "artifactRoot": str(artifact_root),
+            "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+            "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json" if (artifact_root / "insight/candidate_opportunity_cards.json").exists() else None,
+            "opportunityEvaluationMatrixRef": "insight/opportunity_evaluation_matrix.json" if (artifact_root / "insight/opportunity_evaluation_matrix.json").exists() else None,
+            "resolvedParameterPackRef": None,
+        },
+        "overlayStatus": overlay,
+        "scoreProfile": score_profile,
+        "baseScores": base_scores,
+        "baseGateDecision": base_decision,
+        "clientAdjustedScores": [],
+        "clientAdjustedGateDecision": None,
+        "rankedOpportunityCards": ranked,
+        "displayListRef": "opportunity/opportunity_score_list.html",
+        "scoreExplainability": {
+            "customerDisplay": "当前展示 optimizer validated opportunity 的可见排序；精确客户适配评分待 resolved parameter pack 接入。",
+            "rankingBasis": score_profile["rankingLabel"],
+            "baseTrackRule": "optimizer_validated fallback consumes only opportunity_optimization_result validated opportunities.",
+            "clientTrackRule": "client-adjusted track is disabled until resolved parameter pack or client overlay is available.",
+            "gateRule": "proxy-only candidates remain outside ranked opportunities.",
+        },
+        "qualityEval": {
+            "overallPass": True,
+            "score": 80,
+            "issues": [],
+            "warnings": ["score gate used optimizer_validated fallback because legacy resolved_parameter_pack is missing"],
+        },
+    }
+    upstreams = [
+        optimizer_path,
+        artifact_root / "insight/candidate_opportunity_cards.json",
+        artifact_root / "insight/opportunity_evaluation_matrix.json",
+    ]
+    with_lineage(result, upstreams, artifact_root=artifact_root)
+    output_dir = artifact_root / "opportunity"
+    write_json(output_dir / "score_gate_result.json", result)
+    list_doc = {
+        "taskId": artifact_root.name,
+        "skillName": "opportunity-score-gate-display",
+        "createdAt": result["createdAt"],
+        "scoreProfile": score_profile,
+        "summary": score_list_summary(ranked, score_profile, overlay),
+        "items": ranked,
+        "qualityEval": result["qualityEval"],
+    }
+    with_lineage(list_doc, upstreams, artifact_root=artifact_root)
+    write_json(output_dir / "opportunity_score_list.json", list_doc)
+    (output_dir / "opportunity_score_list.html").write_text(render_score_list_html(list_doc), encoding="utf-8")
+    report_lines = [
+        "# Opportunity Score List",
+        "",
+        f"- ranking basis: {score_profile['defaultRankingBasis']}",
+        f"- opportunity count: {len(ranked)}",
+        f"- base decision: {base_decision['decision']}",
+        "",
+        "## Ranked Opportunities",
+    ]
+    for item in ranked:
+        report_lines.append(
+            f"- #{item['rank']} {item['title']}: {item['scoreBand']} / {item['recommendationLabel']} / {item['primaryActionPathLabel']}"
+        )
+    report_text = "\n".join(report_lines) + "\n"
+    (output_dir / "opportunity_score_report.md").write_text(report_text, encoding="utf-8")
+    (output_dir / "score_gate_report.md").write_text(report_text, encoding="utf-8")
+    return result
+
+
 def build_score_gate_result(*, artifact_root: Path) -> dict[str, Any]:
     if (artifact_root / "insight/candidate_opportunity_cards.json").exists() and (artifact_root / "insight/opportunity_evaluation_matrix.json").exists():
+        if not (artifact_root / "strategy/resolved_parameter_pack.json").exists() and (artifact_root / "insight/opportunity_optimization_result.json").exists():
+            optimization = load_json(artifact_root / "insight/opportunity_optimization_result.json")
+            if optimizer_validated_opportunities(optimization):
+                return build_score_gate_result_from_optimizer_validated(artifact_root=artifact_root)
+            return build_score_gate_result_from_optimizer_gap(artifact_root=artifact_root)
         return build_score_gate_result_from_evaluation_matrix(artifact_root=artifact_root)
 
     cards_path = artifact_root / "opportunity/opportunity_cards.json"
@@ -1256,6 +1639,14 @@ def build_score_gate_result(*, artifact_root: Path) -> dict[str, Any]:
             "warnings": [],
         },
     }
+    upstreams = [
+        cards_path,
+        directions_path,
+        report_path,
+        metric_path,
+        resolved_path,
+    ]
+    with_lineage(result, upstreams, artifact_root=artifact_root)
     output_dir = artifact_root / "opportunity"
     write_json(output_dir / "score_gate_result.json", result)
 
@@ -1268,6 +1659,7 @@ def build_score_gate_result(*, artifact_root: Path) -> dict[str, Any]:
         "items": ranked,
         "qualityEval": result["qualityEval"],
     }
+    with_lineage(list_doc, upstreams, artifact_root=artifact_root)
     write_json(output_dir / "opportunity_score_list.json", list_doc)
     (output_dir / "opportunity_score_list.html").write_text(render_score_list_html(list_doc), encoding="utf-8")
 

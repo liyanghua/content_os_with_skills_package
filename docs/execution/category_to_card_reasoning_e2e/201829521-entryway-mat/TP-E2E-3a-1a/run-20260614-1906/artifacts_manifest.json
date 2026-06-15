@@ -1,0 +1,39 @@
+{
+  "taskId": "TP-E2E-3a-1a",
+  "runId": "run-20260614-1906",
+  "status": "passed",
+  "roadmapRef": "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1/run-20260614-1743/06_derived_task_packages.md#TP-E2E-3a-1a",
+  "startedAt": "2026-06-14T19:06:00+08:00",
+  "completedAt": "2026-06-14T19:28:00+08:00",
+  "changedFiles": [],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_segments_clean.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_relevance_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_relevance_report.md"
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_xhs_persona_relevance_cleanup.py tests/test_social_persona_segments.py -q",
+    "python3 skills/core/social-persona-segments/scripts/build_xhs_persona_relevance_cleanup.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --rebuild-category-labels",
+    "python3 skills/core/social-persona-segments/scripts/validate_xhs_persona_relevance_cleanup.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/adapters/validate_skill_manifests.py",
+    "python3 skills/adapters/hermes_loader.py --check",
+    "python3 skills/adapters/openclaw_loader.py --check"
+  ],
+  "metrics": {
+    "oldCategoryPersonaLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "personaDemandStrengthLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "cleanCoreNeedsCount": {"target": ">= 1 or cleanScenesCount >= 1", "actual": 4, "status": "pass"},
+    "cleanScenesCount": {"target": ">= 1", "actual": 4, "status": "pass"},
+    "cleanPurchaseBarriersCount": {"target": "diagnostic", "actual": 4, "status": "diagnostic"},
+    "categoryRelevantHistoryNoteRate": {"target": "> 0.0202 or explained", "actual": 0.3131, "status": "pass"},
+    "categoryAwareRebuiltLabelCount": {"target": ">= 1", "actual": 12, "status": "pass"},
+    "categoryRelevantRawPostedNoteCount": {"target": "diagnostic", "actual": 406, "status": "diagnostic"}
+  },
+  "gaps": [
+    "Rebuilt label ranking uses simple deterministic tf/interaction ordering; full TF-IDF calibration remains follow-up."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3a-1b",
+    "TP-E2E-3a-2"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "taskId": "TP-E2E-2e",
+  "runId": "run-20260612-1831",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2e",
+  "startedAt": "2026-06-12T18:31:00+08:00",
+  "completedAt": "2026-06-12T18:31:00+08:00",
+  "changedFiles": [
+    "skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py",
+    "tests/test_shelf_collection_runner_contract.py",
+    "skills/core/shelf-market-intelligence/SKILL.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/category_runtime_config_check.json"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_collection_runner_contract.py -q",
+      "status": "passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --collection-plan projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json --timeout-sec 45",
+      "status": "partial",
+      "note": "Sandbox returned Operation not permitted for external API calls."
+    }
+  ],
+  "metrics": {
+    "dataApiEndpointFamilyValid": {
+      "target": true,
+      "actual": true,
+      "status": "passed"
+    },
+    "dataApiHeaderAuthPresent": {
+      "target": true,
+      "actual": true,
+      "status": "passed"
+    },
+    "rawSecretLeakageCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "passed"
+    },
+    "configuredToolCoverageRate": {
+      "target": 1.0,
+      "actual": 0.0,
+      "status": "blocked_by_network"
+    },
+    "unsupportedConfiguredToolCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "passed"
+    },
+    "catalogTraceCoverageRate": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "passed"
+    }
+  },
+  "gaps": [
+    "DataAPI live network calls blocked in Codex sandbox",
+    "No shelf/raw/*.json generated yet",
+    "Content raw collection not run",
+    "Own goods boundary not reviewed"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2e-rerun",
+    "TP-E2E-2f",
+    "TP-E2E-2g"
+  ]
+}

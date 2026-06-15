@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "2.0",
+  "taskId": "e2e_201829521",
+  "collector": "tikhub",
+  "collectorVersion": "app_v2",
+  "collectedAt": "2026-06-14T02:59:12.584868+00:00",
+  "sources": [
+    {
+      "datasetId": "xhs_content_tikhub",
+      "platform": "xhs",
+      "toolAdapter": "tikhub",
+      "jobType": "keyword_search",
+      "keywords": [
+        "入户地垫",
+        "门口地垫",
+        "玄关地垫"
+      ],
+      "outputRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection",
+      "contentFiles": [
+        {
+          "fileName": "xhs_content_notes_2026-06-14.jsonl",
+          "format": "jsonl",
+          "recordCount": 51,
+          "status": "available",
+          "idKey": "note_id",
+          "capturedAt": "2026-06-14T02:59:12.584878+00:00"
+        }
+      ],
+      "commentFiles": [
+        {
+          "fileName": "xhs_note_comments_2026-06-14.jsonl",
+          "format": "jsonl",
+          "recordCount": 36,
+          "status": "available",
+          "joinKey": "note_id",
+          "capturedAt": "2026-06-14T02:59:12.584879+00:00"
+        }
+      ],
+      "loader": "tikhub_xhs_content_loader",
+      "contentIdKey": "note_id",
+      "commentJoinKey": "note_id",
+      "contentCommentExecutionSummary": {
+        "status": "available",
+        "searchPages": 1,
+        "searchPageSize": 20,
+        "commentsMaxPages": 1,
+        "maxCommentNotes": 10,
+        "contentNoteCount": 51,
+        "commentCount": 36,
+        "commentSuccessNoteCount": 10,
+        "searchFailureCount": 0,
+        "commentFailureCount": 0,
+        "pageStopReasons": [
+          {
+            "noteId": "6a251dc30000000017008704",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a261c80000000002103eb6d",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2964140000000036003e67",
+            "reason": "max_pages",
+            "page": 1
+          },
+          {
+            "noteId": "6a2675ca000000001702d6c2",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2e1512000000002200be11",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2cd490000000001702b458",
+            "reason": "max_pages",
+            "page": 1
+          },
+          {
+            "noteId": "6a2615c600000000080321f0",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2b47c10000000017029f8c",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2be7b600000000350291dc",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a28b6a7000000001c0266c3",
+            "reason": "max_pages",
+            "page": 1
+          }
+        ],
+        "warnings": [],
+        "searchFailures": [],
+        "commentFailures": []
+      },
+      "status": "completed"
+    }
+  ],
+  "overallStatus": "completed",
+  "dataGaps": []
+}

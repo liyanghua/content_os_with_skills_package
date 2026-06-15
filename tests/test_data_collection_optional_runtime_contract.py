@@ -12,6 +12,7 @@ VALIDATOR = ROOT / "skills/core/data-collection/scripts/validate_mediacrawler_ma
 RAW_TEMPLATE = ROOT / "skills/core/data-collection/templates/raw_data_manifest.json"
 COLLECTION_TEMPLATE = ROOT / "skills/core/data-collection/templates/collection_plan.json"
 TIKHUB_COLLECTOR = ROOT / "skills/core/data-collection/scripts/collect_xhs_persona_tikhub.py"
+RECONCILE_XHS_MANIFESTS = ROOT / "skills/core/data-collection/scripts/reconcile_xhs_manifests.py"
 SOCIAL_PERSONA_BUILDER = ROOT / "skills/core/social-persona-segments/scripts/build_social_persona_segments.py"
 
 
@@ -21,6 +22,19 @@ def load_tikhub_collector():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def load_reconcile_module():
+    spec = importlib.util.spec_from_file_location("reconcile_xhs_manifests", RECONCILE_XHS_MANIFESTS)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def test_mediacrawler_templates_do_not_require_inner_content_os_runtime() -> None:
@@ -363,6 +377,111 @@ def test_tikhub_xhs_persona_collector_output_feeds_social_persona_segments(tmp_p
     assert "通勤快速出门" in json.dumps(segment["scenes"], ensure_ascii=False)
 
 
+def test_reconcile_xhs_manifests_merges_content_comment_and_persona_sources(tmp_path: Path) -> None:
+    reconcile = load_reconcile_module()
+    artifact_root = tmp_path / "entryway"
+    collection_dir = artifact_root / "collection"
+    collection_dir.mkdir(parents=True)
+
+    for file_name, rows in {
+        "xhs_content_notes_2026-06-14.jsonl": [{"note_id": "n1"}],
+        "xhs_note_comments_2026-06-14.jsonl": [{"id": "c1", "note_id": "n1"}],
+        "xhs_search_notes_2026-06-14.jsonl": [{"note_id": "n1", "user": {"userid": "u1"}}],
+        "xhs_user_info_2026-06-14.jsonl": [{"userid": "u1", "nickname": "普通用户"}],
+        "xhs_user_posted_notes_2026-06-14.jsonl": [{"userid": "u1", "id": "h1"}],
+    }.items():
+        (collection_dir / file_name).write_text(
+            "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n",
+            encoding="utf-8",
+        )
+
+    content_manifest = {
+        "schemaVersion": "2.0",
+        "taskId": "entryway",
+        "collector": "tikhub",
+        "collectorVersion": "app_v2",
+        "collectedAt": "2026-06-14T01:00:00+00:00",
+        "sources": [
+            {
+                "datasetId": "xhs_content_tikhub",
+                "platform": "xhs",
+                "toolAdapter": "tikhub",
+                "jobType": "keyword_search",
+                "keywords": ["入户地垫"],
+                "outputRoot": str(collection_dir),
+                "contentFiles": [{"fileName": "xhs_content_notes_2026-06-14.jsonl", "format": "jsonl", "recordCount": 1, "status": "available"}],
+                "commentFiles": [{"fileName": "xhs_note_comments_2026-06-14.jsonl", "format": "jsonl", "recordCount": 1, "status": "available"}],
+                "loader": "tikhub_xhs_content_loader",
+                "contentIdKey": "note_id",
+                "commentJoinKey": "note_id",
+                "contentCommentExecutionSummary": {"status": "available", "contentNoteCount": 1, "commentCount": 1},
+                "status": "completed",
+            }
+        ],
+        "overallStatus": "completed",
+        "dataGaps": [],
+    }
+    persona_manifest = {
+        "schemaVersion": "2.0",
+        "taskId": "entryway",
+        "collector": "tikhub",
+        "collectorVersion": "app_v2",
+        "collectedAt": "2026-06-14T02:00:00+00:00",
+        "sources": [
+            {
+                "datasetId": "xhs_persona_tikhub",
+                "platform": "xhs",
+                "toolAdapter": "tikhub",
+                "jobType": "keyword_search",
+                "keywords": ["入户地垫"],
+                "outputRoot": str(collection_dir),
+                "contentFiles": [{"fileName": "xhs_search_notes_2026-06-14.jsonl", "format": "jsonl", "recordCount": 1, "status": "available"}],
+                "commentFiles": [],
+                "loader": "tikhub_xhs_persona_loader",
+                "contentIdKey": "note_id",
+                "commentJoinKey": "note_id",
+                "userProfileFiles": [{"fileName": "xhs_user_info_2026-06-14.jsonl", "format": "jsonl", "recordCount": 1, "status": "available"}],
+                "userPostedNoteFiles": [{"fileName": "xhs_user_posted_notes_2026-06-14.jsonl", "format": "jsonl", "recordCount": 999, "status": "available", "selectionPolicy": {"topN": 20}}],
+                "userProfileExecutionSummary": {"status": "available", "selectedAuthorCount": 1, "userInfoSuccessCount": 1, "postedNotesSuccessCount": 1},
+                "status": "completed",
+            }
+        ],
+        "overallStatus": "completed",
+        "dataGaps": [],
+    }
+    write_json(collection_dir / "xhs_content_raw_manifest.json", content_manifest)
+    write_json(collection_dir / "raw_data_manifest.json", persona_manifest)
+
+    result = reconcile.reconcile_xhs_manifests(artifact_root=artifact_root)
+
+    assert result["overallStatus"] == "completed"
+    assert [source["datasetId"] for source in result["sources"]] == ["xhs_content_tikhub", "xhs_persona_tikhub"]
+    content_source, persona_source = result["sources"]
+    assert content_source["commentFiles"][0]["recordCount"] == 1
+    assert persona_source["userProfileFiles"][0]["recordCount"] == 1
+    assert persona_source["userPostedNoteFiles"][0]["recordCount"] == 1
+    assert result["reconciliation"]["recordCountCorrections"] == [
+        {
+            "sourceDatasetId": "xhs_persona_tikhub",
+            "field": "userPostedNoteFiles",
+            "fileName": "xhs_user_posted_notes_2026-06-14.jsonl",
+            "before": 999,
+            "after": 1,
+        }
+    ]
+    assert result["quality"]["contentCommentSourcePresent"] is True
+    assert result["quality"]["personaSourcePresent"] is True
+
+    validation = subprocess.run(
+        [sys.executable, str(VALIDATOR), "--raw-manifest", str(collection_dir / "raw_data_manifest.json")],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert validation.returncode == 0, validation.stdout + validation.stderr
+
+
 def test_tikhub_xhs_persona_client_retries_userid_param_when_user_id_returns_empty() -> None:
     collector = load_tikhub_collector()
 
@@ -405,6 +524,8 @@ def test_data_collection_manifest_declares_tikhub_persona_runtime() -> None:
     scripts = {script["name"]: script for script in manifest["scripts"]}
     assert "collect_xhs_persona_tikhub" in scripts
     assert scripts["collect_xhs_persona_tikhub"]["entry"] == "scripts/collect_xhs_persona_tikhub.py"
+    assert "reconcile_xhs_manifests" in scripts
+    assert scripts["reconcile_xhs_manifests"]["entry"] == "scripts/reconcile_xhs_manifests.py"
 
     optional_adapters = manifest["runtimeHints"]["optionalAdapters"]
     tikhub = next(adapter for adapter in optional_adapters if adapter["adapter"] == "tikhub")

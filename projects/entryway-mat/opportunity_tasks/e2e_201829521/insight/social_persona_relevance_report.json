@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "artifactType": "social_persona_relevance_report",
+  "createdAt": "2026-06-15T03:19:35.400024+00:00",
+  "status": "partial_pass",
+  "category": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫"
+  },
+  "inputRefs": {
+    "rawDataManifestRef": "collection/raw_data_manifest.json",
+    "socialPersonaSegmentsRef": "insight/social_persona_segments.json",
+    "categoryProfileRef": "strategy/category_profile.json",
+    "triggerKeywordPlanRef": "strategy/trigger_keyword_plan.json",
+    "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json"
+  },
+  "metrics": {
+    "personaRawAvailable": true,
+    "personaJoinKeyCoverageRate": 1.0,
+    "oldCategoryPersonaLeakageCount": 0,
+    "personaDemandStrengthLeakageCount": 0,
+    "categoryRelevantUserRate": 1.0,
+    "categoryRelevantHistoryNoteRate": 0.0202,
+    "cleanPersonaSegmentCount": 1,
+    "merchantFilteredCount": 13,
+    "rawPersonaSegmentCount": 1,
+    "filteredItemCount": 12,
+    "categoryAwareRebuildEnabled": false,
+    "rawPostedNoteCount": 0,
+    "categoryRelevantRawPostedNoteCount": 0,
+    "categoryAwareRebuiltLabelCount": 0
+  },
+  "filteredItems": [
+    {
+      "section": "dimensionDistributions.coreNeeds",
+      "label": "发量焦虑",
+      "reason": "old_category_leakage",
+      "matchedTerms": [
+        "高颅顶",
+        "发量",
+        "发量焦虑",
+        "发缝",
+        "发际线",
+        "头顶"
+      ]
+    },
+    {
+      "section": "dimensionDistributions.scenes",
+      "label": "购买入口询问",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "dimensionDistributions.scenes",
+      "label": "旅行拍照",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "dimensionDistributions.purchaseBarriers",
+      "label": "怕厚重",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "dimensionDistributions.purchaseBarriers",
+      "label": "担心不自然",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "coreNeeds",
+      "label": "发量焦虑",
+      "reason": "old_category_leakage",
+      "matchedTerms": [
+        "发量",
+        "发量焦虑"
+      ]
+    },
+    {
+      "section": "scenes",
+      "label": "旅行拍照",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "scenes",
+      "label": "购买入口询问",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "purchaseBarriers",
+      "label": "怕厚重",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "purchaseBarriers",
+      "label": "担心不自然",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "negativeExpressionStats",
+      "label": "怕厚重",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    },
+    {
+      "section": "negativeExpressionStats",
+      "label": "担心不自然",
+      "reason": "low_category_relevance",
+      "matchedTerms": []
+    }
+  ],
+  "dataGaps": [],
+  "rules": {
+    "categoryTermsUsed": [
+      "入户地垫",
+      "门口地垫",
+      "玄关地垫",
+      "防滑地垫",
+      "吸水地垫",
+      "刮泥地垫",
+      "可裁剪地垫",
+      "门垫家用",
+      "防滑",
+      "真实使用场景",
+      "材质/底部结构",
+      "评价/问大家/客服中的防滑反馈",
+      "吸水",
+      "雨雪天/湿鞋场景",
+      "吸水演示素材",
+      "评价/问大家中的吸水反馈",
+      "刮泥/除尘",
+      "鞋底泥沙场景",
+      "表面纹理/材质说明",
+      "买家秀或评论反馈",
+      "门缝高度",
+      "厚度参数",
+      "开门不卡门演示",
+      "尺寸适配说明",
+      "易清洁",
+      "冲洗/擦洗演示",
+      "材质说明",
+      "评价反馈",
+      "地毯榜",
+      "一梯一户门口布置",
+      "美one优选地垫入户门进门地毯门口家用防滑新款可爱卡通",
+      "入户门地垫",
+      "脚垫自由裁剪",
+      "门垫硅胶垫",
+      "电梯地毯",
+      "脚垫",
+      "室内地垫",
+      "地垫入户门垫",
+      "入门地垫",
+      "入户地毯门内",
+      "欢迎光临门口地垫",
+      "入门地垫免洗可擦",
+      "入户门口外地垫耐脏免洗",
+      "入门地垫2026新款",
+      "脚垫入户门高档",
+      "高级感轻奢入户门高端别墅地垫地毯",
+      "pvc地垫",
+      "出入平安地垫入户门垫",
+      "防滑浴室地垫回购榜",
+      "入户门专用地垫",
+      "欢迎光临门垫",
+      "商铺门口地垫",
+      "门店门口地垫",
+      "新款脚垫",
+      "入户门口脚踏垫",
+      "店门口地垫",
+      "入户门地垫耐脏免洗pvc",
+      "入户门地毯大全",
+      "地垫商用",
+      "入户门地垫室内",
+      "入户门地垫室外",
+      "地垫室内",
+      "防滑垫地垫入户门",
+      "地毯入户",
+      "门口入户地垫",
+      "高级感耐脏地毯",
+      "加厚脚垫",
+      "地毯商用防滑",
+      "地垫防滑",
+      "大江地垫官方旗舰店",
+      "台阶防滑垫",
+      "家用入户门地垫门外进门门口高级感免洗",
+      "门口地垫2026新款",
+      "入户地毯",
+      "脚踏垫",
+      "门口防滑地垫",
+      "高级感入门户地垫",
+      "室外地垫",
+      "底垫",
+      "入户门地垫2026新款"
+    ],
+    "oldCategoryTermsUsed": [
+      "刘海",
+      "假发",
+      "高颅顶",
+      "遮白发",
+      "发量",
+      "发量焦虑",
+      "发缝",
+      "发际线",
+      "头顶",
+      "试戴",
+      "网底"
+    ],
+    "personaEvidenceBoundary": [
+      "audienceLaneSupport",
+      "scenarioPreference",
+      "contentExpressionPreference"
+    ],
+    "categoryAwareRebuild": {
+      "enabled": false,
+      "sourceType": ""
+    }
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "collection/raw_data_manifest.json",
+        "sha256": "63485a6a48ac5fad51a87b717dd68944108e1dc61c88e58cc3b4d214e5169b85",
+        "generatedAt": "2026-06-14T05:35:05.587329+00:00",
+        "artifactType": "raw_data_manifest"
+      },
+      {
+        "path": "insight/social_persona_segments.json",
+        "sha256": "89ade7fd8cc0d76661866ffd54e3f63d4c82b435dc34d0c239c39a95a410d984",
+        "generatedAt": "2026-06-14T05:38:29.353086+00:00",
+        "artifactType": "social_persona_segments"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/trigger_keyword_plan.json",
+        "sha256": "3d794227e673a05298b3f38bd0dc713323dcc30f833383de6336af590b0acbd8",
+        "generatedAt": "2026-06-12T14:30:09.750330+00:00",
+        "artifactType": "trigger_keyword_plan"
+      },
+      {
+        "path": "strategy/lane_taxonomy_resolved.json",
+        "sha256": "80fd9601e2d4f17fa869f4c922b6cb82d411c60a19f94a8cc94a4c344011151d",
+        "generatedAt": "2026-06-15T02:38:48.832739+00:00",
+        "artifactType": "lane_taxonomy_resolved"
+      },
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "deebd5954d47b611da23d7014d5dbd689ac514271f36392e2b6a6d95ba48747b",
+        "generatedAt": "2026-06-15T02:38:24.341018+00:00",
+        "artifactType": "evidence_pack"
+      }
+    ]
+  }
+}

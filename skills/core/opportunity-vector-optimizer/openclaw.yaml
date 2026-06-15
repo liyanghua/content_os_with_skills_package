@@ -13,5 +13,5 @@ mounts:
     target: /artifact
     mode: rw
 contracts:
-  consumes: [EvidencePack, CandidateOpportunityCards, OpportunityEvaluationMatrix, ScoreGateResult, ResolvedParameterPack]
-  produces: [LaneTaxonomyResolved, LaneEvidenceMatrix, LaneOpportunityCandidates, OpportunityVectorMatrix, OpportunityOptimizationResult, OpportunityQualityReport]
+  consumes: [EvidencePack, NormalizedFactMatrix, CandidateOpportunityCards, OpportunityEvaluationMatrix, ScoreGateResult, ResolvedParameterPack]
+  produces: [LaneTaxonomyResolved, InsightFindings, LaneEvidenceMatrix, LaneOpportunityCandidates, OpportunityVectorMatrix, OpportunityOptimizationResult, OpportunityQualityReport]

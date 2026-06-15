@@ -23,10 +23,34 @@ MIN_VISIBLE_OPPORTUNITY_SCORE = 70
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
 CONTENT_OS_ROOT = SKILL_DIR.parents[2]
+if str(CONTENT_OS_ROOT) not in sys.path:
+    sys.path.insert(0, str(CONTENT_OS_ROOT))
+
+from skills.shared.contracts.lineage import with_lineage
+
 DEFAULT_LABEL_MAP = SKILL_DIR / "business_label_map.json"
 DEFAULT_GAP_LABELS = CONTENT_OS_ROOT / "skills/shared/gap_type_labels.json"
 
 SCORE_ORDER = {"high": 0, "medium": 1, "low": 2}
+SCORE_DIMENSION_LABELS = {
+    "demandStrength": "需求强度",
+    "trendStrength": "趋势确定性",
+    "contentPotential": "内容潜力",
+    "shelfFit": "货架承接",
+    "competitionGap": "竞争差异",
+    "visualConsistency": "视觉一致性",
+    "dataQuality": "数据质量",
+    "executionFeasibility": "执行可行性",
+}
+OPTIMIZER_SCORE_LABELS = {
+    "demand": "需求",
+    "trend": "趋势",
+    "keywordProxy": "关键词代理",
+    "competitionGap": "竞争空白",
+    "ownDifferentiationUpside": "我方差异化上升空间",
+    "actionFeasibility": "动作可行性",
+    "reverseEvidencePenalty": "反向证据惩罚",
+}
 OPPORTUNITY_DETAIL_SECTION_TITLES = {"一句话决策", "5 维业务进度", "补证待办"}
 ACTION_DETAIL_SECTION_EXCLUDE_TITLES = {"核心判断", "代表事实"}
 SYNC_PROOF_STATUS = "可先启动（需同步补证）"
@@ -63,6 +87,32 @@ VISUAL_PROOF_TASKS = [
     "真实评价/买家秀",
     "购买顾虑回答",
 ]
+VISIBLE_ACTION_READINESS = {"action_ready", "proof_ready"}
+LEGACY_ACTION_READINESS = "legacy_no_action_quality_match"
+ACTION_READINESS_LABELS = {
+    "action_ready": "可立即行动",
+    "proof_ready": "可先验证",
+    "data_needed": "需补数据",
+    "blocked": "暂不行动",
+    LEGACY_ACTION_READINESS: "旧链路动作卡（待 P2 评估同构）",
+}
+ACTION_SKILL_TO_TYPE = {
+    "title-optimizer": "title_optimizer",
+    "main-image-spec": "main_image_spec",
+    "detail-page-builder": "detail_page_builder",
+    "content-script": "content_script",
+    "link-fission-planner": "link_fission",
+    "new-product-validation": "modify_product",
+}
+ACTION_TYPE_TITLES = {
+    "title_optimizer": "动作卡：标题与首屏表达优化",
+    "main_image_spec": "动作卡：补视觉证明素材",
+    "detail_page_builder": "动作卡：货架详情页证明顺序",
+    "content_script": "动作卡：内容种草脚本",
+    "link_fission": "动作卡：链接分流测试",
+    "new_product_validation": "动作卡：新品/改品验证",
+    "modify_product": "动作卡：新品/改品验证",
+}
 VISIBLE_FORBIDDEN_RE = re.compile(
     r"handoffId|gapId|sourceRef|scenarioRef|signalIds|scoreBand=|qualityStatus=|"
     r"materialGapRefs|fiveDimensionTrace|hook_|shot_|detail_block_|"
@@ -88,6 +138,18 @@ def file_is_current(output_path: Path, dependency_paths: list[Path]) -> bool:
         if path.exists()
     ]
     return output_mtime >= max(dependency_mtimes, default=0.0)
+
+
+def score_gate_references_optimizer(score_gate: dict[str, Any]) -> bool:
+    if not isinstance(score_gate, dict):
+        return False
+    for card in as_list(score_gate.get("rankedOpportunityCards")):
+        if not isinstance(card, dict):
+            continue
+        refs = card.get("traceRefs") if isinstance(card.get("traceRefs"), dict) else {}
+        if refs.get("opportunityOptimizationResultRef"):
+            return True
+    return False
 
 
 def write_json(path: Path, data: dict[str, Any]) -> None:
@@ -128,6 +190,83 @@ def unique_strings(values: Any) -> list[str]:
             seen.add(text)
             out.append(text)
     return out
+
+
+def category_keyword_seeds(category_profile: dict[str, Any] | None) -> list[str]:
+    profile = category_profile if isinstance(category_profile, dict) else {}
+    seeds = unique_strings(profile.get("keywordSeeds"))
+    category = profile.get("category") if isinstance(profile.get("category"), dict) else {}
+    category_name = first_text(category.get("categoryName"))
+    if category_name:
+        seeds.insert(0, category_name)
+    return unique_strings(seeds)
+
+
+def category_proof_standards(category_profile: dict[str, Any] | None) -> list[dict[str, Any]]:
+    profile = category_profile if isinstance(category_profile, dict) else {}
+    return [item for item in as_list(profile.get("proofStandards")) if isinstance(item, dict)]
+
+
+def category_old_forbidden_terms(category_profile: dict[str, Any] | None) -> list[str]:
+    profile = category_profile if isinstance(category_profile, dict) else {}
+    boundaries = profile.get("riskBoundaries") if isinstance(profile.get("riskBoundaries"), dict) else {}
+    return unique_strings(boundaries.get("oldCategoryForbiddenTerms"))
+
+
+def category_profile_has_rendering_config(category_profile: dict[str, Any] | None) -> bool:
+    return bool(
+        category_keyword_seeds(category_profile)
+        or category_proof_standards(category_profile)
+        or category_old_forbidden_terms(category_profile)
+    )
+
+
+def strip_old_category_terms(text: str, category_profile: dict[str, Any] | None) -> str:
+    cleaned = str(text or "")
+    for forbidden in category_old_forbidden_terms(category_profile):
+        cleaned = cleaned.replace(forbidden, "")
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    cleaned = cleaned.replace("、、", "、").replace("，、", "，").replace("、，", "，")
+    return cleaned.strip(" ，、；;")
+
+
+def category_visual_proof_tasks(category_profile: dict[str, Any] | None) -> list[str]:
+    standards = category_proof_standards(category_profile)
+    if not standards:
+        return list(VISUAL_PROOF_TASKS)
+    tasks: list[str] = []
+    for standard in standards:
+        label = first_text(standard.get("label"), standard.get("proofKey"))
+        if label:
+            tasks.append(f"{label}证明")
+        tasks.extend(first_text(item) for item in as_list(standard.get("requiredEvidence")))
+    return unique_strings([task for task in tasks if task])[:8]
+
+
+def category_link_terms(category_profile: dict[str, Any] | None) -> dict[str, list[str]]:
+    seeds = category_keyword_seeds(category_profile)
+    standards = category_proof_standards(category_profile)
+    proof_labels = unique_strings([first_text(item.get("label"), item.get("proofKey")) for item in standards])
+    proof_evidence = unique_strings([
+        evidence
+        for item in standards
+        for evidence in as_list(item.get("requiredEvidence"))
+        if first_text(evidence)
+    ])
+    keyword_values = seeds[:4] or ["核心关键词", "高意向关键词"]
+    image_values = proof_evidence[:3] or category_visual_proof_tasks(category_profile)[:3]
+    selling_values = proof_labels[:4] or keyword_values[:4]
+    audience_values = ["家用入户/玄关人群", "雨雪泥水清洁人群", "尺寸适配敏感人群"]
+    scene_values = ["评论区询问链接", "规格/尺寸咨询", "购买入口"]
+    price_values = ["自有低价承接款", "榜单标杆价格款"]
+    return {
+        "词": keyword_values,
+        "价": price_values,
+        "图": image_values,
+        "人": audience_values,
+        "场": scene_values,
+        "性": selling_values,
+    }
 
 
 def load_label_map(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -209,6 +348,17 @@ def score_value(ranked_card: dict[str, Any]) -> int | None:
     if isinstance(value, (int, float)):
         return int(round(float(value) * 100))
     return None
+
+
+def score_percent(value: Any) -> int | None:
+    if isinstance(value, (int, float)):
+        return int(round(float(value) * 100))
+    return None
+
+
+def score_display(value: Any) -> str:
+    percent = score_percent(value)
+    return f"{percent}分" if percent is not None else ""
 
 
 def visible_in_business_brief(score: Any) -> bool:
@@ -773,6 +923,70 @@ def normalize_product(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def product_metric_from_raw(raw: dict[str, Any], source_path: str = "") -> tuple[str, str, str]:
+    sales = first_text(raw.get("salesText"))
+    price = first_text(raw.get("priceText"))
+    rank = first_text(raw.get("rankText"))
+    revenue = first_text(raw.get("sales_revenue"), raw.get("gmv"), raw.get("salesAmount"))
+    if not sales and revenue:
+        try:
+            value = float(str(revenue).replace(",", ""))
+            sales = f"销售额 ¥{value / 10000:.1f}万" if value >= 10000 else f"销售额 ¥{value:g}"
+        except ValueError:
+            sales = f"销售额 {revenue}"
+    if not sales and first_text(raw.get("num_payers_interval")):
+        sales = f"付款人数 {first_text(raw.get('num_payers_interval'))}"
+    if not sales and "own_goods" in source_path:
+        sales = "当前自有款"
+    unit_price = first_text(raw.get("unit_price"), raw.get("customer_unit_price"), raw.get("previous_customer_unit_price"))
+    if not price and unit_price:
+        price = f"客单价 ¥{unit_price}"
+    raw_rank = first_text(raw.get("rank"), raw.get("last_week_rank"), raw.get("last_month_rank"))
+    if not rank and raw_rank:
+        rank = f"榜单第{raw_rank}"
+    return business_clean(sales), business_clean(price), business_clean(rank)
+
+
+def product_catalog_index(artifact_root: Path) -> dict[str, dict[str, Any]]:
+    by_id: dict[str, dict[str, Any]] = {}
+    candidate_paths = [
+        artifact_root / "shelf/raw/own_goods.json",
+        artifact_root / "shelf/raw/weekly_top_goods.json",
+        artifact_root / "shelf/raw/monthly_top_goods.json",
+        CONTENT_OS_ROOT / "shelf/raw/own_goods.json",
+        CONTENT_OS_ROOT / "shelf/raw/weekly_top_goods.json",
+        CONTENT_OS_ROOT / "shelf/raw/monthly_top_goods.json",
+    ]
+    seen: set[Path] = set()
+    for path in candidate_paths:
+        path = path.resolve()
+        if path in seen or not path.exists():
+            continue
+        seen.add(path)
+        payload = load_json_if_exists(path)
+        for item in walk_dicts(payload):
+            goods_id = business_clean(first_text(item.get("goodsId"), item.get("goods_id"), item.get("i_id"), item.get("id")))
+            if not goods_id:
+                continue
+            sales, price, rank = product_metric_from_raw(item, str(path))
+            role = "自有商品" if "own_goods" in str(path) else "竞品参照"
+            product = normalize_product({
+                **item,
+                "goodsId": goods_id,
+                "title": first_text(item.get("title"), item.get("goodsName"), item.get("goods_name"), item.get("name")),
+                "brandName": first_text(item.get("brandName"), item.get("brand_name")),
+                "salesText": sales,
+                "priceText": price,
+                "rankText": rank,
+                "roleLabel": role,
+                "imageUrl": first_text(item.get("imageUrl"), item.get("mainImageUrl"), item.get("goods_img"), item.get("pic"), item.get("image"), item.get("url")),
+            })
+            existing = by_id.get(goods_id)
+            if not existing or (not existing.get("title") and product.get("title")) or ("own_goods" in str(path) and existing.get("roleLabel") != "自有商品"):
+                by_id[goods_id] = product
+    return by_id
+
+
 def parse_target_products(text: Any) -> list[dict[str, Any]]:
     products: list[dict[str, Any]] = []
     for chunk in re.split(r"[；;]\s*", business_clean(text)):
@@ -1131,42 +1345,50 @@ def opportunity_theme_subline(
     return " / ".join(parts)
 
 
-def action_rationale_for_card(card: dict[str, Any], context: dict[str, Any]) -> dict[str, str]:
+def action_rationale_for_card(
+    card: dict[str, Any],
+    context: dict[str, Any],
+    category_profile: dict[str, Any] | None = None,
+) -> dict[str, str]:
     title = str(card.get("title") or "")
     pain = business_clean(context.get("pain")) or "用户购买顾虑和承接不确定性"
     competitor_gap = business_clean(context.get("competitorGap")) or "竞品已有成交承接，但证明、表达或价格带仍有可对照空间。"
     own_current = business_clean(context.get("ownCurrent")) or "已有自有商品可承接，但需进一步拆解标题、首图、详情和评价证明。"
-    optimized = context.get("optimizedSupport") or "优化现有商品的标题、主图、详情和内容承接。"
+    optimized = business_clean(context.get("optimizedSupport")) or "优化现有商品的标题、主图、详情和内容承接。"
+    keywords = category_keyword_seeds(category_profile)
+    keyword_labels = "、".join(keywords[:4])
+    proof_tasks = category_visual_proof_tasks(category_profile)
+    proof_labels = "、".join(proof_tasks[:4])
     rationale = {
         "解决痛点": pain,
         "竞争空白": competitor_gap,
         "我方承接现状": own_current,
-        "优化后承接": business_clean(optimized),
+        "优化后承接": optimized,
     }
     if "标题与首屏" in title:
-        rationale["标题表达依据"] = "标题与首屏动作只解决进店前 3 秒的识别问题：已覆盖的关键词不能再当新机会，必须把痛点回答、购买入口和真人证明放到首屏优先级。"
-        rationale["解决痛点"] = f"标题和首屏先回应{pain}，让用户在搜索/进店第一屏看到购买入口、价格/色号和自然效果证明。"
-        rationale["竞争空白"] = "高颅顶、遮白发、裸感无边、轻薄自然等词在现有商品集合中已出现，真正差距是首屏有没有把痛点回答和证明素材讲清楚。"
+        rationale["标题表达依据"] = "标题与首屏动作只解决进店前 3 秒的识别问题：已覆盖的关键词不能再当新机会，必须把痛点回答、购买入口和证明素材放到首屏优先级。"
+        rationale["解决痛点"] = f"标题和首屏先回应{pain}，让用户在搜索/进店第一屏看到购买入口、价格/规格和关键证明。"
+        rationale["竞争空白"] = f"{keyword_labels or '核心需求词'}等词在现有商品集合中已出现，真正差距是首屏有没有把痛点回答和证明素材讲清楚。"
         rationale["我方承接现状"] = f"{own_current}；需要把低销售自有款与自有高销款、竞品参照的标题和首图放在一起对照。"
-        rationale["优化后承接"] = "不是简单新增关键词，而是重排标题优先级和首屏利益点：关键词覆盖 + 痛点回答 + 真人证明入口。"
+        rationale["优化后承接"] = "不是简单新增关键词，而是重排标题优先级和首屏利益点：关键词覆盖 + 痛点回答 + 证明入口。"
     if "补视觉证明素材" in title:
-        rationale["视觉证明依据"] = "补素材动作只解决证明缺口：先补可复用到主图、详情页和短视频的真人与近景证据，再让其他动作进入正式放大。"
-        rationale["解决痛点"] = f"用真人试戴前后对比、发缝/网底近景和真实评价直接证明{pain}不是空口承诺。"
-        rationale["竞争空白"] = "如果竞品只讲轻薄卖点但缺少近景证明，自有商品可用真实素材补强可信度；若竞品已有证明，则作为拍摄标准参照。"
+        rationale["视觉证明依据"] = "补素材动作只解决证明缺口：先补可复用到主图、详情页和短视频的场景与近景证据，再让其他动作进入正式放大。"
+        rationale["解决痛点"] = f"用{proof_labels or '真实场景、结构近景和评价'}直接证明{pain}不是空口承诺。"
+        rationale["竞争空白"] = "如果竞品只讲卖点但缺少近景证明，自有商品可用真实素材补强可信度；若竞品已有证明，则作为拍摄标准参照。"
         rationale["我方承接现状"] = f"{own_current}；当前缺可复用到主图、详情页和短视频的强证明素材。"
         rationale["优化后承接"] = "先补视觉证明素材，再进入主图、详情页、短视频和内容脚本的正式放大。"
     elif "详情页" in title:
         rationale["详情页顺序依据"] = "详情页动作解决的是证明顺序，不是单张图文案；需要逐图拆自有和竞品详情页，才能决定 9 张图先证明什么、后回答什么顾虑。"
         rationale["解决痛点"] = f"详情页要把{pain}拆成连续证明顺序，而不是只堆卖点图。"
-        rationale["竞争空白"] = "需要拆自有详情页和竞品详情页的证明顺序，判断谁先证明自然、谁先证明工艺、谁先回答下单顾虑。"
+        rationale["竞争空白"] = "需要拆自有详情页和竞品详情页的证明顺序，判断谁先证明核心卖点、谁先回答下单顾虑。"
         rationale["我方承接现状"] = f"{own_current}；当前只能先排框架，缺自有详情页和竞品详情页逐图拆解。"
-        rationale["优化后承接"] = "形成详情页 9张图/9个模块证明顺序：痛点、卖点、真人前后、发缝网底、厚薄透气、发色过渡、评价买家秀、适配边界、购买入口。"
+        rationale["优化后承接"] = f"形成详情页 9张图/9个模块证明顺序：痛点、卖点、{proof_labels or '场景证明、结构近景、评价买家秀'}、适配边界、购买入口。"
     elif "内容种草" in title:
         rationale["脚本结构依据"] = "内容脚本动作只先产出可拍摄框架：没有镜头素材、用户原话和 CTA 证据时，不能把脚本包装成正式投放稿。"
         rationale["解决痛点"] = f"内容脚本要把{pain}拍成可感知的镜头证据，而不是复述商品卖点。"
         rationale["竞争空白"] = "需要判断竞品/达人内容是否已经有开场钩子、证明镜头和购买入口；缺口在可复用脚本框架和证明素材。"
         rationale["我方承接现状"] = f"{own_current}；目前可先写脚本框架，正式拍摄还缺用户原话、证明镜头和 CTA 证据。"
-        rationale["优化后承接"] = "脚本按开场钩子、痛点场景、真人证明镜头、发缝网底近景、评价/买家秀、购买入口/CTA 组织。"
+        rationale["优化后承接"] = f"脚本按开场钩子、痛点场景、{proof_labels or '证明镜头'}、评价/买家秀、购买入口/CTA 组织。"
     elif "链接分流" in title:
         rationale["裂变测试依据"] = "链接分流动作解决的是归因问题：把已覆盖的词、价、图、人、场、性拆成独立链接组，验证哪一个变量真正带来点击、加购和成交。"
         rationale["解决痛点"] = f"链接分流不是再造机会，而是验证哪组词、价格、图片、人群、场景和卖点最能承接{pain}。"
@@ -1191,7 +1413,11 @@ def action_rationale_for_card(card: dict[str, Any], context: dict[str, Any]) -> 
         "我方承接现状",
         "优化后承接",
     ]
-    cleaned = {label: business_clean(value) for label, value in rationale.items() if business_clean(value)}
+    cleaned = {
+        label: strip_old_category_terms(business_clean(value), category_profile)
+        for label, value in rationale.items()
+        if strip_old_category_terms(business_clean(value), category_profile)
+    }
     return {label: cleaned[label] for label in preferred_order if label in cleaned} | {
         label: value for label, value in cleaned.items() if label not in preferred_order
     }
@@ -1348,6 +1574,349 @@ def action_skill_for_card(card: dict[str, Any]) -> str:
     return ""
 
 
+def action_type_for_card(card: dict[str, Any]) -> str:
+    return ACTION_SKILL_TO_TYPE.get(action_skill_for_card(card), "")
+
+
+def action_quality_index(action_quality_report: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+    indexed: dict[tuple[str, str], dict[str, Any]] = {}
+    for action in as_list(action_quality_report.get("actions")):
+        if not isinstance(action, dict):
+            continue
+        opp_id = first_text(action.get("opportunityId"))
+        action_type = first_text(action.get("actionType"))
+        if not opp_id or not action_type:
+            continue
+        indexed.setdefault((opp_id, action_type), action)
+    return indexed
+
+
+def action_quality_index_by_id(action_quality_report: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for action in as_list(action_quality_report.get("actions")):
+        if isinstance(action, dict) and first_text(action.get("actionId")):
+            out[first_text(action.get("actionId"))] = action
+    return out
+
+
+def append_or_replace_simple_section(card: dict[str, Any], title: str, items: list[Any]) -> None:
+    clean_items = [business_clean(item) for item in items if business_clean(item)]
+    if clean_items:
+        replace_section(card, title, make_section(title, items=clean_items))
+
+
+def align_action_cards_with_action_quality(
+    action_cards: list[dict[str, Any]],
+    action_quality_report: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    if not isinstance(action_quality_report, dict) or not as_list(action_quality_report.get("actions")):
+        return action_cards, []
+
+    indexed = action_quality_index(action_quality_report)
+    visible_cards: list[dict[str, Any]] = []
+    hidden_cards: list[dict[str, Any]] = []
+    for card in action_cards:
+        if not isinstance(card, dict):
+            continue
+        next_card = dict(card)
+        opp_id = first_text(next_card.get("opportunityId"))
+        action_type = action_type_for_card(next_card)
+        if not opp_id:
+            next_card["actionReadiness"] = "blocked"
+            next_card["hiddenReason"] = "standalone_without_opportunity"
+            hidden_cards.append(next_card)
+            continue
+
+        quality_action = indexed.get((opp_id, action_type)) if action_type else None
+        if not isinstance(quality_action, dict):
+            next_card["actionReadiness"] = LEGACY_ACTION_READINESS
+            next_card["readinessSource"] = "legacy_canvas_or_reasoning_card"
+            visible_cards.append(next_card)
+            continue
+
+        readiness = first_text(quality_action.get("readiness"), default="data_needed")
+        next_card["actionId"] = first_text(quality_action.get("actionId"))
+        next_card["actionType"] = first_text(quality_action.get("actionType"))
+        next_card["actionReadiness"] = readiness
+        next_card["actionReadinessLabel"] = ACTION_READINESS_LABELS.get(readiness, readiness)
+        next_card["readinessReasons"] = unique_strings(quality_action.get("readinessReasons"))
+        next_card["actionSpecificityStatus"] = first_text(quality_action.get("actionSpecificityStatus"))
+        next_card["validationMetric"] = quality_action.get("validationMetric") if isinstance(quality_action.get("validationMetric"), dict) else {}
+        next_card["exitCriteria"] = quality_action.get("exitCriteria") if isinstance(quality_action.get("exitCriteria"), dict) else {}
+        next_card["missingProofTasks"] = unique_strings(quality_action.get("missingProofTasks"))
+        if as_list(quality_action.get("dataRequirements")):
+            next_card["dataRequirements"] = unique_strings(quality_action.get("dataRequirements"))
+            append_or_replace_simple_section(next_card, "需补数据", next_card["dataRequirements"])
+        if as_list(quality_action.get("analysisNeeded")):
+            next_card["analysisNeeded"] = unique_strings(quality_action.get("analysisNeeded"))
+            append_or_replace_simple_section(next_card, "需要分析", next_card["analysisNeeded"])
+        validation_intent = first_text(
+            (next_card.get("validationMetric") or {}).get("intent")
+            if isinstance(next_card.get("validationMetric"), dict)
+            else ""
+        )
+        exit_intent = first_text(
+            (next_card.get("exitCriteria") or {}).get("intent")
+            if isinstance(next_card.get("exitCriteria"), dict)
+            else ""
+        )
+        append_or_replace_simple_section(
+            next_card,
+            "验证指标",
+            [item for item in (validation_intent, f"停止条件：{exit_intent}" if exit_intent else "") if item],
+        )
+
+        if readiness in VISIBLE_ACTION_READINESS:
+            visible_cards.append(next_card)
+        else:
+            next_card["hiddenReason"] = first_text(quality_action.get("hiddenReason"), default=readiness)
+            next_card["status"] = ACTION_READINESS_LABELS.get(readiness, next_card.get("status") or readiness)
+            hidden_cards.append(next_card)
+    return visible_cards, hidden_cards
+
+
+def product_from_action_object(
+    obj: dict[str, Any],
+    product_by_id: dict[str, dict[str, Any]],
+    *,
+    role_label: str,
+) -> dict[str, Any]:
+    join_keys = obj.get("joinKeys") if isinstance(obj.get("joinKeys"), dict) else {}
+    goods_id = business_clean(first_text(join_keys.get("goodsId"), obj.get("goodsId"), obj.get("label"), obj.get("objectRef")))
+    product = dict(product_by_id.get(goods_id, {}))
+    if not product:
+        product = normalize_product({
+            "goodsId": goods_id,
+            "title": first_text(obj.get("title"), obj.get("label"), goods_id, default="商品"),
+            "roleLabel": role_label,
+        })
+    product["goodsId"] = first_text(product.get("goodsId"), goods_id)
+    product["roleLabel"] = role_label
+    if not product.get("title"):
+        product["title"] = first_text(obj.get("label"), goods_id, default="商品")
+    return product
+
+
+def products_from_action_objects(
+    objects: list[Any],
+    product_by_id: dict[str, dict[str, Any]],
+    *,
+    role_label: str,
+    limit: int,
+) -> list[dict[str, Any]]:
+    products = [
+        product_from_action_object(obj, product_by_id, role_label=role_label)
+        for obj in objects
+        if isinstance(obj, dict)
+    ]
+    return unique_products(products)[:limit]
+
+
+def select_target_products_for_action(products: list[dict[str, Any]], action_type: str) -> list[dict[str, Any]]:
+    products = unique_products(products)
+    if not products:
+        return []
+    if action_type == "content_script":
+        return products[:1]
+    if action_type == "main_image_spec":
+        return products[2:4] or products[:2]
+    if action_type in {"modify_product", "new_product_validation"}:
+        return products[-2:] if len(products) >= 2 else products[:1]
+    if action_type == "link_fission":
+        return unique_products([products[0], *(products[4:5] or products[1:2])])
+    return products[:2]
+
+
+def direct_action_status(readiness: str) -> str:
+    if readiness == "action_ready":
+        return "可执行"
+    if readiness == "proof_ready":
+        return "可先验证"
+    return ACTION_READINESS_LABELS.get(readiness, readiness)
+
+
+def direct_action_now_items(action: dict[str, Any], quality_action: dict[str, Any]) -> list[str]:
+    action_type = first_text(action.get("actionType"), quality_action.get("actionType"))
+    reason = first_text(action.get("reasonFromOpportunity"))
+    target_intent = first_text(action.get("targetObjectIntent"))
+    effect = first_text(action.get("expectedBusinessEffect"))
+    items: list[str] = []
+    if reason:
+        items.append(reason)
+    if target_intent:
+        items.append(f"执行对象：{target_intent}")
+    if effect:
+        items.append(f"预期业务效果：{effect}")
+    if action_type == "link_fission":
+        items.append("按词/价/图/人/场/性建立链接裂变清单，每组只改变一个核心依据，观察点击、加购、成交和退款。")
+    elif action_type == "detail_page_builder":
+        items.append("先输出详情页 9张图/9模块证明顺序，再用自有和竞品逐图拆解校准。")
+    elif action_type == "content_script":
+        items.append("先形成脚本框架：开场钩子、痛点场景、证明镜头、购买入口和 CTA。")
+    elif action_type == "main_image_spec":
+        items.append("先明确主图/素材证明任务：真人前后对比、发缝网底近景、评价买家秀。")
+    elif action_type == "title_optimizer":
+        items.append("先重排标题和首屏利益点：关键词覆盖、痛点回答、购买入口和真实证明。")
+    elif action_type in {"modify_product", "new_product_validation"}:
+        items.append("先形成改品假设和验证计划，补齐样品/SKU 与交易反馈后再判断是否放大。")
+    return unique_strings(items)
+
+
+def direct_action_card_from_p2(
+    action: dict[str, Any],
+    quality_action: dict[str, Any],
+    context: dict[str, Any],
+    product_by_id: dict[str, dict[str, Any]],
+    category_profile: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    action_type = first_text(action.get("actionType"), quality_action.get("actionType"))
+    title = ACTION_TYPE_TITLES.get(action_type, f"动作卡：{action_type or '执行动作'}")
+    readiness = first_text(quality_action.get("readiness"), default="data_needed")
+    target_products = select_target_products_for_action(
+        products_from_action_objects(as_list(action.get("targetObjects")), product_by_id, role_label="自有商品", limit=8),
+        action_type,
+    )
+    benchmark_products = products_from_action_objects(as_list(action.get("benchmarkObjects")), product_by_id, role_label="竞品参照", limit=3)
+    data_requirements = unique_strings(quality_action.get("dataRequirements")) or unique_strings(action.get("dataRequirements"))
+    analysis_needed = unique_strings(quality_action.get("analysisNeeded")) or unique_strings(action.get("analysisNeeded"))
+    missing_tasks = unique_strings(quality_action.get("missingProofTasks"))
+    validation_metric = (
+        quality_action.get("validationMetric")
+        if isinstance(quality_action.get("validationMetric"), dict)
+        else action.get("validationMetric") if isinstance(action.get("validationMetric"), dict) else {}
+    )
+    exit_criteria = (
+        quality_action.get("exitCriteria")
+        if isinstance(quality_action.get("exitCriteria"), dict)
+        else action.get("exitCriteria") if isinstance(action.get("exitCriteria"), dict) else {}
+    )
+    boundary = action.get("executionBoundary")
+    if isinstance(boundary, dict):
+        execution_boundary = first_text(boundary.get("businessBoundary"), boundary.get("value"), boundary.get("text"))
+    else:
+        execution_boundary = first_text(boundary)
+    target_scope_label = first_text(action.get("targetObjectIntent"), default="执行对象：自有商品")
+    if action_type == "link_fission" and "链接测试组" not in target_scope_label:
+        target_scope_label = f"链接测试组：{target_scope_label}"
+    base_card: dict[str, Any] = {
+        "opportunityId": first_text(action.get("opportunityId"), quality_action.get("opportunityId")),
+        "actionId": first_text(action.get("actionId"), quality_action.get("actionId")),
+        "actionType": action_type,
+        "title": title,
+        "summary": "",
+        "status": direct_action_status(readiness),
+        "actionReadiness": readiness,
+        "actionReadinessLabel": ACTION_READINESS_LABELS.get(readiness, readiness),
+        "readinessSource": "action_quality_report",
+        "readinessReasons": unique_strings(quality_action.get("readinessReasons")),
+        "actionSpecificityStatus": first_text(quality_action.get("actionSpecificityStatus")),
+        "targetScopeLabel": target_scope_label,
+        "targetProducts": target_products,
+        "benchmarkProducts": benchmark_products,
+        "dataRequirements": data_requirements or action_data_requirements({"title": title}),
+        "analysisNeeded": analysis_needed or action_analysis_needed({"title": title}),
+        "executionBoundary": execution_boundary or action_execution_boundary({"title": title}),
+        "validationMetric": validation_metric,
+        "exitCriteria": exit_criteria,
+        "missingProofTasks": missing_tasks,
+        "sections": [],
+    }
+    rationale = action_rationale_for_card(base_card, context, category_profile=category_profile)
+    if first_text(action.get("reasonFromOpportunity")):
+        rationale["P2动作依据"] = first_text(action.get("reasonFromOpportunity"))
+    if base_card["readinessReasons"]:
+        rationale["评估状态"] = "；".join(base_card["readinessReasons"])
+    base_card["sections"] = [
+        make_section("动作定义", rows={
+            "动作类型": title.replace("动作卡：", ""),
+            "动作意图": first_text(action.get("reasonFromOpportunity"), default="验证该机会下的动作假设"),
+        }),
+        make_section("针对对象", items=[base_card["targetScopeLabel"]]),
+        make_section("行动依据", rows=rationale),
+        make_section("现在怎么做", items=direct_action_now_items(action, quality_action)),
+        make_section(
+            "先补什么",
+            items=(
+                missing_tasks
+                or (VISUAL_PROOF_TASKS if action_type == "main_image_spec" else [])
+                or base_card["dataRequirements"][:2]
+            ),
+        ),
+        make_section("做完看什么", rows={
+            "验证指标": first_text(validation_metric.get("intent") if isinstance(validation_metric, dict) else ""),
+            "停止条件": first_text(exit_criteria.get("intent") if isinstance(exit_criteria, dict) else ""),
+        }),
+        make_section("需补数据", items=base_card["dataRequirements"]),
+        make_section("需要分析", items=base_card["analysisNeeded"]),
+        make_section("执行边界", items=[base_card["executionBoundary"]]),
+    ]
+    if benchmark_products:
+        base_card["sections"].insert(2, make_section("参照对象", items=["见下方参照商品卡"]))
+    if action_type == "link_fission":
+        base_card["linkVariantPlan"] = link_variant_plan(LINK_DIMENSION_DEFAULTS[:2], category_profile=category_profile)
+        replace_section(base_card, "链接裂变方案", make_section("链接裂变方案", items=link_fission_items({}, {}, category_profile=category_profile)))
+        replace_section(base_card, "链接裂变做法", make_section("链接裂变做法", items=link_variant_items(base_card["linkVariantPlan"])))
+    return base_card
+
+
+def build_action_cards_from_p2(
+    action_candidate_matrix: dict[str, Any],
+    action_quality_report: dict[str, Any],
+    contexts: dict[str, dict[str, Any]],
+    product_by_id: dict[str, dict[str, Any]],
+    category_profile: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    if not isinstance(action_candidate_matrix, dict) or not as_list(action_candidate_matrix.get("actions")):
+        return [], []
+    quality_by_id = action_quality_index_by_id(action_quality_report)
+    quality_by_key = action_quality_index(action_quality_report)
+    visible_cards: list[dict[str, Any]] = []
+    hidden_cards: list[dict[str, Any]] = []
+    handled_quality_ids: set[str] = set()
+
+    for action in as_list(action_candidate_matrix.get("actions")):
+        if not isinstance(action, dict):
+            continue
+        action_id = first_text(action.get("actionId"))
+        key = (first_text(action.get("opportunityId")), first_text(action.get("actionType")))
+        quality_action = quality_by_id.get(action_id) or quality_by_key.get(key) or {}
+        if not quality_action:
+            continue
+        handled_quality_ids.add(first_text(quality_action.get("actionId"), action_id))
+        context = contexts.get(first_text(action.get("opportunityId")), {})
+        card = direct_action_card_from_p2(action, quality_action, context, product_by_id, category_profile=category_profile)
+        if not first_text(card.get("opportunityId")):
+            card["hiddenReason"] = "standalone_without_opportunity"
+            hidden_cards.append(card)
+        elif card.get("actionReadiness") in VISIBLE_ACTION_READINESS:
+            visible_cards.append(card)
+        else:
+            card["hiddenReason"] = first_text(quality_action.get("hiddenReason"), default=card.get("actionReadiness"))
+            hidden_cards.append(card)
+
+    for quality_action in as_list(action_quality_report.get("actions")):
+        if not isinstance(quality_action, dict):
+            continue
+        action_id = first_text(quality_action.get("actionId"))
+        if not action_id or action_id in handled_quality_ids:
+            continue
+        if not first_text(quality_action.get("opportunityId")):
+            continue
+        if quality_action.get("readiness") in VISIBLE_ACTION_READINESS and first_text(quality_action.get("opportunityId")):
+            continue
+        card = direct_action_card_from_p2(
+            quality_action,
+            quality_action,
+            contexts.get(first_text(quality_action.get("opportunityId")), {}),
+            product_by_id,
+            category_profile=category_profile,
+        )
+        card["hiddenReason"] = first_text(quality_action.get("hiddenReason"), default=card.get("actionReadiness"))
+        hidden_cards.append(card)
+
+    return visible_cards, hidden_cards
+
+
 def action_specs_by_opportunity(chains: dict[str, dict[str, Any]]) -> dict[tuple[str, str], dict[str, Any]]:
     specs: dict[tuple[str, str], dict[str, Any]] = {}
     for opp_id, chain in chains.items():
@@ -1414,7 +1983,10 @@ def link_recommended_dimensions(
 def link_fission_items(
     resolved_pack: dict[str, Any],
     blueprint: dict[str, Any],
+    *,
+    category_profile: dict[str, Any] | None = None,
 ) -> list[str]:
+    use_category_profile = category_profile if category_profile_has_rendering_config(category_profile) else None
     method = link_split_policy(resolved_pack)
     recommended_dimensions = link_recommended_dimensions(resolved_pack, blueprint)
     selected_guardrails = [
@@ -1436,54 +2008,87 @@ def link_fission_items(
         items.append(
             f"后续：" + " / ".join(secondary_dims) + "（首轮收敛后再排期，不与首轮混跑）。"
         )
-    items.extend([
-        "词：高颅顶、遮白发、裸感无边、轻薄自然。",
-        "价：自有低价承接款与榜单约 ¥199 标杆款做价格带对照。",
-        "图：真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
-        "人：发量焦虑、遮白发、担心假发感的女性用户。",
-        "场：抖音种草后询问链接/色号/购买入口。",
-        "性：高颅顶、遮白发、轻薄透明、自然无感。",
-        "客户策略约束：" + "；".join(selected_guardrails) + "。",
-    ])
-    return items
+    if use_category_profile:
+        link_terms = category_link_terms(use_category_profile)
+        for dimension in LINK_DIMENSION_DEFAULTS:
+            values = link_terms.get(dimension) or []
+            if not values:
+                continue
+            suffix = "做价格带对照" if dimension == "价" else ""
+            items.append(f"{dimension}：{'、'.join(values)}{('，' + suffix) if suffix else ''}。")
+    else:
+        items.extend([
+            "词：高颅顶、遮白发、裸感无边、轻薄自然。",
+            "价：自有低价承接款与榜单约 ¥199 标杆款做价格带对照。",
+            "图：真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+            "人：发量焦虑、遮白发、担心假发感的女性用户。",
+            "场：抖音种草后询问链接/色号/购买入口。",
+            "性：高颅顶、遮白发、轻薄透明、自然无感。",
+        ])
+    items.append("客户策略约束：" + "；".join(selected_guardrails) + "。")
+    return [strip_old_category_terms(item, use_category_profile) for item in items if strip_old_category_terms(item, use_category_profile)]
 
 
-def link_variant_plan(priority_dims: list[str] | None = None) -> list[dict[str, str]]:
+def link_variant_plan(
+    priority_dims: list[str] | None = None,
+    *,
+    category_profile: dict[str, Any] | None = None,
+) -> list[dict[str, str]]:
     """首轮链接裂变变体计划。
 
     只渲染 priority_dims 内的维度（默认前 2 个），避免在低销款上一次性铺 19 个变量组。
     其余维度收入下方「待排期」清单（由调用层渲染）。
     """
-    all_variants = [
-        ("词", "高颅顶", "标题/链接名突出高颅顶，其他价格、主图和商品保持一致。"),
-        ("词", "遮白发", "标题/链接名突出遮白发，其他价格、主图和商品保持一致。"),
-        ("词", "裸感无边", "标题/链接名突出裸感无边，其他价格、主图和商品保持一致。"),
-        ("词", "轻薄自然", "标题/链接名突出轻薄自然，其他价格、主图和商品保持一致。"),
-        ("价", "自有低价承接款", "用自有低价款承接，和约 ¥199 标杆款做价格带对照。"),
-        ("价", "约 ¥199 标杆款", "用榜单约 ¥199 标杆价格做对照，主图和标题变量尽量保持一致。"),
-        ("图", "真人前后对比", "主图使用真人试戴前后对比，标题和价格保持一致。"),
-        ("图", "发缝网底近景", "主图使用发缝/网底近景，标题和价格保持一致。"),
-        ("图", "买家秀评价", "主图或首屏突出真实评价/买家秀，标题和价格保持一致。"),
-        ("人", "发量焦虑", "链接文案面向发量焦虑用户，其他变量保持一致。"),
-        ("人", "遮白发", "链接文案面向遮白发用户，其他变量保持一致。"),
-        ("人", "担心假发感", "链接文案面向担心厚重不自然/假发感用户，其他变量保持一致。"),
-        ("场", "评论区询问链接", "承接抖音内容评论区询问链接的购买入口。"),
-        ("场", "色号咨询", "承接色号/发色匹配咨询，链接首屏先回答色号选择。"),
-        ("场", "购买入口", "承接找不到购买入口的问题，链接名和首屏突出下单路径。"),
-        ("性", "高颅顶", "卖点突出高颅顶效果，其他变量保持一致。"),
-        ("性", "遮白发", "卖点突出遮白发效果，其他变量保持一致。"),
-        ("性", "轻薄透明", "卖点突出轻薄透明和网底近景证明，其他变量保持一致。"),
-        ("性", "自然无感", "卖点突出自然无感和真人前后对比，其他变量保持一致。"),
-    ]
+    use_category_profile = category_profile if category_profile_has_rendering_config(category_profile) else None
+    if use_category_profile:
+        terms = category_link_terms(use_category_profile)
+        all_variants: list[tuple[str, str, str]] = []
+        for dimension, values in terms.items():
+            for value in values[:4]:
+                if dimension == "词":
+                    instruction = f"标题/链接名突出{value}，其他价格、主图和商品保持一致。"
+                elif dimension == "价":
+                    instruction = f"用{value}承接，和其他价格组做价格带对照。"
+                elif dimension == "图":
+                    instruction = f"主图或首屏突出{value}，标题和价格保持一致。"
+                elif dimension == "人":
+                    instruction = f"链接文案面向{value}，其他变量保持一致。"
+                elif dimension == "场":
+                    instruction = f"承接{value}场景，链接名和首屏突出对应下单路径。"
+                else:
+                    instruction = f"卖点突出{value}，其他变量保持一致。"
+                all_variants.append((dimension, value, instruction))
+    else:
+        all_variants = [
+            ("词", "高颅顶", "标题/链接名突出高颅顶，其他价格、主图和商品保持一致。"),
+            ("词", "遮白发", "标题/链接名突出遮白发，其他价格、主图和商品保持一致。"),
+            ("词", "裸感无边", "标题/链接名突出裸感无边，其他价格、主图和商品保持一致。"),
+            ("词", "轻薄自然", "标题/链接名突出轻薄自然，其他价格、主图和商品保持一致。"),
+            ("价", "自有低价承接款", "用自有低价款承接，和约 ¥199 标杆款做价格带对照。"),
+            ("价", "约 ¥199 标杆款", "用榜单约 ¥199 标杆价格做对照，主图和标题变量尽量保持一致。"),
+            ("图", "真人前后对比", "主图使用真人试戴前后对比，标题和价格保持一致。"),
+            ("图", "发缝网底近景", "主图使用发缝/网底近景，标题和价格保持一致。"),
+            ("图", "买家秀评价", "主图或首屏突出真实评价/买家秀，标题和价格保持一致。"),
+            ("人", "发量焦虑", "链接文案面向发量焦虑用户，其他变量保持一致。"),
+            ("人", "遮白发", "链接文案面向遮白发用户，其他变量保持一致。"),
+            ("人", "担心假发感", "链接文案面向担心厚重不自然/假发感用户，其他变量保持一致。"),
+            ("场", "评论区询问链接", "承接抖音内容评论区询问链接的购买入口。"),
+            ("场", "色号咨询", "承接色号/发色匹配咨询，链接首屏先回答色号选择。"),
+            ("场", "购买入口", "承接找不到购买入口的问题，链接名和首屏突出下单路径。"),
+            ("性", "高颅顶", "卖点突出高颅顶效果，其他变量保持一致。"),
+            ("性", "遮白发", "卖点突出遮白发效果，其他变量保持一致。"),
+            ("性", "轻薄透明", "卖点突出轻薄透明和网底近景证明，其他变量保持一致。"),
+            ("性", "自然无感", "卖点突出自然无感和真人前后对比，其他变量保持一致。"),
+        ]
     allowed = set(priority_dims or LINK_DIMENSION_DEFAULTS[:2])
     return [
         {
             "dimension": dimension,
-            "variableValue": value,
-            "linkListInstruction": instruction,
+            "variableValue": strip_old_category_terms(value, use_category_profile),
+            "linkListInstruction": strip_old_category_terms(instruction, use_category_profile),
         }
         for dimension, value, instruction in all_variants
-        if dimension in allowed
+        if dimension in allowed and strip_old_category_terms(value, use_category_profile)
     ]
 
 
@@ -1847,7 +2452,7 @@ def action_sections_from_presentation(action: dict[str, Any]) -> list[dict[str, 
     return sections
 
 
-def concrete_materials_from_text(text: str) -> list[str]:
+def concrete_materials_from_text(text: str, category_profile: dict[str, Any] | None = None) -> list[str]:
     materials: list[str] = []
     if "用户原话" in text or "评论" in text or "不同平台" in text:
         materials.append("跨平台用户原话/评论证据")
@@ -1864,13 +2469,8 @@ def concrete_materials_from_text(text: str) -> list[str]:
     if "真实使用场景" in text or "使用场景" in text:
         materials.append("真实使用场景")
     if ("缺视觉证据" in text or "视觉证明" in text or "证明素材" in text) and not materials:
-        materials.extend([
-            "真人试戴前后对比",
-            "发缝/网底近景",
-            "真实评价/买家秀",
-            "材质/轻薄工艺细节",
-        ])
-    return unique_strings(materials)
+        materials.extend(category_visual_proof_tasks(category_profile))
+    return unique_strings([strip_old_category_terms(item, category_profile) for item in materials if strip_old_category_terms(item, category_profile)])
 
 
 def material_source_text(card: dict[str, Any]) -> str:
@@ -1890,11 +2490,14 @@ def material_source_text(card: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
-def build_material_todos(action_cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def build_material_todos(
+    action_cards: list[dict[str, Any]],
+    category_profile: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
     grouped: dict[tuple[str, str], dict[str, Any]] = {}
     for card in action_cards:
         text = material_source_text(card)
-        materials = concrete_materials_from_text(text)
+        materials = concrete_materials_from_text(text, category_profile=category_profile)
         needs_material = (
             "需补" in str(card.get("status") or "")
             or "先补" in text
@@ -1907,7 +2510,8 @@ def build_material_todos(action_cards: list[dict[str, Any]]) -> list[dict[str, A
         opp_id = str(card.get("opportunityId") or "")
         if "视觉" in text or "主图" in text or "短视频" in text:
             title = "补视觉证明素材"
-            why = "用于证明自然、轻薄、遮白发和高颅顶效果，补完后再输出主图或短视频正式方案。"
+            proof_labels = "、".join(category_visual_proof_tasks(category_profile)[:4])
+            why = f"用于补齐{proof_labels or '核心卖点'}证明，补完后再输出主图或短视频正式方案。"
         elif "需求证据" in text or "口碑" in text:
             title = "补用户口碑和购买决策证据"
             why = "用于补强需求覆盖和购买决策判断，降低动作放大的不确定性。"
@@ -1931,6 +2535,68 @@ def build_material_todos(action_cards: list[dict[str, Any]]) -> list[dict[str, A
         item["text"] = f"{item.get('title')}：补{ '、'.join(materials) }；影响动作：{'、'.join(actions)}"
         out.append(item)
     return out
+
+
+def material_todos_from_hidden_action_cards(hidden_cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    grouped: dict[tuple[str, str], dict[str, Any]] = {}
+    for card in hidden_cards:
+        if not isinstance(card, dict):
+            continue
+        opp_id = first_text(card.get("opportunityId"))
+        if not opp_id:
+            continue
+        action_title = first_text(card.get("title"), default="动作卡")
+        materials = unique_strings([
+            *as_list(card.get("dataRequirements")),
+            *as_list(card.get("missingProofTasks")),
+            *concrete_materials_from_text(material_source_text(card)),
+        ])
+        if not materials:
+            materials = ["补齐该动作进入可执行状态所需的数据和证明材料"]
+        key = (opp_id, f"{action_title}：补齐后再执行")
+        item = grouped.setdefault(key, {
+            "opportunityId": opp_id,
+            "title": key[1],
+            "materials": [],
+            "impactActions": [],
+            "why": "该动作在动作质量评估中还未达到可立即执行或可先验证，先进入待补材料或基础诊断。",
+            "source": "action_quality_report",
+            "readiness": first_text(card.get("actionReadiness"), default="data_needed"),
+            "readinessReasons": unique_strings(card.get("readinessReasons")),
+        })
+        item["materials"] = unique_strings([*as_list(item.get("materials")), *materials])
+        item["impactActions"] = unique_strings([*as_list(item.get("impactActions")), action_title])
+
+    out: list[dict[str, Any]] = []
+    for item in grouped.values():
+        materials = as_list(item.get("materials"))
+        actions = as_list(item.get("impactActions"))
+        item["text"] = f"{item.get('title')}：补{'、'.join(materials)}；补完影响：{'、'.join(actions)}"
+        out.append(item)
+    return out
+
+
+def merge_material_todos(*groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    merged: dict[tuple[str, str], dict[str, Any]] = {}
+    for group in groups:
+        for item in group:
+            if not isinstance(item, dict):
+                continue
+            key = (first_text(item.get("opportunityId")), first_text(item.get("title")))
+            if key not in merged:
+                merged[key] = dict(item)
+                merged[key]["materials"] = unique_strings(item.get("materials"))
+                merged[key]["impactActions"] = unique_strings(item.get("impactActions"))
+                continue
+            merged[key]["materials"] = unique_strings([
+                *as_list(merged[key].get("materials")),
+                *as_list(item.get("materials")),
+            ])
+            merged[key]["impactActions"] = unique_strings([
+                *as_list(merged[key].get("impactActions")),
+                *as_list(item.get("impactActions")),
+            ])
+    return list(merged.values())
 
 
 def build_rating_basis(
@@ -1977,6 +2643,93 @@ def build_rating_basis(
             "dimensions": dims,
         })
     return out
+
+
+def build_score_explanation(
+    ranked_card: dict[str, Any],
+    optimizer_item: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    optimizer_item = optimizer_item if isinstance(optimizer_item, dict) else {}
+    base_trace = ranked_card.get("baseScoreTrace") if isinstance(ranked_card.get("baseScoreTrace"), dict) else {}
+    dimension_scores = base_trace.get("dimensionScores") if isinstance(base_trace.get("dimensionScores"), dict) else {}
+    dimension_weights = base_trace.get("dimensionWeights") if isinstance(base_trace.get("dimensionWeights"), dict) else {}
+    score = score_value(ranked_card)
+    raw_score = ranked_card.get("clientAdjustedWeightedScore")
+    score_source = "clientAdjustedWeightedScore"
+    if not isinstance(raw_score, (int, float)):
+        raw_score = ranked_card.get("baseWeightedScore")
+        score_source = "baseWeightedScore"
+    if not isinstance(raw_score, (int, float)):
+        raw_score = base_trace.get("weightedScore")
+        score_source = "baseScoreTrace.weightedScore"
+
+    dimensions: list[dict[str, Any]] = []
+    for key, value in dimension_scores.items():
+        if not isinstance(value, (int, float)):
+            continue
+        weight = dimension_weights.get(key)
+        contribution = float(value) * float(weight) if isinstance(weight, (int, float)) else None
+        dimensions.append({
+            "dimension": key,
+            "label": SCORE_DIMENSION_LABELS.get(key, key),
+            "score": score_percent(value),
+            "weight": weight,
+            "contribution": score_percent(contribution) if contribution is not None else None,
+            "text": (
+                f"{SCORE_DIMENSION_LABELS.get(key, key)}：{score_display(value)}"
+                + (f"，权重 {float(weight):.3g}" if isinstance(weight, (int, float)) else "")
+            ),
+        })
+
+    optimizer_trace = optimizer_item.get("scoreTrace") if isinstance(optimizer_item.get("scoreTrace"), dict) else {}
+    optimizer_scores = [
+        {
+            "dimension": key,
+            "label": OPTIMIZER_SCORE_LABELS.get(key, key),
+            "score": score_percent(value),
+            "text": f"{OPTIMIZER_SCORE_LABELS.get(key, key)}：{score_display(value)}",
+        }
+        for key, value in optimizer_trace.items()
+        if isinstance(value, (int, float))
+    ]
+    required_evidence = unique_strings([
+        *as_list(ranked_card.get("requiredEvidence")),
+        *as_list(optimizer_item.get("reverseEvidence")),
+    ])
+    low_dimensions = [
+        item for item in dimensions
+        if isinstance(item.get("score"), int) and item.get("score") < MIN_VISIBLE_OPPORTUNITY_SCORE
+    ]
+    threshold_gap = MIN_VISIBLE_OPPORTUNITY_SCORE - score if isinstance(score, int) else None
+    why = ""
+    if isinstance(score, int) and score < MIN_VISIBLE_OPPORTUNITY_SCORE:
+        low_labels = "、".join(item.get("label") for item in low_dimensions[:4] if item.get("label"))
+        proof_gaps = "、".join(required_evidence[:4])
+        why = (
+            f"本机会当前为{score}分，低于{MIN_VISIBLE_OPPORTUNITY_SCORE}分可见阈值"
+            + (f"，差{threshold_gap}分" if isinstance(threshold_gap, int) else "")
+            + (f"。主要拉低项：{low_labels}" if low_labels else "")
+            + (f"。需补证：{proof_gaps}" if proof_gaps else "")
+            + "。"
+        )
+    elif isinstance(score, int):
+        why = f"本机会当前为{score}分，达到{MIN_VISIBLE_OPPORTUNITY_SCORE}分可见阈值。"
+    return {
+        "displayScore": score,
+        "scoreSource": score_source,
+        "rawScore": raw_score,
+        "visibleThreshold": MIN_VISIBLE_OPPORTUNITY_SCORE,
+        "thresholdGap": threshold_gap,
+        "scoreBand": ranked_card.get("scoreBand"),
+        "scoreBandLabel": ranked_card.get("scoreBandLabel"),
+        "recommendationLabel": ranked_card.get("recommendationLabel"),
+        "decision": base_trace.get("decision"),
+        "rankingReason": business_clean(ranked_card.get("rankingReason")),
+        "why": why,
+        "dimensionScores": dimensions,
+        "optimizerScoreTrace": optimizer_scores,
+        "requiredEvidence": required_evidence,
+    }
 
 
 def rating_basis_by_opportunity(rating_basis: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -2088,6 +2841,7 @@ def missing_proof_tasks(
     conclusion: dict[str, Any],
     rating: dict[str, Any],
     chain: dict[str, Any],
+    category_profile: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     _, _, missing_signals = linked_signal_counts(chain)
     labels: list[str] = [signal_missing_label(signal) for signal in missing_signals]
@@ -2101,16 +2855,18 @@ def missing_proof_tasks(
     if not labels:
         labels = ["缺业务证据"]
 
+    visual_proof_items = category_visual_proof_tasks(category_profile)
+    visual_proof_text = "、".join(visual_proof_items[:3]) if visual_proof_items else "真实场景、结构近景和评价反馈"
     task_templates = {
         "缺视觉证明": {
             "title": "补视觉证明",
-            "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+            "what": f"补{visual_proof_text}。",
             "verify": "看主图点击、视频完播、收藏加购和咨询转化是否改善。",
             "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。",
         },
         "缺视觉证据": {
             "title": "补视觉证明",
-            "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+            "what": f"补{visual_proof_text}。",
             "verify": "看主图点击、视频完播、收藏加购和咨询转化是否改善。",
             "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。",
         },
@@ -2167,6 +2923,8 @@ def build_opportunity_groups(
     rating_basis: list[dict[str, Any]],
     chains: dict[str, dict[str, Any]],
     optimization_result: dict[str, Any] | None = None,
+    category_profile: dict[str, Any] | None = None,
+    ranked_cards: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     markets = market_by_opportunity(market)
     details = opportunity_detail_by_opportunity(opportunity_details)
@@ -2192,6 +2950,7 @@ def build_opportunity_groups(
         conclusion = conclusions_by_opp.get(opp_id, {})
         chain = chains.get(opp_id, {})
         rating = ratings.get(opp_id, {})
+        ranked = (ranked_cards or {}).get(opp_id, {})
         readiness, reasons = opportunity_readiness(conclusion, rating, chain)
         base = {
             "opportunityId": opp_id,
@@ -2205,6 +2964,8 @@ def build_opportunity_groups(
             "materialTodos": material_by_opp.get(opp_id, []),
             "blockedTodos": blocked_by_opp.get(opp_id, []),
         }
+        if ranked:
+            base["scoreExplanation"] = build_score_explanation(ranked)
         apply_visibility_fields(base)
         return base
 
@@ -2212,7 +2973,7 @@ def build_opportunity_groups(
         tasks = [task for task in as_list(item.get("missingProofTasks")) if isinstance(task, dict)]
         if tasks:
             return tasks
-        return missing_proof_tasks(conclusion, rating, chain)
+        return missing_proof_tasks(conclusion, rating, chain, category_profile)
 
     if isinstance(optimization_result, dict) and (
         optimization_result.get("validatedOpportunities")
@@ -2231,7 +2992,8 @@ def build_opportunity_groups(
             if not opp_id or opp_id not in conclusions_by_opp:
                 continue
             base = base_for(opp_id)
-            base["businessReadiness"] = "validated"
+            is_visible_formal = base.get("visibleInBusinessBrief") is True
+            base["businessReadiness"] = "validated" if is_visible_formal else "candidate_needs_proof"
             base["readinessReasons"] = unique_strings([item.get("reason"), *as_list(base.get("readinessReasons"))])
             base["title"] = business_clean(first_text(base["conclusion"].get("opportunityThemeDescription"), base["conclusion"].get("takeaway"), default="机会主题"))
             base["actionCards"] = action_by_opp.get(opp_id, [])
@@ -2247,7 +3009,22 @@ def build_opportunity_groups(
                 "reverseEvidence": unique_strings(item.get("reverseEvidence")),
                 "duplicateVariantIds": unique_strings(item.get("duplicateVariantIds")),
             }
-            validated.append(base)
+            ranked = (ranked_cards or {}).get(opp_id, {})
+            if ranked:
+                base["scoreExplanation"] = build_score_explanation(ranked, item)
+            if is_visible_formal:
+                validated.append(base)
+            else:
+                base["title"] = business_clean(first_text(base["title"], item.get("title"), default="待补证候选机会"))
+                base["readinessReasons"] = unique_strings([
+                    "低于70分可见阈值，暂不进入正式机会",
+                    *as_list(base.get("readinessReasons")),
+                    *unique_strings(item.get("reverseEvidence")),
+                ])
+                base["missingProofTasks"] = proof_tasks_from_optimization(item, base["conclusion"], base["ratingBasis"], chains.get(opp_id, {}))
+                base["reverseEvidence"] = unique_strings(item.get("reverseEvidence"))
+                base["actionCards"] = []
+                candidates.append(base)
 
         for item in as_list(optimization_result.get("candidateOpportunities")):
             if not isinstance(item, dict):
@@ -2334,14 +3111,26 @@ def build_opportunity_groups(
             "materialTodos": material_by_opp.get(opp_id, []),
             "blockedTodos": blocked_by_opp.get(opp_id, []),
         }
+        ranked = (ranked_cards or {}).get(opp_id, {})
+        if ranked:
+            base["scoreExplanation"] = build_score_explanation(ranked)
         if readiness == "validated":
             base["title"] = business_clean(first_text(conclusion.get("opportunityThemeDescription"), conclusion.get("takeaway"), default="机会主题"))
             base["actionCards"] = action_by_opp.get(opp_id, [])
-            validated.append(base)
+            apply_visibility_fields(base)
+            if base.get("visibleInBusinessBrief") is True:
+                validated.append(base)
+            else:
+                base["businessReadiness"] = "candidate_needs_proof"
+                base["readinessReasons"] = unique_strings(["低于70分可见阈值，暂不进入正式机会", *as_list(base.get("readinessReasons"))])
+                base["missingProofTasks"] = missing_proof_tasks(conclusion, rating, chain, category_profile)
+                base["actionCards"] = []
+                candidates.append(base)
         else:
             base["title"] = candidate_title(conclusion, chain)
-            base["missingProofTasks"] = missing_proof_tasks(conclusion, rating, chain)
+            base["missingProofTasks"] = missing_proof_tasks(conclusion, rating, chain, category_profile)
             base["actionCards"] = []
+            apply_visibility_fields(base)
             candidates.append(base)
     return {
         "validatedOpportunities": validated,
@@ -2537,34 +3326,41 @@ def build_business_brief(artifact_root: Path, translations: dict[str, Any]) -> d
     canvas_graph_path = artifact_root / "opportunity/reasoning_canvas_graph.json"
     canvas_view_path = artifact_root / "opportunity/reasoning_canvas_view.json"
     resolved_pack_path = artifact_root / "strategy/resolved_parameter_pack.json"
+    category_profile_path = artifact_root / "strategy/category_profile.json"
     candidate_cards_path = artifact_root / "insight/candidate_opportunity_cards.json"
     optimization_result_path = artifact_root / "insight/opportunity_optimization_result.json"
     lane_candidates_path = artifact_root / "insight/lane_opportunity_candidates.json"
     vector_matrix_path = artifact_root / "insight/opportunity_vector_matrix.json"
     lane_matrix_path = artifact_root / "insight/lane_evidence_matrix.json"
     quality_report_path = artifact_root / "evaluation/opportunity_quality_report.json"
-    optimization_is_current = file_is_current(
-        optimization_result_path,
-        [
-            candidate_cards_path,
-            score_gate_path,
-            card_report_path,
-            action_plan_path,
-            blueprint_path,
-            canvas_view_path,
-        ],
-    )
-
+    action_quality_report_path = artifact_root / "opportunity/action_quality_report.json"
+    action_candidate_matrix_path = artifact_root / "opportunity/action_candidate_matrix.json"
     score_gate = load_json_if_exists(score_gate_path)
+    optimization_is_current = bool(
+        optimization_result_path.exists()
+        and (
+            score_gate_references_optimizer(score_gate if isinstance(score_gate, dict) else {})
+            or file_is_current(
+                optimization_result_path,
+                [
+                    vector_matrix_path,
+                ],
+            )
+        )
+    )
     card_report = load_json_if_exists(card_report_path)
     action_plan = load_json_if_exists(action_plan_path)
     blueprint_doc = load_json_if_exists(blueprint_path)
     canvas_view = load_json_if_exists(canvas_view_path)
     resolved_pack = load_json_if_exists(resolved_pack_path)
+    category_profile = load_json_if_exists(category_profile_path)
     candidate_cards_doc = load_json_if_exists(candidate_cards_path)
     optimization_result = load_json_if_exists(optimization_result_path) if optimization_is_current else {}
+    action_quality_report = load_json_if_exists(action_quality_report_path)
+    action_candidate_matrix = load_json_if_exists(action_candidate_matrix_path)
     gap_labels = load_gap_labels()
     image_by_id, image_by_title = product_image_indexes(artifact_root)
+    product_by_id = product_catalog_index(artifact_root)
 
     ranked_list = sorted_ranked_cards(score_gate)
     ranked_by_id = {str(card.get("opportunityId")): card for card in ranked_list if card.get("opportunityId")}
@@ -2582,17 +3378,32 @@ def build_business_brief(artifact_root: Path, translations: dict[str, Any]) -> d
     action_specs = action_specs_by_opportunity(chains)
     handoffs = flatten_handoffs(action_plan)
     opportunity_details = build_opportunity_details(ranked_list, chains, canvases)
-    action_cards = normalize_action_cards_for_brief(
-        build_action_cards_from_canvas(ranked_list, canvases, chains),
-        handoffs,
-        resolved_pack if isinstance(resolved_pack, dict) else {},
-        blueprint_doc if isinstance(blueprint_doc, dict) else {},
+    action_cards, hidden_action_cards = build_action_cards_from_p2(
+        action_candidate_matrix if isinstance(action_candidate_matrix, dict) else {},
+        action_quality_report if isinstance(action_quality_report, dict) else {},
         contexts,
-        action_specs,
-        image_by_id,
-        image_by_title,
+        product_by_id,
+        category_profile if isinstance(category_profile, dict) else {},
     )
-    material_todos = build_material_todos(action_cards)
+    if not action_cards and not hidden_action_cards:
+        action_cards = normalize_action_cards_for_brief(
+            build_action_cards_from_canvas(ranked_list, canvases, chains),
+            handoffs,
+            resolved_pack if isinstance(resolved_pack, dict) else {},
+            blueprint_doc if isinstance(blueprint_doc, dict) else {},
+            contexts,
+            action_specs,
+            image_by_id,
+            image_by_title,
+        )
+        action_cards, hidden_action_cards = align_action_cards_with_action_quality(
+            action_cards,
+            action_quality_report if isinstance(action_quality_report, dict) else {},
+        )
+    material_todos = merge_material_todos(
+        build_material_todos(action_cards, category_profile if isinstance(category_profile, dict) else {}),
+        material_todos_from_hidden_action_cards(hidden_action_cards),
+    )
 
     one_line: list[dict[str, Any]] = []
     market: list[dict[str, Any]] = []
@@ -2701,6 +3512,8 @@ def build_business_brief(artifact_root: Path, translations: dict[str, Any]) -> d
         rating_basis,
         chains,
         optimization_result if isinstance(optimization_result, dict) else {},
+        category_profile if isinstance(category_profile, dict) else {},
+        ranked_by_id,
     )
 
     source_refs = {
@@ -2722,6 +3535,10 @@ def build_business_brief(artifact_root: Path, translations: dict[str, Any]) -> d
         source_refs["laneOpportunityCandidatesRef"] = "insight/lane_opportunity_candidates.json"
     if optimization_is_current and quality_report_path.exists():
         source_refs["opportunityQualityReportRef"] = "evaluation/opportunity_quality_report.json"
+    if action_quality_report_path.exists():
+        source_refs["actionQualityReportRef"] = "opportunity/action_quality_report.json"
+    if action_candidate_matrix_path.exists():
+        source_refs["actionCandidateMatrixRef"] = "opportunity/action_candidate_matrix.json"
 
     doc = {
         "schemaVersion": SCHEMA_VERSION,
@@ -2738,6 +3555,7 @@ def build_business_brief(artifact_root: Path, translations: dict[str, Any]) -> d
         "opportunityDetails": opportunity_details,
         "readyTodos": build_ready_todos(handoffs, chains, translations),
         "actionCards": action_cards,
+        "hiddenActionCards": hidden_action_cards,
         "blockedTodos": blocked_todos,
         "materialTodos": material_todos,
         "ratingBasis": rating_basis,
@@ -2753,7 +3571,7 @@ def render_markdown(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
     ]
     candidate_groups = [
         item for item in as_list(groups.get("candidateOpportunities"))
-        if isinstance(item, dict) and opportunity_group_visible(item)
+        if isinstance(item, dict)
     ]
     duplicate_groups = [
         item for item in as_list(groups.get("duplicateVariants"))
@@ -2874,6 +3692,33 @@ def render_markdown(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
         if lane_lines:
             lines.append("#### 标准赛道命中")
             lines.extend(lane_lines)
+        explanation = group.get("scoreExplanation") if isinstance(group.get("scoreExplanation"), dict) else {}
+        if explanation:
+            lines.append("#### 评分为什么是 36 分")
+            display_score = explanation.get("displayScore")
+            threshold = explanation.get("visibleThreshold")
+            if isinstance(display_score, int) and isinstance(threshold, int):
+                lines.append(f"- 当前分数：{display_score}分，低于{threshold}分可见阈值。")
+            if explanation.get("why"):
+                lines.append(f"- 评分解释：{explanation.get('why')}")
+            score_source = first_text(explanation.get("scoreSource"))
+            if score_source:
+                raw_score = explanation.get("rawScore")
+                raw_text = f"{float(raw_score):.4f}" if isinstance(raw_score, (int, float)) else first_text(raw_score)
+                lines.append(f"- 分数来源：{score_source}" + (f" = {raw_text}" if raw_text else ""))
+            dimension_lines = [item.get("text") for item in as_list(explanation.get("dimensionScores")) if isinstance(item, dict) and item.get("text")]
+            if dimension_lines:
+                lines.append("- 维度分：")
+                for item in dimension_lines:
+                    lines.append(f"  - {item}")
+            optimizer_lines = [item.get("text") for item in as_list(explanation.get("optimizerScoreTrace")) if isinstance(item, dict) and item.get("text")]
+            if optimizer_lines:
+                lines.append("- Optimizer 评分轨迹：")
+                for item in optimizer_lines:
+                    lines.append(f"  - {item}")
+            required = unique_strings(explanation.get("requiredEvidence"))
+            if required:
+                lines.append("- 拉低/待补证项：" + "、".join(required[:6]))
         framework = [row for row in as_list(conclusion.get("opportunityFramework")) if isinstance(row, dict)]
         if framework:
             focus_rows = [row for row in framework if row.get("label") in {"痛点陈述", "需求证据", "先验证什么"}]
@@ -2921,6 +3766,9 @@ def render_markdown(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
             lines.append("#### 机会框架")
             for row in framework:
                 lines.append(f"- {row.get('label')}：{row.get('value')}")
+        lines.append("")
+    if not conclusion_items and candidate_groups:
+        lines.append("- 暂无达到 70 分可见阈值的正式机会；本轮已有待补证候选机会，见下方候选区。")
         lines.append("")
     if candidate_groups:
         lines.extend(["", "## 待补证候选机会", ""])
@@ -3009,7 +3857,7 @@ def render_html(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
     ]
     candidate_groups = [
         item for item in as_list(groups.get("candidateOpportunities"))
-        if isinstance(item, dict) and opportunity_group_visible(item)
+        if isinstance(item, dict)
     ]
     duplicate_groups = [
         item for item in as_list(groups.get("duplicateVariants"))
@@ -3110,6 +3958,31 @@ def render_html(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
                 parts.append(f"<div class=\"field-row\"><dt>{e(label)}</dt><dd>{e(value)}</dd></div>")
         parts.append("</dl></div></section>")
         parts.append(render_lane_summary(conclusion))
+        explanation = group.get("scoreExplanation") if isinstance(group.get("scoreExplanation"), dict) else {}
+        if explanation:
+            parts.append("<section class=\"detail-row-card\"><h4 class=\"detail-row-title\">评分为什么是 36 分</h4><div class=\"detail-row-body\">")
+            parts.append("<dl class=\"field-list\">")
+            display_score = explanation.get("displayScore")
+            threshold = explanation.get("visibleThreshold")
+            if isinstance(display_score, int) and isinstance(threshold, int):
+                parts.append(f"<div class=\"field-row\"><dt>当前分数</dt><dd>{e(display_score)}分，低于{e(threshold)}分可见阈值。</dd></div>")
+            if explanation.get("why"):
+                parts.append(f"<div class=\"field-row\"><dt>评分解释</dt><dd>{e(explanation.get('why'))}</dd></div>")
+            score_source = first_text(explanation.get("scoreSource"))
+            if score_source:
+                raw_score = explanation.get("rawScore")
+                raw_text = f"{float(raw_score):.4f}" if isinstance(raw_score, (int, float)) else first_text(raw_score)
+                parts.append(f"<div class=\"field-row\"><dt>分数来源</dt><dd>{e(score_source + (' = ' + raw_text if raw_text else ''))}</dd></div>")
+            dimension_lines = [item.get("text") for item in as_list(explanation.get("dimensionScores")) if isinstance(item, dict) and item.get("text")]
+            if dimension_lines:
+                parts.append(f"<div class=\"field-row\"><dt>维度分</dt><dd>{e('；'.join(str(item) for item in dimension_lines))}</dd></div>")
+            optimizer_lines = [item.get("text") for item in as_list(explanation.get("optimizerScoreTrace")) if isinstance(item, dict) and item.get("text")]
+            if optimizer_lines:
+                parts.append(f"<div class=\"field-row\"><dt>Optimizer 轨迹</dt><dd>{e('；'.join(str(item) for item in optimizer_lines))}</dd></div>")
+            required = unique_strings(explanation.get("requiredEvidence"))
+            if required:
+                parts.append(f"<div class=\"field-row\"><dt>拉低/待补证项</dt><dd>{e('、'.join(required[:6]))}</dd></div>")
+            parts.append("</dl></div></section>")
         framework = [row for row in as_list(conclusion.get("opportunityFramework")) if isinstance(row, dict)]
         focus_rows = [row for row in framework if row.get("label") in {"痛点陈述", "需求证据", "先验证什么"}]
         if focus_rows:
@@ -3219,6 +4092,8 @@ def render_html(doc: dict[str, Any], phrases: dict[str, Any]) -> str:
     ]
     if conclusion_items:
         body.extend(render_conclusion_card(item, index) for index, item in enumerate(conclusion_items, start=1))
+    elif candidate_groups:
+        body.append(render_bullets(["暂无达到 70 分可见阈值的正式机会；本轮已有待补证候选机会，见下方候选区。"]))
     else:
         body.append(render_bullets([], "暂无结论"))
     body.append("</section>")
@@ -3339,6 +4214,97 @@ def assert_no_visible_tokens(text: str) -> None:
         raise ValueError(f"business brief visible copy leaked engineering token: {match.group(0)}")
 
 
+def build_brief_readability_report(doc: dict[str, Any]) -> dict[str, Any]:
+    action_cards = [card for card in as_list(doc.get("actionCards")) if isinstance(card, dict)]
+    groups = doc.get("opportunityGroups") if isinstance(doc.get("opportunityGroups"), dict) else {}
+    rendered_action_cards = [
+        card
+        for group in as_list(groups.get("validatedOpportunities"))
+        if isinstance(group, dict) and opportunity_group_visible(group)
+        for card in as_list(group.get("actionCards"))
+        if isinstance(card, dict)
+    ] or action_cards
+    hidden_cards = [card for card in as_list(doc.get("hiddenActionCards")) if isinstance(card, dict)]
+    material_todos = [item for item in as_list(doc.get("materialTodos")) if isinstance(item, dict)]
+    readiness_values = [
+        first_text(card.get("actionReadiness"), default="unclassified")
+        for card in [*rendered_action_cards, *hidden_cards]
+        if isinstance(card, dict)
+    ]
+    distribution = dict(Counter(readiness_values))
+    legacy_count = int(distribution.get(LEGACY_ACTION_READINESS) or 0)
+    blocked_or_data_visible = [
+        card for card in rendered_action_cards
+        if card.get("actionReadiness") in {"data_needed", "blocked"}
+    ]
+    standalone_visible = [
+        card for card in rendered_action_cards
+        if not first_text(card.get("opportunityId"))
+    ]
+    material_from_quality = [
+        item for item in material_todos
+        if item.get("source") == "action_quality_report"
+    ]
+    warnings: list[str] = []
+    if not doc.get("sourceRefs", {}).get("actionQualityReportRef"):
+        warnings.append("action_quality_report missing; business brief used legacy action-card rendering.")
+    if legacy_count:
+        warnings.append("Some action cards could not be matched to action quality report and remain in legacy compatibility mode.")
+
+    overall_pass = not blocked_or_data_visible and not standalone_visible
+    return {
+        "schemaVersion": SCHEMA_VERSION,
+        "phase": "TP-P2-5a-direct-p2-action-rendering",
+        "createdAt": now_iso(),
+        "sourceRefs": {
+            "businessBriefRef": "opportunity/business_brief.json",
+            **({"actionQualityReportRef": doc.get("sourceRefs", {}).get("actionQualityReportRef")} if doc.get("sourceRefs", {}).get("actionQualityReportRef") else {}),
+            **({"actionCandidateMatrixRef": doc.get("sourceRefs", {}).get("actionCandidateMatrixRef")} if doc.get("sourceRefs", {}).get("actionCandidateMatrixRef") else {}),
+        },
+        "visibleActionCardCount": len(rendered_action_cards),
+        "jsonActionCardCount": len(action_cards),
+        "hiddenActionCardCount": len(hidden_cards),
+        "blockedOrDataNeededInActionCardsCount": len(blocked_or_data_visible),
+        "standaloneActionLeakageCount": len(standalone_visible),
+        "materialTodoFromActionQualityCount": len(material_from_quality),
+        "actionReadinessDistribution": distribution,
+        "legacyNoActionQualityMatchCount": legacy_count,
+        "overallPass": overall_pass,
+        "warnings": warnings,
+    }
+
+
+def render_brief_readability_markdown(report: dict[str, Any]) -> str:
+    lines = [
+        "# Business Brief Readability Report",
+        "",
+        f"- phase: `{report.get('phase')}`",
+        f"- overallPass: `{report.get('overallPass')}`",
+        f"- visibleActionCardCount: `{report.get('visibleActionCardCount')}`",
+        f"- jsonActionCardCount: `{report.get('jsonActionCardCount')}`",
+        f"- hiddenActionCardCount: `{report.get('hiddenActionCardCount')}`",
+        f"- blockedOrDataNeededInActionCardsCount: `{report.get('blockedOrDataNeededInActionCardsCount')}`",
+        f"- standaloneActionLeakageCount: `{report.get('standaloneActionLeakageCount')}`",
+        f"- materialTodoFromActionQualityCount: `{report.get('materialTodoFromActionQualityCount')}`",
+        f"- legacyNoActionQualityMatchCount: `{report.get('legacyNoActionQualityMatchCount')}`",
+        "",
+        "## Readiness Distribution",
+        "",
+    ]
+    distribution = report.get("actionReadinessDistribution") if isinstance(report.get("actionReadinessDistribution"), dict) else {}
+    if distribution:
+        for key, value in distribution.items():
+            lines.append(f"- `{key}`: `{value}`")
+    else:
+        lines.append("- No classified action cards.")
+    warnings = as_list(report.get("warnings"))
+    if warnings:
+        lines.extend(["", "## Warnings", ""])
+        for warning in warnings:
+            lines.append(f"- {warning}")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact-root", required=True, type=Path)
@@ -3354,13 +4320,49 @@ def main(argv: list[str] | None = None) -> int:
     md = render_markdown(doc, phrases)
     html_text = render_html(doc, phrases)
     assert_no_visible_tokens(md + "\n" + html_text)
+    readability_report = build_brief_readability_report(doc)
+    readability_md = render_brief_readability_markdown(readability_report)
     out_dir = artifact_root / "opportunity"
+    with_lineage(
+        doc,
+        [
+            artifact_root / "opportunity/score_gate_result.json",
+            artifact_root / "opportunity/reasoning_card_report.json",
+            artifact_root / "opportunity/opportunity_action_plan.json",
+            artifact_root / "blueprints/execution_blueprint.json",
+            artifact_root / "opportunity/reasoning_canvas_graph.json",
+            artifact_root / "opportunity/reasoning_canvas_view.json",
+            artifact_root / "strategy/resolved_parameter_pack.json",
+            artifact_root / "insight/candidate_opportunity_cards.json",
+            artifact_root / "insight/opportunity_optimization_result.json",
+            artifact_root / "insight/lane_opportunity_candidates.json",
+            artifact_root / "insight/opportunity_vector_matrix.json",
+            artifact_root / "insight/lane_evidence_matrix.json",
+            artifact_root / "evaluation/opportunity_quality_report.json",
+            artifact_root / "opportunity/action_quality_report.json",
+            artifact_root / "opportunity/action_candidate_matrix.json",
+            args.label_map,
+        ],
+        artifact_root=artifact_root,
+    )
+    with_lineage(
+        readability_report,
+        [
+            artifact_root / "opportunity/action_quality_report.json",
+            args.label_map,
+        ],
+        artifact_root=artifact_root,
+    )
     write_json(out_dir / "business_brief.json", doc)
     write_text(out_dir / "business_brief.md", md)
     write_text(out_dir / "business_brief.html", html_text)
+    write_json(out_dir / "business_brief_readability_report.json", readability_report)
+    write_text(out_dir / "business_brief_readability_report.md", readability_md)
     print(f"OK  wrote {out_dir / 'business_brief.json'}")
     print(f"OK  wrote {out_dir / 'business_brief.md'}")
     print(f"OK  wrote {out_dir / 'business_brief.html'}")
+    print(f"OK  wrote {out_dir / 'business_brief_readability_report.json'}")
+    print(f"OK  wrote {out_dir / 'business_brief_readability_report.md'}")
     return 0
 
 

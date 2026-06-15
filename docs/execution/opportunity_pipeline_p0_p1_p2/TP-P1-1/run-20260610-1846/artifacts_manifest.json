@@ -1,0 +1,125 @@
+{
+  "taskId": "TP-P1-1",
+  "runId": "run-20260610-1846",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P1-1",
+  "startedAt": "2026-06-10T18:38:00+0800",
+  "completedAt": "2026-06-10T18:46:48+0800",
+  "changedFiles": [
+    "skills/shared/contracts/evidence_pack.py",
+    "skills/shared/contracts/__init__.py",
+    "skills/core/evidence-pack/scripts/build_evidence_pack.py",
+    "tests/test_evidence_pack_mapping.py",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_pack.json",
+    "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_quality_report.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "skills/shared/contracts/evidence_pack.py",
+      "sha256": "ceab3416d81952ab87e6b6eb8af45e7bbaba4bde0619a9fb2a23a8c1b8628ca3"
+    },
+    {
+      "path": "skills/shared/contracts/__init__.py",
+      "sha256": "f2fad3dfddbeac84cbd20e43db5bf388270d75e070a6ee6de798d5c9ea5b3674"
+    },
+    {
+      "path": "skills/core/evidence-pack/scripts/build_evidence_pack.py",
+      "sha256": "62f26c54c471f2701d62e1315ed5550dbd8546f2399c5c130be98cffb8227866"
+    },
+    {
+      "path": "tests/test_evidence_pack_mapping.py",
+      "sha256": "334382112c17a051d729bd455643eb5ac9b4ee75a36e48993f05a32047df5a9c"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_pack.json",
+      "sha256": "c0c9772c0d7d0a3c6d4f44a0d54b4c9a96b8fcb1b349208e8fc89fb6dab80c8a"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_quality_report.json",
+      "sha256": "5e30f77371481cb1a45df3d55ba46984442b06ac0fdd987cef123b6532515fc3"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py -q",
+      "status": "red_confirmed",
+      "summary": "3 failed, 14 passed before implementation"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py -q",
+      "status": "pass",
+      "summary": "17 passed after implementation"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m py_compile skills/shared/contracts/evidence_pack.py skills/core/evidence-pack/scripts/build_evidence_pack.py",
+      "status": "pass"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_evidence_pack.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass",
+      "summary": "evidenceBlockCount=3740"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_evidence_pack_mapping.py tests/test_evidence_pack_report.py tests/test_lineage_contract.py -q",
+      "status": "pass",
+      "summary": "26 passed"
+    }
+  ],
+  "metrics": {
+    "wig.semanticCoverage.fieldCoverageRate": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "wig.semanticCoverage.unclassifiedEvidenceCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.semanticCoverage.missingJoinKeyCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "wig.semanticCoverage.countClosure": {
+      "target": true,
+      "actual": true,
+      "status": "pass",
+      "formula": "3358 + 242 + 140 = 3740"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-persona-ingest-deferred",
+      "blocking": false,
+      "summary": "semantic mapper supports persona evidence, but real WIG persona aggregate ingestion is deferred to TP-P1-3"
+    },
+    {
+      "id": "gap-downstream-stale-after-evidencepack",
+      "blocking": false,
+      "summary": "downstream derived artifacts were not rebuilt in TP-P1-1"
+    },
+    {
+      "id": "gap-context-bucket-naming",
+      "blocking": false,
+      "summary": "context facts are included in proxyOnlyFactCount for TP-P1-1 closure; TP-P1-2 can split context metrics"
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P1-3-blocking",
+      "title": "Persona aggregate evidence ingestion",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-2-context-split",
+      "title": "Matrix-level context count split",
+      "blocking": false
+    },
+    {
+      "taskId": "TP-P1-refresh-downstream",
+      "title": "Rebuild derived chain after P1 fact boundary",
+      "blocking": false
+    }
+  ]
+}

@@ -13,11 +13,17 @@
   ],
   "outputs": [
     {"alias": "shelfManifest", "relativePath": "shelf/raw_shelf_manifest.json", "format": "json"},
+    {"alias": "keywordManifest", "relativePath": "keyword/raw_keyword_manifest.json", "format": "json"},
+    {"alias": "shelfCompletenessProbe", "relativePath": "shelf/probe/shelf_data_completeness_probe.json", "format": "json"},
     {"alias": "shelfCandidates", "relativePath": "shelf/shelf_evidence_candidates.json", "format": "json"},
-    {"alias": "shelfSnapshot", "relativePath": "shelf/shelf_market_snapshot.json", "format": "json"}
+    {"alias": "shelfSnapshot", "relativePath": "shelf/shelf_market_snapshot.json", "format": "json"},
+    {"alias": "shelfCompletenessProbeReport", "relativePath": "shelf/probe/shelf_data_completeness_probe.md", "format": "md"},
+    {"alias": "triggerKeywordRankingReport", "relativePath": "strategy/trigger_keyword_ranking_report.md", "format": "md"}
   ],
   "scripts": [
     {"name": "run-collection", "entry": "scripts/run_shelf_collection.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 300},
+    {"name": "run-keyword-intelligence", "entry": "scripts/run_dataapi_keyword_collection.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 300},
+    {"name": "probe-shelf-completeness", "entry": "scripts/probe_shelf_data_completeness.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 300},
     {"name": "build-candidates", "entry": "scripts/build_shelf_evidence_candidates.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60}
   ],
   "consumes": [],

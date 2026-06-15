@@ -1,0 +1,70 @@
+{
+  "taskId": "TP-E2E-2f",
+  "runId": "run-20260612-2050",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+  "startedAt": "2026-06-12T20:50:00+08:00",
+  "completedAt": "2026-06-12T20:50:00+08:00",
+  "changedFiles": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_runtime.json",
+    "tests/test_shelf_collection_runner_contract.py"
+  ],
+  "generatedArtifacts": [
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2050/artifacts_manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_collection_runner_contract.py::test_entryway_mat_dataapi_plan_uses_latest_completed_week -q",
+      "status": "passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_collection_runner_contract.py -q",
+      "status": "passed"
+    },
+    {
+      "command": "content-os/.venv/bin/python -m json.tool projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json",
+      "status": "passed"
+    },
+    {
+      "command": "content-os/.venv/bin/python -m json.tool projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_runtime.json",
+      "status": "passed"
+    }
+  ],
+  "metrics": {
+    "latestCompletedWeekPlanRate": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "weeklyToolDateRangeCoverageRate": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "liveWeeklyDataRerunStatus": {
+      "target": "success",
+      "actual": "not_run",
+      "status": "pending"
+    }
+  },
+  "hashes": {
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json": "cd1ec8cdb4d0fe07e3775566fa37e666708f17259e0db14e4d8e4b677441b85f",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_runtime.json": "8a6d13ae7d3d1f9246a6a36683046fab1bcb7a4a671fd80fdedffeaac34fb01a",
+    "tests/test_shelf_collection_runner_contract.py": "ea486e8e6977cfbafff43573c1608c43fb0113fec877dc0d8a039bf247d89fd8"
+  },
+  "gaps": [
+    "true DataAPI rerun not executed in this environment"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2g",
+    "TP-E2E-2h"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "overallPass": false,
+  "score": 60,
+  "issues": [
+    "opportunity_001: strong contentPotential must cite evidence",
+    "opportunity_001: visual evidence cannot be the only demandStrength support"
+  ],
+  "warnings": []
+}

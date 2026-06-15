@@ -30,6 +30,10 @@
       "jsonParseable": true,
       "contractIssues": []
     },
+    "opportunity_vector_matrix": {
+      "path": "insight/opportunity_vector_matrix.json",
+      "jsonParseable": true
+    },
     "opportunity_cards": {
       "path": "opportunity/opportunity_cards.json",
       "jsonParseable": true

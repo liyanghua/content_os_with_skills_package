@@ -1,0 +1,76 @@
+{
+  "taskId": "E2E-3",
+  "runId": "run-20260614-1021",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#E2E-3",
+  "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+  "startedAt": "2026-06-14T10:21:00+08:00",
+  "completedAt": "2026-06-14T10:21:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py",
+    "skills/core/opportunity-score-gate/scripts/build_score_gate_result.py",
+    "skills/core/opportunity-reasoning-report/scripts/validate_business_brief.py",
+    "tests/test_insight_findings.py",
+    "tests/test_opportunity_vector_optimizer.py",
+    "tests/test_opportunity_score_gate_contract.py",
+    "tests/test_business_brief_contract.py"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_pack.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/normalized_fact_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/insight_findings.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/lane_opportunity_candidates.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/opportunity_optimization_result.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/score_gate_result.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_candidate_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_quality_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/eval/run_eval_report.json"
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_insight_findings.py tests/test_opportunity_vector_optimizer.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_opportunity_score_gate_contract.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_business_brief_contract.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_evidence_pack.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-score-gate/scripts/build_score_gate_result.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/build_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --fixture-id entryway_mat",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/validate_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521"
+  ],
+  "metrics": {
+    "factRowCount": 1513,
+    "directDemandFactCount": 0,
+    "proxyOnlyFactCount": 1513,
+    "candidateOpportunityCount": 8,
+    "validatedOpportunityCount": 0,
+    "qualifiedOpportunityRate": 0.0,
+    "distinctOpportunityRate": 1.0,
+    "reverseEvidenceCoverageRate": 1.0,
+    "legacyCardDerivedCandidateRate": 0.0,
+    "actionCandidateCount": 0,
+    "actionReadyOpportunityRate": 0.0,
+    "standaloneActionLeakageCount": 0,
+    "oldCategoryTermLeakageCount": 0,
+    "inputFreshnessPass": false,
+    "artifactCoverageRate": 0.6364,
+    "schemaConformanceRate": 0.8333,
+    "businessBriefValidatorPass": true
+  },
+  "gaps": [
+    "directDemandFactCount=0",
+    "all facts are proxy-only",
+    "execution_blueprint missing because legacy reasoning signals are absent",
+    "opportunity_action_plan missing because blueprint is absent",
+    "category_profile missing lineage",
+    "evidence_pack missing required taskId"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3b",
+    "TP-E2E-3c",
+    "TP-E2E-3d",
+    "TP-E2E-3e"
+  ]
+}

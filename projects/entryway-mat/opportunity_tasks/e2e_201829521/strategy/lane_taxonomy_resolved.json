@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "opportunity-vector-optimizer",
+  "createdAt": "2026-06-15T02:38:48.460990+00:00",
+  "inputRefs": {
+    "categoryProfileRef": "strategy/category_profile.json",
+    "resolvedParameterPackRef": ""
+  },
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "industryId": "home_decor",
+    "industryName": "家居饰品"
+  },
+  "audienceLanes": [
+    {
+      "laneKey": "home_entry_household",
+      "laneType": "audienceLanes",
+      "label": "家用入户/玄关人群",
+      "terms": [
+        "家用",
+        "入户",
+        "进门",
+        "门口",
+        "玄关"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "rainy_muddy_household",
+      "laneType": "audienceLanes",
+      "label": "雨雪泥水清洁人群",
+      "terms": [
+        "雨天",
+        "湿鞋",
+        "泥",
+        "刮泥",
+        "吸水",
+        "除尘",
+        "耐脏"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "decor_quality_household",
+      "laneType": "audienceLanes",
+      "label": "颜值/高级感家居人群",
+      "terms": [
+        "高级感",
+        "轻奢",
+        "可爱",
+        "卡通",
+        "家居",
+        "装修"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    }
+  ],
+  "craftLanes": [
+    {
+      "laneKey": "pvc_washable_material",
+      "laneType": "craftLanes",
+      "label": "PVC/可擦洗材质",
+      "terms": [
+        "pvc",
+        "可擦",
+        "免洗",
+        "易清洗",
+        "可擦洗"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "silk_loop_scraping_material",
+      "laneType": "craftLanes",
+      "label": "丝圈/刮泥除尘结构",
+      "terms": [
+        "丝圈",
+        "刮泥",
+        "除尘",
+        "耐脏",
+        "蹭泥"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "rubber_anti_slip_backing",
+      "laneType": "craftLanes",
+      "label": "橡胶/防滑底结构",
+      "terms": [
+        "橡胶",
+        "防滑",
+        "底部",
+        "不移位",
+        "抓地"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "cuttable_size_fit",
+      "laneType": "craftLanes",
+      "label": "可裁剪/尺寸适配",
+      "terms": [
+        "可裁剪",
+        "尺寸",
+        "门缝",
+        "薄",
+        "不卡门"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    }
+  ],
+  "styleLanes": [
+    {
+      "laneKey": "minimal_durable_style",
+      "laneType": "styleLanes",
+      "label": "简约耐脏风格",
+      "terms": [
+        "简约",
+        "耐脏",
+        "灰色",
+        "深色",
+        "百搭"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "luxury_entry_style",
+      "laneType": "styleLanes",
+      "label": "高级感/轻奢入户风格",
+      "terms": [
+        "高级感",
+        "轻奢",
+        "别墅",
+        "高端",
+        "大气"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "cute_cartoon_style",
+      "laneType": "styleLanes",
+      "label": "可爱卡通风格",
+      "terms": [
+        "可爱",
+        "卡通",
+        "欢迎光临",
+        "图案"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    }
+  ],
+  "scenarioLanes": [
+    {
+      "laneKey": "entryway_door_scene",
+      "laneType": "scenarioLanes",
+      "label": "入户门/玄关进门场景",
+      "terms": [
+        "入户",
+        "门口",
+        "进门",
+        "玄关",
+        "门外",
+        "门内"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "wet_weather_scene",
+      "laneType": "scenarioLanes",
+      "label": "雨雪湿鞋吸水场景",
+      "terms": [
+        "雨天",
+        "湿鞋",
+        "吸水",
+        "防水",
+        "雪天"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "mud_dust_clean_scene",
+      "laneType": "scenarioLanes",
+      "label": "泥沙除尘耐脏场景",
+      "terms": [
+        "泥",
+        "刮泥",
+        "除尘",
+        "耐脏",
+        "脚底"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "bath_kitchen_extension_scene",
+      "laneType": "scenarioLanes",
+      "label": "浴室/厨房延展场景",
+      "terms": [
+        "浴室",
+        "卫生间",
+        "厨房",
+        "台阶"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    }
+  ],
+  "hairTypeLanes": [
+    {
+      "laneKey": "anti_slip_issue",
+      "laneType": "hairTypeLanes",
+      "label": "防滑安全问题",
+      "terms": [
+        "防滑",
+        "不移位",
+        "抓地",
+        "老人",
+        "儿童"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "water_absorption_issue",
+      "laneType": "hairTypeLanes",
+      "label": "吸水防湿问题",
+      "terms": [
+        "吸水",
+        "湿鞋",
+        "雨天",
+        "防水"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "mud_scraping_issue",
+      "laneType": "hairTypeLanes",
+      "label": "刮泥除尘问题",
+      "terms": [
+        "刮泥",
+        "除尘",
+        "泥沙",
+        "耐脏"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "door_clearance_issue",
+      "laneType": "hairTypeLanes",
+      "label": "门缝高度/不卡门问题",
+      "terms": [
+        "门缝",
+        "厚度",
+        "薄",
+        "不卡门",
+        "尺寸"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    },
+    {
+      "laneKey": "easy_clean_issue",
+      "laneType": "hairTypeLanes",
+      "label": "易清洁问题",
+      "terms": [
+        "易清洗",
+        "可擦",
+        "免洗",
+        "冲洗"
+      ],
+      "negativeTerms": [],
+      "examples": [],
+      "source": "categoryBootstrap"
+    }
+  ],
+  "quality": {
+    "fallbackUsed": [
+      "opportunityThemeTaxonomy",
+      "categoryBootstrap"
+    ],
+    "laneGroupCount": {
+      "audienceLanes": 3,
+      "craftLanes": 4,
+      "styleLanes": 3,
+      "scenarioLanes": 4,
+      "hairTypeLanes": 5
+    }
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "deebd5954d47b611da23d7014d5dbd689ac514271f36392e2b6a6d95ba48747b",
+        "generatedAt": "2026-06-15T02:38:24.341018+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/candidate_opportunity_cards.json",
+        "sha256": "5fbbf46853c2fc732e638f7f66b04506dc1cdcac5681fb5d45b42dee7dddfa25",
+        "generatedAt": "2026-06-14T05:39:27.428557+00:00",
+        "artifactType": "candidate_opportunity_cards"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "insight/opportunity_evaluation_matrix.json",
+        "sha256": "e8e000f6e6299f569ec49e8f61362e29f05d2248f4dc2cf8ff9c1391a9e088aa",
+        "generatedAt": "2026-06-14T05:39:27.429105+00:00",
+        "artifactType": "opportunity_evaluation_matrix"
+      },
+      {
+        "path": "opportunity/score_gate_result.json",
+        "sha256": "744445f4ea39c3f70a9dd4059d51a9ff2224d28358bd71450e003c1cd072f67f",
+        "generatedAt": "2026-06-14T05:40:34.430902+00:00",
+        "artifactType": "score_gate_result"
+      }
+    ]
+  }
+}

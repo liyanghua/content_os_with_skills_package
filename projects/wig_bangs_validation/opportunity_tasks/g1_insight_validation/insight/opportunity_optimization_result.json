@@ -2,18 +2,871 @@
   "schemaVersion": "0.1.0",
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-vector-optimizer",
-  "createdAt": "2026-06-09T08:33:53.750005+00:00",
+  "createdAt": "2026-06-11T01:24:55.953043+00:00",
   "inputRefs": {
     "opportunityVectorMatrixRef": "insight/opportunity_vector_matrix.json",
     "scoreGateResultRef": "opportunity/score_gate_result.json"
   },
   "validatedOpportunities": [
     {
-      "opportunityId": "opportunity_001",
+      "opportunityId": "lane_opportunity_purchase_entry",
       "opportunityVectorId": "ov_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "purchase_entry",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "内容种草后找不到明确购买入口_色号或可下单款式",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "unknown",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "purchase_entry",
+      "sourceMode": "lane_space_discovery",
+      "title": "购买入口需求：链接",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "内容种草后找不到明确购买入口、色号或可下单款式",
+      "verifiableAction": "先验证标题/链接名/评论区入口能否提升点击、咨询和加购。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users",
+        "young_style_tryout_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、白发问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "白发问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "white_hair_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_purchase_entry::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_purchase_entry::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_purchase_entry::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": []
+    },
+    {
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityVectorId": "ov_002",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "price_barrier",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "有购买意愿但对价格_平替和成交理由有顾虑",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "price_barrier",
+      "sourceMode": "lane_space_discovery",
+      "title": "价格顾虑：贵",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "有购买意愿但对价格、平替和成交理由有顾虑",
+      "verifiableAction": "先验证价格带、赠品和证明素材是否能降低咨询流失。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users",
+        "young_style_tryout_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、白发问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "白发问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "white_hair_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_price_barrier::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_price_barrier::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_price_barrier::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": []
+    },
+    {
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityVectorId": "ov_003",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "naturalness_quality",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "担心到手厚重_不自然_色差_闷油或佩戴不稳",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "visual_proof_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "naturalness_quality",
+      "sourceMode": "lane_space_discovery",
+      "title": "自然度与到手质量顾虑：自然、不自然、轻薄",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "担心到手厚重、不自然、色差、闷油或佩戴不稳",
+      "verifiableAction": "先补真人前后对比、发缝/网底近景和买家秀证明。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users",
+        "young_style_tryout_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、白发问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、仿真头皮"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "仿真头皮"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "白发问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "realistic_scalp_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "white_hair_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_naturalness_quality::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_naturalness_quality::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_naturalness_quality::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": []
+    },
+    {
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityVectorId": "ov_004",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "hair_problem",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "需要修饰发际线_头顶发缝_发量少或白发遮盖问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "visual_proof_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "hair_problem",
+      "sourceMode": "lane_space_discovery",
+      "title": "发量/发缝/遮白发问题：发际线、头顶、发缝",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+      "verifiableAction": "先验证发缝遮盖、高颅顶和遮白发视觉证明是否能承接咨询。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "young_style_tryout_users",
+        "white_hair_cover_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、八字刘海、高颅顶"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "年轻风格尝鲜人群",
+            "遮白发人群"
+          ],
+          "craftLanes": [
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "八字刘海",
+            "高颅顶"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少",
+            "白发问题"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "young_style_tryout_users",
+            "white_hair_cover_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "curtain_bangs_style",
+            "high_scalp_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue",
+            "white_hair_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_hair_problem::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_hair_problem::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_hair_problem::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": []
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "opportunityVectorId": "ov_006",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "high_scalp_white_hair",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "fully_covered"
+      },
+      "demandBucket": "legacy_recall_anchor",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "title": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
       "businessReadiness": "validated",
       "optimizationScore": 0.4978,
-      "reason": "证据链完整，作为本轮正式机会进入业务简报。",
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
       "scoreTrace": {
         "demand": 0.88,
         "trend": 0.76,
@@ -27,10 +880,14 @@
       "verifiableAction": "用端到端样本做转化验证",
       "audienceLaneKeys": [
         "hair_volume_anxiety_users",
-        "white_hair_cover_users"
+        "white_hair_cover_users",
+        "young_style_tryout_users"
       ],
       "scenarioLaneKeys": [
-        "purchase_entry_scene"
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
       ],
       "reverseEvidence": [
         "自有已覆盖：高颅顶、遮白发、裸感、无边",
@@ -44,15 +901,15 @@
         "displayRows": [
           {
             "label": "人群",
-            "value": "发量焦虑/防脱人群、遮白发人群"
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
           },
           {
             "label": "场景",
-            "value": "抖音评论区购买入口"
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
           },
           {
             "label": "发性/问题",
-            "value": "发缝/头顶问题、脱发/发量少"
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
           },
           {
             "label": "工艺",
@@ -60,7 +917,7 @@
           },
           {
             "label": "风格",
-            "value": "自然无感、空气刘海"
+            "value": "自然无感、空气刘海、高颅顶、八字刘海"
           }
         ],
         "missingLanes": [],
@@ -68,7 +925,8 @@
         "matchedLaneLabels": {
           "audienceLanes": [
             "发量焦虑/防脱人群",
-            "遮白发人群"
+            "遮白发人群",
+            "年轻风格尝鲜人群"
           ],
           "craftLanes": [
             "轻薄无边",
@@ -76,20 +934,27 @@
           ],
           "styleLanes": [
             "自然无感",
-            "空气刘海"
+            "空气刘海",
+            "高颅顶",
+            "八字刘海"
           ],
           "scenarioLanes": [
-            "抖音评论区购买入口"
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
           ],
           "hairTypeLanes": [
             "发缝/头顶问题",
-            "脱发/发量少"
+            "脱发/发量少",
+            "白发问题"
           ]
         },
         "matchedLaneKeys": {
           "audienceLanes": [
             "hair_volume_anxiety_users",
-            "white_hair_cover_users"
+            "white_hair_cover_users",
+            "young_style_tryout_users"
           ],
           "craftLanes": [
             "thin_invisible_edge_craft",
@@ -97,33 +962,314 @@
           ],
           "styleLanes": [
             "natural_invisible_style",
-            "air_bangs_style"
+            "air_bangs_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
           ],
           "scenarioLanes": [
-            "purchase_entry_scene"
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
           ],
           "hairTypeLanes": [
             "hair_parting_scalp_issue",
-            "hair_loss_volume_issue"
+            "hair_loss_volume_issue",
+            "white_hair_issue"
           ]
         }
       },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "opportunity_001::modify_product",
+          "actionType": "modify_product",
+          "reasonFromOpportunity": "自有商品承接优化/改品用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "已承接但转化、退款或评价存在弱项的自有 SKU；优先围绕高颅顶、遮白发、裸感",
+          "targetObjectIntent": "已承接但转化、退款或评价存在弱项的自有 SKU；优先围绕高颅顶、遮白发、裸感",
+          "requiredEvidenceRoles": [
+            "ownCoverageWeakness",
+            "purchaseBarrier",
+            "metricEvidence",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "把自有已覆盖方向从伪新机会转为承接优化",
+          "validationMetricIntent": "转化率、退款率、差评原因、客服咨询原因、复购/加购",
+          "exitCriteriaIntent": "评价/退款/客服弱项未定位前不放大；改后弱项不下降时停止",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_001::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕高颅顶、遮白发、裸感",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕高颅顶、遮白发、裸感",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_001::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕高颅顶、遮白发、裸感",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕高颅顶、遮白发、裸感",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
       "duplicateVariantIds": [
         "opportunity_002",
         "opportunity_003"
       ]
     }
   ],
-  "candidateOpportunities": [],
+  "candidateOpportunities": [
+    {
+      "opportunityId": "lane_opportunity_visual_proof",
+      "opportunityVectorId": "ov_005",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:visual_proof|audienceLaneKey:white_hair_cover_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要看到可信视觉证明后才愿意继续比较和下单|craftOrStyleLaneKey:realistic_scalp_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "visual_proof",
+        "audienceLaneKey": "white_hair_cover_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "需要看到可信视觉证明后才愿意继续比较和下单",
+        "craftOrStyleLaneKey": "realistic_scalp_craft",
+        "competitionGapType": "visual_proof_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "visual_proof",
+      "sourceMode": "lane_space_discovery",
+      "businessReadiness": "candidate_needs_proof",
+      "optimizationScore": 0.3328,
+      "reason": "证据链不完整，先进入待补证候选。",
+      "missingProofTasks": [
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        }
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据",
+        "仅有关键词/互动代理信号，不能证明已验证需求",
+        "缺用户原话需求证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "遮白发人群、发量焦虑/防脱人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、细软塌"
+          },
+          {
+            "label": "工艺",
+            "value": "仿真头皮、轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "高颅顶、自然无感"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "遮白发人群",
+            "发量焦虑/防脱人群"
+          ],
+          "craftLanes": [
+            "仿真头皮",
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "高颅顶",
+            "自然无感"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "细软塌"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "white_hair_cover_users",
+            "hair_volume_anxiety_users"
+          ],
+          "craftLanes": [
+            "realistic_scalp_craft",
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "high_scalp_style",
+            "natural_invisible_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "soft_flat_hair_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_visual_proof::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：需要看到可信视觉证明后才愿意继续比较和下单",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "blocked_by_low_score",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_visual_proof::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：需要看到可信视觉证明后才愿意继续比较和下单",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "blocked_by_low_score",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "missingIndependentLanes": [
+        "仅有关键词/互动代理信号，不能证明已验证需求",
+        "缺用户原话需求证据"
+      ]
+    }
+  ],
   "duplicateVariants": [
     {
       "opportunityId": "opportunity_002",
-      "opportunityVectorId": "ov_002",
+      "opportunityVectorId": "ov_007",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:emergent_d461361d|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:uncovered",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "emergent_d461361d",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "uncovered"
+      },
+      "demandBucket": "legacy_recall_anchor",
+      "sourceMode": "lane_enriched_from_candidate_cards",
       "title": "自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证",
       "businessReadiness": "duplicate_variant",
       "mergedIntoOpportunityId": "opportunity_001",
+      "mergedIntoOpportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
       "similarityScore": 1.0,
-      "reason": "与正式机会在需求、痛点、证据链或可执行动作上高度重叠，已合并为变体。",
+      "reason": "旧机会卡召回锚点与 lane-first 正式机会高度重叠，已合并为变体。",
       "missingProofTasks": [
         {
           "title": "补视觉证明",
@@ -163,15 +1309,15 @@
         "displayRows": [
           {
             "label": "人群",
-            "value": "发量焦虑/防脱人群、遮白发人群"
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
           },
           {
             "label": "场景",
-            "value": "抖音评论区购买入口"
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
           },
           {
             "label": "发性/问题",
-            "value": "发缝/头顶问题、脱发/发量少"
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
           },
           {
             "label": "工艺",
@@ -179,7 +1325,7 @@
           },
           {
             "label": "风格",
-            "value": "自然无感、空气刘海"
+            "value": "自然无感、空气刘海、高颅顶、八字刘海"
           }
         ],
         "missingLanes": [],
@@ -187,7 +1333,8 @@
         "matchedLaneLabels": {
           "audienceLanes": [
             "发量焦虑/防脱人群",
-            "遮白发人群"
+            "遮白发人群",
+            "年轻风格尝鲜人群"
           ],
           "craftLanes": [
             "轻薄无边",
@@ -195,20 +1342,27 @@
           ],
           "styleLanes": [
             "自然无感",
-            "空气刘海"
+            "空气刘海",
+            "高颅顶",
+            "八字刘海"
           ],
           "scenarioLanes": [
-            "抖音评论区购买入口"
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
           ],
           "hairTypeLanes": [
             "发缝/头顶问题",
-            "脱发/发量少"
+            "脱发/发量少",
+            "白发问题"
           ]
         },
         "matchedLaneKeys": {
           "audienceLanes": [
             "hair_volume_anxiety_users",
-            "white_hair_cover_users"
+            "white_hair_cover_users",
+            "young_style_tryout_users"
           ],
           "craftLanes": [
             "thin_invisible_edge_craft",
@@ -216,27 +1370,119 @@
           ],
           "styleLanes": [
             "natural_invisible_style",
-            "air_bangs_style"
+            "air_bangs_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
           ],
           "scenarioLanes": [
-            "purchase_entry_scene"
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
           ],
           "hairTypeLanes": [
             "hair_parting_scalp_issue",
-            "hair_loss_volume_issue"
+            "hair_loss_volume_issue",
+            "white_hair_issue"
           ]
         }
       },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "opportunity_002::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_002::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_002::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
       "overlapLanes": [
         "人群：发量焦虑/防脱人群",
         "人群：遮白发人群",
+        "人群：年轻风格尝鲜人群",
         "工艺：轻薄无边",
         "工艺：递针手织",
         "风格：自然无感",
         "风格：空气刘海",
+        "风格：高颅顶",
+        "风格：八字刘海",
         "场景：抖音评论区购买入口",
+        "场景：通勤快速出门",
+        "场景：职场",
+        "场景：旅行拍照",
         "发性/问题：发缝/头顶问题",
-        "发性/问题：脱发/发量少"
+        "发性/问题：脱发/发量少",
+        "发性/问题：白发问题"
       ],
       "missingIndependentLanes": [
         "人群缺独立差异证据",
@@ -248,12 +1494,27 @@
     },
     {
       "opportunityId": "opportunity_003",
-      "opportunityVectorId": "ov_003",
+      "opportunityVectorId": "ov_008",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:emergent_deae9237|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:uncovered",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "emergent_deae9237",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "uncovered"
+      },
+      "demandBucket": "legacy_recall_anchor",
+      "sourceMode": "lane_enriched_from_candidate_cards",
       "title": "自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景",
       "businessReadiness": "duplicate_variant",
       "mergedIntoOpportunityId": "opportunity_001",
+      "mergedIntoOpportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
       "similarityScore": 1.0,
-      "reason": "与正式机会在需求、痛点、证据链或可执行动作上高度重叠，已合并为变体。",
+      "reason": "旧机会卡召回锚点与 lane-first 正式机会高度重叠，已合并为变体。",
       "missingProofTasks": [
         {
           "title": "补趋势信号",
@@ -287,15 +1548,15 @@
         "displayRows": [
           {
             "label": "人群",
-            "value": "发量焦虑/防脱人群、遮白发人群"
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
           },
           {
             "label": "场景",
-            "value": "抖音评论区购买入口"
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
           },
           {
             "label": "发性/问题",
-            "value": "发缝/头顶问题、脱发/发量少"
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
           },
           {
             "label": "工艺",
@@ -303,7 +1564,7 @@
           },
           {
             "label": "风格",
-            "value": "自然无感、空气刘海"
+            "value": "自然无感、空气刘海、高颅顶、八字刘海"
           }
         ],
         "missingLanes": [],
@@ -311,7 +1572,8 @@
         "matchedLaneLabels": {
           "audienceLanes": [
             "发量焦虑/防脱人群",
-            "遮白发人群"
+            "遮白发人群",
+            "年轻风格尝鲜人群"
           ],
           "craftLanes": [
             "轻薄无边",
@@ -319,20 +1581,27 @@
           ],
           "styleLanes": [
             "自然无感",
-            "空气刘海"
+            "空气刘海",
+            "高颅顶",
+            "八字刘海"
           ],
           "scenarioLanes": [
-            "抖音评论区购买入口"
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
           ],
           "hairTypeLanes": [
             "发缝/头顶问题",
-            "脱发/发量少"
+            "脱发/发量少",
+            "白发问题"
           ]
         },
         "matchedLaneKeys": {
           "audienceLanes": [
             "hair_volume_anxiety_users",
-            "white_hair_cover_users"
+            "white_hair_cover_users",
+            "young_style_tryout_users"
           ],
           "craftLanes": [
             "thin_invisible_edge_craft",
@@ -340,27 +1609,119 @@
           ],
           "styleLanes": [
             "natural_invisible_style",
-            "air_bangs_style"
+            "air_bangs_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
           ],
           "scenarioLanes": [
-            "purchase_entry_scene"
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
           ],
           "hairTypeLanes": [
             "hair_parting_scalp_issue",
-            "hair_loss_volume_issue"
+            "hair_loss_volume_issue",
+            "white_hair_issue"
           ]
         }
       },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "opportunity_003::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_003::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_003::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
       "overlapLanes": [
         "人群：发量焦虑/防脱人群",
         "人群：遮白发人群",
+        "人群：年轻风格尝鲜人群",
         "工艺：轻薄无边",
         "工艺：递针手织",
         "风格：自然无感",
         "风格：空气刘海",
+        "风格：高颅顶",
+        "风格：八字刘海",
         "场景：抖音评论区购买入口",
+        "场景：通勤快速出门",
+        "场景：职场",
+        "场景：旅行拍照",
         "发性/问题：发缝/头顶问题",
-        "发性/问题：脱发/发量少"
+        "发性/问题：脱发/发量少",
+        "发性/问题：白发问题"
       ],
       "missingIndependentLanes": [
         "人群缺独立差异证据",
@@ -372,25 +1733,1835 @@
     }
   ],
   "rejectedOpportunities": [],
+  "opportunities": [
+    {
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityVectorId": "ov_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "purchase_entry",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "内容种草后找不到明确购买入口_色号或可下单款式",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "unknown",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "purchase_entry",
+      "sourceMode": "lane_space_discovery",
+      "title": "购买入口需求：链接",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "内容种草后找不到明确购买入口、色号或可下单款式",
+      "verifiableAction": "先验证标题/链接名/评论区入口能否提升点击、咨询和加购。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users",
+        "young_style_tryout_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、白发问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "白发问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "white_hair_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_purchase_entry::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_purchase_entry::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_purchase_entry::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：内容种草后找不到明确购买入口、色号或可下单款式",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": [],
+      "status": "validated"
+    },
+    {
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityVectorId": "ov_002",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "price_barrier",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "有购买意愿但对价格_平替和成交理由有顾虑",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "price_barrier",
+      "sourceMode": "lane_space_discovery",
+      "title": "价格顾虑：贵",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "有购买意愿但对价格、平替和成交理由有顾虑",
+      "verifiableAction": "先验证价格带、赠品和证明素材是否能降低咨询流失。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users",
+        "young_style_tryout_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、白发问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "白发问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "white_hair_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_price_barrier::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_price_barrier::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_price_barrier::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：有购买意愿但对价格、平替和成交理由有顾虑",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": [],
+      "status": "validated"
+    },
+    {
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityVectorId": "ov_003",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "naturalness_quality",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "担心到手厚重_不自然_色差_闷油或佩戴不稳",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "visual_proof_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "naturalness_quality",
+      "sourceMode": "lane_space_discovery",
+      "title": "自然度与到手质量顾虑：自然、不自然、轻薄",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "担心到手厚重、不自然、色差、闷油或佩戴不稳",
+      "verifiableAction": "先补真人前后对比、发缝/网底近景和买家秀证明。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users",
+        "young_style_tryout_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、白发问题、脱发/发量少"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、仿真头皮"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "仿真头皮"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "白发问题",
+            "脱发/发量少"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "realistic_scalp_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "white_hair_issue",
+            "hair_loss_volume_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_naturalness_quality::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_naturalness_quality::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_naturalness_quality::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：担心到手厚重、不自然、色差、闷油或佩戴不稳",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": [],
+      "status": "validated"
+    },
+    {
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityVectorId": "ov_004",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "hair_problem",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "需要修饰发际线_头顶发缝_发量少或白发遮盖问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "visual_proof_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "hair_problem",
+      "sourceMode": "lane_space_discovery",
+      "title": "发量/发缝/遮白发问题：发际线、头顶、发缝",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.3628,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.4,
+        "trend": 0.3,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.4,
+        "ownDifferentiationUpside": 1.0,
+        "actionFeasibility": 0.5,
+        "reverseEvidencePenalty": 0.625
+      },
+      "painJob": "需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+      "verifiableAction": "先验证发缝遮盖、高颅顶和遮白发视觉证明是否能承接咨询。",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "young_style_tryout_users",
+        "white_hair_cover_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、八字刘海、高颅顶"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "年轻风格尝鲜人群",
+            "遮白发人群"
+          ],
+          "craftLanes": [
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "八字刘海",
+            "高颅顶"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少",
+            "白发问题"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "young_style_tryout_users",
+            "white_hair_cover_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "curtain_bangs_style",
+            "high_scalp_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue",
+            "white_hair_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_hair_problem::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_hair_problem::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_hair_problem::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：需要修饰发际线、头顶发缝、发量少或白发遮盖问题",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": [],
+      "status": "validated"
+    },
+    {
+      "opportunityId": "opportunity_001",
+      "opportunityVectorId": "ov_006",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "high_scalp_white_hair",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "fully_covered"
+      },
+      "demandBucket": "legacy_recall_anchor",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "title": "自然轻薄刘海补发片·高颅顶遮白发：在已覆盖高颅顶+遮白发基础上，补遮发缝并用端到端样本做转化验证",
+      "businessReadiness": "validated",
+      "optimizationScore": 0.4978,
+      "reason": "该候选具备直接需求证据和标准 lane 支撑，作为本轮正式机会进入优化结果。",
+      "scoreTrace": {
+        "demand": 0.88,
+        "trend": 0.76,
+        "keywordProxy": 0.5973,
+        "competitionGap": 0.64,
+        "ownDifferentiationUpside": 0.19999999999999996,
+        "actionFeasibility": 0.75,
+        "reverseEvidencePenalty": 0.75
+      },
+      "painJob": "找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+      "verifiableAction": "用端到端样本做转化验证",
+      "audienceLaneKeys": [
+        "hair_volume_anxiety_users",
+        "white_hair_cover_users",
+        "young_style_tryout_users"
+      ],
+      "scenarioLaneKeys": [
+        "purchase_entry_scene",
+        "commute_fast_out_scene",
+        "workplace_scene",
+        "travel_photo_scene"
+      ],
+      "reverseEvidence": [
+        "自有已覆盖：高颅顶、遮白发、裸感、无边",
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "递针手织"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "空气刘海",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少",
+            "白发问题"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "hand_tied_ventilation_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "air_bangs_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue",
+            "white_hair_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "opportunity_001::modify_product",
+          "actionType": "modify_product",
+          "reasonFromOpportunity": "自有商品承接优化/改品用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "已承接但转化、退款或评价存在弱项的自有 SKU；优先围绕高颅顶、遮白发、裸感",
+          "targetObjectIntent": "已承接但转化、退款或评价存在弱项的自有 SKU；优先围绕高颅顶、遮白发、裸感",
+          "requiredEvidenceRoles": [
+            "ownCoverageWeakness",
+            "purchaseBarrier",
+            "metricEvidence",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "把自有已覆盖方向从伪新机会转为承接优化",
+          "validationMetricIntent": "转化率、退款率、差评原因、客服咨询原因、复购/加购",
+          "exitCriteriaIntent": "评价/退款/客服弱项未定位前不放大；改后弱项不下降时停止",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_001::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕高颅顶、遮白发、裸感",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕高颅顶、遮白发、裸感",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_001::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕高颅顶、遮白发、裸感",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕高颅顶、遮白发、裸感",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "duplicateVariantIds": [
+        "opportunity_002",
+        "opportunity_003"
+      ],
+      "status": "validated"
+    },
+    {
+      "opportunityId": "lane_opportunity_visual_proof",
+      "opportunityVectorId": "ov_005",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:visual_proof|audienceLaneKey:white_hair_cover_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要看到可信视觉证明后才愿意继续比较和下单|craftOrStyleLaneKey:realistic_scalp_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "visual_proof",
+        "audienceLaneKey": "white_hair_cover_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "需要看到可信视觉证明后才愿意继续比较和下单",
+        "craftOrStyleLaneKey": "realistic_scalp_craft",
+        "competitionGapType": "visual_proof_gap",
+        "ownCoverageState": "unknown"
+      },
+      "demandBucket": "visual_proof",
+      "sourceMode": "lane_space_discovery",
+      "businessReadiness": "candidate_needs_proof",
+      "optimizationScore": 0.3328,
+      "reason": "证据链不完整，先进入待补证候选。",
+      "missingProofTasks": [
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        }
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺需求信号",
+        "缺趋势信号",
+        "缺视觉证明",
+        "缺货架承接证据",
+        "仅有关键词/互动代理信号，不能证明已验证需求",
+        "缺用户原话需求证据"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "遮白发人群、发量焦虑/防脱人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、细软塌"
+          },
+          {
+            "label": "工艺",
+            "value": "仿真头皮、轻薄无边"
+          },
+          {
+            "label": "风格",
+            "value": "高颅顶、自然无感"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "遮白发人群",
+            "发量焦虑/防脱人群"
+          ],
+          "craftLanes": [
+            "仿真头皮",
+            "轻薄无边"
+          ],
+          "styleLanes": [
+            "高颅顶",
+            "自然无感"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "细软塌"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "white_hair_cover_users",
+            "hair_volume_anxiety_users"
+          ],
+          "craftLanes": [
+            "realistic_scalp_craft",
+            "thin_invisible_edge_craft"
+          ],
+          "styleLanes": [
+            "high_scalp_style",
+            "natural_invisible_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "soft_flat_hair_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "lane_opportunity_visual_proof::main_image_spec",
+          "actionType": "main_image_spec",
+          "reasonFromOpportunity": "主图/视觉证明素材用于验证：需要看到可信视觉证明后才愿意继续比较和下单",
+          "targetObjectHint": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "targetObjectIntent": "自有商品主图、真人试戴素材或视觉证明任务；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "requiredEvidenceRoles": [
+            "visualProof",
+            "purchaseBarrier",
+            "ownCoverage",
+            "competitorBenchmark"
+          ],
+          "expectedBusinessEffect": "降低假发感、厚重、不自然等购买顾虑",
+          "validationMetricIntent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+          "exitCriteriaIntent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+          "readinessSeed": "blocked_by_low_score",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "lane_opportunity_visual_proof::detail_page_builder",
+          "actionType": "detail_page_builder",
+          "reasonFromOpportunity": "详情页证明顺序用于验证：需要看到可信视觉证明后才愿意继续比较和下单",
+          "targetObjectHint": "自有商品详情页 9 图/9 模块证明顺序；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "targetObjectIntent": "自有商品详情页 9 图/9 模块证明顺序；优先围绕遮白发人群、发量焦虑/防脱人群、仿真头皮",
+          "requiredEvidenceRoles": [
+            "purchaseBarrier",
+            "visualProof",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "补齐从痛点到购买决策的证明链",
+          "validationMetricIntent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+          "exitCriteriaIntent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+          "readinessSeed": "blocked_by_low_score",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "missingIndependentLanes": [
+        "仅有关键词/互动代理信号，不能证明已验证需求",
+        "缺用户原话需求证据"
+      ],
+      "status": "candidate_needs_proof"
+    },
+    {
+      "opportunityId": "opportunity_002",
+      "opportunityVectorId": "ov_007",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:emergent_d461361d|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:uncovered",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "emergent_d461361d",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "uncovered"
+      },
+      "demandBucket": "legacy_recall_anchor",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "title": "自然轻薄刘海补发片·想购买到轻薄的片但找不到…：补齐想购买到轻薄的片但找不到…的专属需求证据，并在趋势上升期做内容裂变验证",
+      "businessReadiness": "duplicate_variant",
+      "mergedIntoOpportunityId": "opportunity_001",
+      "mergedIntoOpportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "similarityScore": 1.0,
+      "reason": "旧机会卡召回锚点与 lane-first 正式机会高度重叠，已合并为变体。",
+      "missingProofTasks": [
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补视觉证明",
+          "what": "补真人试戴前后对比、发缝/网底近景、真实评价/买家秀。",
+          "verify": "看点击、收藏、加购、咨询和成交是否改善。",
+          "unlocks": "主图、详情页、短视频和内容脚本的强证明版本。"
+        },
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        }
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺视觉证明",
+        "缺货架承接证据",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "递针手织"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "空气刘海",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少",
+            "白发问题"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "hand_tied_ventilation_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "air_bangs_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue",
+            "white_hair_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "opportunity_002::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_002::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_002::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_data",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "overlapLanes": [
+        "人群：发量焦虑/防脱人群",
+        "人群：遮白发人群",
+        "人群：年轻风格尝鲜人群",
+        "工艺：轻薄无边",
+        "工艺：递针手织",
+        "风格：自然无感",
+        "风格：空气刘海",
+        "风格：高颅顶",
+        "风格：八字刘海",
+        "场景：抖音评论区购买入口",
+        "场景：通勤快速出门",
+        "场景：职场",
+        "场景：旅行拍照",
+        "发性/问题：发缝/头顶问题",
+        "发性/问题：脱发/发量少",
+        "发性/问题：白发问题"
+      ],
+      "missingIndependentLanes": [
+        "人群缺独立差异证据",
+        "工艺缺独立差异证据",
+        "风格缺独立差异证据",
+        "场景缺独立差异证据",
+        "发性/问题缺独立差异证据"
+      ],
+      "status": "duplicate_variant"
+    },
+    {
+      "opportunityId": "opportunity_003",
+      "opportunityVectorId": "ov_008",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:emergent_deae9237|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:uncovered",
+      "identityComponents": {
+        "categoryId": "50023285",
+        "demandClusterId": "emergent_deae9237",
+        "audienceLaneKey": "hair_volume_anxiety_users",
+        "scenarioLaneKey": "purchase_entry_scene",
+        "hairProblemLaneKey": "hair_parting_scalp_issue",
+        "painJobFingerprint": "找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题",
+        "craftOrStyleLaneKey": "thin_invisible_edge_craft",
+        "competitionGapType": "price_gap",
+        "ownCoverageState": "uncovered"
+      },
+      "demandBucket": "legacy_recall_anchor",
+      "sourceMode": "lane_enriched_from_candidate_cards",
+      "title": "自然轻薄刘海补发片·视觉承诺可服务真实需求但…：补齐视觉承诺可服务真实需求但…的专属需求证据，并用真人近景内容承接需求场景",
+      "businessReadiness": "duplicate_variant",
+      "mergedIntoOpportunityId": "opportunity_001",
+      "mergedIntoOpportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "similarityScore": 1.0,
+      "reason": "旧机会卡召回锚点与 lane-first 正式机会高度重叠，已合并为变体。",
+      "missingProofTasks": [
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        },
+        {
+          "title": "补趋势信号",
+          "what": "补行业关键词 7D、月环比、同比或榜单变化。",
+          "verify": "确认是否连续增长而不是单点内容热度。",
+          "unlocks": "内容放大、链接裂变和新品/改品验证。"
+        },
+        {
+          "title": "补货架承接证据",
+          "what": "补竞品/自有商品标题、主图、价格带、销量和评价承接对照。",
+          "verify": "确认该主题是否已有成交承接。",
+          "unlocks": "标题首屏、详情页和链接分流测试。"
+        }
+      ],
+      "reverseEvidence": [
+        "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+        "缺趋势信号",
+        "缺货架承接证据",
+        "缺少电商详情页Q&A购买决策数据",
+        "缺少复购率和用户评论数据",
+        "缺少YoY同比数据",
+        "部分speedType=3商品MoM数据缺失"
+      ],
+      "laneSummary": {
+        "displayRows": [
+          {
+            "label": "人群",
+            "value": "发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群"
+          },
+          {
+            "label": "场景",
+            "value": "抖音评论区购买入口、通勤快速出门、职场、旅行拍照"
+          },
+          {
+            "label": "发性/问题",
+            "value": "发缝/头顶问题、脱发/发量少、白发问题"
+          },
+          {
+            "label": "工艺",
+            "value": "轻薄无边、递针手织"
+          },
+          {
+            "label": "风格",
+            "value": "自然无感、空气刘海、高颅顶、八字刘海"
+          }
+        ],
+        "missingLanes": [],
+        "proxyOnlyLanes": [],
+        "matchedLaneLabels": {
+          "audienceLanes": [
+            "发量焦虑/防脱人群",
+            "遮白发人群",
+            "年轻风格尝鲜人群"
+          ],
+          "craftLanes": [
+            "轻薄无边",
+            "递针手织"
+          ],
+          "styleLanes": [
+            "自然无感",
+            "空气刘海",
+            "高颅顶",
+            "八字刘海"
+          ],
+          "scenarioLanes": [
+            "抖音评论区购买入口",
+            "通勤快速出门",
+            "职场",
+            "旅行拍照"
+          ],
+          "hairTypeLanes": [
+            "发缝/头顶问题",
+            "脱发/发量少",
+            "白发问题"
+          ]
+        },
+        "matchedLaneKeys": {
+          "audienceLanes": [
+            "hair_volume_anxiety_users",
+            "white_hair_cover_users",
+            "young_style_tryout_users"
+          ],
+          "craftLanes": [
+            "thin_invisible_edge_craft",
+            "hand_tied_ventilation_craft"
+          ],
+          "styleLanes": [
+            "natural_invisible_style",
+            "air_bangs_style",
+            "high_scalp_style",
+            "curtain_bangs_style"
+          ],
+          "scenarioLanes": [
+            "purchase_entry_scene",
+            "commute_fast_out_scene",
+            "workplace_scene",
+            "travel_photo_scene"
+          ],
+          "hairTypeLanes": [
+            "hair_parting_scalp_issue",
+            "hair_loss_volume_issue",
+            "white_hair_issue"
+          ]
+        }
+      },
+      "verifiableActionCandidates": [
+        {
+          "actionIntentId": "opportunity_003::link_fission",
+          "actionType": "link_fission",
+          "reasonFromOpportunity": "链接裂变/分流测试用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "trendProxy",
+            "verifiedDemand",
+            "ownCoverage",
+            "metricEvidence",
+            "reverseEvidence"
+          ],
+          "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力",
+          "validationMetricIntent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+          "exitCriteriaIntent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_003::title_optimizer",
+          "actionType": "title_optimizer",
+          "reasonFromOpportunity": "标题/首屏表达优化用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "trendProxy",
+            "ownCoverage",
+            "competitorBenchmark",
+            "metricEvidence"
+          ],
+          "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率",
+          "validationMetricIntent": "点击率、搜索进店率、加购率、咨询率",
+          "exitCriteriaIntent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        },
+        {
+          "actionIntentId": "opportunity_003::content_script",
+          "actionType": "content_script",
+          "reasonFromOpportunity": "内容种草脚本框架用于验证：找不到合适款式或购买入口、需要遮白发但不想牺牲自然感、需要修饰发缝/发量问题",
+          "targetObjectHint": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "targetObjectIntent": "XHS/DY 内容脚本框架、镜头证明任务和购买入口表达；优先围绕发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群",
+          "requiredEvidenceRoles": [
+            "verifiedDemand",
+            "scenarioPreference",
+            "contentExpressionPreference",
+            "visualProof"
+          ],
+          "expectedBusinessEffect": "用用户语言和场景提高种草到购买入口的转化",
+          "validationMetricIntent": "完播率、互动率、评论购买询问、链接点击率",
+          "exitCriteriaIntent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+          "readinessSeed": "needs_proof",
+          "sourceDimensionRefs": [
+            "demandCluster",
+            "scenarioPersona",
+            "painJob",
+            "competitionGap",
+            "ownCoverage",
+            "reverseEvidence"
+          ]
+        }
+      ],
+      "overlapLanes": [
+        "人群：发量焦虑/防脱人群",
+        "人群：遮白发人群",
+        "人群：年轻风格尝鲜人群",
+        "工艺：轻薄无边",
+        "工艺：递针手织",
+        "风格：自然无感",
+        "风格：空气刘海",
+        "风格：高颅顶",
+        "风格：八字刘海",
+        "场景：抖音评论区购买入口",
+        "场景：通勤快速出门",
+        "场景：职场",
+        "场景：旅行拍照",
+        "发性/问题：发缝/头顶问题",
+        "发性/问题：脱发/发量少",
+        "发性/问题：白发问题"
+      ],
+      "missingIndependentLanes": [
+        "人群缺独立差异证据",
+        "工艺缺独立差异证据",
+        "风格缺独立差异证据",
+        "场景缺独立差异证据",
+        "发性/问题缺独立差异证据"
+      ],
+      "status": "duplicate_variant"
+    }
+  ],
   "metrics": {
-    "opportunityCount": 3,
-    "laneCandidateCount": 3,
-    "validatedOpportunityCount": 1,
-    "candidateOpportunityCount": 0,
+    "opportunityCount": 8,
+    "laneCandidateCount": 8,
+    "validatedOpportunityCount": 5,
+    "candidateOpportunityCount": 1,
     "duplicateVariantCount": 2,
     "rejectedOpportunityCount": 0,
-    "visibleOpportunityCount": 1,
-    "duplicateOpportunityRate": 0.6667,
-    "duplicateByLaneOverlapRate": 0.6667,
+    "visibleOpportunityCount": 6,
+    "duplicateOpportunityRate": 0.25,
+    "duplicateByLaneOverlapRate": 0.25,
+    "validDistinctOpportunityCount": 5,
+    "validatedOpportunityWithCandidateRate": 1.0,
+    "distinctOpportunityRate": 1.0,
+    "qualifiedOpportunityRate": 0.625,
+    "legacyCardDerivedCandidateRate": 0.375,
+    "laneSpaceDiscoveryCandidateCount": 5,
+    "distinctOpportunityIdentityCount": 8,
+    "validOpportunityIdentityKeys": [
+      "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered"
+    ],
+    "reverseEvidenceCoverageRate": 1.0,
+    "reverseEvidenceAttachedRate": 1.0,
+    "reverseEvidenceShouldHaveCount": 8,
+    "reverseEvidenceAttachedCount": 8,
+    "reverseEvidenceMissingCount": 0,
+    "reverseEvidenceShouldHaveIds": [
+      "lane_opportunity_purchase_entry",
+      "lane_opportunity_price_barrier",
+      "lane_opportunity_naturalness_quality",
+      "lane_opportunity_hair_problem",
+      "lane_opportunity_visual_proof",
+      "opportunity_001",
+      "opportunity_002",
+      "opportunity_003"
+    ],
+    "reverseEvidenceAttachedIds": [
+      "lane_opportunity_purchase_entry",
+      "lane_opportunity_price_barrier",
+      "lane_opportunity_naturalness_quality",
+      "lane_opportunity_hair_problem",
+      "lane_opportunity_visual_proof",
+      "opportunity_001",
+      "opportunity_002",
+      "opportunity_003"
+    ],
+    "reverseEvidenceMissingIds": [],
+    "reverseCoverageConsistencyPass": true,
     "ownCoverageFalseOpportunityCount": 1,
-    "proxyOnlyCandidateCount": 0,
-    "validatedLaneCoverageRate": 0.3333
+    "proxyOnlyCandidateCount": 1,
+    "validatedLaneCoverageRate": 0.625
   },
   "quality": {
     "overallPass": true,
     "issues": [],
     "warnings": [
       "重复机会已降级为变体"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "af481952a3b901d135f73ce57212e590bd31005f8944b0879465ea8625f7efe5",
+        "generatedAt": "2026-06-10T11:25:47.710310+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/candidate_opportunity_cards.json",
+        "sha256": "4b8f25b4d730aaa9c0a55d6273b131cff2f374cfb213170da79bf1b91ea45c3a",
+        "generatedAt": "2026-06-08T05:28:41.851923+00:00",
+        "artifactType": "candidate_opportunity_cards"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "dfb50f7ff3d4ee04eea16cbb44827dcba900a76f6d1285cf85847e5b51493a3f",
+        "generatedAt": "2026-06-09T02:43:17.367326+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/resolved_parameter_pack.json",
+        "sha256": "3a0fe04c3b6055dc34084fcf0a72d4303fc3c455685ad116adb6c3a3bfdf69b8",
+        "generatedAt": "2026-06-09T02:45:15.611007+00:00",
+        "artifactType": "resolved_parameter_pack"
+      },
+      {
+        "path": "insight/opportunity_evaluation_matrix.json",
+        "sha256": "2a14c563075452009ef56d8e11f121a6e5d66fbb2cbf4cca09cf85d8a95b840f",
+        "generatedAt": "2026-06-07T14:21:26.899810+00:00",
+        "artifactType": "opportunity_evaluation_matrix"
+      },
+      {
+        "path": "opportunity/score_gate_result.json",
+        "sha256": "c3304ea84d72d7f51e837619b0a6a49fd52ca5fdb3d7310d696a101a0f2284ee",
+        "generatedAt": "2026-06-10T08:38:08.791190+00:00",
+        "artifactType": "score_gate_result"
+      }
     ]
   }
 }

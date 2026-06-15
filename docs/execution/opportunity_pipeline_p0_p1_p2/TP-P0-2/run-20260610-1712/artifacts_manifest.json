@@ -1,0 +1,90 @@
+{
+  "taskId": "TP-P0-2",
+  "runId": "run-20260610-1712",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P0-2",
+  "startedAt": "2026-06-10T17:12:00+0800",
+  "completedAt": "2026-06-10T17:24:12+0800",
+  "changedFiles": [
+    "skills/shared/eval/metrics_schema.py",
+    "skills/shared/eval/scripts/build_run_eval_report.py",
+    "tests/test_run_eval_freshness_gate.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+      "sha256": "8be15fc6feb3c24da2d37d6779b466850c11c2633c9e097bc200b8a8da9a5904"
+    },
+    {
+      "path": "projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/run_eval_report.json",
+      "sha256": "7884a3870bc215f23b577a35a9fbf9aeeda91d37d2bc6687875f6466415b4e97"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m py_compile skills/shared/eval/metrics_schema.py skills/shared/eval/scripts/build_run_eval_report.py tests/test_run_eval_freshness_gate.py",
+      "status": "pass"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_run_eval_freshness_gate.py -q",
+      "status": "pass",
+      "summary": "5 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_run_eval_freshness_gate.py tests/test_lineage_contract.py -q",
+      "status": "pass",
+      "summary": "8 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation --fixture-id wig",
+      "status": "pass",
+      "summary": "freshness pass; overallPass=false from non-scope L0/L2"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/kids-desk-mat/opportunity_tasks/opp-20260528-001 --fixture-id children_desk_mat",
+      "status": "pass",
+      "summary": "freshness pass; overallPass=false from non-scope L0/L1/L2"
+    }
+  ],
+  "metrics": {
+    "wig.inputFreshnessPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "wig.staleArtifactCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    },
+    "children_desk_mat.inputFreshnessPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "children_desk_mat.staleArtifactCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-overall-pass-non-scope",
+      "blocking": false,
+      "summary": "run_eval_report overallPass remains false from existing L0/L1/L2 issues, not freshness"
+    },
+    {
+      "id": "gap-northstar-not-available-envelope",
+      "blocking": false,
+      "summary": "No current NorthStar aggregate schema node; freshness gate is exposed as top-level fields and verdict"
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "future-l2-northstar-freshness-gate",
+      "title": "NorthStar aggregate maps inputFreshnessPass=false to not_available",
+      "blocking": false
+    }
+  ]
+}

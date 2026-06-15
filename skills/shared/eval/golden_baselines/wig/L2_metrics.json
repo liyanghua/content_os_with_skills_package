@@ -9,7 +9,12 @@
     "rejectedOpportunityCount": 0,
     "duplicateOpportunityRate": 0.6667,
     "duplicateByLaneOverlapRate": 0.6667,
-    "reverseEvidenceAttachedRate": 0.0,
+    "reverseEvidenceCoverageRate": 1.0,
+    "reverseEvidenceAttachedRate": 1.0,
+    "reverseEvidenceShouldHaveCount": 3,
+    "reverseEvidenceAttachedCount": 3,
+    "reverseEvidenceMissingCount": 0,
+    "reverseCoverageConsistencyPass": true,
     "ownCoverageFalseOpportunityCount": 1,
     "proxyOnlyCandidateCount": 0
   },
@@ -28,7 +33,7 @@
     ]
   },
   "laneGranularity": {
-    "laneCoverageRate": 0.1429,
+    "laneCoverageRate": 0.1364,
     "validatedLaneCoverageRate": 0.3333,
     "laneCandidateCount": 3
   },

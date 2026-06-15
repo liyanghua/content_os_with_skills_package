@@ -1,0 +1,1520 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "opportunity-reasoning-report",
+  "artifactType": "opportunity_insight_report",
+  "createdAt": "2026-06-15T01:35:17.275858+00:00",
+  "category": {
+    "categoryName": "入户地垫",
+    "categoryId": "201829521",
+    "industryName": "家居饰品"
+  },
+  "inputRefs": {
+    "opportunityStandardGateRef": "opportunity/opportunity_standard_gate.json",
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "actionQualityReportRef": "opportunity/action_quality_report.json",
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+    "insightFindingsRef": "insight/insight_findings.json",
+    "categoryProfileRef": "strategy/category_profile.json"
+  },
+  "summary": {
+    "formalOpportunityCount": 0,
+    "dataNeededOpportunityCount": 10,
+    "sceneHypothesisCount": 0,
+    "businessConclusion": "当前没有达到正式机会门槛的机会；这些场景不是正式机会，应作为待补证机会候选继续验证。"
+  },
+  "scoreExplanation": {
+    "lowestVisibleScore": 36,
+    "scoreBand": "low",
+    "optimizerTitle": "购买入口需求：链接",
+    "painJob": "用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+    "scoreTrace": {
+      "demand": 0.4,
+      "trend": 0.3,
+      "keywordProxy": 0.5973,
+      "competitionGap": 0.4,
+      "ownDifferentiationUpside": 1.0,
+      "actionFeasibility": 0.5,
+      "reverseEvidencePenalty": 0.625
+    },
+    "reverseEvidence": [
+      "目标类目行业关键词为空，趋势关键词需使用上级类目代理",
+      "缺需求信号",
+      "缺趋势信号",
+      "缺视觉证明",
+      "缺货架承接证据"
+    ],
+    "gateReason": "10 个场景仍是 data_needed，缺自有/竞品承接证明和对象边界时，不应进入正式机会展示。"
+  },
+  "opportunityCandidates": [
+    {
+      "gateEntryId": "opportunity_gate_001",
+      "sceneCandidateId": "scene_candidate_001",
+      "sceneTitle": "新家装修/玄关软装用户 × 入户门/玄关进门场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_002",
+      "sceneCandidateId": "scene_candidate_002",
+      "sceneTitle": "新家装修/玄关软装用户 × 雨雪湿鞋吸水场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_003",
+      "sceneCandidateId": "scene_candidate_003",
+      "sceneTitle": "颜值氛围型家居用户 × 入户门/玄关进门场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_004",
+      "sceneCandidateId": "scene_candidate_004",
+      "sceneTitle": "颜值氛围型家居用户 × 雨雪湿鞋吸水场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_005",
+      "sceneCandidateId": "scene_candidate_005",
+      "sceneTitle": "浴室/湿区防滑吸水用户 × 入户门/玄关进门场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_006",
+      "sceneCandidateId": "scene_candidate_006",
+      "sceneTitle": "浴室/湿区防滑吸水用户 × 雨雪湿鞋吸水场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_007",
+      "sceneCandidateId": "scene_candidate_007",
+      "sceneTitle": "宠物家庭入户清洁用户 × 入户门/玄关进门场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_008",
+      "sceneCandidateId": "scene_candidate_008",
+      "sceneTitle": "宠物家庭入户清洁用户 × 雨雪湿鞋吸水场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_009",
+      "sceneCandidateId": "scene_candidate_009",
+      "sceneTitle": "雨雪泥沙清洁用户 × 入户门/玄关进门场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    },
+    {
+      "gateEntryId": "opportunity_gate_010",
+      "sceneCandidateId": "scene_candidate_010",
+      "sceneTitle": "雨雪泥沙清洁用户 × 雨雪湿鞋吸水场景",
+      "gateStatus": "data_needed",
+      "fiveFactorPassScore": 0.9,
+      "missingForOpportunity": [
+        "补我方与竞品的证明/表达差异拆解"
+      ],
+      "factorSummary": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110"
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "evidenceRefs": [
+            "ev_02636",
+            "ev_02639",
+            "ev_02638",
+            "ev_02640",
+            "ev_02637"
+          ],
+          "factRefs": [
+            "fact_02636",
+            "fact_02639",
+            "fact_02638",
+            "fact_02640",
+            "fact_02637"
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "partial",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "proxy",
+          "specificity": "category_or_supply_level",
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146"
+          ],
+          "missing": [
+            "补我方与竞品的证明/表达差异拆解"
+          ]
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "evidenceRefs": [
+            "ev_02641",
+            "ev_02642"
+          ],
+          "factRefs": [
+            "fact_02641",
+            "fact_02642",
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008"
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "evidenceRefs": [
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016"
+          ],
+          "factRefs": [
+            "ev_02641",
+            "ev_02642",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012"
+          ],
+          "missing": []
+        }
+      },
+      "businessInterpretation": "不是正式机会，当前应作为待补证机会候选推进验证"
+    }
+  ],
+  "actionReadinessSummary": {
+    "metrics": {
+      "actionReadyOpportunityRate": 1.0,
+      "actionSpecificityRate": 0.3333,
+      "targetObjectSpecificityRate": 1.0,
+      "validationMetricCoverageRate": 1.0,
+      "missingDataExplicitRate": 0.0,
+      "reusedRationaleRate": 0.0,
+      "standaloneActionLeakageCount": 0,
+      "actionEvidenceOverlapRate": 0.6667
+    },
+    "actions": [
+      {
+        "actionId": "lane_opportunity_purchase_entry::link_fission",
+        "actionType": "link_fission",
+        "actionTypeLabel": "链接分流测试",
+        "readiness": "action_ready",
+        "readinessLabel": "可立即行动",
+        "actionSpecificityStatus": "action_specific",
+        "validationMetric": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "exitCriteria": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向"
+      },
+      {
+        "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+        "actionType": "title_optimizer",
+        "actionTypeLabel": "标题与首屏表达优化",
+        "readiness": "action_ready",
+        "readinessLabel": "可立即行动",
+        "actionSpecificityStatus": "needs_action_specific_proof",
+        "validationMetric": "点击率、搜索进店率、加购率、咨询率",
+        "exitCriteria": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大"
+      },
+      {
+        "actionId": "lane_opportunity_purchase_entry::content_script",
+        "actionType": "content_script",
+        "actionTypeLabel": "内容种草脚本",
+        "readiness": "action_ready",
+        "readinessLabel": "可立即行动",
+        "actionSpecificityStatus": "needs_action_specific_proof",
+        "validationMetric": "完播率、互动率、评论购买询问、链接点击率",
+        "exitCriteria": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大"
+      }
+    ]
+  },
+  "quality": {
+    "oldCategoryTermLeakageCount": 0,
+    "proxyOnlyOpportunityViolationCount": 0,
+    "sourceGateAvailable": true
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "opportunity/opportunity_standard_gate.json",
+        "sha256": "21c6ee253cb5954d9788088ecc3441468a416ce00b97bd3f131b864612ec2ac4",
+        "generatedAt": "2026-06-15T01:35:08.710082+00:00",
+        "artifactType": "opportunity_standard_gate"
+      },
+      {
+        "path": "insight/opportunity_optimization_result.json",
+        "sha256": "e4b93f24fc2896c10b08754905a27904d5224acdc7740171ebfacc0913ade562",
+        "generatedAt": "2026-06-15T01:34:43.551219+00:00",
+        "artifactType": "opportunity_optimization_result"
+      },
+      {
+        "path": "opportunity/action_quality_report.json",
+        "sha256": "1ff3fd967c931753b6ceeb6ec3c8b7cf8edfa4353b3df53a1af1b0851b722acb",
+        "generatedAt": "2026-06-15T01:34:57.260583+00:00",
+        "artifactType": "action_quality_report"
+      },
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "eb0fc08b1d63a8bc1c24b81edcea8c07f4c2232e8b432eb97dd1f5ccadba9070",
+        "generatedAt": "2026-06-15T01:34:57.259559+00:00",
+        "artifactType": "action_candidate_matrix"
+      },
+      {
+        "path": "insight/insight_findings.json",
+        "sha256": "48935f72486c512e2806744430116911aebc805486b77e4976183ef1e33f2b49",
+        "generatedAt": "2026-06-15T01:34:43.513716+00:00",
+        "artifactType": "insight_findings"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      }
+    ]
+  }
+}

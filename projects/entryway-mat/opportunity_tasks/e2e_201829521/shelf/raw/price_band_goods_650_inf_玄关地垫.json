@@ -1,0 +1,49 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 10,
+    "totalNum": 1,
+    "result": [
+      {
+        "num_total": "3",
+        "category_name": "入户地垫",
+        "keywords": "高级\n新款\n门口",
+        "pay_buyers": "8",
+        "business_date": "2026-05-01",
+        "previous_uv_value": null,
+        "is_top_300": "0",
+        "conver_rate_previous_pay": null,
+        "last_month_rank": null,
+        "sales_revenue": "2328.00",
+        "by_order": "1",
+        "shop_url": "http://shop392632750.taobao.com",
+        "rank": "175",
+        "sales_ratio": "0.0000",
+        "visual_analysis": "通过大面积温润的中性色调与盛开的丝绸感繁花图案，营造出极强的“归家仪式感”与“身份向往”，将原本廉价的揩脚垫提升至家居软装艺术品的高度。",
+        "sycm_rank": "175",
+        "goods_name": "德国KGL入户门地垫轻奢高级进门玄关门入门垫脚垫防滑免打理地毯",
+        "goods_url": "https://item.taobao.com/item.htm?id=965911909511&mi_id=WvSRwbcyck7uNkZoHCE4b6DA0M36NTkPxhXQ02Qg17Wb4conWrjHg7HpIImr-O0cwAbyPfj0j06C7-LjlDy_9A",
+        "sycm_last_rank": null,
+        "shop_region": "福建泉州",
+        "goods_id": "965911909511",
+        "brand_name": "KGL",
+        "previous_customer_unit_price": null,
+        "unit_price": "776.00",
+        "shop_name": "德国knx高奢馆",
+        "sales_revenue_month_month": null,
+        "data_source": "sycm",
+        "visitors": "250 ~ 500",
+        "max_price": "99999",
+        "min_price": "650",
+        "sales_revenue_yearonyear": null,
+        "first_sale_date": null,
+        "selling_point": "防滑除尘、刮沙耐磨、免打理。强调“轻奢高级感”与“德国KGL品质”，解决入户玄关处的洁净与美学统一问题。",
+        "ai_goods_keywords": "\n\n玄关地垫\n\n \n入门地垫\n\n \n丝圈地垫\n\n",
+        "goods_img": "https://img.alicdn.com/bao/uploaded/i3/2210214303057/O1CN01l5JlPA1YS9r9phe5G_!!2210214303057.jpg",
+        "cid": "201829521"
+      }
+    ]
+  }
+}

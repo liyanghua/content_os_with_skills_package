@@ -10,6 +10,13 @@ class OptimizationMetrics:
     candidateOpportunityCount: int = 0
     duplicateOpportunityRate: float = 0.0
     duplicateByLaneOverlapRate: float = 0.0
+    reverseEvidenceCoverageRate: float = 0.0
+    validatedOpportunityWithCandidateRate: float = 0.0
+    reverseEvidenceAttachedRate: float = 0.0
+    reverseEvidenceShouldHaveCount: int = 0
+    reverseEvidenceAttachedCount: int = 0
+    reverseEvidenceMissingCount: int = 0
+    reverseCoverageConsistencyPass: bool | None = None
     ownCoverageFalseOpportunityCount: int = 0
     proxyOnlyCandidateCount: int = 0
     duplicateVariantCount: int = 0

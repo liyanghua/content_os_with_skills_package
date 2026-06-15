@@ -1,0 +1,14 @@
+{
+  "taskId": "",
+  "runId": "",
+  "status": "planned",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#",
+  "startedAt": "",
+  "completedAt": "",
+  "changedFiles": [],
+  "generatedArtifacts": [],
+  "commands": [],
+  "metrics": {},
+  "gaps": [],
+  "derivedTaskPackages": []
+}

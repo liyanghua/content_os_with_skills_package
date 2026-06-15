@@ -1,0 +1,56 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "result": [
+      {
+        "max_price": "60",
+        "category_name": "入户地垫",
+        "min_price": "0",
+        "sales_revenue": "8775721.65",
+        "business_date": "2026-05-01",
+        "cid": "201829521"
+      },
+      {
+        "max_price": "130",
+        "category_name": "入户地垫",
+        "min_price": "60",
+        "sales_revenue": "5986113.28",
+        "business_date": "2026-05-01",
+        "cid": "201829521"
+      },
+      {
+        "max_price": "245",
+        "category_name": "入户地垫",
+        "min_price": "130",
+        "sales_revenue": "4259970.17",
+        "business_date": "2026-05-01",
+        "cid": "201829521"
+      },
+      {
+        "max_price": "420",
+        "category_name": "入户地垫",
+        "min_price": "245",
+        "sales_revenue": "1723002.68",
+        "business_date": "2026-05-01",
+        "cid": "201829521"
+      },
+      {
+        "max_price": "650",
+        "category_name": "入户地垫",
+        "min_price": "420",
+        "sales_revenue": "874236.28",
+        "business_date": "2026-05-01",
+        "cid": "201829521"
+      },
+      {
+        "max_price": null,
+        "category_name": "入户地垫",
+        "min_price": "650",
+        "sales_revenue": "786094.54",
+        "business_date": "2026-05-01",
+        "cid": "201829521"
+      }
+    ]
+  }
+}

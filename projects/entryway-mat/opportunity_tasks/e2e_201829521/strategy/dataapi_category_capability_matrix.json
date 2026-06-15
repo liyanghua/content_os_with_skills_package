@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "0.1.0",
+  "artifactType": "dataapi_category_capability_matrix",
+  "runId": "run-20260612-1439",
+  "status": "planned_not_called",
+  "generatedAt": "2026-06-12T14:39:00+08:00",
+  "category": {
+    "categoryName": "入户地垫",
+    "categoryId": "201829521",
+    "industryId": "home_decor"
+  },
+  "capabilities": [
+    {
+      "capabilityId": "category_profile",
+      "targetArtifact": "strategy/category_profile.json",
+      "status": "manual_bootstrap_pending_dataapi",
+      "requiredBefore": "E2E-2"
+    },
+    {
+      "capabilityId": "keyword_ranking",
+      "targetArtifact": "strategy/trigger_keyword_plan.json",
+      "status": "planned_not_called",
+      "requiredBefore": "E2E-2"
+    },
+    {
+      "capabilityId": "social_persona",
+      "targetArtifact": "persona/context evidence",
+      "status": "optional_planned_not_called",
+      "proofBoundary": "context_only"
+    },
+    {
+      "capabilityId": "hot_and_speed_goods",
+      "targetArtifact": "shelf/raw/*.json",
+      "status": "planned_not_called",
+      "requiredBefore": "E2E-3"
+    },
+    {
+      "capabilityId": "price_band",
+      "targetArtifact": "shelf evidence",
+      "status": "planned_not_called",
+      "requiredBefore": "E2E-3"
+    },
+    {
+      "capabilityId": "own_goods",
+      "targetArtifact": "own coverage evidence",
+      "status": "blocked_by_own_boundary_review",
+      "requiredBefore": "E2E-3"
+    },
+    {
+      "capabilityId": "reviews_and_qa",
+      "targetArtifact": "direct or reverse evidence if available",
+      "status": "planned_not_called",
+      "requiredBefore": "E2E-3"
+    }
+  ],
+  "quality": {
+    "capabilityRows": 7,
+    "calledCapabilityCount": 0,
+    "plannedCapabilityCount": 6,
+    "blockedCapabilityCount": 1,
+    "sampleDataSubstitutionCount": 0
+  },
+  "gaps": [
+    {
+      "gapId": "gap_dataapi_not_called",
+      "severity": "expected_for_e2e_1",
+      "description": "本轮只生成计划，尚未调用 DataAPI。E2E-2 前需要真实接口结果。"
+    },
+    {
+      "gapId": "gap_own_goods_boundary",
+      "severity": "blocking_before_e2e_3",
+      "description": "自有商品边界未确认，own_goods 能力不能进入正式 ownCoverage。"
+    }
+  ]
+}

@@ -84,9 +84,12 @@ keyword_search
 
 ## XHS User Persona Collection
 
-XHS content collection can optionally enrich audience understanding with user
-profile and posted-note history. This stays in `data-collection` because it is
-content-side collection, not shelf intelligence.
+XHS content collection should collect user profile and posted-note history in
+the same collection window whenever the downstream task needs audience,
+scenario, or expression understanding. A note/comment-only XHS run can support
+content context and direct demand comments, but it must not be marked as persona
+ready. This stays in `data-collection` because it is content-side collection,
+not shelf intelligence.
 
 Use the verified TikHub XHS endpoints documented in:
 
@@ -101,6 +104,47 @@ search_notes             -> find category-relevant authors from note results
 get_user_info            -> fetch gender, age tags, region, profile, account type
 get_user_posted_notes    -> fetch user history notes for persona aggregation
 ```
+
+Supported content direct-demand collection endpoints:
+
+```text
+search_notes             -> collect category-relevant notes as content context
+get_note_comments        -> collect traceable user comments for direct demand candidates
+```
+
+TikHub app_v2 content/comment runtime:
+
+```bash
+export TIKHUB_API_KEY=<token>
+
+python3 skills/core/data-collection/scripts/collect_xhs_content_tikhub.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 \
+  --keywords 入户地垫 门口地垫 玄关地垫 \
+  --search-pages 1 \
+  --comments-max-pages 1 \
+  --max-comment-notes 10
+```
+
+This runtime writes:
+
+```text
+collection/xhs_content_notes_YYYY-MM-DD.jsonl
+collection/xhs_note_comments_YYYY-MM-DD.jsonl
+collection/xhs_content_raw_manifest.json
+collection/xhs_content_data_gap_report.json
+```
+
+After collection, run content-category aggregation to map raw records into the
+unified content/comment evidence protocol:
+
+```bash
+python3 skills/core/content-category-aggregation/scripts/build_content_category_candidates.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
+
+Only `get_note_comments` rows with traceable `note_id/comment.id` can become
+`commentEvidence` and later direct demand facts. `search_notes` content and
+interaction metrics remain scenario/content-expression/proxy context.
 
 TikHub app_v2 persona runtime:
 
@@ -128,6 +172,29 @@ collection/data_gap_report.json
 It only records raw collection outputs and manifest quality. It does not infer
 personas, demand, opportunities, scores, or actions. Downstream
 `social-persona-segments` builds the aggregated persona view.
+
+For category E2E runs, prefer a combined XHS collection manifest that records
+both content/comment and author persona outputs:
+
+```text
+collection/raw_data_manifest.json.sources[].contentFiles[]
+collection/raw_data_manifest.json.sources[].commentFiles[]
+collection/raw_data_manifest.json.sources[].userProfileFiles[]
+collection/raw_data_manifest.json.sources[].userPostedNoteFiles[]
+collection/raw_data_manifest.json.sources[].contentCommentExecutionSummary
+collection/raw_data_manifest.json.sources[].userProfileExecutionSummary
+```
+
+If `search_notes/get_note_comments` have run but `get_user_info` or
+`get_user_posted_notes` have not, write an explicit gap:
+
+```text
+xhs_persona_raw_not_collected
+```
+
+In that state, downstream `normalized_fact_matrix.audienceFacts` and
+`scenarioFacts` may legitimately be `0`, but reports must explain that the XHS
+author persona branch was not collected.
 
 Default XHS persona collection scale:
 
@@ -191,10 +258,17 @@ search_notes.note.user.userid
 
 Manifest 验收：
 
-- `collection/raw_data_manifest.json` 中 XHS source 必须声明 `userProfileFiles[]` 和 `userPostedNoteFiles[]`。
+- `collection/raw_data_manifest.json` 中 XHS source 必须声明 `contentFiles[]`、`commentFiles[]`、`userProfileFiles[]` 和 `userPostedNoteFiles[]`；如果 persona 未启用，必须写明 `xhs_persona_raw_not_collected`。
 - 真实采集完成后，对应文件状态应为 `available`，`recordCount` 应与落盘 JSONL 记录数一致。
 - `userProfileExecutionSummary.status` 应为 `available` 或能表达真实部分完成状态；`selectedAuthorCount`、`userInfoSuccessCount`、`postedNotesSuccessCount` 应大于 0。
 - `failedUserCount`、`pageStopReasons`、warnings 和 data gaps 必须记录；失败数不要求为 0，但不能静默丢失。
+
+可计算层验收：
+
+- 运行 `social-persona-segments` 后应生成 `insight/social_persona_segments.json`。
+- 重建 EvidencePack 后应出现 `socialPersonaEvidence`，且 `signalRole` 包含 `audienceLaneSupport`、`scenarioPreference`、`contentExpressionPreference`。
+- 重建 `normalized_fact_matrix.json` 后，启用 XHS persona 的任务应看到 `audienceFacts > 0` 和 `scenarioFacts > 0`；若仍为 0，必须在 data gaps 中解释是 raw 缺失、商家过滤、历史笔记过期还是品类相关度不足。
+- 画像 evidence 不能进入 `verifiedDemand` 或 `demandStrength`。
 
 采样口径验收：
 

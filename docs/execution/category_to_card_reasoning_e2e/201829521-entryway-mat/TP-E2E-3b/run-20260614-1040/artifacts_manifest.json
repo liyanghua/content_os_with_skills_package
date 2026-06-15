@@ -1,0 +1,47 @@
+{
+  "taskId": "TP-E2E-3b",
+  "runId": "run-20260614-1040",
+  "status": "blocked",
+  "roadmapRef": "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260614-1021/06_derived_task_packages.md#TP-E2E-3b",
+  "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+  "startedAt": "2026-06-14T10:40:00+08:00",
+  "completedAt": "2026-06-14T10:53:28+08:00",
+  "changedFiles": [
+    "skills/core/data-collection/scripts/collect_xhs_content_tikhub.py",
+    "skills/core/content-category-aggregation/scripts/build_content_category_candidates.py",
+    "skills/core/data-collection/scripts/validate_mediacrawler_manifest.py",
+    "skills/core/data-collection/skill_manifest.json",
+    "skills/core/content-category-aggregation/skill_manifest.json",
+    "skills/core/data-collection/SKILL.md",
+    "skills/core/content-category-aggregation/SKILL.md",
+    "tests/test_xhs_content_collection_tikhub.py"
+  ],
+  "generatedArtifacts": [],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_xhs_content_collection_tikhub.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_xhs_content_collection_tikhub.py tests/test_data_collection_optional_runtime_contract.py tests/test_evidence_pack_mapping.py -q",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m py_compile skills/core/data-collection/scripts/collect_xhs_content_tikhub.py skills/core/content-category-aggregation/scripts/build_content_category_candidates.py skills/core/data-collection/scripts/validate_mediacrawler_manifest.py",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check"
+  ],
+  "metrics": {
+    "directDemandFactCount": {
+      "target": ">0",
+      "actual": null,
+      "status": "blocked_live_collection_not_run"
+    },
+    "oldCategoryTermLeakageCount": {
+      "target": 0,
+      "actual": null,
+      "status": "blocked_live_collection_not_run"
+    }
+  },
+  "gaps": [
+    "live_tikhub_collection_blocked_by_sandbox_approval_503",
+    "dy_collection_not_run_mediacrawler_runtime_not_confirmed"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3b-live"
+  ]
+}

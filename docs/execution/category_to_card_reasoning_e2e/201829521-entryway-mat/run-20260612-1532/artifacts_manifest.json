@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "0.1.0",
+  "runId": "run-20260612-1532",
+  "taskIds": [
+    "E2E-2"
+  ],
+  "status": "blocked",
+  "categoryId": "201829521",
+  "categoryName": "入户地垫",
+  "industryId": "home_decor",
+  "industryName": "家居饰品",
+  "startedAt": "2026-06-12T15:32:00+08:00",
+  "completedAt": "2026-06-12T15:35:22+08:00",
+  "contentOsArtifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+  "changedFiles": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-1532/artifacts_manifest.json"
+  ],
+  "generatedArtifacts": [
+    "collection/raw_data_manifest.json",
+    "collection/data_gap_report.md",
+    "shelf/raw_shelf_manifest.json"
+  ],
+  "commands": [
+    "rg -n \"E2E-2|Raw 采集|raw_data_manifest|mustCollectKeywordRawCoverageRate|apiFailureReasonRecordedRate\" docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md docs/specs/category_onboarding_adaptation_task_plan.md docs/specs/implementation_roadmap_p0_p1_p2.md",
+    "python3 -m json.tool projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "python3 skills/core/shelf-market-intelligence/scripts/run_shelf_collection.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --collection-plan projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_runtime.json --manifest-output projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json --timeout-sec 20",
+    "python3 -m json.tool projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "python3 -m json.tool projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json",
+    "rg -n \"rawManifestPresent|shelfManifestPresent|mustCollectKeywordRawCoverageRate|apiFailureReasonRecordedRate|sampleDataSubstitutionCount|readyForE2E3\" projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "shasum -a 256 projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json"
+  ],
+  "metrics": {
+    "rawManifestPresent": true,
+    "shelfManifestPresent": true,
+    "mustCollectKeywordRawCoverageRate": 0.0,
+    "apiFailureReasonRecordedRate": 1.0,
+    "sampleDataSubstitutionCount": 0,
+    "readyForE2E3": false,
+    "shelfToolSuccessCount": 0,
+    "shelfToolExecutionCount": 7,
+    "shelfRawFileCount": 0
+  },
+  "hashes": {
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json": "526b74b404fb7020e180ec61945b34ef80e00db6954b60590f1e4776f4713042",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/data_gap_report.md": "180a762b8ef745e76172e0c95240e79afb6363f7279fe834b7ac23e9d96f6b37",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw_shelf_manifest.json": "f46aca3ca3141a8ae959523e782fe1c8a7581e2ccbf3e9b8b44223ff407fe5b2"
+  },
+  "gaps": [
+    "shelf DataAPI network blocked in current environment",
+    "no shelf raw response files generated",
+    "XHS content raw not executed",
+    "DY content raw not executed",
+    "own goods boundary pending"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2a",
+    "TP-E2E-2b",
+    "TP-E2E-2c",
+    "TP-E2E-2d"
+  ]
+}

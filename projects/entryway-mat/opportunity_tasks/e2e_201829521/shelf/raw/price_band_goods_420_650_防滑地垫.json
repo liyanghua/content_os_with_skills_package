@@ -1,0 +1,49 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 10,
+    "totalNum": 1,
+    "result": [
+      {
+        "num_total": "3",
+        "category_name": "入户地垫",
+        "keywords": "门口\n进\n激光",
+        "pay_buyers": "5",
+        "business_date": "2026-05-01",
+        "previous_uv_value": null,
+        "is_top_300": "0",
+        "conver_rate_previous_pay": null,
+        "last_month_rank": null,
+        "sales_revenue": "1653.00",
+        "by_order": "1",
+        "shop_url": "http://shop297089716.taobao.com",
+        "rank": "110",
+        "sales_ratio": "0.0000",
+        "visual_analysis": "极高饱和度的中国红与金色手写书法文字形成强烈的节日喜庆氛围与仪式感。通过俯视大透视角度展示产品在豪宅玄关的具体应用，营造一种“跨入门户即是好运”的心理暗示。",
+        "sycm_rank": "110",
+        "goods_name": "别墅玄关高端红色入户门地垫新年进门简约绣花地毯大门口防滑垫",
+        "goods_url": "https://detail.tmall.com/item.htm?id=980968950651&mi_id=crLRkxsccuBKmlHVaWMzgGkP6GSjtAqjjpdSoaoVNwgFKE2gypV4P83Z-xVeLJEpgQJQmAi7hw2d2ng4jMlSCw",
+        "sycm_last_rank": null,
+        "shop_region": "浙江嘉兴",
+        "goods_id": "980968950651",
+        "brand_name": "熠家工艺",
+        "previous_customer_unit_price": null,
+        "unit_price": "551.00",
+        "shop_name": "熠家工艺旗舰店",
+        "sales_revenue_month_month": null,
+        "data_source": "sycm",
+        "visitors": "25 ~ 50",
+        "max_price": "650",
+        "min_price": "420",
+        "sales_revenue_yearonyear": null,
+        "first_sale_date": null,
+        "selling_point": "主打别墅、大户型入户的高端定制感。核心文案为“平安喜乐”，契合新年及日常祈福心智，核心功能点为激光刺绣工艺、刮沙除尘、防滑耐磨。",
+        "ai_goods_keywords": "\n\n红色地垫\n\n \n进门地垫\n\n \n防滑地垫\n\n",
+        "goods_img": "https://img.alicdn.com/bao/uploaded/i1/2207965058282/O1CN017INSnL2B3DJcRSCt3_!!4611686018427385066-0-item_pic.jpg",
+        "cid": "201829521"
+      }
+    ]
+  }
+}

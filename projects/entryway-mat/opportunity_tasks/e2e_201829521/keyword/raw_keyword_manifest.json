@@ -1,0 +1,360 @@
+{
+  "taskId": "dataapi_keyword_intelligence",
+  "skillName": "shelf-market-intelligence",
+  "artifactType": "raw_keyword_manifest",
+  "createdAt": "2026-06-12T14:30:09.750739+00:00",
+  "source": {
+    "provider": "dataapi_growth_v2",
+    "baseUrl": {
+      "envKey": "ZICHEN_BASE_URL",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "tenantId": {
+      "envKey": "ZICHEN_TENANT_ID",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "userId": {
+      "envKey": "ZICHEN_USER_ID",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "auth": {
+      "style": "tenant_user_query_plus_ca_headers",
+      "headers": {
+        "x-ca-appCodeKey": {
+          "envKey": "ZICHEN_APP_CODE_KEY",
+          "present": true,
+          "visibility": "hidden"
+        },
+        "x-ca-appCode": {
+          "envKey": "ZICHEN_APP_CODE",
+          "present": true,
+          "visibility": "hidden"
+        },
+        "Content-Type": {
+          "value": "application/json",
+          "visibility": "safe"
+        }
+      }
+    },
+    "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+  },
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫"
+  },
+  "toolExecutions": [
+    {
+      "toolName": "dataapi.keyword.industry_keywords_7d",
+      "method": "POST",
+      "endpoint": "ads_industry_keywords_7d",
+      "docEndpoint": "/data/ads_industry_keywords_7d",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_industry_keywords_7d",
+      "categoryId": "201829521",
+      "requestBodyParams": {
+        "category_id": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "keywords": "",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "rawResponsePath": "keyword/raw/industry_keywords_7d.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": [
+        "industry_keywords_7d returned zero rows; fallback keyword sources executed."
+      ],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.category_keywords_detail_v2",
+      "method": "GET",
+      "endpoint": "ind/category_keywords_detail_v2",
+      "docEndpoint": "/data/ind/category_keywords_detail_v2",
+      "relativeEndpointWhenBaseUrlIncludesData": "ind/category_keywords_detail_v2",
+      "categoryId": "201829521",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "category_id": "201829521"
+      },
+      "rawResponsePath": "keyword/raw/category_keywords_detail_v2.json",
+      "recordCount": 171,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.ads_industry_keywords_summary_m",
+      "method": "GET",
+      "endpoint": "ads_industry_keywords_summary_m",
+      "docEndpoint": "/data/ads_industry_keywords_summary_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_industry_keywords_summary_m",
+      "categoryId": "201829521",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "category_id": "201829521"
+      },
+      "rawResponsePath": "keyword/raw/ads_industry_keywords_summary_m.json",
+      "recordCount": 75,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.blue_keyword_7d_v2",
+      "method": "POST",
+      "endpoint": "blue_keyword_7d_v2",
+      "docEndpoint": "/data/blue_keyword_7d_v2",
+      "relativeEndpointWhenBaseUrlIncludesData": "blue_keyword_7d_v2",
+      "categoryId": "",
+      "requestBodyParams": {
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "tertiary_category": "入户地垫",
+        "search_popularity": "0",
+        "limit_num": "1000",
+        "keyword_a": null
+      },
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>"
+      },
+      "rawResponsePath": "keyword/raw/blue_keyword_7d_v2.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.bluekeyword_trend",
+      "method": "POST",
+      "endpoint": "bluekeyword/trend",
+      "docEndpoint": "/data/bluekeyword/trend",
+      "relativeEndpointWhenBaseUrlIncludesData": "bluekeyword/trend",
+      "categoryId": "201829521",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "keywords": "入户地垫",
+        "tertiary_category": "入户地垫",
+        "category_id": "201829521"
+      },
+      "rawResponsePath": "keyword/raw/bluekeyword_trend_入户地垫.json",
+      "recordCount": 7,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.bluekeyword_trend",
+      "method": "POST",
+      "endpoint": "bluekeyword/trend",
+      "docEndpoint": "/data/bluekeyword/trend",
+      "relativeEndpointWhenBaseUrlIncludesData": "bluekeyword/trend",
+      "categoryId": "201829521",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "keywords": "防滑地垫",
+        "tertiary_category": "入户地垫",
+        "category_id": "201829521"
+      },
+      "rawResponsePath": "keyword/raw/bluekeyword_trend_防滑地垫.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.bluekeyword_trend",
+      "method": "POST",
+      "endpoint": "bluekeyword/trend",
+      "docEndpoint": "/data/bluekeyword/trend",
+      "relativeEndpointWhenBaseUrlIncludesData": "bluekeyword/trend",
+      "categoryId": "201829521",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "keywords": "吸水地垫",
+        "tertiary_category": "入户地垫",
+        "category_id": "201829521"
+      },
+      "rawResponsePath": "keyword/raw/bluekeyword_trend_吸水地垫.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.bluekeyword_trend",
+      "method": "POST",
+      "endpoint": "bluekeyword/trend",
+      "docEndpoint": "/data/bluekeyword/trend",
+      "relativeEndpointWhenBaseUrlIncludesData": "bluekeyword/trend",
+      "categoryId": "201829521",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "keywords": "门口地垫",
+        "tertiary_category": "入户地垫",
+        "category_id": "201829521"
+      },
+      "rawResponsePath": "keyword/raw/bluekeyword_trend_门口地垫.json",
+      "recordCount": 7,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    },
+    {
+      "toolName": "dataapi.keyword.blue_keyword_relation",
+      "method": "POST",
+      "endpoint": "blue_keyword_relation",
+      "docEndpoint": "/data/blue_keyword_relation",
+      "relativeEndpointWhenBaseUrlIncludesData": "blue_keyword_relation",
+      "categoryId": "",
+      "requestBodyParams": {},
+      "requestQueryParams": {
+        "tenantId": "<runtime>",
+        "userId": "<runtime>",
+        "tertiary_category": "入户地垫",
+        "business_date": "2026-06-07",
+        "relation_level": "high"
+      },
+      "rawResponsePath": "keyword/raw/blue_keyword_relation.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "DataAPI/智能体数仓完整接口文档_整理版.md",
+        "module": "经营增长体系2.0/关键词分析"
+      },
+      "evidenceBoundary": {
+        "signalRole": "keyword_proxy",
+        "proofPower": "proxy",
+        "notDirectDemandEvidence": true
+      }
+    }
+  ],
+  "overallStatus": "partial",
+  "gapsSummary": "9/9 keyword tools executed successfully; 3 gap(s) recorded.",
+  "quality": {
+    "keywordRunnerImplemented": true,
+    "keywordToolCatalogCoverageRate": 1.0,
+    "keywordRawFileCount": 9,
+    "configuredKeywordMetricFetchCoverageRate": 0.25,
+    "mustCollectKeywordMetricCoverageRate": 0.5,
+    "keywordRankingTraceCoverageRate": 1.0,
+    "keywordProxyBoundaryPass": true,
+    "industryKeyword7dEmptyFallbackExecuted": true,
+    "sampleDataSubstitutionCount": 0,
+    "rawSecretLeakageCount": 0
+  },
+  "dataGaps": [
+    {
+      "source": "dataapi.keyword.industry_keywords_7d",
+      "message": "industry_keywords_7d returned zero rows; fallback keyword sources executed.",
+      "gapType": "empty_primary_keyword_source"
+    },
+    {
+      "source": "trigger_keyword_plan.mustCollectKeywords",
+      "message": "防滑地垫: missing DataAPI keyword metrics",
+      "gapType": "missing_metric_gap"
+    },
+    {
+      "source": "trigger_keyword_plan.mustCollectKeywords",
+      "message": "吸水地垫: missing DataAPI keyword metrics",
+      "gapType": "missing_metric_gap"
+    }
+  ]
+}

@@ -190,6 +190,23 @@ def test_social_persona_builder_filters_merchants_and_selects_hybrid_history_not
     assert all(user["userId"] != "seller1" for user in segment["sampledUsers"])
 
 
+def test_social_persona_builder_recovers_multiline_jsonl_records(tmp_path: Path) -> None:
+    artifact_root = make_artifact_root_with_xhs_raw(tmp_path)
+    posted_notes_path = artifact_root / "collection/xhs_user_posted_notes_2026-06-09.jsonl"
+    rows = posted_notes_path.read_text(encoding="utf-8").splitlines()
+    first_row = rows[0]
+    split_at = first_row.index("担心假发感")
+    rows[0:1] = [first_row[:split_at], first_row[split_at:]]
+    posted_notes_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    run_builder(artifact_root)
+
+    doc = load(artifact_root / "insight/social_persona_segments.json")
+    assert doc["segments"]
+    assert doc["quality"]["sampleUserCount"] == 1
+    assert doc["quality"]["sampledHistoryNoteCount"] > 0
+
+
 def test_social_persona_builder_outputs_statistical_distributions(tmp_path: Path) -> None:
     artifact_root = make_artifact_root_with_xhs_raw(tmp_path)
 

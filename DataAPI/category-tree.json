@@ -1,0 +1,5204 @@
+{
+  "source": "pasted-text.txt",
+  "stats": {
+    "raw_rows": 699,
+    "unique_paths": 566,
+    "level1_count": 48,
+    "duplicate_path_count": 62
+  },
+  "tree": [
+    {
+      "id": "122852001",
+      "name": "居家布艺",
+      "level": 1,
+      "count": 190,
+      "children": [
+        {
+          "id": "201832302",
+          "name": "地垫(新)",
+          "level": 2,
+          "count": 20,
+          "children": [
+            {
+              "id": "50000583",
+              "name": "家用脚垫",
+              "level": 3,
+              "count": 4,
+              "children": []
+            },
+            {
+              "id": "201829521",
+              "name": "入户地垫",
+              "level": 3,
+              "count": 4,
+              "children": []
+            },
+            {
+              "id": "201833012",
+              "name": "楼梯垫",
+              "level": 3,
+              "count": 4,
+              "children": []
+            },
+            {
+              "id": "201829717",
+              "name": "厨房地垫",
+              "level": 3,
+              "count": 4,
+              "children": []
+            },
+            {
+              "id": "201829313",
+              "name": "转椅地垫",
+              "level": 3,
+              "count": 4,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122920002",
+          "name": "坐垫/椅垫/沙发垫",
+          "level": 2,
+          "count": 13,
+          "children": [
+            {
+              "id": "50020776",
+              "name": "飘窗垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50024799",
+              "name": "椅垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50002794",
+              "name": "沙发垫",
+              "level": 3,
+              "count": 4,
+              "children": []
+            },
+            {
+              "id": "50024921",
+              "name": "美臀垫/保健坐垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50000584",
+          "name": "挂毯/壁毯",
+          "level": 2,
+          "count": 3,
+          "children": []
+        },
+        {
+          "id": "121466010",
+          "name": "其他/配件/DIY/缝纫",
+          "level": 2,
+          "count": 3,
+          "children": []
+        },
+        {
+          "id": "122950002",
+          "name": "餐桌布艺",
+          "level": 2,
+          "count": 21,
+          "children": [
+            {
+              "id": "201223316",
+              "name": "茶几垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "121458013",
+              "name": "桌布",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50024943",
+              "name": "椅套/椅垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "121364011",
+              "name": "桌旗",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "121422014",
+              "name": "餐垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201220325",
+              "name": "办公桌垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50002795",
+              "name": "桌椅脚套/桌脚垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122880002",
+          "name": "防尘保护罩",
+          "level": 2,
+          "count": 21,
+          "children": [
+            {
+              "id": "50002791",
+              "name": "空调罩",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50020778",
+              "name": "沙发套",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201222813",
+              "name": "床头罩",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50005502",
+              "name": "万能盖巾",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201220627",
+              "name": "床头柜盖布",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201163905",
+              "name": "烤火罩",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201268888",
+              "name": "一次性防尘罩",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "201305305",
+          "name": "靠枕/抱枕新",
+          "level": 2,
+          "count": 15,
+          "children": [
+            {
+              "id": "201304232",
+              "name": "床头靠垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201305120",
+              "name": "抱枕被",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201301713",
+              "name": "腰靠垫",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "213002",
+              "name": "靠垫/抱枕",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201784501",
+              "name": "午睡枕",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122918003",
+          "name": "窗帘门帘及配件",
+          "level": 2,
+          "count": 39,
+          "children": [
+            {
+              "id": "201688501",
+              "name": "柜类遮挡帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50020720",
+              "name": "百叶帘/折帘/罗马帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50008863",
+              "name": "帘杆",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "127390005",
+              "name": "窗纱",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50024945",
+              "name": "成品窗帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50020768",
+              "name": "挂钩/挂球",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "202061918",
+              "name": "户外遮阳帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50020678",
+              "name": "卷帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50002790",
+              "name": "珠帘/挂帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "121380011",
+              "name": "窗帘杆/罗马杆",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50001866",
+              "name": "门帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50020676",
+              "name": "定制窗帘",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "121398012",
+              "name": "窗帘轨道",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122954001",
+          "name": "缝纫DIY材料、工具及成品",
+          "level": 2,
+          "count": 9,
+          "children": [
+            {
+              "id": "50017150",
+              "name": "缝纫DIY材料套装",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50005026",
+              "name": "布贴",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50017233",
+              "name": "纽扣",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "201303006",
+          "name": "居家鞋/凉拖/棉拖(新)",
+          "level": 2,
+          "count": 12,
+          "children": [
+            {
+              "id": "201309410",
+              "name": "居家棉拖/棉鞋",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201302518",
+              "name": "居家亲子拖鞋",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50012051",
+              "name": "居家凉拖/凉鞋",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201302020",
+              "name": "居家亚麻拖鞋",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50000582",
+          "name": "地毯",
+          "level": 2,
+          "count": 4,
+          "children": []
+        },
+        {
+          "id": "50010103",
+          "name": "毛巾/浴巾/浴袍",
+          "level": 2,
+          "count": 21,
+          "children": [
+            {
+              "id": "50008608",
+              "name": "手巾/手帕",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201155110",
+              "name": "一次性洗脸巾/压缩毛巾",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201241104",
+              "name": "一次性浴巾",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50008607",
+              "name": "浴巾",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "201236601",
+              "name": "干发毛巾",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50006988",
+              "name": "浴裙/浴袍/浴衣",
+              "level": 3,
+              "count": 3,
+              "children": []
+            },
+            {
+              "id": "50000563",
+              "name": "毛巾/面巾",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122946001",
+          "name": "十字绣及工具配件",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "50003494",
+              "name": "十字绣套件",
+              "level": 3,
+              "count": 3,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50005033",
+          "name": "海绵垫/布料/面料/手工diy",
+          "level": 2,
+          "count": 3,
+          "children": []
+        },
+        {
+          "id": "201834307",
+          "name": "床边毯",
+          "level": 2,
+          "count": 3,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "2087062683",
+      "name": "毛巾",
+      "level": 1,
+      "count": 20,
+      "children": [
+        {
+          "id": "147875972",
+          "name": "干发帽巾",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "1002467261",
+              "name": "擦手巾",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1963740016",
+              "name": "洗漱巾",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2087066365",
+              "name": "方巾",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "189443663",
+              "name": "厨房抹布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ],
+          "alternate_names": [
+            "其他"
+          ]
+        },
+        {
+          "id": "1015680835",
+          "name": "浴巾",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "169604627",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1047179468",
+              "name": "珊瑚绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1478303307",
+              "name": "其他",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ],
+          "alternate_names": [
+            "擦手巾"
+          ]
+        },
+        {
+          "id": "309646729",
+          "name": "浴巾澡巾",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "2087110738",
+              "name": "面巾",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2087064136",
+              "name": "浴巾",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ],
+          "alternate_names": [
+            "一次性"
+          ]
+        },
+        {
+          "id": "975588967",
+          "name": "浴袍",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "194837709",
+              "name": "珊瑚绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "951612500",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "892452848",
+          "name": "成人",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "745792451",
+              "name": "珊瑚绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1844635092",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "287361429",
+              "name": "其他",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "94791898",
+          "name": "儿童",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "229893619",
+              "name": "其他",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "394409306",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "747640520",
+              "name": "珊瑚绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1785874864",
+          "name": "抗菌",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "514232680",
+              "name": "珊瑚绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1705733259",
+              "name": "其他",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ],
+          "alternate_names": [
+            "干发"
+          ]
+        },
+        {
+          "id": "1513378823",
+          "name": "一次性",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "105581724",
+      "name": "装饰画",
+      "level": 1,
+      "count": 1,
+      "children": []
+    },
+    {
+      "id": "105607725",
+      "name": "贴饰",
+      "level": 1,
+      "count": 13,
+      "children": [
+        {
+          "id": "588881363",
+          "name": "窗贴",
+          "level": 2,
+          "count": 5,
+          "children": [
+            {
+              "id": "1158911950",
+              "name": "印花/定制",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "401101210",
+              "name": "百叶膜",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "219306158",
+              "name": "长虹膜",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1504933083",
+              "name": "新年窗贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "477509804",
+              "name": "磨砂膜",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "393812144",
+          "name": "家具膜",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "1072617429",
+              "name": "透明",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "15852632",
+              "name": "翻新贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "2067527221",
+          "name": "隔热膜",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "77280946",
+          "name": "墙贴墙纸",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "1231120182",
+              "name": "油烟贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1416755569",
+              "name": "墙贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "433256518",
+              "name": "墙布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1373558278",
+              "name": "墙纸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1523342394",
+          "name": "防爆膜",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1927368303",
+      "name": "抱/靠枕",
+      "level": 1,
+      "count": 6,
+      "children": [
+        {
+          "id": "1466505620",
+          "name": "午睡枕",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1764567388",
+          "name": "床头靠",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1764606309",
+          "name": "床头罩",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "968872964",
+          "name": "抱枕",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1555229771",
+          "name": "靠垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1112182889",
+          "name": "身体枕",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "581075586",
+      "name": "沙发垫套",
+      "level": 1,
+      "count": 152,
+      "children": [
+        {
+          "id": "259759264",
+          "name": "沙发笠",
+          "level": 2,
+          "count": 38,
+          "children": [
+            {
+              "id": "152413011",
+              "name": "灯芯绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1680327837",
+              "name": "半边绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "530929405",
+              "name": "毛毛纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "817054479",
+              "name": "仿棉麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "474097548",
+              "name": "藤席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1543168032",
+              "name": "太空棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1016210977",
+              "name": "竹席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "275430743",
+              "name": "仿麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "457583934",
+              "name": "高精密",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1627823835",
+              "name": "水洗棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "286899713",
+              "name": "麻将席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2116403216",
+              "name": "泰迪绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "397128079",
+              "name": "磨毛布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1724177042",
+              "name": "法兰绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1818854485",
+              "name": "婴儿绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "531113830",
+              "name": "牛奶绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1513387395",
+              "name": "苎麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1523135356",
+              "name": "冰丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1598937610",
+              "name": "乳胶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1608748824",
+              "name": "PE藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1851332761",
+              "name": "舒棉绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2008897264",
+              "name": "雪尼尔",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "876543893",
+              "name": "水貂绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1186209403",
+              "name": "毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1427320324",
+              "name": "陶瓷",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "144082053",
+              "name": "羊羔绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2050954072",
+              "name": "牛奶丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1109310443",
+              "name": "摇粒绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1618413885",
+              "name": "冰藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "592781433",
+              "name": "圈圈纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2034242027",
+              "name": "科技布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "488918987",
+              "name": "兔毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "831211708",
+              "name": "凉感丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1981645388",
+              "name": "三角绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "52733175",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "196157350",
+              "name": "凉豆豆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "66546364",
+              "name": "竹纤维",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "838748179",
+              "name": "仿羊绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1346000696",
+          "name": "沙发套",
+          "level": 2,
+          "count": 38,
+          "children": [
+            {
+              "id": "2045791650",
+              "name": "三角绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1223267728",
+              "name": "舒棉绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "706095782",
+              "name": "仿麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1245183246",
+              "name": "水洗棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1602596228",
+              "name": "仿羊绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "388124366",
+              "name": "雪尼尔",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "375798526",
+              "name": "牛奶丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "766254314",
+              "name": "婴儿绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "556118513",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1213695287",
+              "name": "麻将席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "474703731",
+              "name": "羊羔绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "134637596",
+              "name": "毛毛纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "79090388",
+              "name": "摇粒绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1180743868",
+              "name": "泰迪绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "624583883",
+              "name": "法兰绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1793343165",
+              "name": "圈圈纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "324652397",
+              "name": "太空棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "418563581",
+              "name": "半边绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "578175456",
+              "name": "冰丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1839804622",
+              "name": "乳胶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1953220043",
+              "name": "苎麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "792161766",
+              "name": "毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2140718447",
+              "name": "竹席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "320269647",
+              "name": "科技布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "889699515",
+              "name": "磨毛布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1027146847",
+              "name": "陶瓷",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "710226707",
+              "name": "灯芯绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1889102380",
+              "name": "凉感丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1986916873",
+              "name": "牛奶绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "513286888",
+              "name": "高精密",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1520443294",
+              "name": "水貂绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "939625491",
+              "name": "凉豆豆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1213227096",
+              "name": "藤席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1512532965",
+              "name": "冰藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1827898041",
+              "name": "兔毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1057329765",
+              "name": "PE藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "114565443",
+              "name": "竹纤维",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1298670631",
+              "name": "仿棉麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1222254983",
+          "name": "沙发巾",
+          "level": 2,
+          "count": 38,
+          "children": [
+            {
+              "id": "673447721",
+              "name": "摇粒绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1487894819",
+              "name": "牛奶丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "724774672",
+              "name": "高精密",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1523857308",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1063591998",
+              "name": "竹纤维",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1509666250",
+              "name": "半边绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "697497749",
+              "name": "仿棉麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "461278360",
+              "name": "凉豆豆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "601011070",
+              "name": "太空棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "681145997",
+              "name": "乳胶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "945399796",
+              "name": "磨毛布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1352805466",
+              "name": "毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1598517101",
+              "name": "陶瓷",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1831069954",
+              "name": "仿麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2081040881",
+              "name": "羊羔绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "579292807",
+              "name": "牛奶绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1049524544",
+              "name": "圈圈纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1489694203",
+              "name": "舒棉绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2068246828",
+              "name": "冰丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1569702754",
+              "name": "灯芯绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1646934784",
+              "name": "凉感丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1663097595",
+              "name": "法兰绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1837716459",
+              "name": "仿羊绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "232887154",
+              "name": "泰迪绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "813118199",
+              "name": "雪尼尔",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1270077565",
+              "name": "苎麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1365193414",
+              "name": "麻将席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "451494377",
+              "name": "水貂绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "215210829",
+              "name": "毛毛纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1878772944",
+              "name": "竹席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1314517649",
+              "name": "兔毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1517328602",
+              "name": "藤席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1643245481",
+              "name": "水洗棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "694537946",
+              "name": "PE藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "131250477",
+              "name": "三角绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1561091850",
+              "name": "冰藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1837934675",
+              "name": "科技布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "636677866",
+              "name": "婴儿绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "673098551",
+          "name": "沙发垫",
+          "level": 2,
+          "count": 38,
+          "children": [
+            {
+              "id": "1893477963",
+              "name": "泰迪绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1933633970",
+              "name": "毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "350616305",
+              "name": "藤席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1191599779",
+              "name": "灯芯绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1283223222",
+              "name": "雪尼尔",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2001837851",
+              "name": "PE藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "585350143",
+              "name": "圈圈纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1764133438",
+              "name": "牛奶绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "111278633",
+              "name": "麻将席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2043700805",
+              "name": "羊羔绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "37556405",
+              "name": "仿麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1319847140",
+              "name": "纯棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "161873872",
+              "name": "水洗棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1359254687",
+              "name": "法兰绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "640790161",
+              "name": "科技布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "284322793",
+              "name": "高精密",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "989683856",
+              "name": "冰藤",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2042337377",
+              "name": "牛奶丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "794919258",
+              "name": "毛毛纱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "911019709",
+              "name": "仿棉麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1176300121",
+              "name": "摇粒绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "244022450",
+              "name": "婴儿绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "212669787",
+              "name": "太空棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1036777658",
+              "name": "苎麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1413813793",
+              "name": "乳胶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1068249171",
+              "name": "仿羊绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1550039056",
+              "name": "竹席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "617660120",
+              "name": "兔毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "904125213",
+              "name": "舒棉绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1005640784",
+              "name": "凉感丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1654952749",
+              "name": "冰丝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "893246041",
+              "name": "三角绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "31085281",
+              "name": "半边绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1082859000",
+              "name": "陶瓷",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1745739014",
+              "name": "凉豆豆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "176678826",
+              "name": "竹纤维",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1944915636",
+              "name": "磨毛布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "796956859",
+              "name": "水貂绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "599677659",
+      "name": "家清百货",
+      "level": 1,
+      "count": 11,
+      "children": [
+        {
+          "id": "1867574617",
+          "name": "其他",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1652536569",
+          "name": "晾衣",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1739669585",
+          "name": "收纳",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "1739677952",
+              "name": "防尘帘",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1043010467",
+              "name": "防尘罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1397467888",
+              "name": "收纳箱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1146659889",
+              "name": "抽屉垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "977450442",
+          "name": "浴室",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "1232877128",
+              "name": "浴帘杆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "789955675",
+              "name": "浴帘",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "214001338",
+              "name": "泡澡桶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1692232753",
+          "name": "厨房",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "1861145313",
+              "name": "防霉贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1769978314",
+              "name": "揉面垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "122952001",
+      "name": "餐饮具",
+      "level": 1,
+      "count": 6,
+      "children": [
+        {
+          "id": "122970002",
+          "name": "一次性餐桌用品",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "201513102",
+              "name": "保鲜膜套",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50022531",
+              "name": "一次性桌布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50022529",
+              "name": "一次性手套",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50022527",
+              "name": "保鲜袋",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "123002001",
+          "name": "餐具",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50024783",
+              "name": "餐垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50005269",
+              "name": "筷子",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50008163",
+      "name": "床上用品",
+      "level": 1,
+      "count": 15,
+      "children": [
+        {
+          "id": "201558901",
+          "name": "凉席",
+          "level": 2,
+          "count": 5,
+          "children": [
+            {
+              "id": "201546418",
+              "name": "乳胶席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50008246",
+              "name": "凉席/草席/麻席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201555612",
+              "name": "冰丝席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201555811",
+              "name": "竹席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201552210",
+              "name": "藤席",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50001871",
+          "name": "休闲毯/毛毯/绒毯",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "121380009",
+          "name": "床盖",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "121452006",
+          "name": "蚊帐",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "201302605",
+          "name": "枕头",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "201309307",
+              "name": "U型枕/便携枕",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201304409",
+              "name": "乳胶枕",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50002777",
+              "name": "枕头/枕芯",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "201305605",
+          "name": "床品套件",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50008779",
+              "name": "床品套件/四件套/多件套",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50008565",
+          "name": "床垫/床褥/床护垫/榻榻米床垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "121394007",
+          "name": "床笠",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "122846003",
+          "name": "床品定制/定做(新)",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50019374",
+              "name": "凉席定制定做",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "122950001",
+      "name": "节庆用品/礼品",
+      "level": 1,
+      "count": 5,
+      "children": [
+        {
+          "id": "122968003",
+          "name": "创意礼品",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50003463",
+              "name": "相册/相簿",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "200878002",
+          "name": "装扮用品",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50018423",
+              "name": "气球",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122998001",
+          "name": "婚庆用品",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50005250",
+              "name": "喜字/剪纸/贴纸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "200882003",
+          "name": "节日用品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "201274182",
+              "name": "福字/窗花/窗贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50021413",
+              "name": "对联",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "name": "家装主材",
+      "level": 1,
+      "count": 5,
+      "children": [
+        {
+          "id": "50020966",
+          "name": "晾衣架/晾衣杆",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "50020968",
+              "name": "伸缩晾衣架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50022259",
+              "name": "晾杆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50022261",
+              "name": "钢丝绳",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50013322",
+          "name": "墙纸/墙布",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50024690",
+              "name": "无纺布墙纸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50024688",
+              "name": "PVC墙纸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "124050001",
+      "name": "全屋定制",
+      "level": 1,
+      "count": 2,
+      "children": [
+        {
+          "id": "50020906",
+          "name": "地暖/暖气片/散热器",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50022254",
+              "name": "铝箔隔热膜",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50020421",
+          "name": "窗",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50020437",
+              "name": "纱窗/金刚纱网窗",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50016349",
+      "name": "厨房/烹饪用具",
+      "level": 1,
+      "count": 12,
+      "children": [
+        {
+          "id": "50008281",
+          "name": "厨房储物",
+          "level": 2,
+          "count": 7,
+          "children": [
+            {
+              "id": "50022407",
+              "name": "刀架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201376901",
+              "name": "调料置物架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50012921",
+              "name": "米桶/米缸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50006858",
+              "name": "厨房置物架/置物柜/角架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50006859",
+              "name": "锅盖架/锅盖收纳垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50006895",
+              "name": "油壶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50012922",
+              "name": "密封罐",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50010101",
+          "name": "烹饪用具",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50006778",
+              "name": "漏勺/滤网勺",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50002258",
+          "name": "烧烤/烘焙用具",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "50026552",
+              "name": "烘焙器具套装",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50004436",
+              "name": "揉面垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50012501",
+              "name": "锡纸/油纸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201346717",
+              "name": "揉面垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "122928002",
+      "name": "收纳整理",
+      "level": 1,
+      "count": 28,
+      "children": [
+        {
+          "id": "123016002",
+          "name": "家庭防尘用具",
+          "level": 2,
+          "count": 5,
+          "children": [
+            {
+              "id": "50023246",
+              "name": "鞋罩/靴罩/鞋袋",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025899",
+              "name": "餐桌罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201174912",
+              "name": "空调挡风板",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50542001",
+              "name": "空调防尘罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50023245",
+              "name": "大衣/西服罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122958002",
+          "name": "家庭整理用具",
+          "level": 2,
+          "count": 5,
+          "children": [
+            {
+              "id": "50023242",
+              "name": "双面贴物器",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50023200",
+              "name": "夹子/收纳夹子/固定器",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025896",
+              "name": "桌脚垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50023202",
+              "name": "整理架/置物架/收纳架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003460",
+              "name": "挂钩/粘钩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122950008",
+          "name": "衣物洗/晒/护理用具",
+          "level": 2,
+          "count": 8,
+          "children": [
+            {
+              "id": "50009227",
+              "name": "裤/裙架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025814",
+              "name": "服饰配件架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50005057",
+              "name": "晾晒篮/网",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025811",
+              "name": "小型晾晒架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201223415",
+              "name": "多夹子晾衣架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50005058",
+              "name": "塑料衣架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50006126",
+              "name": "置地/升降晾晒衣架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025813",
+              "name": "晾晒杆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122964001",
+          "name": "家庭收纳用具",
+          "level": 2,
+          "count": 9,
+          "children": [
+            {
+              "id": "50025918",
+              "name": "纸巾盒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50023172",
+              "name": "收纳凳",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50002711",
+              "name": "收纳箱",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025940",
+              "name": "收纳柜",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025942",
+              "name": "食物收纳盒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50005055",
+              "name": "脏衣篮",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50002713",
+              "name": "被子压缩袋",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201238513",
+              "name": "垃圾袋收纳盒/袋",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201248307",
+              "name": "剃须刀收纳包/架/盒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "127898014",
+          "name": "旅行收纳用具",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "200828002",
+              "name": "便携衣架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "355553330",
+      "name": "窗用防护",
+      "level": 1,
+      "count": 9,
+      "children": [
+        {
+          "id": "1416422366",
+          "name": "防风膜",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "785796645",
+              "name": "魔术贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1209734909",
+              "name": "磁吸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "955113371",
+          "name": "纱窗",
+          "level": 2,
+          "count": 5,
+          "children": [
+            {
+              "id": "845977355",
+              "name": "修补",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1030731595",
+              "name": "不锈钢",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "187072151",
+              "name": "魔术贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "681447253",
+              "name": "磁吸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1162818564",
+              "name": "配件",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "469697183",
+          "name": "遮阳帘",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "894637367",
+          "name": "隔音帘",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "249722715",
+      "name": "耗材",
+      "level": 1,
+      "count": 13,
+      "children": [
+        {
+          "id": "1203432728",
+          "name": "产品辅料",
+          "level": 2,
+          "count": 10,
+          "children": [
+            {
+              "id": "110260326",
+              "name": "贴饰",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1496780163",
+              "name": "爬爬垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "249769224",
+              "name": "建材",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1657328734",
+              "name": "窗帘",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1551192262",
+              "name": "地垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "619320257",
+              "name": "抱/靠枕",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1226883294",
+              "name": "门帘",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1123914023",
+              "name": "桌布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "259768613",
+              "name": "沙发垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "703189939",
+              "name": "窗用防护",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1265023509",
+          "name": "赠品",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "142145950",
+          "name": "包装辅料",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "2139074754",
+          "name": "其他",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1231353383",
+      "name": "门帘",
+      "level": 1,
+      "count": 6,
+      "children": [
+        {
+          "id": "1437270377",
+          "name": "保暖",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1430302813",
+          "name": "空调",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "525275686",
+              "name": "商用",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "383945548",
+              "name": "家用",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "573384158",
+          "name": "防蚊",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "890134815",
+          "name": "隔音",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "216579471",
+          "name": "隔断帘",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "616119353",
+      "name": "地毯",
+      "level": 1,
+      "count": 11,
+      "children": [
+        {
+          "id": "1963300156",
+          "name": "手工进口",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "784139291",
+          "name": "羊毛",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "154879561",
+              "name": "机织",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1109405704",
+              "name": "印花",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "270281650",
+              "name": "防水",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1352799484",
+              "name": "无胶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "988310331",
+          "name": "丙纶",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "669865414",
+              "name": "无胶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "420762900",
+              "name": "防水",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1921417812",
+          "name": "可拆洗",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "791025364",
+          "name": "机织毛绒",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1318925185",
+          "name": "季节品",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "750942328",
+              "name": "加热地毯",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "130724654",
+          "name": "印花绒毯",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "201307427",
+      "name": "购物金",
+      "level": 1,
+      "count": 2,
+      "children": [
+        {
+          "id": "201392601",
+          "name": "家居百货购物金（新）",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "201392102",
+              "name": "家居饰品购物金",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201395702",
+              "name": "居家布艺购物金",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "126700003",
+      "name": "家装灯饰光源",
+      "level": 1,
+      "count": 1,
+      "children": [
+        {
+          "id": "201514002",
+          "name": "吸顶灯(新)",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "201542703",
+              "name": "客厅吸顶灯",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50008164",
+      "name": "住宅家具",
+      "level": 1,
+      "count": 4,
+      "children": [
+        {
+          "id": "50015200",
+          "name": "床类",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50019999",
+              "name": "布艺床",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50015651",
+              "name": "床架/床板",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50020006",
+          "name": "沙发类",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50020633",
+              "name": "皮艺沙发",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50020632",
+              "name": "布艺沙发",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50016348",
+      "name": "家庭/个人清洁工具",
+      "level": 1,
+      "count": 22,
+      "children": [
+        {
+          "id": "50003949",
+          "name": "家务/地板清洁用具",
+          "level": 2,
+          "count": 7,
+          "children": [
+            {
+              "id": "50025787",
+              "name": "平板拖把",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025791",
+              "name": "抹布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201799601",
+              "name": "魔术扫把",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50004416",
+              "name": "垃圾桶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50026092",
+              "name": "水拖",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50004415",
+              "name": "家用垃圾袋",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50019045",
+              "name": "衣物刷",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50009146",
+          "name": "个人洗护清洁用具",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50019038",
+              "name": "沐浴按摩用品",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "2132",
+          "name": "卫浴/置物用具",
+          "level": 2,
+          "count": 14,
+          "children": [
+            {
+              "id": "201241408",
+              "name": "厨卫防水贴/条",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50000565",
+              "name": "浴帘",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50006856",
+              "name": "浴室角架/置物架",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50011158",
+              "name": "沐浴桶/沐浴盆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003841",
+              "name": "马桶刷/厕所刷",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025806",
+              "name": "过滤器/净水器",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003817",
+              "name": "牙刷架/牙具座",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "121404022",
+              "name": "洗漱杯",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50006990",
+              "name": "管道疏通器",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50018413",
+              "name": "浴帘杆",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003452",
+              "name": "马桶套/马桶座圈",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50018416",
+              "name": "挤牙膏器",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025801",
+              "name": "地垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50008626",
+              "name": "皂盒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "居家日用",
+      "level": 1,
+      "count": 15,
+      "children": [
+        {
+          "id": "50025838",
+          "name": "驱虫用品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50026527",
+              "name": "纱窗/纱门",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201317102",
+              "name": "除螨喷雾",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50012512",
+          "name": "保暖贴/怀炉/保暖用品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50013958",
+              "name": "暖脚宝/暖垫/热灸坐垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50025845",
+              "name": "桌上暖垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50026403",
+          "name": "香包/香囊",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50012514",
+          "name": "防护用品",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "50007006",
+              "name": "眼罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201549810",
+              "name": "蒸汽眼罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50012519",
+              "name": "防护耳罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003458",
+              "name": "口罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50006528",
+          "name": "鞋用品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "127860001",
+              "name": "鞋袜除臭剂",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201307411",
+              "name": "一次性鞋套",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50006277",
+          "name": "其它",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50003948",
+          "name": "家居健康用品",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "124252009",
+              "name": "空气净化剂",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50010099",
+          "name": "伞/雨具/防雨/防潮",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50018429",
+              "name": "雨披/雨衣",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50026402",
+              "name": "防潮垫/抽屉垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1010755403",
+      "name": "桌布",
+      "level": 1,
+      "count": 21,
+      "children": [
+        {
+          "id": "375556636",
+          "name": "透明",
+          "level": 2,
+          "count": 6,
+          "children": [
+            {
+              "id": "835675280",
+              "name": "硅胶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1761931398",
+              "name": "性价比",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "126634773",
+              "name": "高端",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "582436202",
+              "name": "3FTPU",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1629827603",
+              "name": "*TPU",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "417826179",
+              "name": "中端",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1436189354",
+          "name": "季节品",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "1229305050",
+              "name": "餐垫餐布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2059968697",
+              "name": "加热鼠标垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1440407637",
+              "name": "桌椅套罩",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "2062653044",
+          "name": "纯色",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "782351099",
+              "name": "高端",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "860691582",
+              "name": "中端",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "741049437",
+              "name": "性价比",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1933452752",
+          "name": "印花",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "249768059",
+              "name": "卷材",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1809154337",
+              "name": "透明",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "433258285",
+              "name": "台布",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1004487047",
+              "name": "皮革",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "700478926",
+          "name": "其他",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "28673654",
+              "name": "一次性",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1608978473",
+              "name": "成品",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "74924000",
+              "name": "沥水垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1239198220",
+          "name": "台布",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "1826687905",
+              "name": "布艺",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "959686587",
+              "name": "皮革",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1134302002",
+      "name": "建材",
+      "level": 1,
+      "count": 5,
+      "children": [
+        {
+          "id": "921251934",
+          "name": "隔热",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "320758677",
+          "name": "漆类",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1681321014",
+          "name": "修补类",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "861142282",
+          "name": "降音",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "606834670",
+          "name": "地板类",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1555278875",
+      "name": "地垫",
+      "level": 1,
+      "count": 23,
+      "children": [
+        {
+          "id": "538703089",
+          "name": "爬爬垫",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "1734781765",
+              "name": "卷筒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "857266314",
+              "name": "折叠",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "458442073",
+              "name": "拼接",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "136552466",
+          "name": "浴室吸水",
+          "level": 2,
+          "count": 6,
+          "children": [
+            {
+              "id": "1317093007",
+              "name": "毛绒",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1739226553",
+              "name": "印花",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1449180082",
+              "name": "印花",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2052764532",
+              "name": "其他",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "2112057379",
+              "name": "纯色",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "613302994",
+              "name": "成品",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1678545547",
+          "name": "专利防滑",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "890297950",
+          "name": "季节品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "1466509702",
+              "name": "午睡垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "164866084",
+              "name": "加热地垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "720326236",
+          "name": "入户防尘",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "1804255699",
+              "name": "烫绣镶边",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1667610892",
+              "name": "机织成品",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1104835082",
+              "name": "卷材直裁",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1141993824",
+          "name": "洗浴防滑",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "2144661694",
+              "name": "成品",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1767476329",
+              "name": "印花",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1373327681",
+          "name": "入户印花",
+          "level": 2,
+          "count": 5,
+          "children": [
+            {
+              "id": "68924620",
+              "name": "防水",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1454528761",
+              "name": "丝圈",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "426293200",
+              "name": "仿麻",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "68973266",
+              "name": "吸水",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1764004090",
+              "name": "绒面",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "383948924",
+          "name": "商用",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1655281315",
+      "name": "爬爬垫",
+      "level": 1,
+      "count": 15,
+      "children": [
+        {
+          "id": "1077577666",
+          "name": "拼接",
+          "level": 2,
+          "count": 5,
+          "children": [
+            {
+              "id": "17913983",
+              "name": "IXPE+EPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1591023445",
+              "name": "PE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "124731982",
+              "name": "EPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1327416972",
+              "name": "IXPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "124733057",
+              "name": "XPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1750867300",
+          "name": "折叠",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "1851544255",
+              "name": "PE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "266297346",
+              "name": "IXPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "185724423",
+              "name": "XPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "893626895",
+              "name": "EPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "977168386",
+          "name": "其他",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "1891180546",
+              "name": "成品",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1999443727",
+              "name": "裁剪",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "246020528",
+          "name": "卷筒",
+          "level": 2,
+          "count": 4,
+          "children": [
+            {
+              "id": "1521669292",
+              "name": "EPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "731179889",
+              "name": "XPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1526162309",
+              "name": "IXPE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "891469532",
+              "name": "PE",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50014812",
+      "name": "婴童用品",
+      "level": 1,
+      "count": 1,
+      "children": [
+        {
+          "id": "50005952",
+          "name": "防撞/提醒/安全/保护",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50012226",
+              "name": "防撞条",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50013886",
+      "name": "户外/登山/野营/旅行用品",
+      "level": 1,
+      "count": 2,
+      "children": [
+        {
+          "id": "201696502",
+          "name": "露营/野炊装备",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50013899",
+              "name": "野餐垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50014771",
+              "name": "防潮垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2144441554",
+      "name": "宠物用品",
+      "level": 1,
+      "count": 3,
+      "children": [
+        {
+          "id": "1442261087",
+          "name": "居家",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "614714647",
+          "name": "如厕",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "2053827866",
+          "name": "玩具",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1346501897",
+      "name": "雨衣/车披",
+      "level": 1,
+      "count": 6,
+      "children": [
+        {
+          "id": "1623680653",
+          "name": "雨鞋",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1652491371",
+          "name": "雨衣",
+          "level": 2,
+          "count": 3,
+          "children": [
+            {
+              "id": "1508586751",
+              "name": "儿童雨衣",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1132640329",
+              "name": "成人雨衣",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1116924346",
+              "name": "骑行雨披",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1414908954",
+          "name": "挡风被",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "1696556505",
+              "name": "冬季",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "1696554296",
+              "name": "夏季",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "玩具/童车/益智/积木/模型",
+      "level": 1,
+      "count": 2,
+      "children": [
+        {
+          "id": "50023444",
+          "name": "幼儿爬行/学步/健身",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50013169",
+              "name": "爬行垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50012455",
+          "name": "游泳池/戏水玩具",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50012457",
+              "name": "游泳池/游泳桶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "alternate_names": [
+        "玩具/童车/益智/早教/游乐设备"
+      ]
+    },
+    {
+      "id": "50230002",
+      "name": "服务商品",
+      "level": 1,
+      "count": 3,
+      "children": [
+        {
+          "id": "50242003",
+          "name": "物流服务",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50246001",
+          "name": "其它",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "201358439",
+          "name": "家庭服务",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "50020808",
+      "name": "家居饰品",
+      "level": 1,
+      "count": 31,
+      "children": [
+        {
+          "id": "122632007",
+          "name": "装饰画",
+          "level": 2,
+          "count": 6,
+          "children": [
+            {
+              "id": "121472021",
+              "name": "国画",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50002045",
+              "name": "DIY/数字油画",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50021907",
+              "name": "现代装饰画",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "121408025",
+              "name": "书法",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50021902",
+              "name": "油画",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201787101",
+              "name": "氛围画/灯画",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50020840",
+          "name": "贴饰",
+          "level": 2,
+          "count": 16,
+          "children": [
+            {
+              "id": "201376714",
+              "name": "身高贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "202057204",
+              "name": "防窥贴/膜",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201304721",
+              "name": "地贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003454",
+              "name": "其他贴饰",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50011415",
+              "name": "开关贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50011738",
+              "name": "软装墙贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201881712",
+              "name": "瓷砖贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201894303",
+              "name": "家居保护膜",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201235013",
+              "name": "美缝贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201887506",
+              "name": "涂鸦墙贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50011416",
+              "name": "马桶贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003338",
+              "name": "玻璃膜/贴",
+              "level": 3,
+              "count": 5,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "201889205",
+          "name": "摆件类",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50020835",
+              "name": "装饰摆件",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50020841",
+          "name": "照片/照片墙",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50021924",
+              "name": "照片墙",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50021923",
+              "name": "照片/画片",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "201236312",
+          "name": "执照框",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50001290",
+          "name": "壁饰",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50000561",
+          "name": "相框/画框",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50024938",
+          "name": "花瓶/花器/仿真花/仿真饰品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50021878",
+              "name": "花瓶",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50021928",
+              "name": "仿真花/假花",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50020845",
+          "name": "装饰挂钩",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "124354002",
+      "name": "电动车/配件/交通工具",
+      "level": 1,
+      "count": 1,
+      "children": [
+        {
+          "id": "122660002",
+          "name": "电动车装备区",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "123004003",
+              "name": "电动车挡风被",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50012100",
+      "name": "生活电器",
+      "level": 1,
+      "count": 2,
+      "children": [
+        {
+          "id": "50000360",
+          "name": "电热毯/电热垫/电热地毯",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50002901",
+          "name": "保温碟/暖菜板/冷暖杯垫/暖桌垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "50018004",
+      "name": "文具电教/文化用品/商务用品",
+      "level": 1,
+      "count": 6,
+      "children": [
+        {
+          "id": "50005752",
+          "name": "教学演示/展示告示用品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50010956",
+              "name": "黑板/黑板贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50003934",
+              "name": "白板",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50005757",
+          "name": "日常学习用品",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50024642",
+              "name": "视力保护器/姿势矫正器/读写台",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50024641",
+          "name": "画具/画材用品",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50012706",
+              "name": "描图/硫酸纸/临摹纸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "201828711",
+          "name": "文房四宝用品",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50022398",
+              "name": "文房四宝",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201171615",
+              "name": "书画毛毡垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1226928067",
+      "name": "窗帘",
+      "level": 1,
+      "count": 7,
+      "children": [
+        {
+          "id": "1960527234",
+          "name": "高精密",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "365417661",
+          "name": "仿麻",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "2010844568",
+          "name": "雪尼尔",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1740584426",
+          "name": "窗纱",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "433265163",
+          "name": "绒布",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "724393383",
+          "name": "配件",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "226840991",
+          "name": "抗菌",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1623634535",
+      "name": "拖鞋",
+      "level": 1,
+      "count": 2,
+      "children": [
+        {
+          "id": "2084391312",
+          "name": "冬季棉拖",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "2084276045",
+          "name": "夏季凉拖",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1555278971",
+      "name": "坐/椅垫",
+      "level": 1,
+      "count": 3,
+      "children": [
+        {
+          "id": "1745454440",
+          "name": "卡坐垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "944288043",
+          "name": "坐/椅垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1313211283",
+          "name": "保健垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "351047824",
+      "name": "飘窗垫",
+      "level": 1,
+      "count": 3,
+      "children": [
+        {
+          "id": "1531807347",
+          "name": "板材飘窗垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "120535332",
+          "name": "海绵飘窗垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "1215610490",
+          "name": "基础飘窗垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "202155113",
+      "name": "毛绒玩偶/公仔/挂偶/配件",
+      "level": 1,
+      "count": 1,
+      "children": [
+        {
+          "id": "50011975",
+          "name": "毛绒/玩偶/公仔/布艺类玩具",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "50023724",
+      "name": "其他",
+      "level": 1,
+      "count": 4,
+      "children": [
+        {
+          "id": "50025832",
+          "name": "搭配商品",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50023725",
+          "name": "补差价/邮费",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "50023728",
+          "name": "赠品",
+          "level": 2,
+          "count": 1,
+          "children": []
+        },
+        {
+          "id": "124988005",
+          "name": "有价优惠券",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1463758487",
+      "name": "邮费",
+      "level": 1,
+      "count": 1,
+      "children": []
+    },
+    {
+      "id": "1708509715",
+      "name": "床上用品",
+      "level": 1,
+      "count": 1,
+      "children": [
+        {
+          "id": "1555281077",
+          "name": "床垫",
+          "level": 2,
+          "count": 1,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "50025705",
+      "name": "洗护清洁剂/卫生巾/纸/香薰",
+      "level": 1,
+      "count": 1,
+      "children": [
+        {
+          "id": "50012473",
+          "name": "纸品/湿巾",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50020217",
+              "name": "家用防油贴纸",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50020332",
+      "name": "基础建材",
+      "level": 1,
+      "count": 5,
+      "children": [
+        {
+          "id": "201838713",
+          "name": "建筑材料",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50020454",
+              "name": "钢化玻璃",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "50020456",
+              "name": "磨沙玻璃",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "50020397",
+          "name": "隔音材料",
+          "level": 2,
+          "count": 2,
+          "children": [
+            {
+              "id": "50020399",
+              "name": "隔音棉",
+              "level": 3,
+              "count": 1,
+              "children": []
+            },
+            {
+              "id": "201999705",
+              "name": "门/墙/窗隔音贴",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "122852003",
+          "name": "配件专区",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "50013556",
+              "name": "密封条",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "电脑硬件/显示器/电脑周边",
+      "level": 1,
+      "count": 1,
+      "children": [
+        {
+          "id": "50003321",
+          "name": "电脑周边",
+          "level": 2,
+          "count": 1,
+          "children": [
+            {
+              "id": "110520",
+              "name": "鼠标垫/贴/腕垫",
+              "level": 3,
+              "count": 1,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

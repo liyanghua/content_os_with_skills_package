@@ -1,0 +1,49 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 10,
+    "totalNum": 1,
+    "result": [
+      {
+        "num_total": "211",
+        "category_name": "入户地垫",
+        "keywords": "门口\n可\n门外",
+        "pay_buyers": "250 ~ 500",
+        "business_date": "2026-05-01",
+        "previous_uv_value": null,
+        "is_top_300": "0",
+        "conver_rate_previous_pay": null,
+        "last_month_rank": "396",
+        "sales_revenue": "4220.00",
+        "by_order": "1",
+        "shop_url": "http://shop359080691.taobao.com",
+        "rank": "293",
+        "sales_ratio": "0.0001",
+        "visual_analysis": "通过极具亲和力的2D卡通插画（猫咪、蘑菇、小房子）构建“梦想家园”的意向，将冰冷的家居用品转化为具有情感价值的治愈系配饰，在搜索位中形成极高的视觉差异化。",
+        "sycm_rank": "293",
+        "goods_name": "韩系丝圈入户门地垫玄关除尘防滑脚垫进门换鞋垫自由裁剪拼接地毯",
+        "goods_url": "https://item.taobao.com/item.htm?id=994671753512&mi_id=ZyOIFsy4DBM6RM2En2GmAnMNOVsmfjw1wwpPRX7Q4yvG07uz__GGSz1rRGuKyf7-aa2r_4fIKQLh57tEEHvrHw",
+        "sycm_last_rank": "396",
+        "shop_region": "",
+        "goods_id": "994671753512",
+        "brand_name": "",
+        "previous_customer_unit_price": null,
+        "unit_price": "20.00",
+        "shop_name": "弥介地垫",
+        "sales_revenue_month_month": null,
+        "data_source": "sycm",
+        "visitors": "1万 ~ 2.5万",
+        "max_price": "60",
+        "min_price": "0",
+        "sales_revenue_yearonyear": null,
+        "first_sale_date": null,
+        "selling_point": "韩系萌宠手绘风、丝圈材质除尘防滑、大尺寸视觉占满、自由裁剪适配性。",
+        "ai_goods_keywords": "\n\n入户门地垫\n\n \n玄关地垫\n\n \n进门地垫\n\n",
+        "goods_img": "https://img.alicdn.com/bao/uploaded/i2/873905280/O1CN01I285781osIKt1qUsq_!!873905280.jpg",
+        "cid": "201829521"
+      }
+    ]
+  }
+}

@@ -23,6 +23,8 @@ evidenceGroundingRate
 reverseEvidenceCoverageRate
 ```
 
+> 分级口径：上述 5 项指标在 L2 评估中的 first-principle / diagnostic 划分以 `docs/specs/opportunity_l2_business_quality_eval_spec.md` 为准（当前：`validDistinctOpportunityCount` 为 first-principle，其余 4 项为 diagnostic）。`reverseEvidenceCoverageRate` 的 canonical 公式见 L2 spec §2.5，本文与 optimizer 实现必须复用同一个 helper。
+
 ## 2. 五层架构
 
 标准链路分为五层。任何 skill 或 artifact 都必须明确自己属于哪一层，不能跨层改写上游结论。
@@ -454,7 +456,7 @@ competitionGapType
 
 - 所有字段先做标准 lane 归一，再生成 key。
 - 标题、短句、seed theme、动作类型、score、推荐状态不得进入 key。
-- audience 或 scenario 缺失时，key 中保留 `unknown`，但该候选不能作为 validated 独立机会。
+- audience 或 scenario 缺失时，key 中保留 `unknown`，但该候选不能作为 validated 独立机会（与 L2 spec §2.2 `qualified` 条件一致：`audienceLaneKey` 与 `scenarioLaneKey` 至少有一边非 unknown）。
 - 同一 demand cluster 下，如果 audience、scenario、hair/problem、craft/style 没有独立证据差异，必须合并为 duplicate variant。
 - 仅关键词不同但证明链相同，默认是链接裂变或表达变体，不是独立机会。
 
@@ -629,7 +631,7 @@ P1 不解决以下问题：
 
 | P1 动作 | 直接影响指标 | 预期变化 |
 |---|---|---|
-| EvidencePack 2.0 | `evidenceGroundingRate`、`reverseEvidenceCoverageRate` | 证据角色更清楚，反向证据更可见 |
+| EvidencePack 2.0 | `evidenceGroundingRate`、`reverseEvidenceCoverageRate`（canonical 见 L2 spec §2.5） | 证据角色更清楚，反向证据更可见 |
 | normalized_fact_matrix | `inputFreshnessPass`、`evidenceGroundingRate` | 下游消费口径统一 |
 | insight_findings | `qualifiedOpportunityRate` | 机会候选不再只靠标题和 seed |
 | lane-first discovery | `validDistinctOpportunityCount`、`distinctOpportunityRate` | 机会多样性提升 |

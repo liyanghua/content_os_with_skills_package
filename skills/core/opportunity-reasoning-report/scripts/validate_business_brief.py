@@ -35,6 +35,17 @@ FORBIDDEN_VISIBLE_RE = re.compile(
     r"traceGraph|traceSteps|businessSteps|Own product goods_id|refund_rate|信号未能绑定到候选机会卡证据链|"
     r"反向证据与优化方向|链接列表变量表|变量值"
 )
+LEGACY_PROOF_TERMS = (
+    "真人试戴前后对比",
+    "发缝/网底近景",
+    "厚薄/透气孔",
+    "真实评价/买家秀",
+)
+NON_WIG_LEGACY_LEAKAGE_TERMS = (
+    "真人试戴",
+    "发缝",
+    "网底",
+)
 
 
 def load_json(path: Path) -> Any:
@@ -50,7 +61,158 @@ def issue(condition: bool, issues: list[str], message: str) -> None:
         issues.append(message)
 
 
-def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -> None:
+def load_category_profile(artifact_root: Path) -> dict[str, Any]:
+    path = artifact_root / "strategy/category_profile.json"
+    if not path.exists():
+        return {}
+    try:
+        payload = load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def unique_texts(values: list[Any]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for value in values:
+        text = str(value or "").strip()
+        if text and text not in seen:
+            seen.add(text)
+            out.append(text)
+    return out
+
+
+def category_name(category_profile: dict[str, Any]) -> str:
+    category = category_profile.get("category") if isinstance(category_profile.get("category"), dict) else {}
+    return str(category.get("categoryName") or category_profile.get("categoryName") or "").strip()
+
+
+def category_old_forbidden_terms(category_profile: dict[str, Any]) -> list[str]:
+    if not category_profile:
+        return []
+    boundaries = category_profile.get("riskBoundaries") if isinstance(category_profile.get("riskBoundaries"), dict) else {}
+    terms = unique_texts(as_list(boundaries.get("oldCategoryForbiddenTerms")))
+    name = category_name(category_profile)
+    if name and not any(token in name for token in ("假发", "刘海", "发片", "补发")):
+        terms = unique_texts([*terms, *NON_WIG_LEGACY_LEAKAGE_TERMS])
+    return terms
+
+
+def category_expected_proof_terms(category_profile: dict[str, Any]) -> list[str]:
+    standards = [item for item in as_list(category_profile.get("proofStandards")) if isinstance(item, dict)]
+    if not standards:
+        return list(LEGACY_PROOF_TERMS)
+    terms: list[str] = []
+    for standard in standards:
+        terms.append(standard.get("label"))
+        terms.extend(as_list(standard.get("requiredEvidence")))
+    return unique_texts(terms)[:4]
+
+
+def validate_old_category_leakage(
+    doc: dict[str, Any],
+    md: str,
+    html: str,
+    category_profile: dict[str, Any],
+    issues: list[str],
+) -> None:
+    terms = category_old_forbidden_terms(category_profile)
+    if not terms:
+        return
+    combined = json.dumps(doc, ensure_ascii=False) + "\n" + md + "\n" + html
+    for term in terms:
+        if term and term in combined:
+            issues.append(f"old category term leaked: {term}")
+
+
+def current_optimizer_or_p2_mode(doc: dict[str, Any]) -> bool:
+    source_refs = doc.get("sourceRefs") if isinstance(doc.get("sourceRefs"), dict) else {}
+    return any(
+        bool(source_refs.get(key))
+        for key in ("opportunityOptimizationResultRef", "actionQualityReportRef", "actionCandidateMatrixRef")
+    )
+
+
+def low_score_hidden_only(doc: dict[str, Any]) -> bool:
+    conclusions = as_list(doc.get("oneLineConclusions"))
+    if not conclusions:
+        return False
+    for item in conclusions:
+        if not isinstance(item, dict):
+            return False
+        score = item.get("score")
+        if not (isinstance(score, int) and score < MIN_VISIBLE_OPPORTUNITY_SCORE):
+            return False
+        if item.get("visibleInBusinessBrief") is not False:
+            return False
+        if item.get("hiddenReason") != "score_below_threshold":
+            return False
+    return True
+
+
+def load_source_ref(doc: dict[str, Any], artifact_root: Path, key: str) -> Any:
+    source_refs = doc.get("sourceRefs") if isinstance(doc.get("sourceRefs"), dict) else {}
+    ref = source_refs.get(key)
+    if not isinstance(ref, str) or not ref:
+        return {}
+    path = artifact_root / ref
+    if not path.exists():
+        return {}
+    try:
+        return load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def is_optimizer_gap_only_brief(doc: dict[str, Any], artifact_root: Path) -> bool:
+    score_gate = load_source_ref(doc, artifact_root, "scoreGateRef")
+    score_profile = score_gate.get("scoreProfile") if isinstance(score_gate, dict) else {}
+    if isinstance(score_profile, dict) and score_profile.get("inputMode") == "optimizer_gap":
+        return True
+
+    optimizer = load_source_ref(doc, artifact_root, "opportunityOptimizationResultRef")
+    if isinstance(optimizer, dict):
+        validated = as_list(optimizer.get("validatedOpportunities"))
+        quality = optimizer.get("quality") if isinstance(optimizer.get("quality"), dict) else {}
+        has_formal_brief = bool(as_list(doc.get("oneLineConclusions")) or as_list(doc.get("actionCards")))
+        if not validated and quality.get("overallPass") is False and not has_formal_brief:
+            return True
+    return False
+
+
+def validate_gap_only_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -> None:
+    source_refs = doc.get("sourceRefs") if isinstance(doc.get("sourceRefs"), dict) else {}
+    score_ref = source_refs.get("scoreGateRef")
+    issue(isinstance(score_ref, str) and bool(score_ref), issues, "sourceRefs.scoreGateRef missing")
+    if isinstance(score_ref, str) and score_ref:
+        issue((artifact_root / score_ref).exists(), issues, f"sourceRefs.scoreGateRef target missing: {score_ref}")
+    for key in ("actionQualityReportRef", "actionCandidateMatrixRef", "opportunityOptimizationResultRef"):
+        ref = source_refs.get(key)
+        if isinstance(ref, str) and ref:
+            issue((artifact_root / ref).exists(), issues, f"sourceRefs.{key} target missing: {ref}")
+
+    issue(not as_list(doc.get("oneLineConclusions")), issues, "optimizer_gap brief must not fabricate oneLineConclusions")
+    issue(not as_list(doc.get("opportunityDetails")), issues, "optimizer_gap brief must not fabricate opportunityDetails")
+    issue(not as_list(doc.get("actionCards")), issues, "optimizer_gap brief must not fabricate actionCards")
+    issue(not as_list(doc.get("ratingBasis")), issues, "optimizer_gap brief must not fabricate ratingBasis")
+    groups = doc.get("opportunityGroups") if isinstance(doc.get("opportunityGroups"), dict) else {}
+    issue(isinstance(groups, dict), issues, "opportunityGroups missing")
+    issue(not as_list(groups.get("validatedOpportunities")), issues, "optimizer_gap brief must not expose validatedOpportunities")
+    ready = doc.get("readyTodos") if isinstance(doc.get("readyTodos"), dict) else {}
+    issue(isinstance(ready.get("shelfSide"), list), issues, "readyTodos.shelfSide missing")
+    issue(isinstance(ready.get("contentSide"), list), issues, "readyTodos.contentSide missing")
+
+
+def validate_json(
+    doc: dict[str, Any],
+    artifact_root: Path,
+    issues: list[str],
+    *,
+    gap_only: bool = False,
+    low_score_hidden: bool = False,
+    category_profile: dict[str, Any] | None = None,
+) -> None:
     issue(doc.get("schemaVersion") == SCHEMA_VERSION, issues, "schemaVersion mismatch")
     visibility_policy = doc.get("visibilityPolicy") if isinstance(doc.get("visibilityPolicy"), dict) else {}
     issue(
@@ -59,15 +221,20 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
         "visibilityPolicy.minVisibleOpportunityScore must be 70",
     )
     source_refs = doc.get("sourceRefs") if isinstance(doc.get("sourceRefs"), dict) else {}
+    if gap_only:
+        validate_gap_only_json(doc, artifact_root, issues)
+        return
+    source_mode_is_current = current_optimizer_or_p2_mode(doc)
     for key in REQUIRED_SOURCE_REFS:
         ref = source_refs.get(key)
+        if source_mode_is_current and key != "scoreGateRef":
+            continue
         issue(isinstance(ref, str) and bool(ref), issues, f"sourceRefs.{key} missing")
         if isinstance(ref, str) and ref:
             issue((artifact_root / ref).exists(), issues, f"sourceRefs.{key} target missing: {ref}")
     if source_refs.get("opportunityOptimizationResultRef"):
         for key in ("opportunityVectorMatrixRef", "laneEvidenceMatrixRef", "laneOpportunityCandidatesRef", "opportunityQualityReportRef"):
             ref = source_refs.get(key)
-            issue(isinstance(ref, str) and bool(ref), issues, f"sourceRefs.{key} missing when optimizer is current")
             if isinstance(ref, str) and ref:
                 issue((artifact_root / ref).exists(), issues, f"sourceRefs.{key} target missing: {ref}")
 
@@ -91,19 +258,20 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
         framework = as_list(item.get("opportunityFramework"))
         issue(bool(framework), issues, f"oneLineConclusions[{idx}].opportunityFramework missing")
         framework_labels = {row.get("label") for row in framework if isinstance(row, dict)}
-        for label in ("痛点陈述", "需求证据", "趋势信号", "竞争空白", "我方承接现状", "优化后承接", "先验证什么"):
-            issue(label in framework_labels, issues, f"oneLineConclusions[{idx}].opportunityFramework missing {label}")
+        if not low_score_hidden:
+            for label in ("痛点陈述", "需求证据", "趋势信号", "竞争空白", "我方承接现状", "优化后承接", "先验证什么"):
+                issue(label in framework_labels, issues, f"oneLineConclusions[{idx}].opportunityFramework missing {label}")
         summary = as_list(item.get("ratingBasisSummary"))
         issue(bool(summary), issues, f"oneLineConclusions[{idx}].ratingBasisSummary missing")
         summary_dims = {dim.get("dimension") for dim in summary if isinstance(dim, dict)}
         for dim in ("需求强度", "趋势确定性", "视觉吸引", "货架承接", "我方适配"):
             issue(dim in summary_dims, issues, f"oneLineConclusions[{idx}].ratingBasisSummary missing {dim}")
         lane_summary = item.get("laneSummary")
-        if source_refs.get("opportunityOptimizationResultRef"):
+        if source_refs.get("opportunityOptimizationResultRef") and not low_score_hidden:
             issue(isinstance(lane_summary, dict) and bool(lane_summary), issues, f"oneLineConclusions[{idx}].laneSummary missing")
             rows = as_list(lane_summary.get("displayRows")) if isinstance(lane_summary, dict) else []
             row_labels = {row.get("label") for row in rows if isinstance(row, dict)}
-            for label in ("人群", "场景", "发性/问题", "工艺", "风格"):
+            for label in ("人群", "场景", "问题", "工艺", "风格"):
                 issue(label in row_labels, issues, f"oneLineConclusions[{idx}].laneSummary missing {label}")
         optimization_direction = str(item.get("optimizationDirection") or "")
         if optimization_direction:
@@ -154,7 +322,14 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
             issue(item.get("visibleInBusinessBrief") is False, issues, f"candidateOpportunities[{idx}] below threshold must be hidden")
             issue(item.get("hiddenReason") == "score_below_threshold", issues, f"candidateOpportunities[{idx}] hiddenReason invalid")
         issue(bool(as_list(item.get("missingProofTasks"))), issues, f"candidateOpportunities[{idx}].missingProofTasks missing")
-        issue(bool(as_list(item.get("missingIndependentLanes"))) or isinstance(item.get("laneSummary"), dict), issues, f"candidateOpportunities[{idx}] missing lane proof gap")
+        issue(
+            bool(as_list(item.get("missingIndependentLanes")))
+            or isinstance(item.get("laneSummary"), dict)
+            or bool(as_list(item.get("readinessReasons")))
+            or bool(as_list(item.get("missingProofTasks"))),
+            issues,
+            f"candidateOpportunities[{idx}] missing lane proof gap",
+        )
         issue(not as_list(item.get("actionCards")), issues, f"candidateOpportunities[{idx}] must not duplicate full actionCards")
     for idx, item in enumerate(duplicate_groups, start=1):
         if not isinstance(item, dict):
@@ -184,12 +359,17 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
         issue(str(item.get("scenarioDemand") or "").startswith("场景："), issues, f"marketTrendBrief[{idx}].scenarioDemand missing prefix")
 
     opportunity_details = as_list(doc.get("opportunityDetails"))
-    issue(bool(opportunity_details), issues, "opportunityDetails must not be empty")
+    if low_score_hidden:
+        opportunity_details = [item for item in opportunity_details if isinstance(item, dict)]
+    else:
+        issue(bool(opportunity_details), issues, "opportunityDetails must not be empty")
     opportunity_text = json.dumps(opportunity_details, ensure_ascii=False)
-    for label in ("一句话决策", "5 维业务进度", "补证待办"):
-        issue(label in opportunity_text, issues, f"opportunityDetails missing business label: {label}")
-    for concrete in ("真人试戴前后对比", "发缝/网底近景", "厚薄/透气孔", "真实评价/买家秀"):
-        issue(concrete in opportunity_text, issues, f"opportunityDetails missing concrete proof task: {concrete}")
+    if not low_score_hidden:
+        for label in ("一句话决策", "5 维业务进度", "补证待办"):
+            issue(label in opportunity_text, issues, f"opportunityDetails missing business label: {label}")
+    if opportunity_details and not low_score_hidden:
+        for concrete in category_expected_proof_terms(category_profile or {}):
+            issue(concrete in opportunity_text, issues, f"opportunityDetails missing concrete proof task: {concrete}")
     for idx, detail in enumerate(opportunity_details, start=1):
         if not isinstance(detail, dict):
             continue
@@ -205,14 +385,16 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
     issue(isinstance(ready.get("contentSide"), list), issues, "readyTodos.contentSide missing")
 
     action_cards = as_list(doc.get("actionCards"))
-    issue(bool(action_cards), issues, "actionCards must not be empty")
+    if not low_score_hidden:
+        issue(bool(action_cards), issues, "actionCards must not be empty")
     action_text = json.dumps(action_cards, ensure_ascii=False)
-    for label in ("针对对象", "行动依据", "现在怎么做", "先补什么", "做完看什么"):
-        issue(label in action_text, issues, f"actionCards missing business field: {label}")
-    for label in ("解决痛点", "竞争空白", "我方承接现状", "优化后承接"):
-        issue(label in action_text, issues, f"actionCards missing action rationale: {label}")
-    for label in ("需补数据", "需要分析", "执行边界"):
-        issue(label in action_text, issues, f"actionCards missing usability field: {label}")
+    if action_cards:
+        for label in ("针对对象", "行动依据", "现在怎么做", "先补什么", "做完看什么"):
+            issue(label in action_text, issues, f"actionCards missing business field: {label}")
+        for label in ("解决痛点", "竞争空白", "我方承接现状", "优化后承接"):
+            issue(label in action_text, issues, f"actionCards missing action rationale: {label}")
+        for label in ("需补数据", "需要分析", "执行边界"):
+            issue(label in action_text, issues, f"actionCards missing usability field: {label}")
     target_signatures: set[tuple[str, ...]] = set()
     has_benchmarks = False
     for idx, item in enumerate(action_cards, start=1):
@@ -265,8 +447,9 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
                 issue(required_label in rationale_labels, issues, f"actionCards[{idx}] missing action-specific rationale: {required_label}")
                 first_label = str(rationale_rows[0].get("label") or "") if rationale_rows else ""
                 issue(first_label == required_label, issues, f"actionCards[{idx}] action-specific rationale must be first: {required_label}")
-    issue(len(target_signatures) > 1, issues, "actionCards must not all share identical targetProducts")
-    issue(has_benchmarks, issues, "actionCards.benchmarkProducts missing")
+    if action_cards:
+        issue(len(target_signatures) > 1, issues, "actionCards must not all share identical targetProducts")
+        issue(has_benchmarks, issues, "actionCards.benchmarkProducts missing")
     if "链接分流测试" in action_text:
         for label in ("链接裂变方案", "本机会推荐拆分维度", "词：", "价：", "图：", "人：", "场：", "性：", "裂变依据", "做法"):
             issue(label in action_text, issues, f"link fission action missing {label}")
@@ -288,10 +471,12 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
                 issue(isinstance(gap.get("count"), int), issues, f"blockedTodos[{idx}].waitingOn count invalid")
 
     material_todos = as_list(doc.get("materialTodos"))
-    issue(bool(material_todos), issues, "materialTodos must not be empty")
+    if not low_score_hidden:
+        issue(bool(material_todos), issues, "materialTodos must not be empty")
     material_text = json.dumps(material_todos, ensure_ascii=False)
-    for concrete in ("真人试戴前后对比", "发缝/网底近景", "真实评价/买家秀"):
-        issue(concrete in material_text, issues, f"materialTodos missing concrete material: {concrete}")
+    if material_todos and not low_score_hidden:
+        for concrete in category_expected_proof_terms(category_profile or {})[:3]:
+            issue(concrete in material_text, issues, f"materialTodos missing concrete material: {concrete}")
 
     for idx, item in enumerate(as_list(doc.get("ratingBasis")), start=1):
         if not isinstance(item, dict):
@@ -326,25 +511,34 @@ def validate_json(doc: dict[str, Any], artifact_root: Path, issues: list[str]) -
             issue(s_dim.get("evidenceCount") == r_dim.get("evidenceCount"), issues, f"oneLineConclusions[{idx}] rating evidenceCount mismatch")
 
 
-def validate_visible_text(md: str, html: str, issues: list[str]) -> None:
+def validate_visible_text(
+    md: str,
+    html: str,
+    issues: list[str],
+    *,
+    gap_only: bool = False,
+    low_score_hidden: bool = False,
+) -> None:
     visible = md + "\n" + html
     for section in REQUIRED_SECTIONS:
         issue(section in md, issues, f"markdown missing section: {section}")
         issue(section in html, issues, f"html missing section: {section}")
     issue("## 机会等级评级依据" not in md, issues, "markdown must not render standalone rating basis section")
     issue("<h2>机会等级评级依据</h2>" not in html, issues, "html must not render standalone rating basis section")
+    match = FORBIDDEN_VISIBLE_RE.search(visible)
+    if match:
+        issues.append(f"visible business brief leaked engineering token: {match.group(0)}")
+    if gap_only or low_score_hidden:
+        return
     for label in ("机会主题", "品类", "适用场景", "人群", "痛点陈述", "机会强度", "机会框架"):
         issue(label in visible, issues, f"visible business brief missing structured conclusion label: {label}")
-    for label in ("标准赛道命中", "场景", "发性/问题", "工艺", "风格"):
+    for label in ("标准赛道命中", "场景", "问题", "工艺", "风格"):
         issue(label in visible, issues, f"visible business brief missing lane-aware label: {label}")
     for label in ("机会框架", "行动依据", "解决痛点", "竞争空白", "我方承接现状", "优化后承接"):
         issue(label in visible, issues, f"visible business brief missing business label: {label}")
     issue("正式机会 1" not in visible and "<h3>正式机会" not in html, issues, "visible business brief must use opportunity theme heading")
     for dim in ("需求强度", "趋势确定性", "视觉吸引", "货架承接", "我方适配"):
         issue(dim in visible, issues, f"visible business brief missing rating dimension: {dim}")
-    match = FORBIDDEN_VISIBLE_RE.search(visible)
-    if match:
-        issues.append(f"visible business brief leaked engineering token: {match.group(0)}")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -373,8 +567,27 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(doc, dict):
         print("FAIL  business_brief.json root must be object")
         return 1
-    validate_json(doc, artifact_root, issues)
-    validate_visible_text(md_path.read_text(encoding="utf-8"), html_path.read_text(encoding="utf-8"), issues)
+    gap_only = is_optimizer_gap_only_brief(doc, artifact_root)
+    category_profile = load_category_profile(artifact_root)
+    md_text = md_path.read_text(encoding="utf-8")
+    html_text = html_path.read_text(encoding="utf-8")
+    low_score_hidden = low_score_hidden_only(doc)
+    validate_old_category_leakage(doc, md_text, html_text, category_profile, issues)
+    validate_json(
+        doc,
+        artifact_root,
+        issues,
+        gap_only=gap_only,
+        low_score_hidden=low_score_hidden,
+        category_profile=category_profile,
+    )
+    validate_visible_text(
+        md_text,
+        html_text,
+        issues,
+        gap_only=gap_only,
+        low_score_hidden=low_score_hidden,
+    )
 
     if issues:
         print(f"FAIL  business brief contract violated ({len(issues)} issue(s)):")

@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "taskId": "g1_insight_validation",
   "skillName": "social-persona-segments",
-  "createdAt": "2026-06-09T13:29:11.981316+00:00",
+  "createdAt": "2026-06-10T08:36:59.565912+00:00",
   "sourcePlatform": "xhs",
   "inputRefs": {
     "rawDataManifestRef": "collection/raw_data_manifest.json",
@@ -3935,5 +3935,21 @@
     "maxPersonaUsers": 100,
     "postedNotesMaxPages": 3,
     "maxPostedNotesPerUser": 60
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "collection/raw_data_manifest.json",
+        "sha256": "81a5002ffc61d261d7605b50cd66c0de61db8228df9e28526a412b6899ae310b",
+        "generatedAt": "2026-06-09T12:49:22.401338+00:00",
+        "artifactType": "raw_data_manifest"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "dfb50f7ff3d4ee04eea16cbb44827dcba900a76f6d1285cf85847e5b51493a3f",
+        "generatedAt": "2026-06-09T02:43:17.367326+00:00",
+        "artifactType": "category_profile"
+      }
+    ]
   }
 }

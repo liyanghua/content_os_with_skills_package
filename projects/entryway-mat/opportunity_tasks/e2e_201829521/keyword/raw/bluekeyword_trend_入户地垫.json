@@ -1,0 +1,113 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "result": [
+      {
+        "keywords": "入户地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "1.2100",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.2400",
+        "pay_rate_start": "0.1000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7208",
+        "pay_rate": null,
+        "statist_date": "2026-06-03",
+        "pay_rate_end": "0.1500"
+      },
+      {
+        "keywords": "入户地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "1.1900",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.2400",
+        "pay_rate_start": "0.1000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7455",
+        "pay_rate": null,
+        "statist_date": "2026-06-04",
+        "pay_rate_end": "0.1500"
+      },
+      {
+        "keywords": "入户地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "1.1900",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.3200",
+        "pay_rate_start": "0.1500",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7099",
+        "pay_rate": null,
+        "statist_date": "2026-06-07",
+        "pay_rate_end": "0.2000"
+      },
+      {
+        "keywords": "入户地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "1.1400",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.2600",
+        "pay_rate_start": "0.1500",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.6984",
+        "pay_rate": null,
+        "statist_date": "2026-06-02",
+        "pay_rate_end": "0.2000"
+      },
+      {
+        "keywords": "入户地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "1.1500",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.3300",
+        "pay_rate_start": "0.1500",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7002",
+        "pay_rate": null,
+        "statist_date": "2026-06-01",
+        "pay_rate_end": "0.2000"
+      },
+      {
+        "keywords": "入户地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "1.1500",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.2600",
+        "pay_rate_start": "0.1000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7050",
+        "pay_rate": null,
+        "statist_date": "2026-06-06",
+        "pay_rate_end": "0.1500"
+      },
+      {
+        "keywords": "入户地垫",
+        "pay_buyers_start": "100.00",
+        "pay_buyers": null,
+        "click_rate": "1.1100",
+        "pay_buyers_end": "250.00",
+        "demand_supply_ratio": "0.2600",
+        "pay_rate_start": "0.1000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7062",
+        "pay_rate": null,
+        "statist_date": "2026-06-05",
+        "pay_rate_end": "0.1500"
+      }
+    ]
+  }
+}

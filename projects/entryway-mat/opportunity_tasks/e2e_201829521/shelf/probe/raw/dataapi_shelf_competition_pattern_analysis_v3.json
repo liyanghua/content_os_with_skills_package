@@ -1,0 +1,63 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 2,
+    "totalNum": 300,
+    "result": [
+      {
+        "commodity": "入户门地垫进门地毯高级门口垫子家用门垫轻奢玄关客厅脚垫可定制",
+        "main_image_url": "https://img.alicdn.com/bao/uploaded/i1/1043982460/O1CN01j5tvRe1U2jPH3VL1x_!!4611686018427381884-0-item_pic.jpg",
+        "qbt_rank": "1",
+        "main_color": "米色",
+        "goods_href": "https://detail.tmall.com/item.htm?id=896924077268&mi_id=_9XSjYNFKNmXiepk_MeoIDEw7AhJcVq5DG7Bch1VDLlsPlSLv7Nqlbrp9Ins-b8FB7nfJmIjWGe3877BcUNqtw",
+        "main_selling_point": "高级感入户仪式感、轻奢玄关美学、耐脏且易打理的剑麻感材质、定制化尺寸适配。",
+        "goods_id": "896924077268",
+        "price_range": "60-130",
+        "business_date": "2026-05-01",
+        "shop_name": "斯蒂曼妮旗舰店",
+        "unit_price": "124.08",
+        "leaf_category": "入户地垫",
+        "earl_qbt_rank": "2",
+        "update_time": "2026-06-12 10:26:13",
+        "sales_total": "315047.61",
+        "price": "124.08",
+        "material_real": "聚酯纤维",
+        "price_range_item_cnt": null,
+        "first_sale_date": "2025-03",
+        "selling_point": "高级感入户仪式感、轻奢玄关美学、耐脏且易打理的剑麻感材质、定制化尺寸适配。",
+        "sales_ratio": "0.006300",
+        "sycm_rank": "1",
+        "cid": "201829521",
+        "statist_date": "2026-05-01"
+      },
+      {
+        "commodity": "地垫入户门进门地毯门口家用门垫防滑入户新款高级玄关脚垫可裁剪",
+        "main_image_url": "https://img.alicdn.com/bao/uploaded/i4/1043982460/O1CN01a3q1RI1U2jEHALxWT_!!0-item_pic.jpg",
+        "qbt_rank": "2",
+        "main_color": "灰色",
+        "goods_href": "https://detail.tmall.com/item.htm?id=709649855332&mi_id=yjeqwRP4DAsdWcZCS4Sfq6m54B6xPUpXWjYDV7ILqYRHaRNyLFPlgzB9qXvKBZc0fU_gdP5rP1F-_pjhzDPohQ",
+        "main_selling_point": "高级感入户玄关地垫。主打“可裁剪”灵活性、立体丝圈工艺带来的刮泥防滑功能，以及提升玄关格调的艺术审美价值。",
+        "goods_id": "709649855332",
+        "price_range": "60-130",
+        "business_date": "2026-05-01",
+        "shop_name": "斯蒂曼妮旗舰店",
+        "unit_price": "93.03",
+        "leaf_category": "入户地垫",
+        "earl_qbt_rank": "1",
+        "update_time": "2026-06-12 10:26:13",
+        "sales_total": "311738.54",
+        "price": "93.03",
+        "material_real": "聚酯纤维",
+        "price_range_item_cnt": null,
+        "first_sale_date": "2023-04",
+        "selling_point": "高级感入户玄关地垫。主打“可裁剪”灵活性、立体丝圈工艺带来的刮泥防滑功能，以及提升玄关格调的艺术审美价值。",
+        "sales_ratio": "0.006200",
+        "sycm_rank": "2",
+        "cid": "201829521",
+        "statist_date": "2026-05-01"
+      }
+    ]
+  }
+}

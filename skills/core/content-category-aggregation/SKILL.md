@@ -25,7 +25,9 @@ It does not produce insights, opportunity cards, scores, recommendations, or fin
 
 ## When to Use
 
-Use after `collection-visualization` has produced `collection_visual_cards.json`.
+Use after `collection-visualization` has produced `collection_visual_cards.json`,
+or after TikHub XHS content/comment collection has produced
+`collection/xhs_content_raw_manifest.json`.
 
 Use before `evidence-pack` when content data must be aligned with shelf evidence by category.
 
@@ -43,6 +45,7 @@ CategoryProfile
 collection_plan.json
 raw_data_manifest.json
 collection_visual_cards.json
+collection/xhs_content_raw_manifest.json optional
 category_keyword_mapping.json optional
 ```
 
@@ -83,6 +86,15 @@ commentEvidence: comment content, IP location, like count, parent comment id, ra
 - Preserve collection task id, platform, query, category id, and category name.
 
 ## Quick Start
+
+For TikHub XHS content/comment raw:
+
+```bash
+python3 <skill_dir>/scripts/build_content_category_candidates.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
+
+For legacy MediaCrawler visual cards:
 
 ```bash
 python3 <skill_dir>/scripts/build_content_category_candidates.py \

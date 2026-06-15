@@ -281,6 +281,189 @@ def test_builds_full_shelf_evidence_candidates_from_raw_manifest(tmp_path: Path)
     assert keyword_candidate["facts"]["dataSource"] == "sycm"
 
 
+def test_builds_own_competitor_proof_matrix_and_gap_candidates_for_entryway_mat(tmp_path: Path) -> None:
+    builder = load_builder()
+    artifact_root = tmp_path / "entryway_task"
+    write_json(
+        artifact_root / "shelf/raw_shelf_manifest.json",
+        {
+            "taskId": "entryway_shelf_task",
+            "categoryProfile": {"categoryId": "201829521", "categoryName": "入户地垫"},
+            "toolExecutions": [
+                {
+                    "toolName": "dataapi.growth.monthly_top_goods",
+                    "legacyToolName": "sky_tree.market.monthly_top_goods",
+                    "endpoint": "ads_rpt_category_top300_analysis",
+                    "rawResponsePath": "shelf/raw/monthly_top_goods.json",
+                    "status": "success",
+                    "recordCount": 3,
+                },
+                {
+                    "toolName": "dataapi.shelf.dim_ind_goods_m",
+                    "legacyToolName": "sky_tree.self.goods_list",
+                    "endpoint": "dim_ind_goods_m",
+                    "rawResponsePath": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json",
+                    "status": "success",
+                    "recordCount": 1,
+                },
+            ],
+        },
+    )
+    write_json(
+        artifact_root / "shelf/raw/monthly_top_goods.json",
+        raw_doc(
+            [
+                {
+                    "goods_id": "own_1",
+                    "goods_name": "入户门地垫高级玄关垫可定制",
+                    "selling_point": "高级感入户仪式感、轻奢玄关美学、定制化尺寸适配。",
+                    "rank": "1",
+                    "cid": "201829521",
+                },
+                {
+                    "goods_id": "comp_1",
+                    "goods_name": "入户地垫防滑吸水刮泥门口垫",
+                    "selling_point": "强吸水、刮泥防滑，可冲洗易清洁。",
+                    "rank": "2",
+                    "cid": "201829521",
+                },
+                {
+                    "goods_id": "comp_2",
+                    "goods_name": "门口地垫吸水防滑不卡门",
+                    "selling_point": "低厚度不卡门，雨天吸水防滑。",
+                    "rank": "3",
+                    "cid": "201829521",
+                },
+            ]
+        ),
+    )
+    write_json(
+        artifact_root / "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json",
+        raw_doc(
+            [
+                {
+                    "goods_id": "own_1",
+                    "goods_name": "入户门地垫高级玄关垫可定制",
+                    "selling_point": "高级感入户仪式感、轻奢玄关美学、定制化尺寸适配。",
+                    "cid": "201829521",
+                }
+            ]
+        ),
+    )
+
+    doc = builder.build_candidates(
+        artifact_root=artifact_root,
+        manifest_path=artifact_root / "shelf/raw_shelf_manifest.json",
+        write_side_artifacts=True,
+    )
+
+    matrix_path = artifact_root / "shelf/own_competitor_proof_matrix.json"
+    assert matrix_path.exists()
+    matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+    assert matrix["quality"]["ownGoodsCount"] == 1
+    assert matrix["quality"]["competitorBenchmarkCount"] == 2
+    assert matrix["quality"]["proofGapCount"] >= 2
+
+    gap_by_key = {item["proofKey"]: item for item in matrix["proofGaps"]}
+    assert "slip_proof" in gap_by_key
+    assert "water_absorb" in gap_by_key
+    assert gap_by_key["slip_proof"]["competitorGoodsIds"] == ["comp_1", "comp_2"]
+    assert gap_by_key["slip_proof"]["ownGoodsIds"] == ["own_1"]
+
+    gap_candidates = [item for item in doc["evidenceCandidates"] if item["subType"] == "own_competitor_proof_gap"]
+    assert gap_candidates
+    slip_gap = next(item for item in gap_candidates if item["facts"]["proofKey"] == "slip_proof")
+    assert slip_gap["evidenceType"] == "gapEvidence"
+    assert slip_gap["facts"]["gapType"] == "own_competitor_proof_gap"
+    assert slip_gap["facts"]["evidenceRole"] == "proofStandardGap"
+    assert slip_gap["facts"]["proofLabel"] == "防滑证明"
+    assert slip_gap["facts"]["competitorGoodsIds"] == ["comp_1", "comp_2"]
+    assert slip_gap["sourceRef"]["rawPath"] == "shelf/own_competitor_proof_matrix.json"
+    assert "不能直接证明用户需求" in " ".join(slip_gap["limitations"])
+
+
+def test_proof_matrix_uses_probe_dim_ind_goods_m_when_manifest_lacks_own_goods(tmp_path: Path) -> None:
+    builder = load_builder()
+    artifact_root = tmp_path / "entryway_task"
+    write_json(
+        artifact_root / "shelf/raw_shelf_manifest.json",
+        {
+            "taskId": "entryway_shelf_task_probe_own",
+            "categoryProfile": {"categoryId": "201829521", "categoryName": "入户地垫"},
+            "toolExecutions": [
+                {
+                    "toolName": "dataapi.growth.monthly_top_goods",
+                    "legacyToolName": "sky_tree.market.monthly_top_goods",
+                    "endpoint": "ads_rpt_category_top300_analysis",
+                    "rawResponsePath": "shelf/raw/monthly_top_goods.json",
+                    "status": "success",
+                    "recordCount": 2,
+                }
+            ],
+        },
+    )
+    write_json(
+        artifact_root / "shelf/raw/monthly_top_goods.json",
+        raw_doc(
+            [
+                {
+                    "goods_id": "own_1",
+                    "goods_name": "入户门地垫高级玄关垫可定制",
+                    "selling_point": "高级感入户仪式感、轻奢玄关美学、定制化尺寸适配。",
+                    "rank": "1",
+                    "cid": "201829521",
+                },
+                {
+                    "goods_id": "comp_1",
+                    "goods_name": "入户地垫防滑吸水刮泥门口垫",
+                    "selling_point": "强吸水、刮泥防滑，可冲洗易清洁。",
+                    "rank": "2",
+                    "cid": "201829521",
+                },
+            ]
+        ),
+    )
+    write_json(
+        artifact_root / "shelf/probe/shelf_data_completeness_probe.json",
+        {
+            "probeExecutions": [
+                {
+                    "toolName": "dataapi.shelf.dim_ind_goods_m",
+                    "endpoint": "dim_ind_goods_m",
+                    "rawResponsePath": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json",
+                    "status": "available",
+                    "recordCount": 1,
+                }
+            ]
+        },
+    )
+    write_json(
+        artifact_root / "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json",
+        raw_doc(
+            [
+                {
+                    "goods_id": "own_1",
+                    "goods_name": "入户门地垫高级玄关垫可定制",
+                    "selling_point": "高级感入户仪式感、轻奢玄关美学、定制化尺寸适配。",
+                    "cid": "201829521",
+                }
+            ]
+        ),
+    )
+
+    builder.build_candidates(
+        artifact_root=artifact_root,
+        manifest_path=artifact_root / "shelf/raw_shelf_manifest.json",
+        write_side_artifacts=True,
+    )
+
+    matrix = json.loads((artifact_root / "shelf/own_competitor_proof_matrix.json").read_text(encoding="utf-8"))
+    assert matrix["quality"]["ownGoodsCount"] == 1
+    assert matrix["quality"]["competitorBenchmarkCount"] == 1
+    assert matrix["ownGoods"][0]["goodsId"] == "own_1"
+    assert [item["goodsId"] for item in matrix["competitorBenchmarks"]] == ["comp_1"]
+
+
 def test_shelf_templates_include_industry_keyword_7d_collection_contract() -> None:
     collection_plan = json.loads((ROOT / "skills/core/shelf-market-intelligence/templates/shelf_collection_plan.json").read_text(encoding="utf-8"))
     raw_manifest = json.loads((ROOT / "skills/core/shelf-market-intelligence/templates/raw_shelf_manifest.json").read_text(encoding="utf-8"))

@@ -2449,8 +2449,9 @@ def thread_from_candidate(
     }
 
 
-def build_cross_insights(data: dict[str, dict[str, Any]], resolved: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def build_cross_insights(data: dict[str, dict[str, Any]], resolved: dict[str, Any] | None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Dispatch to legacy template or enumerate mode based on crossInsightDiscoveryPolicy."""
+    resolved = resolved or {}
     policy = resolved.get("crossInsightDiscoveryPolicy") if isinstance(resolved.get("crossInsightDiscoveryPolicy"), dict) else {}
     mode = str(policy.get("mode") or "legacy_template")
     if mode == "enumerate":
@@ -3941,6 +3942,7 @@ def render_report_md(report: dict[str, Any]) -> str:
 def build_insight_report(*, artifact_root: Path, strict: bool = False, locale: str = DEFAULT_LOCALE) -> dict[str, Any]:
     resolved_locale, labels = load_locale(locale)
     preflight, data, resolved_pack = preflight_inputs(artifact_root, strict)
+    resolved_pack = resolved_pack or {}
     metric_matrix, metric_issues = load_metric_matrix(artifact_root, strict)
     if metric_matrix and metric_matrix.get("qualityEval", {}).get("overallPass") is not True:
         metric_issues.append("metric matrix qualityEval.overallPass is not true")

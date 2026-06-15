@@ -12,6 +12,7 @@ from typing import Any
 
 REQUIRED_FILES = (
     "strategy/lane_taxonomy_resolved.json",
+    "insight/insight_findings.json",
     "insight/lane_evidence_matrix.json",
     "insight/lane_opportunity_candidates.json",
     "insight/opportunity_vector_matrix.json",
@@ -68,6 +69,7 @@ def validate(artifact_root: Path) -> list[str]:
 
     taxonomy = load_json(artifact_root / "strategy/lane_taxonomy_resolved.json")
     lane_matrix = load_json(artifact_root / "insight/lane_evidence_matrix.json")
+    insight_findings = load_json(artifact_root / "insight/insight_findings.json")
     lane_candidates = load_json(artifact_root / "insight/lane_opportunity_candidates.json")
     vector_matrix = load_json(artifact_root / "insight/opportunity_vector_matrix.json")
     optimization = load_json(artifact_root / "insight/opportunity_optimization_result.json")
@@ -75,6 +77,23 @@ def validate(artifact_root: Path) -> list[str]:
 
     for group in ("audienceLanes", "craftLanes", "styleLanes", "scenarioLanes", "hairTypeLanes"):
         issue(bool(as_list(taxonomy.get(group))), issues, f"{group} empty")
+    for key in (
+        "demandConcentrations",
+        "scenarioPreferences",
+        "audienceProfileSignals",
+        "purchaseBarriers",
+        "negativeExpressionFindings",
+        "keywordDemandSignals",
+        "shelfGapFindings",
+        "competitiveReferenceFindings",
+        "ownCoverageFindings",
+        "reverseEvidenceFindings",
+        "dataGaps",
+    ):
+        issue(isinstance(insight_findings.get(key), list), issues, f"insightFindings.{key} missing")
+    finding_quality = insight_findings.get("quality") if isinstance(insight_findings.get("quality"), dict) else {}
+    issue("findingCount" in finding_quality, issues, "insightFindings.quality.findingCount missing")
+    issue("keywordDemandSignalCount" in finding_quality, issues, "insightFindings.quality.keywordDemandSignalCount missing")
     issue(bool(as_list(lane_matrix.get("taggedEvidence"))), issues, "taggedEvidence empty")
     issue(float((lane_matrix.get("quality") or {}).get("laneCoverageRate") or 0) > 0, issues, "laneCoverageRate must be > 0")
     for row in as_list(lane_matrix.get("laneStats")):
@@ -108,10 +127,37 @@ def validate(artifact_root: Path) -> list[str]:
                 issues.append(f"{vector.get('opportunityId')}.{key} dimension is not object")
                 continue
             issue(set(payload) >= REQUIRED_DIMENSION_FIELDS, issues, f"{vector.get('opportunityId')}.{key} missing fields")
+        if vector.get("businessReadinessSeed") == "validated":
+            intents = as_list(vector.get("verifiableActionCandidates"))
+            issue(bool(intents), issues, f"{vector.get('opportunityId')} verifiableActionCandidates empty")
+            for intent in intents:
+                if not isinstance(intent, dict):
+                    issues.append(f"{vector.get('opportunityId')} action intent is not object")
+                    continue
+                for field in (
+                    "actionType",
+                    "reasonFromOpportunity",
+                    "targetObjectHint",
+                    "requiredEvidenceRoles",
+                    "expectedBusinessEffect",
+                    "validationMetricIntent",
+                    "exitCriteriaIntent",
+                    "readinessSeed",
+                ):
+                    issue(bool(intent.get(field)), issues, f"{vector.get('opportunityId')} action intent {field} missing")
+                issue(
+                    not any(field in intent for field in ("actionEvidenceBundle", "targetObjects", "readiness")),
+                    issues,
+                    f"{vector.get('opportunityId')} action intent contains P2-only fields",
+                )
 
     issue(bool(as_list(optimization.get("validatedOpportunities"))), issues, "validatedOpportunities empty")
+    for item in as_list(optimization.get("validatedOpportunities")):
+        if isinstance(item, dict):
+            issue(bool(as_list(item.get("verifiableActionCandidates"))), issues, f"{item.get('opportunityId')} validated item action intents empty")
     metrics = optimization.get("metrics") if isinstance(optimization.get("metrics"), dict) else {}
     issue("duplicateOpportunityRate" in metrics, issues, "metrics.duplicateOpportunityRate missing")
+    issue("validatedOpportunityWithCandidateRate" in metrics, issues, "metrics.validatedOpportunityWithCandidateRate missing")
     issue(isinstance(quality.get("baseline"), dict), issues, "quality baseline missing")
     issue(isinstance(quality.get("current"), dict), issues, "quality current missing")
     return issues

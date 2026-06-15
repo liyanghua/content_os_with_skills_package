@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "0.1.0",
+  "artifactType": "category_profile",
+  "runId": "run-20260612-1439",
+  "status": "draft_needs_human_review",
+  "sourceMode": "manual_bootstrap_pending_dataapi",
+  "generatedAt": "2026-06-12T14:39:00+08:00",
+  "category": {
+    "categoryName": "入户地垫",
+    "categoryId": "201829521",
+    "industryName": "家居饰品",
+    "industryId": "home_decor",
+    "parentCategory": null
+  },
+  "businessGoal": {
+    "mode": "comprehensive_opportunity_discovery",
+    "includedGoals": [
+      "shelf_optimization",
+      "content_seeding",
+      "link_fission",
+      "new_product_or_modify_product_validation",
+      "own_coverage_diagnosis"
+    ],
+    "notes": "第一轮只生成新品类配置和采集计划，不包装成已验证机会。"
+  },
+  "dataScope": {
+    "channels": [
+      "dataapi",
+      "xhs_optional",
+      "dy_optional",
+      "shelf",
+      "comments_if_available",
+      "qa_if_available"
+    ],
+    "defaultTimeWindowDays": 180,
+    "contentCollectionWindowDays": 180,
+    "shelfWindow": "latest_available"
+  },
+  "keywordSeeds": [
+    "入户地垫",
+    "门口地垫",
+    "玄关地垫",
+    "防滑地垫",
+    "吸水地垫",
+    "刮泥地垫",
+    "可裁剪地垫",
+    "门垫家用"
+  ],
+  "proofStandards": [
+    {
+      "proofKey": "anti_slip",
+      "label": "防滑",
+      "requiredEvidence": [
+        "真实使用场景",
+        "材质/底部结构",
+        "评价/问大家/客服中的防滑反馈"
+      ]
+    },
+    {
+      "proofKey": "water_absorption",
+      "label": "吸水",
+      "requiredEvidence": [
+        "雨雪天/湿鞋场景",
+        "吸水演示素材",
+        "评价/问大家中的吸水反馈"
+      ]
+    },
+    {
+      "proofKey": "mud_scraping",
+      "label": "刮泥/除尘",
+      "requiredEvidence": [
+        "鞋底泥沙场景",
+        "表面纹理/材质说明",
+        "买家秀或评论反馈"
+      ]
+    },
+    {
+      "proofKey": "door_clearance",
+      "label": "门缝高度",
+      "requiredEvidence": [
+        "厚度参数",
+        "开门不卡门演示",
+        "尺寸适配说明"
+      ]
+    },
+    {
+      "proofKey": "easy_clean",
+      "label": "易清洁",
+      "requiredEvidence": [
+        "冲洗/擦洗演示",
+        "材质说明",
+        "评价反馈"
+      ]
+    }
+  ],
+  "riskBoundaries": {
+    "forbiddenClaims": [
+      "绝对防滑",
+      "绝对安全",
+      "环保无害",
+      "防火",
+      "老人儿童零风险",
+      "宠物完全安全"
+    ],
+    "oldCategoryForbiddenTerms": [
+      "刘海",
+      "假发",
+      "高颅顶",
+      "遮白发"
+    ]
+  },
+  "ownershipBoundary": {
+    "ownBrandNames": [],
+    "ownShopIds": [],
+    "ownGoodsCandidates": [],
+    "status": "needs_human_review"
+  },
+  "quality": {
+    "categoryProfileRequiredFieldCoverageRate": 0.91,
+    "missingRequiredFields": [
+      "ownBrandNames",
+      "ownShopIds",
+      "ownGoodsCandidates"
+    ],
+    "dataApiBackedFields": [],
+    "manualBootstrapFields": [
+      "category",
+      "businessGoal",
+      "dataScope",
+      "keywordSeeds",
+      "proofStandards",
+      "riskBoundaries"
+    ]
+  },
+  "lineage": {
+    "sourceDocs": [
+      "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+      "docs/specs/category_onboarding_adaptation_task_plan.md"
+    ],
+    "dataApiCalled": false
+  }
+}

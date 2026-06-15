@@ -142,6 +142,94 @@ def test_score_gate_prefers_candidate_cards_and_evaluation_matrix(tmp_path: Path
         assert forbidden not in html
 
 
+def test_score_gate_degrades_to_optimizer_gap_result_when_legacy_resolved_pack_missing(tmp_path: Path) -> None:
+    builder = load_module(BUILDER_PATH, "build_score_gate_result_optimizer_gap")
+    artifact_root = tmp_path / "entryway_gap"
+    write_json(
+        artifact_root / "insight/opportunity_optimization_result.json",
+        {
+            "taskId": artifact_root.name,
+            "skillName": "opportunity-vector-optimizer",
+            "validatedOpportunities": [],
+            "candidateOpportunities": [
+                {
+                    "opportunityId": "lane_opportunity_anti_slip_safety",
+                    "title": "防滑安全需求：待补用户原话证据",
+                    "businessReadiness": "candidate_needs_proof",
+                    "optimizationScore": 0.33,
+                    "reason": "仅有代理信号，不能证明已验证需求",
+                    "missingProofTasks": [{"title": "补用户原话需求证据"}],
+                    "reverseEvidence": ["缺用户原话需求证据"],
+                    "verifiableActionCandidates": [],
+                }
+            ],
+            "metrics": {"opportunityCount": 1, "validatedOpportunityCount": 0},
+            "quality": {"overallPass": False, "issues": ["no validated opportunity after optimization"]},
+        },
+    )
+    write_json(artifact_root / "insight/candidate_opportunity_cards.json", {"candidateOpportunityCards": []})
+    write_json(artifact_root / "insight/opportunity_evaluation_matrix.json", {"evaluations": []})
+
+    result = builder.build_score_gate_result(artifact_root=artifact_root)
+
+    assert result["scoreProfile"]["inputMode"] == "optimizer_gap"
+    assert result["qualityEval"]["overallPass"] is False
+    assert result["qualityEval"]["issues"] == ["no validated opportunity after optimization"]
+    assert result["rankedOpportunityCards"] == []
+    assert result["inputRefs"]["opportunityOptimizationResultRef"] == "insight/opportunity_optimization_result.json"
+    assert (artifact_root / "opportunity/score_gate_result.json").exists()
+    assert (artifact_root / "opportunity/opportunity_score_list.json").exists()
+
+
+def test_score_gate_ranks_optimizer_validated_opportunities_without_legacy_resolved_pack(tmp_path: Path) -> None:
+    builder = load_module(BUILDER_PATH, "build_score_gate_result_optimizer_validated")
+    artifact_root = tmp_path / "entryway_validated"
+    write_json(
+        artifact_root / "insight/opportunity_optimization_result.json",
+        {
+            "taskId": artifact_root.name,
+            "skillName": "opportunity-vector-optimizer",
+            "validatedOpportunities": [
+                {
+                    "opportunityId": "lane_opportunity_purchase_entry",
+                    "title": "入户地垫购买入口承接机会",
+                    "opportunityThemeDescription": "入户地垫：规格/颜色/购买入口承接验证",
+                    "businessReadiness": "validated",
+                    "status": "validated",
+                    "optimizationScore": 0.72,
+                    "reason": "用户评论直接询问规格、颜色和链接，已形成可验证购买入口需求。",
+                    "missingProofTasks": [{"title": "补 SKU 点击/加购/成交数据"}],
+                    "reverseEvidence": ["仍缺自有链接转化数据"],
+                    "verifiableActionCandidates": [
+                        {
+                            "actionType": "link_fission",
+                            "expectedBusinessEffect": "验证不同购买入口承接效率",
+                        }
+                    ],
+                }
+            ],
+            "candidateOpportunities": [],
+            "metrics": {"opportunityCount": 1, "validatedOpportunityCount": 1},
+            "quality": {"overallPass": True, "issues": []},
+        },
+    )
+    write_json(artifact_root / "insight/candidate_opportunity_cards.json", {"candidateOpportunityCards": []})
+    write_json(artifact_root / "insight/opportunity_evaluation_matrix.json", {"evaluations": []})
+
+    result = builder.build_score_gate_result(artifact_root=artifact_root)
+
+    assert result["scoreProfile"]["inputMode"] == "optimizer_validated"
+    assert result["qualityEval"]["overallPass"] is True
+    assert result["rankedOpportunityCards"]
+    ranked = result["rankedOpportunityCards"][0]
+    assert ranked["opportunityId"] == "lane_opportunity_purchase_entry"
+    assert ranked["scoreBand"] in {"high", "medium", "low"}
+    assert ranked["traceRefs"]["opportunityOptimizationResultRef"] == "insight/opportunity_optimization_result.json"
+    assert result["inputRefs"]["opportunityOptimizationResultRef"] == "insight/opportunity_optimization_result.json"
+    assert (artifact_root / "opportunity/score_gate_result.json").exists()
+    assert (artifact_root / "opportunity/opportunity_score_list.json").exists()
+
+
 def test_score_gate_uses_evaluation_gate_facts_not_card_text(tmp_path: Path) -> None:
     builder = load_module(BUILDER_PATH, "build_score_gate_result_gate_facts")
     artifact_root = prepare_new_chain_artifacts(tmp_path, with_own_products=False, with_client_policy=False)

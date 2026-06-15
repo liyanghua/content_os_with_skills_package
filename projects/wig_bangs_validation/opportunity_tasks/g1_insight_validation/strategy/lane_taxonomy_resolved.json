@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-vector-optimizer",
-  "createdAt": "2026-06-09T08:33:53.388062+00:00",
+  "createdAt": "2026-06-11T01:24:55.409301+00:00",
   "inputRefs": {
     "categoryProfileRef": "strategy/category_profile.json",
     "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
@@ -357,5 +357,45 @@
       "scenarioLanes": 5,
       "hairTypeLanes": 5
     }
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "af481952a3b901d135f73ce57212e590bd31005f8944b0879465ea8625f7efe5",
+        "generatedAt": "2026-06-10T11:25:47.710310+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/candidate_opportunity_cards.json",
+        "sha256": "4b8f25b4d730aaa9c0a55d6273b131cff2f374cfb213170da79bf1b91ea45c3a",
+        "generatedAt": "2026-06-08T05:28:41.851923+00:00",
+        "artifactType": "candidate_opportunity_cards"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "dfb50f7ff3d4ee04eea16cbb44827dcba900a76f6d1285cf85847e5b51493a3f",
+        "generatedAt": "2026-06-09T02:43:17.367326+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/resolved_parameter_pack.json",
+        "sha256": "3a0fe04c3b6055dc34084fcf0a72d4303fc3c455685ad116adb6c3a3bfdf69b8",
+        "generatedAt": "2026-06-09T02:45:15.611007+00:00",
+        "artifactType": "resolved_parameter_pack"
+      },
+      {
+        "path": "insight/opportunity_evaluation_matrix.json",
+        "sha256": "2a14c563075452009ef56d8e11f121a6e5d66fbb2cbf4cca09cf85d8a95b840f",
+        "generatedAt": "2026-06-07T14:21:26.899810+00:00",
+        "artifactType": "opportunity_evaluation_matrix"
+      },
+      {
+        "path": "opportunity/score_gate_result.json",
+        "sha256": "c3304ea84d72d7f51e837619b0a6a49fd52ca5fdb3d7310d696a101a0f2284ee",
+        "generatedAt": "2026-06-10T08:38:08.791190+00:00",
+        "artifactType": "score_gate_result"
+      }
+    ]
   }
 }

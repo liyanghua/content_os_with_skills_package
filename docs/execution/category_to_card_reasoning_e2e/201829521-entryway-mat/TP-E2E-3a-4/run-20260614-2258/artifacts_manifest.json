@@ -1,0 +1,54 @@
+{
+  "taskId": "TP-E2E-3a-4",
+  "runId": "run-20260614-2258",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#E2E-3a",
+  "startedAt": "2026-06-14T22:58:00+08:00",
+  "completedAt": "2026-06-14T22:58:00+08:00",
+  "commitHash": "d1de445",
+  "changedFiles": [
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_standard_gate.py",
+    "skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_standard_gate.py",
+    "tests/test_opportunity_standard_gate.py",
+    "skills/core/opportunity-vector-optimizer/SKILL.md",
+    "skills/core/opportunity-vector-optimizer/skill_manifest.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate.json",
+      "sha256": "dfa22e1f8f93760fb343da05e259bcd303aab8ee82438b5d854c53271437d08c"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate_report.md",
+      "sha256": "6160c1ff4d01ce27d535873142174b966a160b2eb5899c16d77d5513f8ddade4"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_opportunity_standard_gate.py -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_standard_gate.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_standard_gate.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "allFiveFactorCoverageRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "opportunityGateTraceCoverageRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "proxyOnlyOpportunityViolationCount": {"target": 0, "actual": 0, "status": "pass"},
+    "oldCategoryOpportunityLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "opportunityCandidateCount": {"target": null, "actual": 0, "status": "diagnostic"},
+    "dataNeededCount": {"target": null, "actual": 10, "status": "diagnostic"}
+  },
+  "gaps": [
+    "所有场景均为 data_needed，缺自有/竞品证明表达拆解和自有商品边界证据。"
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3d"
+  ]
+}

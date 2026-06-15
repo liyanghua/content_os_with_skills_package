@@ -1,0 +1,99 @@
+{
+  "taskId": "TP-E2E-3a-1c",
+  "runId": "run-20260614-1926",
+  "status": "passed",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-3a-1c",
+  "startedAt": "2026-06-14T19:26:00+08:00",
+  "completedAt": "2026-06-14T19:37:56+08:00",
+  "changedFiles": [
+    "skills/core/social-persona-segments/scripts/build_audience_persona_groups.py",
+    "skills/core/social-persona-segments/scripts/validate_audience_persona_groups.py",
+    "skills/core/social-persona-segments/SKILL.md",
+    "skills/core/social-persona-segments/skill_manifest.json",
+    "tests/test_audience_persona_groups.py",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1c/run-20260614-1926/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1c/run-20260614-1926/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1c/run-20260614-1926/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1c/run-20260614-1926/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1c/run-20260614-1926/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1c/run-20260614-1926/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/TP-E2E-3a-1c/run-20260614-1926/artifacts_manifest.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/audience_persona_groups.json",
+      "sha256Prefix": "534cef9e6fe60957",
+      "sizeBytes": 84005
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/audience_persona_groups_report.md",
+      "sha256Prefix": "7c4613157e838b8f",
+      "sizeBytes": 2524
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_audience_persona_groups.py -q",
+      "status": "pass",
+      "summary": "1 passed in 0.10s"
+    },
+    {
+      "cmd": "python3 skills/core/social-persona-segments/scripts/build_audience_persona_groups.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass",
+      "summary": "generated audience_persona_groups.json and audience_persona_groups_report.md"
+    },
+    {
+      "cmd": "python3 skills/core/social-persona-segments/scripts/validate_audience_persona_groups.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass",
+      "summary": "OK audience_persona_groups.json"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_audience_persona_groups.py tests/test_xhs_persona_relevance_cleanup.py tests/test_social_persona_segments.py -q",
+      "status": "pass",
+      "summary": "7 passed in 0.48s"
+    },
+    {
+      "cmd": "python3 skills/adapters/validate_skill_manifests.py",
+      "status": "pass",
+      "summary": "ok: 43 manifests validated"
+    },
+    {
+      "cmd": "python3 skills/adapters/hermes_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "python3 skills/adapters/openclaw_loader.py --check",
+      "status": "pass",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "cmd": "rg -n \"发量|发缝|网底|试戴|假发|高颅顶|遮白发|demandStrength\" projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/audience_persona_groups.json",
+      "status": "pass",
+      "summary": "no matches"
+    }
+  ],
+  "metrics": {
+    "audiencePersonaGroupCount": {"target": 1, "actual": 5, "status": "pass"},
+    "personaGroupEvidenceCoverageRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "dominantPersonaGroupCoverageRate": {"target": 0.9, "actual": 1.0, "status": "pass"},
+    "oldCategoryPersonaLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "personaGroupDemandStrengthLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "rawProfileCount": {"target": null, "actual": 75, "status": "info"},
+    "categoryRelevantHistoryNoteCount": {"target": null, "actual": 363, "status": "info"}
+  },
+  "gaps": [
+    {
+      "type": "non_blocking_precision_gap",
+      "message": "Deterministic broad terms can include adjacent home-decor notes; downstream must keep groups context-only and require direct demand support."
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-E2E-3a-1d",
+      "title": "Audience Persona Group Precision Tightening",
+      "priority": "P1 non-blocking",
+      "blocking": false
+    }
+  ]
+}

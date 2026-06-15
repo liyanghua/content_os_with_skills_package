@@ -10,6 +10,49 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+ENTRYWAY_MAT_PROOF_STANDARDS = [
+    {
+        "proofKey": "slip_proof",
+        "proofLabel": "防滑证明",
+        "terms": ["防滑", "止滑", "防滑底", "稳固不移位"],
+    },
+    {
+        "proofKey": "water_absorb",
+        "proofLabel": "吸水证明",
+        "terms": ["吸水", "强吸水", "速干", "吸湿", "干爽"],
+    },
+    {
+        "proofKey": "mud_scraping",
+        "proofLabel": "刮泥除尘证明",
+        "terms": ["刮泥", "除尘", "去污", "蹭土", "泥沙", "刮沙"],
+    },
+    {
+        "proofKey": "size_fit",
+        "proofLabel": "尺寸适配证明",
+        "terms": ["尺寸", "定制", "可裁剪", "自由裁剪", "裁剪", "严丝合缝", "适配"],
+    },
+    {
+        "proofKey": "door_clearance",
+        "proofLabel": "门缝高度证明",
+        "terms": ["门缝", "不卡门", "低厚度", "薄款", "厚度"],
+    },
+    {
+        "proofKey": "easy_clean",
+        "proofLabel": "易清洁证明",
+        "terms": ["易清洁", "好打理", "易打理", "耐脏", "可冲洗", "水洗", "擦洗"],
+    },
+    {
+        "proofKey": "material_proof",
+        "proofLabel": "材质证明",
+        "terms": ["PVC", "pvc", "剑麻", "硅藻泥", "橡胶", "绒面", "材质"],
+    },
+    {
+        "proofKey": "style_atmosphere",
+        "proofLabel": "颜值风格证明",
+        "terms": ["颜值", "高级", "玄关", "氛围", "轻奢", "奶油", "卡通", "美学", "风格"],
+    },
+]
+
 
 def load_json(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -180,13 +223,13 @@ def common_goods_facts(row: dict[str, Any]) -> dict[str, Any]:
     set_fact(facts, "categoryId", first_present(row, "cid", "c_id", "category_id", "categoryId"))
     set_fact(facts, "categoryName", first_present(row, "category_name", "categoryName"))
     set_fact(facts, "goodsId", first_present(row, "goods_id", "goodsId", "i_id"))
-    set_fact(facts, "goodsName", first_present(row, "goods_name", "goodsName", "name"))
+    set_fact(facts, "goodsName", first_present(row, "goods_name", "goodsName", "commodity", "name"))
     set_fact(facts, "goodsUrl", first_present(row, "goods_url", "goodsUrl"))
     set_fact(facts, "shopUrl", first_present(row, "shop_url", "shopUrl"))
     set_fact(facts, "shopId", first_present(row, "shop_id", "shopId"))
     set_fact(facts, "shopName", first_present(row, "shop_name", "shopName"))
     set_fact(facts, "brandName", first_present(row, "brand_name", "brandName"))
-    set_fact(facts, "pic", first_present(row, "goods_img", "pic", "imageUrl", "mainImageUrl"))
+    set_fact(facts, "pic", first_present(row, "goods_img", "pic", "imageUrl", "mainImageUrl", "main_image_url"))
     set_fact(facts, "goodsKeywords", compact_multiline(first_present(row, "goods_keywords", "keywords")))
     set_fact(facts, "aiGoodsKeywords", compact_multiline(first_present(row, "ai_goods_keywords", "aiGoodsKeywords")))
     set_fact(facts, "unitPrice", first_present(row, "unit_price", "unitPrice", "per_price"))
@@ -520,24 +563,25 @@ def coverage_key_for_execution(execution: dict[str, Any], fallback_seen: dict[st
 Mapper = Callable[[dict[str, Any], Path, list[dict[str, Any]]], list[dict[str, Any]]]
 
 
-def mapper_for_execution(tool_name: str, endpoint: str) -> tuple[str, Callable[..., list[dict[str, Any]]]] | None:
-    if tool_name == "sky_tree.market.monthly_top_goods":
+def mapper_for_execution(tool_name: str, endpoint: str, legacy_tool_name: str = "") -> tuple[str, Callable[..., list[dict[str, Any]]]] | None:
+    effective_tool = legacy_tool_name or tool_name
+    if effective_tool == "sky_tree.market.monthly_top_goods" or "ads_rpt_category_top300_analysis" in endpoint:
         return "monthly_top_goods", lambda ex, rf, rows, **kw: map_simple_goods(ex, rf, rows, sub_type="monthly_top_goods", **kw)
-    if tool_name == "sky_tree.market.monthly_speed_goods":
+    if effective_tool == "sky_tree.market.monthly_speed_goods":
         return "monthly_speed_goods", lambda ex, rf, rows, **kw: map_simple_goods(ex, rf, rows, sub_type="monthly_speed_goods", **kw)
-    if tool_name == "sky_tree.market.weekly_top_goods":
+    if effective_tool == "sky_tree.market.weekly_top_goods":
         return "weekly_top_goods", lambda ex, rf, rows, **kw: map_simple_goods(ex, rf, rows, sub_type="weekly_top_goods", **kw)
-    if tool_name == "sky_tree.market.weekly_speed_goods":
+    if effective_tool == "sky_tree.market.weekly_speed_goods":
         return "weekly_speed_goods", lambda ex, rf, rows, **kw: map_simple_goods(ex, rf, rows, sub_type="weekly_speed_goods", **kw)
-    if tool_name == "sky_tree.market.price_band_summary":
+    if effective_tool == "sky_tree.market.price_band_summary":
         return "price_band_summary", map_price_band_summary
-    if tool_name == "sky_tree.market.price_band_goods" or "ads_goods_price_range_rank_m" in endpoint:
+    if effective_tool == "sky_tree.market.price_band_goods" or "ads_goods_price_range_rank_m" in endpoint:
         return "price_band_goods", map_price_band_goods
-    if tool_name == "sky_tree.self.goods_list":
+    if effective_tool == "sky_tree.self.goods_list":
         return "own_product", map_own_product
-    if tool_name == "sky_tree.self.goods_metrics_nd":
+    if effective_tool == "sky_tree.self.goods_metrics_nd":
         return "own_product_performance", map_own_product_performance
-    if tool_name == "sky_tree.market.industry_keywords_7d" or "ads_industry_keywords_7d" in endpoint:
+    if effective_tool == "sky_tree.market.industry_keywords_7d" or "ads_industry_keywords_7d" in endpoint:
         return "industry_keyword_7d", map_industry_keyword_7d
     return None
 
@@ -609,6 +653,299 @@ def keyword_7d_pending_gap(execution: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def proof_standards_for_category(category: dict[str, Any]) -> list[dict[str, Any]]:
+    category_id = clean_text(category.get("categoryId"))
+    category_name = clean_text(category.get("categoryName"))
+    if category_id == "201829521" or "地垫" in category_name or "门垫" in category_name:
+        return ENTRYWAY_MAT_PROOF_STANDARDS
+    return []
+
+
+def goods_text_for_proof(facts: dict[str, Any]) -> str:
+    parts: list[str] = []
+    for key in (
+        "goodsName",
+        "sellingPoint",
+        "visualAnalysis",
+        "goodsKeywords",
+        "aiGoodsKeywords",
+        "material",
+        "sourceKeyword",
+    ):
+        value = facts.get(key)
+        if value not in (None, ""):
+            parts.append(clean_text(value))
+    return " / ".join(parts)
+
+
+def proof_hits_for_text(text: str, standards: list[dict[str, Any]]) -> dict[str, list[str]]:
+    hits: dict[str, list[str]] = {}
+    lowered = text.lower()
+    for standard in standards:
+        proof_key = clean_text(standard.get("proofKey"))
+        terms = [clean_text(term) for term in standard.get("terms") or [] if clean_text(term)]
+        matched = [term for term in terms if term.lower() in lowered]
+        if proof_key and matched:
+            hits[proof_key] = matched
+    return hits
+
+
+def rank_value(facts: dict[str, Any]) -> float:
+    value = first_present(facts, "rank", "weekRank", "lastMonthRank", "lastWeekRank")
+    parsed = to_float(value)
+    return parsed if parsed > 0 else 999999.0
+
+
+def goods_profile_from_candidate(candidate: dict[str, Any], *, role: str, standards: list[dict[str, Any]]) -> dict[str, Any]:
+    facts = candidate.get("facts") if isinstance(candidate.get("facts"), dict) else {}
+    goods_id = clean_text(first_present(facts, "goodsId", "goods_id"))
+    text = goods_text_for_proof(facts)
+    return {
+        "candidateId": clean_text(candidate.get("candidateId")),
+        "goodsId": goods_id,
+        "goodsName": clean_text(facts.get("goodsName")),
+        "shopName": clean_text(facts.get("shopName")),
+        "brandName": clean_text(facts.get("brandName")),
+        "rank": clean_text(facts.get("rank")),
+        "role": role,
+        "proofHits": proof_hits_for_text(text, standards),
+        "textExcerpt": text[:300],
+    }
+
+
+def dedupe_goods_profiles(profiles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    result: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for profile in profiles:
+        goods_id = clean_text(profile.get("goodsId"))
+        identity = goods_id or clean_text(profile.get("candidateId"))
+        if not identity or identity in seen:
+            continue
+        seen.add(identity)
+        result.append(profile)
+    return result
+
+
+def proof_gap_reason(proof_label: str, competitor_count: int, own_count: int) -> str:
+    if own_count == 0:
+        return f"竞品/top 商品已有{proof_label}表达（{competitor_count}个样本），当前自有商品文本未覆盖该证明。"
+    return f"竞品/top 商品的{proof_label}表达样本更多（竞品{competitor_count}个，自有{own_count}个），需补强自有承接证明。"
+
+
+def build_own_competitor_proof_matrix(
+    candidates: list[dict[str, Any]],
+    *,
+    category: dict[str, Any],
+    task_id: str,
+) -> dict[str, Any]:
+    standards = proof_standards_for_category(category)
+    own_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate.get("evidenceType") == "enterpriseEvidence"
+        and candidate.get("subType") in {"own_product", "own_product_performance"}
+    ]
+    own_profiles = dedupe_goods_profiles(
+        [goods_profile_from_candidate(candidate, role="own", standards=standards) for candidate in own_candidates]
+    )
+    own_ids = {clean_text(profile.get("goodsId")) for profile in own_profiles if clean_text(profile.get("goodsId"))}
+
+    shelf_candidates = [
+        candidate
+        for candidate in candidates
+        if candidate.get("evidenceType") == "shelfEvidence"
+        and candidate.get("subType") in {
+            "monthly_top_goods",
+            "weekly_top_goods",
+            "monthly_speed_goods",
+            "weekly_speed_goods",
+            "price_band_goods",
+        }
+    ]
+    shelf_candidates = sorted(
+        shelf_candidates,
+        key=lambda item: (
+            rank_value(item.get("facts") if isinstance(item.get("facts"), dict) else {}),
+            clean_text((item.get("facts") if isinstance(item.get("facts"), dict) else {}).get("goodsId")),
+        ),
+    )
+    competitor_profiles = dedupe_goods_profiles(
+        [
+            goods_profile_from_candidate(candidate, role="competitor", standards=standards)
+            for candidate in shelf_candidates
+            if clean_text((candidate.get("facts") if isinstance(candidate.get("facts"), dict) else {}).get("goodsId")) not in own_ids
+        ]
+    )[:120]
+
+    proof_gaps: list[dict[str, Any]] = []
+    for standard in standards:
+        proof_key = clean_text(standard.get("proofKey"))
+        proof_label = clean_text(standard.get("proofLabel"))
+        own_hit_profiles = [profile for profile in own_profiles if proof_key in (profile.get("proofHits") or {})]
+        competitor_hit_profiles = [profile for profile in competitor_profiles if proof_key in (profile.get("proofHits") or {})]
+        own_count = len(own_hit_profiles)
+        competitor_count = len(competitor_hit_profiles)
+        if not proof_key or competitor_count == 0:
+            continue
+        if own_count > 0 and competitor_count < max(3, own_count * 3):
+            continue
+        competitor_goods_ids = [clean_text(profile.get("goodsId")) for profile in competitor_hit_profiles if clean_text(profile.get("goodsId"))]
+        hit_terms: list[str] = []
+        for profile in competitor_hit_profiles:
+            for term in (profile.get("proofHits") or {}).get(proof_key, []):
+                if term not in hit_terms:
+                    hit_terms.append(term)
+        proof_gaps.append(
+            {
+                "gapId": f"proof_gap_{proof_key}",
+                "gapType": "own_competitor_proof_gap",
+                "proofKey": proof_key,
+                "proofLabel": proof_label,
+                "ownGoodsIds": [clean_text(profile.get("goodsId")) for profile in own_profiles if clean_text(profile.get("goodsId"))],
+                "ownCoveredGoodsIds": [clean_text(profile.get("goodsId")) for profile in own_hit_profiles if clean_text(profile.get("goodsId"))],
+                "competitorGoodsIds": competitor_goods_ids[:12],
+                "competitorCandidateIds": [clean_text(profile.get("candidateId")) for profile in competitor_hit_profiles if clean_text(profile.get("candidateId"))][:12],
+                "ownCoverageCount": own_count,
+                "competitorCoverageCount": competitor_count,
+                "hitTerms": hit_terms[:12],
+                "gapReason": proof_gap_reason(proof_label, competitor_count, own_count),
+                "businessImplication": f"{proof_label}是入户地垫供给承接证明，不可直接当作需求成立证据。",
+            }
+        )
+
+    return {
+        "schemaVersion": "0.1.0",
+        "taskId": task_id,
+        "skillName": "shelf-market-intelligence",
+        "createdAt": datetime.now(timezone.utc).isoformat(),
+        "categoryProfile": category,
+        "proofStandards": standards,
+        "ownGoods": own_profiles,
+        "competitorBenchmarks": competitor_profiles,
+        "proofGaps": proof_gaps,
+        "quality": {
+            "ownGoodsCount": len(own_profiles),
+            "competitorBenchmarkCount": len(competitor_profiles),
+            "proofStandardCount": len(standards),
+            "proofGapCount": len(proof_gaps),
+        },
+    }
+
+
+def proof_gap_candidates_from_matrix(matrix: dict[str, Any], *, category: dict[str, Any]) -> list[dict[str, Any]]:
+    candidates: list[dict[str, Any]] = []
+    for index, gap in enumerate(matrix.get("proofGaps") if isinstance(matrix.get("proofGaps"), list) else [], 1):
+        if not isinstance(gap, dict):
+            continue
+        proof_key = clean_text(gap.get("proofKey"))
+        proof_label = clean_text(gap.get("proofLabel"))
+        facts = {
+            "categoryId": category.get("categoryId"),
+            "categoryName": category.get("categoryName"),
+            "gapType": "own_competitor_proof_gap",
+            "proofKey": proof_key,
+            "proofLabel": proof_label,
+            "evidenceRole": "proofStandardGap",
+            "ownGoodsIds": gap.get("ownGoodsIds") if isinstance(gap.get("ownGoodsIds"), list) else [],
+            "ownCoveredGoodsIds": gap.get("ownCoveredGoodsIds") if isinstance(gap.get("ownCoveredGoodsIds"), list) else [],
+            "competitorGoodsIds": gap.get("competitorGoodsIds") if isinstance(gap.get("competitorGoodsIds"), list) else [],
+            "competitorCandidateIds": gap.get("competitorCandidateIds") if isinstance(gap.get("competitorCandidateIds"), list) else [],
+            "ownCoverageCount": gap.get("ownCoverageCount"),
+            "competitorCoverageCount": gap.get("competitorCoverageCount"),
+            "hitTerms": gap.get("hitTerms") if isinstance(gap.get("hitTerms"), list) else [],
+            "gapReason": gap.get("gapReason"),
+            "businessImplication": gap.get("businessImplication"),
+        }
+        candidates.append(
+            {
+                "candidateId": f"shelf_own_competitor_proof_gap_{index:03d}_{proof_key}",
+                "evidenceType": "gapEvidence",
+                "subType": "own_competitor_proof_gap",
+                "claim": f"{proof_label}存在自有商品与竞品/top 商品表达差异。",
+                "facts": facts,
+                "sourceRef": {
+                    "toolName": "shelf.proof_binder.own_competitor",
+                    "rawPath": "shelf/own_competitor_proof_matrix.json",
+                    "aggregateKey": f"proofKey:{proof_key}",
+                    "categoryId": category.get("categoryId"),
+                    "gapType": "own_competitor_proof_gap",
+                    "proofKey": proof_key,
+                },
+                "metrics": {
+                    "ownCoverageCount": gap.get("ownCoverageCount"),
+                    "competitorCoverageCount": gap.get("competitorCoverageCount"),
+                },
+                "confidence": "high" if gap.get("competitorCoverageCount") else "medium",
+                "limitations": [
+                    "该差异来自货架/商品文本对比，只能作为供给承接缺口或反向证据，不能直接证明用户需求成立。",
+                    "需要结合用户评论、评价、详情页和转化数据验证动作优先级。",
+                ],
+            }
+        )
+    return candidates
+
+
+def own_product_candidates_from_probe(
+    *,
+    artifact_root: Path,
+    category: dict[str, Any],
+    existing_candidates: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    probe_path = artifact_root / "shelf/probe/shelf_data_completeness_probe.json"
+    if not probe_path.exists():
+        return []
+    try:
+        probe = load_json(probe_path)
+    except (OSError, json.JSONDecodeError, ValueError):
+        return []
+    executions = probe.get("probeExecutions")
+    if not isinstance(executions, list):
+        return []
+    existing_goods_ids = {
+        clean_text((candidate.get("facts") if isinstance(candidate.get("facts"), dict) else {}).get("goodsId"))
+        for candidate in existing_candidates
+        if candidate.get("evidenceType") == "enterpriseEvidence"
+    }
+    candidates: list[dict[str, Any]] = []
+    for execution in executions:
+        if not isinstance(execution, dict):
+            continue
+        tool_name = clean_text(execution.get("toolName"))
+        endpoint = clean_text(execution.get("endpoint"))
+        if tool_name != "dataapi.shelf.dim_ind_goods_m" and "dim_ind_goods_m" not in endpoint:
+            continue
+        if clean_text(execution.get("status")) not in {"available", "success"}:
+            continue
+        for raw_file in execution_raw_files(execution, artifact_root):
+            try:
+                rows = raw_rows(load_json(raw_file))
+            except (OSError, json.JSONDecodeError, ValueError):
+                rows = []
+            for index, row in enumerate(rows):
+                facts = own_product_facts(row)
+                goods_id = clean_text(facts.get("goodsId"))
+                if not goods_id or goods_id in existing_goods_ids:
+                    continue
+                candidates.append(
+                    make_candidate(
+                        execution=execution,
+                        raw_file=raw_file,
+                        record_index=index,
+                        artifact_root=artifact_root,
+                        category=category,
+                        evidence_type="enterpriseEvidence",
+                        sub_type="own_product",
+                        facts=facts,
+                        confidence="high",
+                        limitations=[
+                            "dim_ind_goods_m 是租户商品池，只证明自有商品承接对象存在，不直接证明用户需求。",
+                        ],
+                    )
+                )
+                existing_goods_ids.add(goods_id)
+    return candidates
+
+
 def missing_keyword_7d_gap(manifest: dict[str, Any]) -> dict[str, Any] | None:
     executions = manifest.get("toolExecutions")
     if not isinstance(executions, list):
@@ -657,7 +994,13 @@ def missing_keyword_7d_gap(manifest: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
-def build_candidates(*, artifact_root: Path, manifest_path: Path | None = None) -> dict[str, Any]:
+def build_candidates(
+    *,
+    artifact_root: Path,
+    manifest_path: Path | None = None,
+    write_side_artifacts: bool = False,
+    include_probe_own_goods: bool = True,
+) -> dict[str, Any]:
     manifest_path = manifest_path or artifact_root / "shelf/raw_shelf_manifest.json"
     manifest = load_json(manifest_path)
     category = manifest.get("categoryProfile") if isinstance(manifest.get("categoryProfile"), dict) else {}
@@ -677,7 +1020,7 @@ def build_candidates(*, artifact_root: Path, manifest_path: Path | None = None) 
         tool_name = clean_text(execution.get("toolName"))
         endpoint = clean_text(execution.get("endpoint"))
         raw_files = execution_raw_files(execution, artifact_root)
-        mapping = mapper_for_execution(tool_name, endpoint)
+        mapping = mapper_for_execution(tool_name, endpoint, clean_text(execution.get("legacyToolName")))
         raw_record_count = 0
         mapped_candidates: list[dict[str, Any]] = []
         if mapping is not None:
@@ -738,6 +1081,29 @@ def build_candidates(*, artifact_root: Path, manifest_path: Path | None = None) 
             )
         )
 
+    own_probe_candidates = (
+        own_product_candidates_from_probe(
+            artifact_root=artifact_root,
+            category=category,
+            existing_candidates=candidates,
+        )
+        if include_probe_own_goods
+        else []
+    )
+    if own_probe_candidates:
+        candidates.extend(own_probe_candidates)
+
+    proof_matrix = build_own_competitor_proof_matrix(
+        candidates,
+        category=category,
+        task_id=clean_text(manifest.get("taskId")),
+    )
+    proof_gap_candidates = proof_gap_candidates_from_matrix(proof_matrix, category=category)
+    if proof_gap_candidates:
+        candidates.extend(proof_gap_candidates)
+    if write_side_artifacts:
+        write_json(artifact_root / "shelf/own_competitor_proof_matrix.json", proof_matrix)
+
     keyword_gap = missing_keyword_7d_gap(manifest)
     if keyword_gap:
         data_gaps.append(keyword_gap)
@@ -754,6 +1120,9 @@ def build_candidates(*, artifact_root: Path, manifest_path: Path | None = None) 
             "rawExecutionCount": len([item for item in executions if isinstance(item, dict)]),
             "candidateCount": len(candidates),
             "candidateCoverage": coverage,
+            "ownGoodsProbeSupplementCount": len(own_probe_candidates),
+            "ownCompetitorProofGapCount": len(proof_gap_candidates),
+            "ownCompetitorProofMatrixRef": "shelf/own_competitor_proof_matrix.json",
             "dataGaps": data_gaps,
         },
     }
@@ -766,7 +1135,11 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
-    doc = build_candidates(artifact_root=args.artifact_root, manifest_path=args.shelf_manifest)
+    doc = build_candidates(
+        artifact_root=args.artifact_root,
+        manifest_path=args.shelf_manifest,
+        write_side_artifacts=True,
+    )
     output = args.output or args.artifact_root / "shelf/shelf_evidence_candidates.json"
     write_json(output, doc)
     print(f"shelf evidence candidates: {output}")

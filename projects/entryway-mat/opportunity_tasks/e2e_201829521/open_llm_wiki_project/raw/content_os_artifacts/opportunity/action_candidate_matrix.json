@@ -1,0 +1,981 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "action-evaluation",
+  "createdAt": "2026-06-15T01:34:57.243754+00:00",
+  "phase": "TP-P2-2-action-candidate-matrix",
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "summary": {
+    "validatedOpportunityCount": 1,
+    "actionIntentCount": 3,
+    "actionCandidateCount": 3
+  },
+  "actions": [
+    {
+      "actionId": "lane_opportunity_purchase_entry::link_fission",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::link_fission",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "链接裂变/分流测试用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "targetObjectIntent": "自有 SKU/货号/链接组与购买入口分流方案；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "targetObjects": [
+        {
+          "objectRef": "ev_02641",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02642",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00002",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a251dc30000000017008704",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a251dc30000000017008704",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00004",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a261c80000000002103eb6d",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a261c80000000002103eb6d",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00006",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2964140000000036003e67",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2964140000000036003e67",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00008",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2675ca000000001702d6c2",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2675ca000000001702d6c2",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00010",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2dceff000000001702ba17",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2dceff000000001702ba17",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00012",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2e1512000000002200be11",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2e1512000000002200be11",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "709649855332",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "709649855332",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1044965099287",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1044965099287",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "712596253000",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "712596253000",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "851771878106",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "851771878106",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "989347468403",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "989347468403",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00002",
+          "ev_00004",
+          "ev_00006",
+          "ev_00008",
+          "ev_00010",
+          "ev_00012",
+          "ev_00014",
+          "ev_00016",
+          "ev_00018",
+          "ev_00020",
+          "ev_00022",
+          "ev_00024",
+          "ev_00026",
+          "ev_00028",
+          "ev_00030",
+          "ev_00032",
+          "ev_00034",
+          "ev_00036",
+          "ev_00038",
+          "ev_00040"
+        ],
+        "targetObjectRefs": [
+          "ev_02641",
+          "ev_02642",
+          "ev_00002",
+          "ev_00004",
+          "ev_00006",
+          "ev_00008",
+          "ev_00010",
+          "ev_00012"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02641",
+          "ev_02642"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "low"
+      },
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "trendProxy",
+        "verifiedDemand",
+        "ownCoverage",
+        "metricEvidence",
+        "reverseEvidence"
+      ],
+      "expectedBusinessEffect": "验证不同需求词、场景和痛点表达的链接承接能力"
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "title_optimizer",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::title_optimizer",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "标题/首屏表达优化用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "targetObjectIntent": "自有商品标题、链接名或首屏卖点表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "targetObjects": [
+        {
+          "objectRef": "ev_02641",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02642",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00002",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a251dc30000000017008704",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a251dc30000000017008704",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00004",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a261c80000000002103eb6d",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a261c80000000002103eb6d",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00006",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2964140000000036003e67",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2964140000000036003e67",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00008",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2675ca000000001702d6c2",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2675ca000000001702d6c2",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00010",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2dceff000000001702ba17",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2dceff000000001702ba17",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00012",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2e1512000000002200be11",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2e1512000000002200be11",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "709649855332",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "709649855332",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1044965099287",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1044965099287",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "712596253000",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "712596253000",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "851771878106",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "851771878106",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "989347468403",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "989347468403",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110",
+          "ev_00111",
+          "ev_00112",
+          "ev_00113",
+          "ev_00114",
+          "ev_00115",
+          "ev_00116",
+          "ev_00117",
+          "ev_00118",
+          "ev_00119",
+          "ev_00120",
+          "ev_00121",
+          "ev_00122"
+        ],
+        "targetObjectRefs": [
+          "ev_02641",
+          "ev_02642",
+          "ev_00002",
+          "ev_00004",
+          "ev_00006",
+          "ev_00008",
+          "ev_00010",
+          "ev_00012"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02641",
+          "ev_02642"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "low"
+      },
+      "validationMetric": {
+        "intent": "点击率、搜索进店率、加购率、咨询率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_proof",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "trendProxy",
+        "ownCoverage",
+        "competitorBenchmark",
+        "metricEvidence"
+      ],
+      "expectedBusinessEffect": "提升搜索点击、咨询和需求词承接效率"
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::content_script",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "content_script",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::content_script",
+      "sourceOpportunityRef": "insight/opportunity_optimization_result.json#lane_opportunity_purchase_entry",
+      "reasonFromOpportunity": "内容种草脚本框架用于验证：用户看中入户地垫后，需要明确规格、尺寸、颜色和购买入口才能继续下单",
+      "targetObjectIntent": "XHS/DY 内容脚本框架、场景证明任务和购买入口表达；优先围绕家用入户/玄关人群、雨雪泥水清洁人群、PVC/可擦洗材质",
+      "targetObjects": [
+        {
+          "objectRef": "ev_02641",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_02642",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "983239253951",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/probe/raw/dataapi_shelf_dim_ind_goods_m.json"
+          },
+          "label": "983239253951",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00002",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a251dc30000000017008704",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a251dc30000000017008704",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00004",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a261c80000000002103eb6d",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a261c80000000002103eb6d",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00006",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2964140000000036003e67",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2964140000000036003e67",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00008",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2675ca000000001702d6c2",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2675ca000000001702d6c2",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00010",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2dceff000000001702ba17",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2dceff000000001702ba17",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00012",
+          "objectType": "content",
+          "joinKeys": {
+            "contentId": "6a2e1512000000002200be11",
+            "keyword": "入户地垫",
+            "categoryId": "201829521",
+            "artifactRef": "collection/xhs_content_notes_2026-06-14.jsonl",
+            "channel": "xhs"
+          },
+          "label": "6a2e1512000000002200be11",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "benchmarkObjects": [
+        {
+          "objectRef": "ev_00139",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "896924077268",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "896924077268",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00140",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "709649855332",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "709649855332",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00141",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "848302645985",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "848302645985",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00142",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "1044965099287",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "1044965099287",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00143",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "712596253000",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "712596253000",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00144",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "851771878106",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "851771878106",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00145",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "989347468403",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "989347468403",
+          "source": "normalized_fact_matrix"
+        },
+        {
+          "objectRef": "ev_00146",
+          "objectType": "product",
+          "joinKeys": {
+            "goodsId": "997961787306",
+            "categoryId": "201829521",
+            "artifactRef": "shelf/raw/monthly_top_goods.json",
+            "rankPeriod": "month:2026-05-01",
+            "dateRange": "month:2026-05-01"
+          },
+          "label": "997961787306",
+          "source": "normalized_fact_matrix"
+        }
+      ],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "actionSpecificEvidenceRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110",
+          "ev_00111",
+          "ev_00112",
+          "ev_00113",
+          "ev_00114",
+          "ev_00115",
+          "ev_00116",
+          "ev_00117",
+          "ev_00118",
+          "ev_00119",
+          "ev_00120",
+          "ev_00121",
+          "ev_00122"
+        ],
+        "targetObjectRefs": [
+          "ev_02641",
+          "ev_02642",
+          "ev_00002",
+          "ev_00004",
+          "ev_00006",
+          "ev_00008",
+          "ev_00010",
+          "ev_00012"
+        ],
+        "benchmarkObjectRefs": [
+          "ev_00139",
+          "ev_00140",
+          "ev_00141",
+          "ev_00142",
+          "ev_00143",
+          "ev_00144",
+          "ev_00145",
+          "ev_00146"
+        ],
+        "reverseEvidenceRefs": [
+          "ev_02641",
+          "ev_02642"
+        ],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "executionBoundary": {
+        "scope": "action_candidate_matrix_only",
+        "businessBoundary": "本产物只绑定动作候选所需对象、证据和验证意图；最终 readiness 由 TP-P2-3 计算。",
+        "scoreBand": "low"
+      },
+      "validationMetric": {
+        "intent": "完播率、互动率、评论购买询问、链接点击率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      },
+      "readinessSeed": "needs_data",
+      "requiredEvidenceRoles": [
+        "verifiedDemand",
+        "scenarioPreference",
+        "contentExpressionPreference",
+        "visualProof"
+      ],
+      "expectedBusinessEffect": "用真实入户、雨天湿鞋、泥沙和清洁场景降低理解成本"
+    }
+  ],
+  "quality": {
+    "overallPass": true,
+    "issues": [],
+    "warnings": [
+      "Final action readiness is deferred to TP-P2-3."
+    ],
+    "actionEvidenceBundleCompleteRate": 1.0,
+    "readinessFinalized": false,
+    "missingActionIntentOpportunityIds": []
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "insight/opportunity_optimization_result.json",
+        "sha256": "e4b93f24fc2896c10b08754905a27904d5224acdc7740171ebfacc0913ade562",
+        "generatedAt": "2026-06-15T01:34:43.551219+00:00",
+        "artifactType": "opportunity_optimization_result"
+      },
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "874e5d953762de0552465ad7f4ab5fd94ec21584fd2f53b880c6767c26360be6",
+        "generatedAt": "2026-06-15T01:31:56.093872+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "2b7c84c7f502f149e2a7d616896ed6a7a00b557209b0bd831b1b78325f62896f",
+        "generatedAt": "2026-06-15T01:32:11.832501+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "opportunity/score_gate_result.json",
+        "sha256": "744445f4ea39c3f70a9dd4059d51a9ff2224d28358bd71450e003c1cd072f67f",
+        "generatedAt": "2026-06-14T05:40:34.430902+00:00",
+        "artifactType": "score_gate_result"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "taskId": "TP-P0-3",
+  "runId": "run-20260610-1738",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P0-3",
+  "startedAt": "2026-06-10T17:38:23+0800",
+  "completedAt": "2026-06-10T18:18:37+0800",
+  "changedFiles": [
+    "skills/shared/eval/reverse_coverage.py",
+    "skills/shared/eval/metrics_schema.py",
+    "skills/shared/eval/scripts/build_run_eval_report.py",
+    "skills/shared/eval/scripts/diff_against_baseline.py",
+    "skills/shared/contracts/opportunity_optimization_result.py",
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py",
+    "tests/test_reverse_coverage_helper.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_vector_matrix.json",
+      "sha256": "307055060963f9fccccc9bdc6a6ad4a909bd2f22452da96ae103a87cd012cee2"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+      "sha256": "9baa095e5569b2b71bde39a72a5e947b0ca2e982d3a75cdd2a9cdd83823ced6f"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evaluation/opportunity_quality_report.json",
+      "sha256": "cc6aef78b9090cc1d52060788e67ef47ca4d7622021ec27d111a18a9f7d4204c"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json",
+      "sha256": "b4a7c70c469ead8b9bf8f6eda247763b229bc13567c74588e72949f01da688e7"
+    },
+    {
+      "path": "projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/run_eval_report.json",
+      "sha256": "764eec288a080f5cfebf44262db8bf5f9c77febcadf4add90982eda801896312"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_reverse_coverage_helper.py -q",
+      "status": "pass",
+      "summary": "4 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_reverse_coverage_helper.py tests/test_opportunity_vector_optimizer.py -q",
+      "status": "pass",
+      "summary": "12 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/build_business_brief.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "status": "pass"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_reverse_coverage_helper.py tests/test_opportunity_vector_optimizer.py tests/test_run_eval_freshness_gate.py tests/test_lineage_contract.py -q",
+      "status": "pass",
+      "summary": "20 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation --fixture-id wig",
+      "status": "pass",
+      "summary": "freshness pass; reverse consistency pass; overallPass=false from non-scope L0/L2"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/diff_against_baseline.py --current-report projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/eval/run_eval_report.json --baseline-dir skills/shared/eval/golden_baselines/wig",
+      "status": "pass",
+      "summary": "reverseCoverageConsistencyPass=true"
+    }
+  ],
+  "metrics": {
+    "wig.inputFreshnessPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "wig.reverseEvidenceCoverageRate": {
+      "target": "same_as_optimizer",
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "wig.reverseCoverageConsistencyPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "children_desk_mat.reverseCoverageConsistencyPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-overall-pass-non-scope",
+      "blocking": false,
+      "summary": "WIG and children_desk_mat overallPass remain false from existing L0/L1/L2 issues, not reverse coverage consistency"
+    },
+    {
+      "id": "gap-legacy-eval-layer-field-name",
+      "blocking": false,
+      "summary": "skills/shared/eval/eval_layers.md still mentions legacy reverseEvidenceAttachedRate"
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P0-4-doc-reverse-name-cleanup",
+      "title": "eval layer reverse coverage field name cleanup",
+      "blocking": false
+    }
+  ]
+}

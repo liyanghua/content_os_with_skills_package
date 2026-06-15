@@ -1,0 +1,51 @@
+{
+  "taskId": "TP-E2E-4a",
+  "runId": "run-20260614-2352",
+  "status": "passed",
+  "roadmapRef": "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/E2E-4/run-20260614-2336/06_derived_task_packages.md#TP-E2E-4a",
+  "startedAt": "2026-06-14T23:52:00+08:00",
+  "completedAt": "2026-06-14T23:52:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-reasoning-canvas/scripts/build_runtime_card_artifacts.py",
+    "tests/test_runtime_card_artifacts.py"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/business_object_cards.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/reasoning_card_graph.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/card_source_mapping.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/card_reasoning_quality_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/reasoning/card_reasoning_quality_report.md"
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_runtime_card_artifacts.py::test_runtime_card_raw_trace_counts_card_source_refs -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_runtime_card_artifacts.py -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-canvas/scripts/build_runtime_card_artifacts.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-canvas/scripts/validate_runtime_card_artifacts.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "rawTraceCoverageRate": {
+      "target": 0.9,
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "cardTraceCoverageRate": {
+      "target": 0.95,
+      "actual": 1.0,
+      "status": "pass"
+    }
+  },
+  "gaps": [],
+  "derivedTaskPackages": []
+}

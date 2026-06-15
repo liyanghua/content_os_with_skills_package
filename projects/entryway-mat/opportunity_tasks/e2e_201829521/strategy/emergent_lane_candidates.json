@@ -1,0 +1,650 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "opportunity-vector-optimizer",
+  "artifactType": "emergent_lane_candidates",
+  "createdAt": "2026-06-15T03:20:20.583102+00:00",
+  "sourceMode": "data_driven_emergent_lane",
+  "category": {
+    "categoryName": "入户地垫",
+    "categoryId": "201829521",
+    "industryName": "家居饰品",
+    "industryId": "home_decor"
+  },
+  "inputRefs": {
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "insightFindingsRef": "insight/insight_findings.json",
+    "socialPersonaSegmentsCleanRef": "insight/social_persona_segments_clean.json",
+    "socialPersonaRelevanceReportRef": "insight/social_persona_relevance_report.json",
+    "audiencePersonaGroupsRef": "insight/audience_persona_groups.json",
+    "categoryProfileRef": "strategy/category_profile.json",
+    "triggerKeywordPlanRef": "strategy/trigger_keyword_plan.json",
+    "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json"
+  },
+  "generationPolicy": {
+    "method": "deterministic_findings_and_persona_grouping",
+    "promotionPolicy": "review_only; never writes lane_taxonomy_resolved.json",
+    "personaBoundary": "audience and scenario context only",
+    "keywordBoundary": "proxy trend only"
+  },
+  "emergentLaneCandidates": [
+    {
+      "laneCandidateId": "emergent_lane_001",
+      "laneType": "problemLane",
+      "label": "购买入口/链接询问需求",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_00103",
+        "ev_00104",
+        "ev_00105",
+        "ev_00106",
+        "ev_00107",
+        "ev_00108",
+        "ev_00109",
+        "ev_00110",
+        "ev_00111",
+        "ev_00112",
+        "ev_00113",
+        "ev_00114",
+        "ev_00115",
+        "ev_00116",
+        "ev_00117",
+        "ev_00118",
+        "ev_00119",
+        "ev_00120",
+        "ev_00121",
+        "ev_00122",
+        "ev_00123",
+        "ev_00124",
+        "ev_00125",
+        "ev_00126",
+        "ev_00127",
+        "ev_00128",
+        "ev_00129",
+        "ev_00130",
+        "ev_00131",
+        "ev_00132"
+      ],
+      "supportingFactRefs": [
+        "fact_00103",
+        "fact_00104",
+        "fact_00105",
+        "fact_00106",
+        "fact_00107",
+        "fact_00108",
+        "fact_00109",
+        "fact_00110",
+        "fact_00111",
+        "fact_00112",
+        "fact_00113",
+        "fact_00114",
+        "fact_00115",
+        "fact_00116",
+        "fact_00117",
+        "fact_00118",
+        "fact_00119",
+        "fact_00120",
+        "fact_00121",
+        "fact_00122",
+        "fact_00123",
+        "fact_00124",
+        "fact_00125",
+        "fact_00126",
+        "fact_00127",
+        "fact_00128",
+        "fact_00129",
+        "fact_00130",
+        "fact_00131",
+        "fact_00132"
+      ],
+      "supportingFindingRefs": [
+        "finding_demand_concentration_001"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#demandConcentrations"
+      ],
+      "proofPowerMix": {
+        "direct": 36,
+        "proxy": 0,
+        "context": 0,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "入户地垫",
+        "链接",
+        "色差"
+      ],
+      "sampleStats": {
+        "userCount": 0,
+        "historyNoteCount": 0,
+        "commentCount": 36,
+        "contentCount": 0,
+        "keywordCount": 0,
+        "productCount": 0,
+        "interactionTotal": 38
+      },
+      "relationToExistingLane": "rename",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 0.25
+      },
+      "dataBoundary": "direct_supported",
+      "contaminationFlags": [],
+      "confidence": 0.74,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_002",
+      "laneType": "problemLane",
+      "label": "油问题/顾虑",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingFindingRefs": [
+        "finding_purchase_barrier_001",
+        "finding_negative_expression_001"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#purchaseBarriers"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 0,
+        "context": 6,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "油"
+      ],
+      "sampleStats": {
+        "userCount": 124,
+        "historyNoteCount": 792,
+        "commentCount": 0,
+        "contentCount": 6,
+        "keywordCount": 0,
+        "productCount": 0,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "new",
+      "nearestExistingLane": null,
+      "dataBoundary": "context_only",
+      "contaminationFlags": [],
+      "confidence": 0.56,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_003",
+      "laneType": "problemLane",
+      "label": "贵问题/顾虑",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingFindingRefs": [
+        "finding_purchase_barrier_002",
+        "finding_negative_expression_002"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#purchaseBarriers"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 0,
+        "context": 6,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "贵"
+      ],
+      "sampleStats": {
+        "userCount": 124,
+        "historyNoteCount": 792,
+        "commentCount": 0,
+        "contentCount": 6,
+        "keywordCount": 0,
+        "productCount": 0,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "new",
+      "nearestExistingLane": null,
+      "dataBoundary": "context_only",
+      "contaminationFlags": [],
+      "confidence": 0.56,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_004",
+      "laneType": "problemLane",
+      "label": "退问题/顾虑",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02351",
+        "ev_02352",
+        "ev_02353"
+      ],
+      "supportingFactRefs": [
+        "fact_02351",
+        "fact_02352",
+        "fact_02353"
+      ],
+      "supportingFindingRefs": [
+        "finding_purchase_barrier_003",
+        "finding_negative_expression_003"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#purchaseBarriers"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 0,
+        "context": 6,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "退"
+      ],
+      "sampleStats": {
+        "userCount": 124,
+        "historyNoteCount": 792,
+        "commentCount": 0,
+        "contentCount": 6,
+        "keywordCount": 0,
+        "productCount": 0,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "new",
+      "nearestExistingLane": null,
+      "dataBoundary": "context_only",
+      "contaminationFlags": [],
+      "confidence": 0.56,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_005",
+      "laneType": "problemLane",
+      "label": "色差问题/顾虑",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_00134"
+      ],
+      "supportingFactRefs": [
+        "fact_00134"
+      ],
+      "supportingFindingRefs": [
+        "finding_purchase_barrier_004",
+        "finding_negative_expression_004"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#purchaseBarriers"
+      ],
+      "proofPowerMix": {
+        "direct": 2,
+        "proxy": 0,
+        "context": 0,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "色差"
+      ],
+      "sampleStats": {
+        "userCount": 0,
+        "historyNoteCount": 0,
+        "commentCount": 2,
+        "contentCount": 0,
+        "keywordCount": 0,
+        "productCount": 0,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "new",
+      "nearestExistingLane": null,
+      "dataBoundary": "direct_supported",
+      "contaminationFlags": [],
+      "confidence": 0.74,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_006",
+      "laneType": "scenarioLane",
+      "label": "关键词代理：入户地垫",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02336"
+      ],
+      "supportingFactRefs": [
+        "fact_02336"
+      ],
+      "supportingFindingRefs": [
+        "finding_keyword_proxy_001"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#keywordDemandSignals"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 1,
+        "context": 0,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "入户地垫"
+      ],
+      "sampleStats": {
+        "userCount": 0,
+        "historyNoteCount": 0,
+        "commentCount": 0,
+        "contentCount": 1,
+        "keywordCount": 1,
+        "productCount": 885,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 1.0
+      },
+      "dataBoundary": "proxy_only",
+      "contaminationFlags": [],
+      "confidence": 0.45,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_007",
+      "laneType": "scenarioLane",
+      "label": "关键词代理：门口地垫",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02339"
+      ],
+      "supportingFactRefs": [
+        "fact_02339"
+      ],
+      "supportingFindingRefs": [
+        "finding_keyword_proxy_002"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#keywordDemandSignals"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 1,
+        "context": 0,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "门口地垫"
+      ],
+      "sampleStats": {
+        "userCount": 0,
+        "historyNoteCount": 0,
+        "commentCount": 0,
+        "contentCount": 1,
+        "keywordCount": 1,
+        "productCount": 605,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 1.0
+      },
+      "dataBoundary": "proxy_only",
+      "contaminationFlags": [],
+      "confidence": 0.45,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_008",
+      "laneType": "scenarioLane",
+      "label": "关键词代理：玄关地垫",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02338"
+      ],
+      "supportingFactRefs": [
+        "fact_02338"
+      ],
+      "supportingFindingRefs": [
+        "finding_keyword_proxy_003"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#keywordDemandSignals"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 1,
+        "context": 0,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "玄关地垫"
+      ],
+      "sampleStats": {
+        "userCount": 0,
+        "historyNoteCount": 0,
+        "commentCount": 0,
+        "contentCount": 1,
+        "keywordCount": 1,
+        "productCount": 7,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 1.0
+      },
+      "dataBoundary": "proxy_only",
+      "contaminationFlags": [],
+      "confidence": 0.45,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_009",
+      "laneType": "problemLane",
+      "label": "关键词代理：防滑地垫",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02340"
+      ],
+      "supportingFactRefs": [
+        "fact_02340"
+      ],
+      "supportingFindingRefs": [
+        "finding_keyword_proxy_004"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#keywordDemandSignals"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 1,
+        "context": 0,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "防滑地垫"
+      ],
+      "sampleStats": {
+        "userCount": 0,
+        "historyNoteCount": 0,
+        "commentCount": 0,
+        "contentCount": 1,
+        "keywordCount": 1,
+        "productCount": 7,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "anti_slip_issue",
+        "laneType": "hairTypeLanes",
+        "label": "防滑安全问题",
+        "overlapScore": 1.0
+      },
+      "dataBoundary": "proxy_only",
+      "contaminationFlags": [],
+      "confidence": 0.45,
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_010",
+      "laneType": "problemLane",
+      "label": "关键词代理：可裁剪地垫",
+      "sourceMode": "data_driven_emergent_lane",
+      "needsHumanReview": true,
+      "supportingEvidenceRefs": [
+        "ev_02337"
+      ],
+      "supportingFactRefs": [
+        "fact_02337"
+      ],
+      "supportingFindingRefs": [
+        "finding_keyword_proxy_005"
+      ],
+      "supportingPersonaRefs": [],
+      "sourceArtifacts": [
+        "insight/insight_findings.json#keywordDemandSignals"
+      ],
+      "proofPowerMix": {
+        "direct": 0,
+        "proxy": 1,
+        "context": 0,
+        "reverse": 0
+      },
+      "tfIdfTerms": [
+        "可裁剪地垫"
+      ],
+      "sampleStats": {
+        "userCount": 0,
+        "historyNoteCount": 0,
+        "commentCount": 0,
+        "contentCount": 1,
+        "keywordCount": 1,
+        "productCount": 4,
+        "interactionTotal": 0
+      },
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "cuttable_size_fit",
+        "laneType": "craftLanes",
+        "label": "可裁剪/尺寸适配",
+        "overlapScore": 1.0
+      },
+      "dataBoundary": "proxy_only",
+      "contaminationFlags": [],
+      "confidence": 0.45,
+      "reviewStatus": "needs_human_review"
+    }
+  ],
+  "quality": {
+    "emergentLaneCandidateCount": 10,
+    "emergentLaneTraceCoverageRate": 1.0,
+    "candidateEvidenceGroundingRate": 1.0,
+    "directSupportedEmergentLaneRate": 0.2,
+    "proxyOnlyEmergentLaneCount": 5,
+    "emergentLaneHumanReviewRequiredRate": 1.0,
+    "candidateWithoutEvidenceCount": 0,
+    "oldCategoryLaneLeakageCount": 0,
+    "dataDrivenLanePromotionRate": 0.0,
+    "droppedContaminatedCandidateCount": 0,
+    "dataGaps": []
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "deebd5954d47b611da23d7014d5dbd689ac514271f36392e2b6a6d95ba48747b",
+        "generatedAt": "2026-06-15T02:38:24.341018+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "ea32b486d3dbfcc876cad7e481a04b1b7241f736166a3b3e8e8a54b849e02328",
+        "generatedAt": "2026-06-15T02:38:34.490451+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "insight/insight_findings.json",
+        "sha256": "c177af900770522228771da32f0965656e022184b159e36aabff3cd5545eb0c8",
+        "generatedAt": "2026-06-15T02:38:48.833311+00:00",
+        "artifactType": "insight_findings"
+      },
+      {
+        "path": "insight/social_persona_segments_clean.json",
+        "sha256": "d05bacf3c6d856a99ca546f09f7a054a6b150ed3548a728af6fd89a189614824",
+        "generatedAt": "2026-06-15T03:19:35.415264+00:00",
+        "artifactType": "social_persona_segments_clean"
+      },
+      {
+        "path": "insight/social_persona_relevance_report.json",
+        "sha256": "619a9b671dafd9b65d39890d374c430c5e5ea09ff78e8cc356afb24f796a29d8",
+        "generatedAt": "2026-06-15T03:19:35.415599+00:00",
+        "artifactType": "social_persona_relevance_report"
+      },
+      {
+        "path": "insight/audience_persona_groups.json",
+        "sha256": "c53968d775393688a9475a40a6b9020235ab728c5ebe0a15a6f2b7b1608461ce",
+        "generatedAt": "2026-06-15T03:19:59.476459+00:00",
+        "artifactType": "audience_persona_groups"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/trigger_keyword_plan.json",
+        "sha256": "3d794227e673a05298b3f38bd0dc713323dcc30f833383de6336af590b0acbd8",
+        "generatedAt": "2026-06-12T14:30:09.750330+00:00",
+        "artifactType": "trigger_keyword_plan"
+      },
+      {
+        "path": "strategy/lane_taxonomy_resolved.json",
+        "sha256": "80fd9601e2d4f17fa869f4c922b6cb82d411c60a19f94a8cc94a4c344011151d",
+        "generatedAt": "2026-06-15T02:38:48.832739+00:00",
+        "artifactType": "lane_taxonomy_resolved"
+      }
+    ]
+  }
+}

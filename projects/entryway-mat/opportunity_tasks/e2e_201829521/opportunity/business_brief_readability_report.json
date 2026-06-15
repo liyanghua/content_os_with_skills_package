@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": "TP-P2-5a-direct-p2-action-rendering",
+  "createdAt": "2026-06-14T07:56:32.483154+00:00",
+  "sourceRefs": {
+    "businessBriefRef": "opportunity/business_brief.json",
+    "actionQualityReportRef": "opportunity/action_quality_report.json",
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json"
+  },
+  "visibleActionCardCount": 3,
+  "jsonActionCardCount": 3,
+  "hiddenActionCardCount": 0,
+  "blockedOrDataNeededInActionCardsCount": 0,
+  "standaloneActionLeakageCount": 0,
+  "materialTodoFromActionQualityCount": 0,
+  "actionReadinessDistribution": {
+    "action_ready": 3
+  },
+  "legacyNoActionQualityMatchCount": 0,
+  "overallPass": true,
+  "warnings": [],
+  "lineage": {
+    "upstream": [
+      {
+        "path": "opportunity/action_quality_report.json",
+        "sha256": "c956925c4f0e33cba7aa7b138f048d929868a6e7843a7111ce58db061a230908",
+        "generatedAt": "2026-06-14T05:40:48.400952+00:00",
+        "artifactType": "action_quality_report"
+      },
+      {
+        "path": "/Users/yichen/Desktop/OntologyBrain/content_os/skills/core/opportunity-reasoning-report/business_label_map.json",
+        "sha256": "5231136e46dcc97a46f4e08e890272dd2cc3ae57e3d5b1dc50e7bfd4a4ff65c0",
+        "generatedAt": "2026-06-08T05:28:40.211187+00:00",
+        "artifactType": "business_label_map"
+      }
+    ]
+  }
+}

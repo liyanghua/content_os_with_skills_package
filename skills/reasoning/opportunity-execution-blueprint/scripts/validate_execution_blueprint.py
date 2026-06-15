@@ -727,10 +727,14 @@ def validate(artifact_root: Path) -> tuple[bool, list[str], dict[str, Any]]:
 
         path_prefix = f"blueprints[{bp_idx}]"
         oid = str(bp.get("opportunityId") or "")
-        card = cards_by_id.get(oid)
-        if not card:
-            issues.append(f"{path_prefix}.opportunityId not found in candidate cards: {oid}")
         source_trace = bp.get("sourceTrace") or {}
+        action_driven = (
+            isinstance(source_trace, dict)
+            and source_trace.get("blueprintSource") == "action_candidate_matrix"
+        )
+        card = cards_by_id.get(oid)
+        if not card and not action_driven:
+            issues.append(f"{path_prefix}.opportunityId not found in candidate cards: {oid}")
         if not isinstance(source_trace, dict):
             issues.append(f"{path_prefix}.sourceTrace must be object")
             source_trace = {}
@@ -752,6 +756,12 @@ def validate(artifact_root: Path) -> tuple[bool, list[str], dict[str, Any]]:
                 continue
             match_mode = res.get("matchMode")
             selected_id = res.get("selectedId")
+            if action_driven and match_mode == "action_candidate_matrix":
+                if selected_id not in (None, ""):
+                    issues.append(
+                        f"{path_prefix}.{stage}: action_candidate_matrix mode cannot carry selectedId={selected_id!r}"
+                    )
+                continue
             if match_mode == "first_global":
                 issues.append(f"{path_prefix}.{stage}: first_global fallback is forbidden")
             if primary.get(primary_key) != selected_id:
@@ -928,7 +938,12 @@ def validate_five_dimension_trace(
         issues.append(f"{path_prefix}.sourceTrace.scoreSnapshotRef missing")
     else:
         m = re.match(r"^opportunity/score_gate_result\.json#rankedOpportunityCards/(\d+)$", score_ref)
-        if not m:
+        if not m and st.get("blueprintSource") == "action_candidate_matrix":
+            if not re.match(r"^opportunity/action_candidate_matrix\.json#actions(/\d+)?$", score_ref):
+                issues.append(
+                    f"{path_prefix}.sourceTrace.scoreSnapshotRef malformed for action matrix mode: {score_ref!r}"
+                )
+        elif not m:
             issues.append(
                 f"{path_prefix}.sourceTrace.scoreSnapshotRef malformed: {score_ref!r}"
             )

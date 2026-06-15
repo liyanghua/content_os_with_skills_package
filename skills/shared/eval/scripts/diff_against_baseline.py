@@ -42,6 +42,7 @@ class BaselineDiffReport:
     baselineDir: str
     currentReport: str
     passed: bool
+    reverseCoverageConsistencyPass: bool | None = None
     regressions: list[DiffItem] = field(default_factory=list)
     improvements: list[DiffItem] = field(default_factory=list)
     unchanged: list[DiffItem] = field(default_factory=list)
@@ -135,6 +136,9 @@ def build_diff(current_report: Path, baseline_dir: Path) -> BaselineDiffReport:
 
     b_oq = _safe_get(b_l2, "opportunityQuality", default={})
     c_oq = _safe_get(c_l2, "opportunityQuality", default={})
+    reverse_consistency = _safe_get(c_oq, "reverseCoverageConsistencyPass")
+    if not isinstance(reverse_consistency, bool):
+        reverse_consistency = None
 
     baseline_visible = _num(_safe_get(b_oq, "visibleOpportunityCount"))
     current_visible = _num(_safe_get(c_oq, "visibleOpportunityCount"))
@@ -174,6 +178,7 @@ def build_diff(current_report: Path, baseline_dir: Path) -> BaselineDiffReport:
         baselineDir=str(baseline_dir),
         currentReport=str(current_report),
         passed=not regressions and not any(w.startswith("missing_or_invalid") for w in warnings),
+        reverseCoverageConsistencyPass=reverse_consistency,
         regressions=regressions,
         improvements=improvements,
         unchanged=unchanged,

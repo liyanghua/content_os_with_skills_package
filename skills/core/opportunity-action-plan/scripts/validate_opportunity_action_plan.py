@@ -35,6 +35,7 @@ KNOWN_SKILLS = {
 VALID_STATUS = {"ready", "blocked", "skipped"}
 VALID_PRIORITY = {"P0", "P1", "P2"}
 VALID_STAGE = {"shelf", "content", "both"}
+VALID_ACTION_READINESS = {"action_ready", "proof_ready", "data_needed", "blocked"}
 
 
 def load_json(path: Path) -> Any:
@@ -64,6 +65,18 @@ def main() -> None:
         sys.exit(2)
 
     plan = load_json(plan_path)
+    action_quality_path = args.artifact_root / "opportunity" / "action_quality_report.json"
+    action_readiness_by_id: dict[str, str] = {}
+    if action_quality_path.exists():
+        try:
+            action_quality = load_json(action_quality_path)
+            action_readiness_by_id = {
+                str(item.get("actionId")): str(item.get("readiness"))
+                for item in (action_quality.get("actions") or [])
+                if isinstance(item, dict) and item.get("actionId")
+            }
+        except Exception:
+            action_readiness_by_id = {}
 
     issues: list[str] = []
     warnings: list[str] = []
@@ -148,6 +161,21 @@ def main() -> None:
             inputs = ho.get("inputs") or {}
             if "requires" not in inputs or not isinstance(inputs["requires"], list):
                 issues.append(f"[{oid}/{hid}] inputs.requires missing or not a list")
+            action_id = ho.get("actionId")
+            if action_id:
+                if "actionCandidatePtr" not in inputs:
+                    issues.append(f"[{oid}/{hid}] action-linked handoff missing inputs.actionCandidatePtr")
+                if "actionQualityPtr" not in inputs:
+                    issues.append(f"[{oid}/{hid}] action-linked handoff missing inputs.actionQualityPtr")
+                readiness = ho.get("actionReadiness")
+                if readiness not in VALID_ACTION_READINESS:
+                    issues.append(f"[{oid}/{hid}] invalid actionReadiness: {readiness}")
+                expected_readiness = action_readiness_by_id.get(str(action_id))
+                if expected_readiness and readiness != expected_readiness:
+                    issues.append(
+                        f"[{oid}/{hid}] actionReadiness mismatch with action_quality_report: "
+                        f"declared={readiness} expected={expected_readiness}"
+                    )
 
             tc = ho.get("traceCoverage")
             if not isinstance(tc, dict):

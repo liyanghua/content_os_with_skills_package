@@ -1,12 +1,15 @@
 {
   "schemaVersion": "0.1.0",
-  "fixtureId": "wig",
+  "fixtureId": "wig_g1",
   "artifactRoot": "/Users/yichen/Desktop/OntologyBrain/content_os/projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
-  "createdAt": "2026-06-09T12:27:44+00:00",
+  "createdAt": "2026-06-11T12:50:33+00:00",
   "skillVersionsRef": {},
+  "inputFreshnessPass": true,
+  "staleArtifactCount": 0,
+  "staleArtifacts": [],
   "L0": {
     "chainExitCodeAllZero": true,
-    "artifactCoverageRate": 0.9,
+    "artifactCoverageRate": 0.9091,
     "artifactPresence": {
       "task_brief": false,
       "evidence_pack": true,
@@ -15,11 +18,12 @@
       "score_gate_result": true,
       "candidate_opportunity_cards": true,
       "opportunity_optimization_result": true,
+      "opportunity_vector_matrix": true,
       "opportunity_cards": true,
       "execution_blueprint": true,
       "opportunity_action_plan": true
     },
-    "qualityEvalOverallPassRate": 0.8333,
+    "qualityEvalOverallPassRate": 1.0,
     "qualityEvalDetail": {
       "opportunity_evaluation_matrix": {
         "overallPass": true,
@@ -43,13 +47,13 @@
       },
       "execution_blueprint": {
         "overallPass": true,
-        "score": 75,
+        "score": 100,
         "issueCount": 0
       },
       "opportunity_action_plan": {
-        "overallPass": false,
-        "score": 0,
-        "issueCount": 10
+        "overallPass": true,
+        "score": 100,
+        "issueCount": 0
       }
     },
     "crossTenantInvariantsPass": null
@@ -59,7 +63,8 @@
     "schemaConformanceDetail": {
       "evidence_pack": {
         "path": "evidence/evidence_pack.json",
-        "jsonParseable": true
+        "jsonParseable": true,
+        "contractIssues": []
       },
       "lane_evidence_matrix": {
         "path": "insight/lane_evidence_matrix.json",
@@ -86,6 +91,10 @@
         "jsonParseable": true,
         "contractIssues": []
       },
+      "opportunity_vector_matrix": {
+        "path": "insight/opportunity_vector_matrix.json",
+        "jsonParseable": true
+      },
       "opportunity_cards": {
         "path": "opportunity/opportunity_cards.json",
         "jsonParseable": true
@@ -111,18 +120,30 @@
   },
   "L2": {
     "opportunityQuality": {
-      "visibleOpportunityCount": 1,
-      "validatedOpportunityCount": 1,
-      "candidateOpportunityCount": 3,
+      "visibleOpportunityCount": 6,
+      "validatedOpportunityCount": 5,
+      "candidateOpportunityCount": 1,
       "duplicateVariantCount": 2,
       "trueDeduplicateCount": 0,
       "undifferentiatedVariantCount": 2,
       "rejectedOpportunityCount": 0,
-      "duplicateOpportunityRate": 0.6667,
-      "duplicateByLaneOverlapRate": 0.6667,
-      "reverseEvidenceAttachedRate": 0.0,
+      "duplicateOpportunityRate": 0.25,
+      "duplicateByLaneOverlapRate": 0.25,
+      "validDistinctOpportunityCount": 5,
+      "distinctOpportunityRate": 1.0,
+      "qualifiedOpportunityRate": 0.625,
+      "validatedOpportunityWithCandidateRate": 1.0,
+      "legacyCardDerivedCandidateRate": 0.375,
+      "laneSpaceDiscoveryCandidateCount": 5,
+      "distinctOpportunityIdentityCount": 8,
+      "reverseEvidenceCoverageRate": 1.0,
+      "reverseEvidenceAttachedRate": 1.0,
+      "reverseEvidenceShouldHaveCount": 8,
+      "reverseEvidenceAttachedCount": 8,
+      "reverseEvidenceMissingCount": 0,
+      "reverseCoverageConsistencyPass": true,
       "ownCoverageFalseOpportunityCount": 1,
-      "proxyOnlyCandidateCount": 0
+      "proxyOnlyCandidateCount": 1
     },
     "hypothesisCoverage": {
       "available": false,
@@ -139,9 +160,9 @@
       ]
     },
     "laneGranularity": {
-      "laneCoverageRate": 0.1429,
-      "validatedLaneCoverageRate": 0.3333,
-      "laneCandidateCount": 3
+      "laneCoverageRate": 0.3636,
+      "validatedLaneCoverageRate": 0.625,
+      "laneCandidateCount": 8
     },
     "themeProvenance": {
       "seedHitRate": 0.3333,
@@ -154,21 +175,45 @@
       "hasConclusionCard": true,
       "hasPainStatement": true,
       "hasOpportunityFramework": true,
-      "actionCardCount": 6,
+      "actionCardCount": 3,
       "allActionsHaveStatus": 1.0,
       "allActionsHaveExecBoundary": 1.0,
       "allActionsHaveDataRequirements": 1.0,
-      "materialCardCount": 2,
-      "productCardCount": 22
+      "materialCardCount": 1,
+      "productCardCount": 15
+    },
+    "actionExecutability": {
+      "available": true,
+      "actionReadyOpportunityRate": 1.0,
+      "actionSpecificityRate": 0.7333,
+      "targetObjectSpecificityRate": 1.0,
+      "validationMetricCoverageRate": 1.0,
+      "missingDataExplicitRate": 0.0,
+      "reusedRationaleRate": 0.0,
+      "standaloneActionLeakageCount": 0,
+      "actionEvidenceOverlapRate": 0.2667,
+      "actionCandidateCount": 15,
+      "visibleActionCardCount": 15,
+      "readinessDistribution": {
+        "action_ready": 15,
+        "proof_ready": 0,
+        "data_needed": 0,
+        "blocked": 0
+      }
     }
   },
   "verdicts": [
     {
+      "layer": "Freshness",
+      "passed": true,
+      "redFlags": [],
+      "warnings": []
+    },
+    {
       "layer": "L0",
       "passed": false,
       "redFlags": [
-        "artifactCoverageRate=0.9<1.0",
-        "qualityEvalOverallPassRate=0.8333<1.0"
+        "artifactCoverageRate=0.9091<1.0"
       ],
       "warnings": []
     },
@@ -182,11 +227,9 @@
       "layer": "L2",
       "passed": false,
       "redFlags": [
-        "duplicateOpportunityRate=0.6667>0.30",
         "ownCoverageFalseOpportunityCount=1>0"
       ],
       "warnings": [
-        "reverseEvidenceAttachedRate=0.0<0.50",
         "undifferentiatedVariantCount=2 — lacks distinguishing evidence; migrate to hypothesisSpace when O2 lands"
       ]
     }

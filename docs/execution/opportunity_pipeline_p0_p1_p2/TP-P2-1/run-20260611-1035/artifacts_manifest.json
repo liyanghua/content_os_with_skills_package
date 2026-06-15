@@ -1,0 +1,66 @@
+{
+  "taskId": "TP-P2-1",
+  "runId": "run-20260611-1035",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P2-1",
+  "startedAt": "2026-06-11T10:35:00+08:00",
+  "completedAt": "2026-06-11T10:35:00+08:00",
+  "changedFiles": [
+    "skills/reasoning/action-evaluation/SKILL.md",
+    "skills/reasoning/action-evaluation/skill_manifest.json",
+    "skills/reasoning/action-evaluation/openclaw.yaml",
+    "skills/reasoning/action-evaluation/scripts/build_action_evaluation.py",
+    "skills/reasoning/action-evaluation/scripts/validate_action_evaluation.py",
+    "skills/reasoning/action-evaluation/templates/action_evaluation_status.json",
+    "skills/shared/schemas.md",
+    "tests/test_action_evaluation_skill_contract.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_evaluation_status.json",
+      "sha256": "a789633b8977b81f5582125e846662ad676b2f1c85ecb25fbbf47b201a3f4be9"
+    }
+  ],
+  "commands": [
+    "content-os/.venv/bin/python -m pytest tests/test_action_evaluation_skill_contract.py -q",
+    "content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/validate_action_evaluation.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+    "content-os/.venv/bin/python -m pytest tests/test_action_evaluation_skill_contract.py tests/test_opportunity_vector_optimizer.py tests/test_opportunity_l2_business_quality_eval.py -q",
+    "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+    "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+    "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check"
+  ],
+  "metrics": {
+    "manifestValidation": {
+      "target": "pass",
+      "actual": "pass",
+      "status": "passed"
+    },
+    "hermesLoader": {
+      "target": "drift=0",
+      "actual": "drift=0",
+      "status": "passed"
+    },
+    "openclawLoader": {
+      "target": "drift=0",
+      "actual": "drift=0",
+      "status": "passed"
+    },
+    "skeletonReady": {
+      "target": true,
+      "actual": true,
+      "status": "passed"
+    }
+  },
+  "gaps": [
+    "action_candidate_matrix.json not generated until TP-P2-2",
+    "action_quality_report.json/md not generated until TP-P2-3",
+    "business_brief not connected to P2 until TP-P2-5",
+    "L2 actionExecutability not wired until TP-P2-6"
+  ],
+  "derivedTaskPackages": [
+    "TP-P2-2",
+    "TP-P2-3",
+    "TP-P2-6"
+  ]
+}

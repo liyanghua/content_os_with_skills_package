@@ -12,7 +12,7 @@
     {"alias": "artifactRoot", "argName": "--artifact-root", "required": true, "type": "path", "pathScope": "run-scoped"}
   ],
   "outputs": [
-    {"alias": "candidates", "relativePath": "evidence/content_category_candidates.json", "format": "json"}
+    {"alias": "candidates", "relativePath": "category/content_evidence_candidates.json", "format": "json"}
   ],
   "scripts": [
     {"name": "build", "entry": "scripts/build_content_category_candidates.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30}

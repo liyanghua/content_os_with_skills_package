@@ -52,10 +52,12 @@ IndustryDefaultParameterPack
 IndustryMemoryItem
 InsightReport
 InsightReportTaste
+InsightFindings
 LaneEvidenceMatrix
 LaneOpportunityCandidates
 LaneTaxonomyResolved
 MetricMatrix
+NormalizedFactMatrix
 OpportunityActionPlan
 OpportunityCard
 OpportunityCardView
@@ -259,6 +261,107 @@ is greater than 0, the shelf candidate layer missed records and should be rebuil
   ]
 }
 ```
+
+## NormalizedFactMatrix
+
+`NormalizedFactMatrix` 是 EvidencePack 2.0 的可计算视图。它不新增事实、不重判事实真伪，只把 evidence block 转成下游可计算的 fact row 与分组索引。
+
+核心字段：
+
+```json
+{
+  "schemaVersion": "string",
+  "taskId": "string",
+  "inputRefs": {"evidencePackRef": "evidence/evidence_pack.json"},
+  "factRows": [
+    {
+      "factId": "string",
+      "evidenceId": "string",
+      "entityType": "content|comment|keyword|product|metric|userPersona|risk|gap",
+      "signalRole": "verifiedDemand|audienceLaneSupport|scenarioPreference|trendProxy|shelfCoverage|competitionGap|ownCoverage|reverseEvidence|dataGap",
+      "proofPower": "direct|context|proxy|reverse|gap",
+      "textTerms": "string",
+      "metricValues": {},
+      "factPayload": {},
+      "joinKeys": {},
+      "candidateLaneTags": []
+    }
+  ],
+  "factGroups": {
+    "demandFacts": [],
+    "audienceFacts": [],
+    "scenarioFacts": [],
+    "keywordProxyFacts": [],
+    "shelfFacts": [],
+    "competitorFacts": [],
+    "ownCoverageFacts": [],
+    "reverseEvidenceFacts": [],
+    "dataGapFacts": []
+  },
+  "quality": {
+    "missingJoinKeyCount": 0,
+    "directDemandFactCount": 0,
+    "keywordProxyFactCount": 0
+  }
+}
+```
+
+边界：
+
+- `factPayload` 是结构化事实透传，来源仍是 EvidencePack 的 `facts`，不得混入 raw-only 字段。
+- 关键词、互动、货架继续作为 `proxy`，不能进入 direct demand。
+- XHS 用户画像只能进入 `audienceFacts / scenarioFacts / contentExpressionPreference`，不得派生 `demandStrength`。
+
+## InsightFindings
+
+`InsightFindings` 是机器可读洞察层，输入为 `NormalizedFactMatrix`，输出给赛道驱动机会发现使用。它回答“事实里看到了什么模式”，不输出机会分数，不输出动作卡。
+
+核心数组：
+
+```json
+{
+  "schemaVersion": "string",
+  "taskId": "string",
+  "inputRefs": {"normalizedFactMatrixRef": "insight/normalized_fact_matrix.json"},
+  "demandConcentrations": [],
+  "scenarioPreferences": [],
+  "audienceProfileSignals": [],
+  "purchaseBarriers": [],
+  "negativeExpressionFindings": [],
+  "keywordDemandSignals": [],
+  "shelfGapFindings": [],
+  "competitiveReferenceFindings": [],
+  "ownCoverageFindings": [],
+  "reverseEvidenceFindings": [],
+  "dataGaps": []
+}
+```
+
+每条 finding 至少包含：
+
+```json
+{
+  "findingId": "string",
+  "findingType": "demandConcentration|scenarioPreference|audienceProfileSignal|purchaseBarrier|negativeExpressionFinding|keywordTrendProxy|shelfCoveragePattern|priceBandGap|competitorBenchmark|ownCoverageStrength|ownCoverageWeakness|visualProofGap|reverseEvidenceFinding|dataGap",
+  "summary": "string",
+  "supportingFactRefs": [],
+  "supportingEvidenceRefs": [],
+  "proofPowerMix": {},
+  "sampleStats": {},
+  "metricStats": {},
+  "proxyOnly": false,
+  "confidence": "low|medium|high",
+  "missingProofTasks": [],
+  "reverseEvidenceRefs": []
+}
+```
+
+边界：
+
+- `demandConcentration` 可以额外包含 `businessDemandTerms[]`、`filteredNoiseTerms[]`、`termEvidenceStats[]`，用于证明需求词已经过滤表情/语气 token，并可追溯到命中 fact/evidence。
+- `keywordDemandSignals`、货架类 finding 必须保留 `proxyOnly=true`，不得直接升级为 validated opportunity。
+- `purchaseBarriers` 和 `negativeExpressionFindings` 可以来自用户原话、评价、退款、客服或 persona context；persona context 需要补 direct 证据。
+- `reverseEvidenceFindings` 必须被后续 optimizer/action evaluator 消费，用于扣减、降级和动作边界。
 
 ## CandidateOpportunityCards
 
@@ -990,6 +1093,154 @@ XHS 用户画像采集默认规模由 `userProfileCollection` 固化：`maxPerso
 ```
 
 `OpportunityQualityReport` 对比优化前后的可见机会数、重复机会率、反向证据可见性和赛道覆盖率，用于评估每一步向量化增强是否真的降低噪音、提升机会表达精度。它只评估机会表达和分组质量，不替代事实层、评分层或 action-plan 判断。
+
+## ActionEvaluationStatus
+
+```json
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "string",
+  "skillName": "action-evaluation",
+  "createdAt": "ISO-8601",
+  "phase": "TP-P2-1-skeleton",
+  "skeletonReady": true,
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "outputsAvailable": {
+    "actionCandidateMatrix": false,
+    "actionQualityReport": false
+  },
+  "qualityEval": {"overallPass": true, "score": 100, "issues": [], "warnings": []}
+}
+```
+
+`ActionEvaluationStatus` 是 `action-evaluation` 在 TP-P2-1 的骨架状态产物，用来证明 skill 已注册、可运行、可验证。它不得伪造 `ActionCandidateMatrix` 或 `ActionQualityReport`；`outputsAvailable.actionCandidateMatrix=false` 和 `outputsAvailable.actionQualityReport=false` 是 TP-P2-1 的预期状态。TP-P2-2 才生成 `action_candidate_matrix.json`，TP-P2-3 才生成 `action_quality_report.json/md`。
+
+## ActionCandidateMatrix
+
+```json
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "string",
+  "skillName": "action-evaluation",
+  "phase": "TP-P2-2-action-candidate-matrix",
+  "inputRefs": {
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "scoreGateResultRef": "opportunity/score_gate_result.json"
+  },
+  "summary": {"validatedOpportunityCount": 0, "actionIntentCount": 0, "actionCandidateCount": 0},
+  "actions": [
+    {
+      "actionId": "opportunity_001::main_image_spec",
+      "opportunityId": "opportunity_001",
+      "actionType": "main_image_spec",
+      "sourceActionIntentRef": "opportunity_001::main_image_spec",
+      "targetObjects": [],
+      "benchmarkObjects": [],
+      "actionEvidenceBundle": {
+        "opportunityEvidenceRefs": [],
+        "actionSpecificEvidenceRefs": [],
+        "targetObjectRefs": [],
+        "benchmarkObjectRefs": [],
+        "reverseEvidenceRefs": [],
+        "missingProofTasks": []
+      },
+      "dataRequirements": [],
+      "analysisNeeded": [],
+      "executionBoundary": {},
+      "validationMetric": {"intent": ""},
+      "exitCriteria": {"intent": ""},
+      "readinessSeed": "needs_proof"
+    }
+  ],
+  "quality": {"actionEvidenceBundleCompleteRate": 0.0, "readinessFinalized": false}
+}
+```
+
+`ActionCandidateMatrix` 是 TP-P2-2 的可计算动作候选产物。它消费 P1 `verifiableActionCandidates[]`，按 `actionType` 将机会意图、动作专属事实、目标对象提示、参照对象提示、反向证据和缺失证明任务绑定到一个 action candidate。它可以携带 `readinessSeed`，但不得输出最终 `readiness`；最终 `action_ready / proof_ready / data_needed / blocked` 属于 TP-P2-3 的 `ActionQualityReport`。
+
+## ActionQualityReport
+
+```json
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "string",
+  "skillName": "action-evaluation",
+  "phase": "TP-P2-3-action-quality-report",
+  "inputRefs": {
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json"
+  },
+  "summary": {
+    "actionCandidateCount": 0,
+    "visibleActionCardCount": 0,
+    "distinctOpportunityCount": 0,
+    "actionReadyOpportunityCount": 0,
+    "readinessFinalized": true
+  },
+  "metrics": {
+    "actionReadyOpportunityRate": 0.0,
+    "actionSpecificityRate": 0.0,
+    "targetObjectSpecificityRate": 0.0,
+    "validationMetricCoverageRate": 0.0,
+    "missingDataExplicitRate": 0.0,
+    "reusedRationaleRate": 0.0,
+    "standaloneActionLeakageCount": 0,
+    "actionEvidenceOverlapRate": 0.0
+  },
+  "readinessDistribution": {
+    "action_ready": 0,
+    "proof_ready": 0,
+    "data_needed": 0,
+    "blocked": 0
+  },
+  "actions": [
+    {
+      "actionId": "opportunity_001::main_image_spec",
+      "opportunityId": "opportunity_001",
+      "opportunityIdentityKey": "string",
+      "actionType": "main_image_spec",
+      "readiness": "action_ready|proof_ready|data_needed|blocked",
+      "hiddenReason": "",
+      "readinessReasons": [],
+      "actionSpecificityStatus": "action_specific|needs_action_specific_proof|missing_action_specific_evidence",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "sha256",
+      "targetObjectCount": 0,
+      "benchmarkObjectCount": 0,
+      "actionSpecificEvidenceCount": 0,
+      "opportunityEvidenceCount": 0,
+      "missingProofTasks": [],
+      "dataRequirements": [],
+      "analysisNeeded": [],
+      "validationMetric": {"intent": ""},
+      "exitCriteria": {"intent": ""}
+    }
+  ],
+  "diagnostics": {
+    "overlapActions": [],
+    "reusedRationaleGroups": [],
+    "standaloneActions": [],
+    "dataNeededActions": []
+  },
+  "quality": {"overallPass": true, "issues": [], "warnings": []}
+}
+```
+
+`ActionQualityReport` 是 TP-P2-3 的动作质量评估产物。它只消费 `ActionCandidateMatrix`，不重新发现机会、不重算机会分数、不改 action-plan 状态。`action_candidate_matrix.json` 仍保留 `readinessSeed`，最终 `readiness` 只在 `ActionQualityReport` 中出现。
+
+验收原则：
+
+- `action_ready` 必须同时具备 `targetObjects`、`actionSpecificEvidenceRefs`、`validationMetric.intent` 和 `exitCriteria.intent`。
+- `proof_ready` 可以推进小样本验证，但必须通过 `missingProofTasks` 或 `dataRequirements` 明确放大前缺口。
+- `data_needed / blocked` 不得进入业务简报正式行动卡，只能进入待补材料或基础诊断任务。
+- `actionSpecificityRate` 不能只看字段非空；如果 `opportunityEvidenceRefs` 与 `actionSpecificEvidenceRefs` 有交集，必须通过 `actionEvidenceOverlapRate` 和 `actionSpecificityStatus=needs_action_specific_proof` 暴露。
+- `standaloneActionLeakageCount` 必须用于防止未绑定机会的补数任务被包装成机会行动卡。
 
 ## PolishedReasoningCardReport
 

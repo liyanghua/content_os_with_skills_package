@@ -1,0 +1,2011 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "opportunity-vector-optimizer",
+  "artifactType": "opportunity_standard_gate",
+  "createdAt": "2026-06-15T03:21:29.634448+00:00",
+  "sourceMode": "opportunity_standard_gate",
+  "category": {
+    "categoryName": "入户地垫",
+    "categoryId": "201829521",
+    "industryName": "家居饰品",
+    "industryId": "home_decor"
+  },
+  "inputRefs": {
+    "sceneCandidateMatrixRef": "strategy/scene_candidate_matrix.json",
+    "emergentLaneCandidatesRef": "strategy/emergent_lane_candidates.json",
+    "insightFindingsRef": "insight/insight_findings.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "opportunityOptimizationResultRef": "insight/opportunity_optimization_result.json",
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+    "actionQualityReportRef": "opportunity/action_quality_report.json",
+    "categoryProfileRef": "strategy/category_profile.json"
+  },
+  "opportunityDefinition": {
+    "source": "docs/opportunity-reasoning-machine-v2.md",
+    "formula": "已验证需求 × 趋势/增长信号 × 当前供给承接缺口 × 我方可执行性 × 可验证动作",
+    "factors": [
+      "verifiedDemand",
+      "trendGrowthSignal",
+      "supplyCarryGap",
+      "ownFeasibility",
+      "verifiableAction"
+    ],
+    "guardrail": "persona/keyword/trend/proxy cannot verify demand alone"
+  },
+  "opportunityGateEntries": [
+    {
+      "gateEntryId": "opportunity_gate_001",
+      "sceneCandidateId": "scene_candidate_001",
+      "sceneTitle": "待确认人群 × 关键词代理：入户地垫",
+      "sourceSceneRef": "strategy/scene_candidate_matrix.json#scene_candidate_001",
+      "gateStatus": "opportunity_candidate",
+      "opportunityDefinition": "已验证需求 × 趋势/增长信号 × 当前供给承接缺口 × 我方可执行性 × 可验证动作",
+      "gateFactors": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "findingRefs": [
+            "finding_demand_concentration_001",
+            "finding_purchase_barrier_004",
+            "finding_negative_expression_004"
+          ],
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110",
+            "ev_00111",
+            "ev_00112",
+            "ev_00113",
+            "ev_00114",
+            "ev_00115",
+            "ev_00116",
+            "ev_00117",
+            "ev_00118",
+            "ev_00119",
+            "ev_00120",
+            "ev_00121",
+            "ev_00122",
+            "ev_00123",
+            "ev_00124",
+            "ev_00125",
+            "ev_00126",
+            "ev_00127",
+            "ev_00128",
+            "ev_00129",
+            "ev_00130",
+            "ev_00131",
+            "ev_00132"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110",
+            "fact_00111",
+            "fact_00112",
+            "fact_00113",
+            "fact_00114",
+            "fact_00115",
+            "fact_00116",
+            "fact_00117",
+            "fact_00118",
+            "fact_00119",
+            "fact_00120",
+            "fact_00121",
+            "fact_00122",
+            "fact_00123",
+            "fact_00124",
+            "fact_00125",
+            "fact_00126",
+            "fact_00127",
+            "fact_00128",
+            "fact_00129",
+            "fact_00130",
+            "fact_00131",
+            "fact_00132"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_demand_concentration_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_purchase_barrier_004",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_negative_expression_004",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00103",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00104",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00105",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00106",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00107",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00108",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00109",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00110",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00111",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00112",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00113",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00114",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00115",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00116",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00117",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00118",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00119",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00120",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00121",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00122",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00123",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00124",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00125",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00126",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00127",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00128",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00129",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00130",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00131",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00132",
+              "source": "insight/insight_findings.json"
+            }
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "findingRefs": [
+            "finding_keyword_proxy_001",
+            "finding_keyword_proxy_002",
+            "finding_keyword_proxy_003",
+            "finding_keyword_proxy_004",
+            "finding_keyword_proxy_005"
+          ],
+          "evidenceRefs": [
+            "ev_02336",
+            "ev_02339",
+            "ev_02338",
+            "ev_02340",
+            "ev_02337"
+          ],
+          "factRefs": [
+            "fact_02336",
+            "fact_02339",
+            "fact_02338",
+            "fact_02340",
+            "fact_02337"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_002",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_003",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_004",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_005",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02336",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02339",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02338",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02340",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02337",
+              "source": "insight/insight_findings.json"
+            }
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "pass",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "diagnostic",
+          "specificity": "category_or_supply_level",
+          "findingRefs": [
+            "finding_shelf_coverage_001",
+            "finding_visual_proof_gap_001",
+            "finding_price_band_gap_001",
+            "finding_competitor_benchmark_001",
+            "finding_reverse_evidence_001"
+          ],
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146",
+            "ev_00147",
+            "ev_00148",
+            "ev_00149",
+            "ev_00150",
+            "ev_00151",
+            "ev_00152",
+            "ev_00153",
+            "ev_00154",
+            "ev_00155",
+            "ev_00156",
+            "ev_00157",
+            "ev_00158",
+            "ev_00159",
+            "ev_00160",
+            "ev_00161",
+            "ev_00162",
+            "ev_00163",
+            "ev_00164",
+            "ev_00165",
+            "ev_00166",
+            "ev_00167",
+            "ev_00168"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146",
+            "fact_00147",
+            "fact_00148",
+            "fact_00149",
+            "fact_00150",
+            "fact_00151",
+            "fact_00152",
+            "fact_00153",
+            "fact_00154",
+            "fact_00155",
+            "fact_00156",
+            "fact_00157",
+            "fact_00158",
+            "fact_00159",
+            "fact_00160",
+            "fact_00161",
+            "fact_00162",
+            "fact_00163",
+            "fact_00164",
+            "fact_00165",
+            "fact_00166",
+            "fact_00167",
+            "fact_00168"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_shelf_coverage_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_visual_proof_gap_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_price_band_gap_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_competitor_benchmark_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_reverse_evidence_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00139",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00140",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00141",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00142",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00143",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00144",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00145",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00146",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00147",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00148",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00149",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00150",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00151",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00152",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00153",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00154",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00155",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00156",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00157",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00158",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00159",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00160",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00161",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00162",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00163",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00164",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00165",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00166",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00167",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00168",
+              "source": "insight/insight_findings.json"
+            }
+          ],
+          "missing": []
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "findingRefs": [
+            "finding_own_coverage_strength_001",
+            "finding_own_coverage_weakness_001"
+          ],
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346",
+            "ev_02347",
+            "ev_02348",
+            "ev_02349",
+            "ev_02350"
+          ],
+          "factRefs": [
+            "fact_02341",
+            "fact_02342",
+            "fact_02343",
+            "fact_02344",
+            "fact_02345",
+            "fact_02346",
+            "fact_02347",
+            "fact_02348",
+            "fact_02349",
+            "fact_02350",
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003",
+            "ev_00005",
+            "ev_00007",
+            "ev_00009",
+            "ev_00011",
+            "ev_00013",
+            "ev_00015",
+            "ev_00017",
+            "ev_00019",
+            "ev_00021",
+            "ev_00023",
+            "ev_00025",
+            "ev_00027",
+            "ev_00029",
+            "ev_00031",
+            "ev_00033",
+            "ev_00035"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_own_coverage_strength_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_own_coverage_weakness_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02341",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02342",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02343",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02344",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02345",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02346",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02347",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02348",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02349",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02350",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::link_fission",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::title_optimizer",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::content_script",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_02341",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_02342",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00001",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00003",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00005",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00007",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00009",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00011",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00013",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00015",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00017",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00019",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00021",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00023",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00025",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00027",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00029",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00031",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00033",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00035",
+              "source": "opportunity/action_candidate_matrix.json"
+            }
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "findingRefs": [],
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016",
+            "ev_00018",
+            "ev_00020",
+            "ev_00022",
+            "ev_00024",
+            "ev_00026",
+            "ev_00028",
+            "ev_00030",
+            "ev_00032",
+            "ev_00034",
+            "ev_00036",
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110",
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146",
+            "ev_00147",
+            "ev_00148",
+            "ev_00149",
+            "ev_00150"
+          ],
+          "factRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003",
+            "ev_00005",
+            "ev_00007",
+            "ev_00009",
+            "ev_00011",
+            "ev_00013",
+            "ev_00015",
+            "ev_00017",
+            "ev_00019",
+            "ev_00021",
+            "ev_00023",
+            "ev_00025",
+            "ev_00027",
+            "ev_00029",
+            "ev_00031",
+            "ev_00033",
+            "ev_00035"
+          ],
+          "traceRefs": [
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::link_fission",
+              "source": "opportunity/action_quality_report.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::title_optimizer",
+              "source": "opportunity/action_quality_report.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::content_script",
+              "source": "opportunity/action_quality_report.json"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "fiveFactorPassScore": 1.0,
+      "diagnosticFiveFactorScore": 100,
+      "canonicalScore": 100,
+      "canonicalScoreBand": "formal_high",
+      "formalOpportunityEligible": true,
+      "blockingFactors": [],
+      "scoreContributors": {
+        "verifiedDemand": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "direct",
+          "specificity": "scene_specific"
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level"
+        },
+        "supplyCarryGap": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "category_or_supply_level"
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level"
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "action_specific"
+        }
+      },
+      "missingForOpportunity": [],
+      "guardrails": {
+        "personaIsContextOnly": true,
+        "keywordIsProxyOnly": true,
+        "trendCannotVerifyDemand": true,
+        "sceneIsNotOpportunity": true
+      }
+    },
+    {
+      "gateEntryId": "opportunity_gate_002",
+      "sceneCandidateId": "scene_candidate_002",
+      "sceneTitle": "待确认人群 × 关键词代理：门口地垫",
+      "sourceSceneRef": "strategy/scene_candidate_matrix.json#scene_candidate_002",
+      "gateStatus": "opportunity_candidate",
+      "opportunityDefinition": "已验证需求 × 趋势/增长信号 × 当前供给承接缺口 × 我方可执行性 × 可验证动作",
+      "gateFactors": {
+        "verifiedDemand": {
+          "status": "pass",
+          "summary": "有场景相关用户原话或负向表达支撑，需求可进入机会门。",
+          "proofPower": "direct",
+          "specificity": "scene_specific",
+          "findingRefs": [
+            "finding_demand_concentration_001",
+            "finding_purchase_barrier_004",
+            "finding_negative_expression_004"
+          ],
+          "evidenceRefs": [
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110",
+            "ev_00111",
+            "ev_00112",
+            "ev_00113",
+            "ev_00114",
+            "ev_00115",
+            "ev_00116",
+            "ev_00117",
+            "ev_00118",
+            "ev_00119",
+            "ev_00120",
+            "ev_00121",
+            "ev_00122",
+            "ev_00123",
+            "ev_00124",
+            "ev_00125",
+            "ev_00126",
+            "ev_00127",
+            "ev_00128",
+            "ev_00129",
+            "ev_00130",
+            "ev_00131",
+            "ev_00132"
+          ],
+          "factRefs": [
+            "fact_00103",
+            "fact_00104",
+            "fact_00105",
+            "fact_00106",
+            "fact_00107",
+            "fact_00108",
+            "fact_00109",
+            "fact_00110",
+            "fact_00111",
+            "fact_00112",
+            "fact_00113",
+            "fact_00114",
+            "fact_00115",
+            "fact_00116",
+            "fact_00117",
+            "fact_00118",
+            "fact_00119",
+            "fact_00120",
+            "fact_00121",
+            "fact_00122",
+            "fact_00123",
+            "fact_00124",
+            "fact_00125",
+            "fact_00126",
+            "fact_00127",
+            "fact_00128",
+            "fact_00129",
+            "fact_00130",
+            "fact_00131",
+            "fact_00132"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_demand_concentration_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_purchase_barrier_004",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_negative_expression_004",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00103",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00104",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00105",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00106",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00107",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00108",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00109",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00110",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00111",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00112",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00113",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00114",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00115",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00116",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00117",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00118",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00119",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00120",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00121",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00122",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00123",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00124",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00125",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00126",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00127",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00128",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00129",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00130",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00131",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00132",
+              "source": "insight/insight_findings.json"
+            }
+          ],
+          "missing": []
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "summary": "有关键词/货架代理趋势信号，用于说明为什么现在值得看。",
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level",
+          "findingRefs": [
+            "finding_keyword_proxy_001",
+            "finding_keyword_proxy_002",
+            "finding_keyword_proxy_003",
+            "finding_keyword_proxy_004",
+            "finding_keyword_proxy_005"
+          ],
+          "evidenceRefs": [
+            "ev_02336",
+            "ev_02339",
+            "ev_02338",
+            "ev_02340",
+            "ev_02337"
+          ],
+          "factRefs": [
+            "fact_02336",
+            "fact_02339",
+            "fact_02338",
+            "fact_02340",
+            "fact_02337"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_002",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_003",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_004",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_keyword_proxy_005",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02336",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02339",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02338",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02340",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02337",
+              "source": "insight/insight_findings.json"
+            }
+          ],
+          "missing": []
+        },
+        "supplyCarryGap": {
+          "status": "pass",
+          "summary": "有货架、竞品或反向证据指向当前承接缺口。",
+          "proofPower": "diagnostic",
+          "specificity": "category_or_supply_level",
+          "findingRefs": [
+            "finding_shelf_coverage_001",
+            "finding_visual_proof_gap_001",
+            "finding_price_band_gap_001",
+            "finding_competitor_benchmark_001",
+            "finding_reverse_evidence_001"
+          ],
+          "evidenceRefs": [
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146",
+            "ev_00147",
+            "ev_00148",
+            "ev_00149",
+            "ev_00150",
+            "ev_00151",
+            "ev_00152",
+            "ev_00153",
+            "ev_00154",
+            "ev_00155",
+            "ev_00156",
+            "ev_00157",
+            "ev_00158",
+            "ev_00159",
+            "ev_00160",
+            "ev_00161",
+            "ev_00162",
+            "ev_00163",
+            "ev_00164",
+            "ev_00165",
+            "ev_00166",
+            "ev_00167",
+            "ev_00168"
+          ],
+          "factRefs": [
+            "fact_00139",
+            "fact_00140",
+            "fact_00141",
+            "fact_00142",
+            "fact_00143",
+            "fact_00144",
+            "fact_00145",
+            "fact_00146",
+            "fact_00147",
+            "fact_00148",
+            "fact_00149",
+            "fact_00150",
+            "fact_00151",
+            "fact_00152",
+            "fact_00153",
+            "fact_00154",
+            "fact_00155",
+            "fact_00156",
+            "fact_00157",
+            "fact_00158",
+            "fact_00159",
+            "fact_00160",
+            "fact_00161",
+            "fact_00162",
+            "fact_00163",
+            "fact_00164",
+            "fact_00165",
+            "fact_00166",
+            "fact_00167",
+            "fact_00168"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_shelf_coverage_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_visual_proof_gap_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_price_band_gap_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_competitor_benchmark_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_reverse_evidence_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00139",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00140",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00141",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00142",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00143",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00144",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00145",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00146",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00147",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00148",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00149",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00150",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00151",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00152",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00153",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00154",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00155",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00156",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00157",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00158",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00159",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00160",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00161",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00162",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00163",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00164",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00165",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00166",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00167",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_00168",
+              "source": "insight/insight_findings.json"
+            }
+          ],
+          "missing": []
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "summary": "自有覆盖和动作目标对象均可追踪，具备承接可行性。",
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level",
+          "findingRefs": [
+            "finding_own_coverage_strength_001",
+            "finding_own_coverage_weakness_001"
+          ],
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_02343",
+            "ev_02344",
+            "ev_02345",
+            "ev_02346",
+            "ev_02347",
+            "ev_02348",
+            "ev_02349",
+            "ev_02350"
+          ],
+          "factRefs": [
+            "fact_02341",
+            "fact_02342",
+            "fact_02343",
+            "fact_02344",
+            "fact_02345",
+            "fact_02346",
+            "fact_02347",
+            "fact_02348",
+            "fact_02349",
+            "fact_02350",
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003",
+            "ev_00005",
+            "ev_00007",
+            "ev_00009",
+            "ev_00011",
+            "ev_00013",
+            "ev_00015",
+            "ev_00017",
+            "ev_00019",
+            "ev_00021",
+            "ev_00023",
+            "ev_00025",
+            "ev_00027",
+            "ev_00029",
+            "ev_00031",
+            "ev_00033",
+            "ev_00035"
+          ],
+          "traceRefs": [
+            {
+              "type": "finding",
+              "ref": "finding_own_coverage_strength_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "finding",
+              "ref": "finding_own_coverage_weakness_001",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02341",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02342",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02343",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02344",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02345",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02346",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02347",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02348",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02349",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "evidence",
+              "ref": "ev_02350",
+              "source": "insight/insight_findings.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::link_fission",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::title_optimizer",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::content_script",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_02341",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_02342",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00001",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00003",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00005",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00007",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00009",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00011",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00013",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00015",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00017",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00019",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00021",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00023",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00025",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00027",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00029",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00031",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00033",
+              "source": "opportunity/action_candidate_matrix.json"
+            },
+            {
+              "type": "targetObject",
+              "ref": "ev_00035",
+              "source": "opportunity/action_candidate_matrix.json"
+            }
+          ],
+          "missing": []
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "summary": "已有 ready/proof-ready 动作，并包含验证指标和退出条件。",
+          "proofPower": "diagnostic",
+          "specificity": "action_specific",
+          "findingRefs": [],
+          "evidenceRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00002",
+            "ev_00004",
+            "ev_00006",
+            "ev_00008",
+            "ev_00010",
+            "ev_00012",
+            "ev_00014",
+            "ev_00016",
+            "ev_00018",
+            "ev_00020",
+            "ev_00022",
+            "ev_00024",
+            "ev_00026",
+            "ev_00028",
+            "ev_00030",
+            "ev_00032",
+            "ev_00034",
+            "ev_00036",
+            "ev_00103",
+            "ev_00104",
+            "ev_00105",
+            "ev_00106",
+            "ev_00107",
+            "ev_00108",
+            "ev_00109",
+            "ev_00110",
+            "ev_00139",
+            "ev_00140",
+            "ev_00141",
+            "ev_00142",
+            "ev_00143",
+            "ev_00144",
+            "ev_00145",
+            "ev_00146",
+            "ev_00147",
+            "ev_00148",
+            "ev_00149",
+            "ev_00150"
+          ],
+          "factRefs": [
+            "ev_02341",
+            "ev_02342",
+            "ev_00001",
+            "ev_00003",
+            "ev_00005",
+            "ev_00007",
+            "ev_00009",
+            "ev_00011",
+            "ev_00013",
+            "ev_00015",
+            "ev_00017",
+            "ev_00019",
+            "ev_00021",
+            "ev_00023",
+            "ev_00025",
+            "ev_00027",
+            "ev_00029",
+            "ev_00031",
+            "ev_00033",
+            "ev_00035"
+          ],
+          "traceRefs": [
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::link_fission",
+              "source": "opportunity/action_quality_report.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::title_optimizer",
+              "source": "opportunity/action_quality_report.json"
+            },
+            {
+              "type": "action",
+              "ref": "lane_opportunity_purchase_entry::content_script",
+              "source": "opportunity/action_quality_report.json"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "fiveFactorPassScore": 1.0,
+      "diagnosticFiveFactorScore": 100,
+      "canonicalScore": 100,
+      "canonicalScoreBand": "formal_high",
+      "formalOpportunityEligible": true,
+      "blockingFactors": [],
+      "scoreContributors": {
+        "verifiedDemand": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "direct",
+          "specificity": "scene_specific"
+        },
+        "trendGrowthSignal": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "proxy",
+          "specificity": "category_or_keyword_level"
+        },
+        "supplyCarryGap": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "category_or_supply_level"
+        },
+        "ownFeasibility": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "own_object_level"
+        },
+        "verifiableAction": {
+          "status": "pass",
+          "points": 1.0,
+          "proofPower": "diagnostic",
+          "specificity": "action_specific"
+        }
+      },
+      "missingForOpportunity": [],
+      "guardrails": {
+        "personaIsContextOnly": true,
+        "keywordIsProxyOnly": true,
+        "trendCannotVerifyDemand": true,
+        "sceneIsNotOpportunity": true
+      }
+    }
+  ],
+  "quality": {
+    "sceneGateCount": 2,
+    "opportunityCandidateCount": 2,
+    "sceneHypothesisCount": 0,
+    "dataNeededCount": 0,
+    "blockedCount": 0,
+    "allFiveFactorCoverageRate": 1.0,
+    "verifiedDemandSpecificityRate": 1.0,
+    "proxyOnlyOpportunityViolationCount": 0,
+    "opportunityGateTraceCoverageRate": 1.0,
+    "oldCategoryOpportunityLeakageCount": 0,
+    "dataGaps": []
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "strategy/scene_candidate_matrix.json",
+        "sha256": "33c3f9ba2c1681fb91b36ccc0b06ae73960909080b0f46b7c0f9db95e1aa90b4",
+        "generatedAt": "2026-06-15T03:20:44.720258+00:00",
+        "artifactType": "scene_candidate_matrix"
+      },
+      {
+        "path": "strategy/emergent_lane_candidates.json",
+        "sha256": "d5d1bbc9d453603d2f0b148dfc4e4ebc1932055052f284c30acf379a5edc0628",
+        "generatedAt": "2026-06-15T03:20:20.600224+00:00",
+        "artifactType": "emergent_lane_candidates"
+      },
+      {
+        "path": "insight/insight_findings.json",
+        "sha256": "c177af900770522228771da32f0965656e022184b159e36aabff3cd5545eb0c8",
+        "generatedAt": "2026-06-15T02:38:48.833311+00:00",
+        "artifactType": "insight_findings"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "ea32b486d3dbfcc876cad7e481a04b1b7241f736166a3b3e8e8a54b849e02328",
+        "generatedAt": "2026-06-15T02:38:34.490451+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "insight/opportunity_optimization_result.json",
+        "sha256": "74ff6a49549dbadbcb398f0ce73f84abf1293b22e69699ea8f788f7cf138cfbb",
+        "generatedAt": "2026-06-15T02:38:48.869053+00:00",
+        "artifactType": "opportunity_optimization_result"
+      },
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "8b9b4f19997ba20c1069f221615afd2ecc159d0a485fb48fabdd319df1123954",
+        "generatedAt": "2026-06-15T03:21:12.588841+00:00",
+        "artifactType": "action_candidate_matrix"
+      },
+      {
+        "path": "opportunity/action_quality_report.json",
+        "sha256": "334c48c430fb192dc83c55a9f563f25e6459181adbd96970cadb4923bccc9810",
+        "generatedAt": "2026-06-15T03:21:12.589953+00:00",
+        "artifactType": "action_quality_report"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      }
+    ]
+  }
+}

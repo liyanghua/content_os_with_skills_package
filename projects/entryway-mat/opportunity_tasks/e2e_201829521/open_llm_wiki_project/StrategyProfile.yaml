@@ -1,0 +1,14 @@
+profile: ContentOSStrategy
+taskTypes:
+  formalOpportunityAction:
+    source: action_quality_report.action_ready_or_proof_ready
+    use: business_brief_action_card
+  dataCompletionTask:
+    source: data_needed_or_missingProofTasks
+    use: material_todo
+  diagnosticTask:
+    source: quality_report_or_validator
+    use: pipeline_quality_fix
+  learningPatchTask:
+    source: review_or_experiment_result
+    use: wiki_rule_update

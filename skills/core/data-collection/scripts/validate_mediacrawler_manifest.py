@@ -14,7 +14,7 @@ from typing import Any
 
 SUPPORTED_PLATFORMS = {"xhs", "dy"}
 SUPPORTED_JOB_TYPES = {"keyword_search"}
-SUPPORTED_LOADERS = {"mediacrawler_loader", "tikhub_xhs_persona_loader"}
+SUPPORTED_LOADERS = {"mediacrawler_loader", "tikhub_xhs_content_loader", "tikhub_xhs_persona_loader"}
 SUPPORTED_FILE_STATUS = {"available", "missing", "pending_upload", "failed"}
 SUPPORTED_SOURCE_STATUS = {"completed", "partial", "failed", "pending_upload", "available"}
 SUPPORTED_OVERALL_STATUS = {"completed", "partial", "failed", "pending_upload"}

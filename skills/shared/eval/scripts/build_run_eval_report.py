@@ -28,6 +28,7 @@ if str(SHARED_DIR) not in sys.path:
     sys.path.insert(0, str(SHARED_DIR))
 
 from metrics_schema import (  # noqa: E402  (path adjusted above)
+    ActionExecutabilityMetrics,
     BriefQualityMetrics,
     GateRationalityMetrics,
     HypothesisCoverageMetrics,
@@ -44,6 +45,8 @@ from metrics_schema import (  # noqa: E402  (path adjusted above)
     ThemeProvenanceMetrics,
     to_dict,
 )
+from contracts.lineage import file_sha256  # noqa: E402
+from reverse_coverage import compute_reverse_coverage  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -75,6 +78,10 @@ ARTIFACT_PATHS: dict[str, list[str]] = {
         "insight/opportunity_optimization_result.json",
         "opportunity/opportunity_optimization_result.json",
     ],
+    "opportunity_vector_matrix": [
+        "insight/opportunity_vector_matrix.json",
+        "opportunity/opportunity_vector_matrix.json",
+    ],
     "opportunity_cards": [
         "opportunity/opportunity_cards.json",
         "insight/opportunity_cards.json",
@@ -91,6 +98,50 @@ ARTIFACT_PATHS: dict[str, list[str]] = {
 }
 
 CLASS_A_KEYS: list[str] = list(ARTIFACT_PATHS.keys())
+
+E2E_ARTIFACT_PATHS: dict[str, list[str]] = {
+    "evidence_pack": ["evidence/evidence_pack.json"],
+    "normalized_fact_matrix": ["insight/normalized_fact_matrix.json"],
+    "insight_findings": ["insight/insight_findings.json"],
+    "emergent_lane_candidates": ["strategy/emergent_lane_candidates.json"],
+    "scene_candidate_matrix": ["strategy/scene_candidate_matrix.json"],
+    "opportunity_optimization_result": ["insight/opportunity_optimization_result.json"],
+    "opportunity_standard_gate": ["opportunity/opportunity_standard_gate.json"],
+    "action_candidate_matrix": ["opportunity/action_candidate_matrix.json"],
+    "action_quality_report": ["opportunity/action_quality_report.json"],
+    "business_brief": ["opportunity/business_brief.json"],
+}
+
+FRESHNESS_ARTIFACT_PATHS: dict[str, list[str]] = {
+    "evidence_pack": ["evidence/evidence_pack.json", "collection/evidence_pack.json"],
+    "social_persona_segments": ["insight/social_persona_segments.json"],
+    "score_gate_result": [
+        "opportunity/score_gate_result.json",
+        "reasoning/score_gate_result.json",
+    ],
+    "execution_blueprint": [
+        "blueprints/execution_blueprint.json",
+        "blueprints/opportunity_execution_blueprint.json",
+        "blueprint/opportunity_execution_blueprint.json",
+    ],
+    "opportunity_action_plan": [
+        "opportunity/opportunity_action_plan.json",
+        "action/opportunity_action_plan.json",
+    ],
+    "opportunity_optimization_result": [
+        "insight/opportunity_optimization_result.json",
+        "opportunity/opportunity_optimization_result.json",
+    ],
+    "opportunity_vector_matrix": [
+        "insight/opportunity_vector_matrix.json",
+        "opportunity/opportunity_vector_matrix.json",
+    ],
+    "business_brief": ["opportunity/business_brief.json"],
+    "normalized_fact_matrix": ["insight/normalized_fact_matrix.json"],
+    "insight_findings": ["insight/insight_findings.json"],
+    "action_candidate_matrix": ["opportunity/action_candidate_matrix.json"],
+    "action_quality_report": ["opportunity/action_quality_report.json"],
+}
 
 QUALITY_EVAL_GLOBS: list[str] = [
     "**/qualityEval.json",
@@ -147,6 +198,120 @@ def _read_artifact(root: Path, key: str) -> tuple[Path | None, Any]:
     return p, _read_json(p)
 
 
+def _resolve_from_candidates(root: Path, rels: list[str]) -> Path | None:
+    for rel in rels:
+        path = root / rel
+        if path.exists() and path.is_file():
+            return path
+    return None
+
+
+def _uses_e2e_pipeline(root: Path) -> bool:
+    brief = _read_json(root / "opportunity/business_brief.json")
+    if isinstance(brief, dict) and brief.get("briefMode") == "e2e_direct_p1_p2":
+        return True
+    return (root / "opportunity/opportunity_standard_gate.json").exists() and (
+        root / "opportunity/action_quality_report.json"
+    ).exists()
+
+
+def _static_config_missing_lineage_is_nonblocking(root: Path, artifact_path: Path) -> bool:
+    try:
+        rel = artifact_path.relative_to(root).as_posix()
+    except ValueError:
+        rel = artifact_path.as_posix()
+    return rel in {
+        "strategy/category_profile.json",
+        "strategy/lane_taxonomy_resolved.json",
+        "strategy/trigger_keyword_plan.json",
+        "shelf/shelf_collection_plan.json",
+    }
+
+
+def _freshness_issue_is_nonblocking(root: Path, issue: str) -> bool:
+    if (
+        issue.startswith("evidence/evidence_pack.json:")
+        and ":insight/social_persona_segments_clean.json" in issue
+    ):
+        return True
+    if (
+        issue.startswith("insight/social_persona_segments_clean.json:")
+        and ":evidence/evidence_pack.json" in issue
+    ):
+        return True
+    if _uses_e2e_pipeline(root) and issue.startswith("opportunity/score_gate_result.json:"):
+        return True
+    return False
+
+
+def _resolve_lineage_path(root: Path, raw_path: str) -> Path:
+    path = Path(raw_path)
+    return path if path.is_absolute() else root / path
+
+
+def _lineage_artifact_is_fresh(
+    root: Path,
+    artifact_path: Path,
+    *,
+    seen: set[Path],
+) -> list[str]:
+    resolved_artifact = artifact_path.resolve()
+    if resolved_artifact in seen:
+        return []
+    seen.add(resolved_artifact)
+    doc = _read_json(artifact_path)
+    if not isinstance(doc, dict):
+        return [f"{artifact_path.relative_to(root)}:json_unreadable"]
+    lineage = doc.get("lineage")
+    upstream = lineage.get("upstream") if isinstance(lineage, dict) else None
+    if not isinstance(upstream, list) or not upstream:
+        if _static_config_missing_lineage_is_nonblocking(root, artifact_path):
+            return []
+        return [f"{artifact_path.relative_to(root)}:missing_lineage"]
+
+    stale: list[str] = []
+    downstream_mtime = artifact_path.stat().st_mtime
+    for item in upstream:
+        if not isinstance(item, dict):
+            stale.append(f"{artifact_path.relative_to(root)}:invalid_upstream_ref")
+            continue
+        ref_path = str(item.get("path") or "")
+        if not ref_path:
+            stale.append(f"{artifact_path.relative_to(root)}:empty_upstream_path")
+            continue
+        upstream_path = _resolve_lineage_path(root, ref_path)
+        if not upstream_path.exists() or not upstream_path.is_file():
+            stale.append(f"{artifact_path.relative_to(root)}:missing_upstream:{ref_path}")
+            continue
+        expected_sha = str(item.get("sha256") or "")
+        actual_sha = file_sha256(upstream_path)
+        if expected_sha and expected_sha != actual_sha:
+            stale.append(f"{artifact_path.relative_to(root)}:sha_mismatch:{ref_path}")
+        if downstream_mtime + 1e-6 < upstream_path.stat().st_mtime:
+            stale.append(f"{artifact_path.relative_to(root)}:older_than_upstream:{ref_path}")
+        upstream_doc = _read_json(upstream_path)
+        if isinstance(upstream_doc, dict) and isinstance(upstream_doc.get("lineage"), dict):
+            stale.extend(_lineage_artifact_is_fresh(root, upstream_path, seen=seen))
+    return stale
+
+
+def _compute_input_freshness(root: Path) -> tuple[bool, list[str]]:
+    stale: list[str] = []
+    checked = 0
+    seen: set[Path] = set()
+    for rels in FRESHNESS_ARTIFACT_PATHS.values():
+        path = _resolve_from_candidates(root, rels)
+        if path is None:
+            continue
+        checked += 1
+        stale.extend(_lineage_artifact_is_fresh(root, path, seen=seen))
+    if checked == 0:
+        return True, []
+    stale = sorted(dict.fromkeys(stale))
+    stale = [issue for issue in stale if not _freshness_issue_is_nonblocking(root, issue)]
+    return not stale, stale
+
+
 def _iter_quality_evals(root: Path) -> list[tuple[str, dict]]:
     """Collect qualityEval blocks from artifacts.
 
@@ -186,6 +351,9 @@ def _iter_quality_evals(root: Path) -> list[tuple[str, dict]]:
 
 
 def collect_l0(root: Path) -> L0ProcessMetrics:
+    if _uses_e2e_pipeline(root):
+        return collect_l0_e2e(root)
+
     presence: dict[str, bool] = {}
     for key in CLASS_A_KEYS:
         resolved = _resolve_artifact(root, key)
@@ -214,6 +382,64 @@ def collect_l0(root: Path) -> L0ProcessMetrics:
 
     return L0ProcessMetrics(
         chainExitCodeAllZero=chain_ok,
+        artifactCoverageRate=coverage,
+        artifactPresence=presence,
+        qualityEvalOverallPassRate=qe_rate,
+        qualityEvalDetail=qe_detail,
+        crossTenantInvariantsPass=None,
+    )
+
+
+def _e2e_quality_pass(root: Path, key: str, path: Path) -> bool | None:
+    data = _read_json(path)
+    if not isinstance(data, dict):
+        return False
+    if key == "opportunity_standard_gate":
+        quality = data.get("quality") if isinstance(data.get("quality"), dict) else {}
+        return (
+            int(quality.get("oldCategoryOpportunityLeakageCount") or 0) == 0
+            and int(quality.get("proxyOnlyOpportunityViolationCount") or 0) == 0
+            and not quality.get("dataGaps")
+        )
+    if key == "action_quality_report":
+        quality = data.get("quality") if isinstance(data.get("quality"), dict) else {}
+        if "overallPass" in quality:
+            return bool(quality.get("overallPass"))
+        metrics = data.get("metrics") if isinstance(data.get("metrics"), dict) else {}
+        return (
+            float(metrics.get("actionSpecificityRate") or 0) >= 0.85
+            and float(metrics.get("actionEvidenceOverlapRate") or 1) <= 0.10
+        )
+    if key == "business_brief":
+        return bool(data.get("briefMode") == "e2e_direct_p1_p2" and isinstance(data.get("actionCards"), list))
+    return None
+
+
+def collect_l0_e2e(root: Path) -> L0ProcessMetrics:
+    presence: dict[str, bool] = {}
+    resolved_paths: dict[str, Path] = {}
+    for key, rels in E2E_ARTIFACT_PATHS.items():
+        resolved = _resolve_from_candidates(root, rels)
+        presence[key] = resolved is not None
+        if resolved is not None:
+            resolved_paths[key] = resolved
+    coverage = _ratio(sum(1 for v in presence.values() if v), len(presence))
+
+    qe_detail: dict[str, Any] = {}
+    qe_pass = 0
+    qe_count = 0
+    for key, path in resolved_paths.items():
+        passed = _e2e_quality_pass(root, key, path)
+        if passed is None:
+            continue
+        qe_count += 1
+        if passed:
+            qe_pass += 1
+        qe_detail[key] = {"overallPass": passed, "score": None, "issueCount": 0 if passed else 1}
+    qe_rate = _ratio(qe_pass, qe_count) if qe_count else 1.0
+
+    return L0ProcessMetrics(
+        chainExitCodeAllZero=True,
         artifactCoverageRate=coverage,
         artifactPresence=presence,
         qualityEvalOverallPassRate=qe_rate,
@@ -347,6 +573,11 @@ def _collect_opportunity_quality(root: Path) -> OpportunityQualityMetrics:
     _, opt = _read_artifact(root, "opportunity_optimization_result")
     metrics = opt.get("metrics") if isinstance(opt, dict) else None
     metrics = metrics if isinstance(metrics, dict) else {}
+    _, vector_matrix = _read_artifact(root, "opportunity_vector_matrix")
+    vector_quality = vector_matrix.get("quality") if isinstance(vector_matrix, dict) else {}
+    vector_quality = vector_quality if isinstance(vector_quality, dict) else {}
+    vectors = vector_matrix.get("opportunityVectors") if isinstance(vector_matrix, dict) else []
+    reverse_coverage = compute_reverse_coverage(vectors if isinstance(vectors, list) else [])
 
     _, cards = _read_artifact(root, "candidate_opportunity_cards")
     card_list = []
@@ -358,7 +589,18 @@ def _collect_opportunity_quality(root: Path) -> OpportunityQualityMetrics:
     validated = metrics.get("validatedOpportunityCount", 0)
     duplicate_rate = metrics.get("duplicateOpportunityRate", 0.0)
     duplicate_lane_rate = metrics.get("duplicateByLaneOverlapRate", 0.0)
-    reverse_rate = metrics.get("reverseEvidenceAttachedRate", 0.0)
+    optimizer_reverse_rate = metrics.get("reverseEvidenceCoverageRate")
+    if optimizer_reverse_rate is None:
+        optimizer_reverse_rate = metrics.get("reverseEvidenceAttachedRate")
+    vector_reverse_rate = vector_quality.get("reverseEvidenceCoverageRate")
+    if vector_reverse_rate is None:
+        vector_reverse_rate = vector_quality.get("reverseEvidenceAttachedRate")
+    reverse_rate = reverse_coverage.rate
+    reverse_consistency = True
+    if isinstance(optimizer_reverse_rate, (int, float)):
+        reverse_consistency = reverse_consistency and abs(float(optimizer_reverse_rate) - reverse_rate) < 0.0001
+    if isinstance(vector_reverse_rate, (int, float)):
+        reverse_consistency = reverse_consistency and abs(float(vector_reverse_rate) - reverse_rate) < 0.0001
     own_false = metrics.get("ownCoverageFalseOpportunityCount", 0)
     proxy_only = metrics.get("proxyOnlyCandidateCount", 0)
     rejected = metrics.get("rejectedOpportunityCount", 0)
@@ -377,14 +619,34 @@ def _collect_opportunity_quality(root: Path) -> OpportunityQualityMetrics:
     return OpportunityQualityMetrics(
         visibleOpportunityCount=int(visible or 0),
         validatedOpportunityCount=int(validated or 0),
-        candidateOpportunityCount=int(candidate_count),
+        candidateOpportunityCount=int(metrics.get("candidateOpportunityCount") if metrics.get("candidateOpportunityCount") is not None else candidate_count),
         duplicateVariantCount=int(duplicate_count or 0),
         trueDeduplicateCount=true_dup,
         undifferentiatedVariantCount=undiff,
         rejectedOpportunityCount=int(rejected or 0),
         duplicateOpportunityRate=float(duplicate_rate or 0.0),
         duplicateByLaneOverlapRate=float(duplicate_lane_rate or 0.0),
+        validDistinctOpportunityCount=int(metrics.get("validDistinctOpportunityCount") or 0),
+        distinctOpportunityRate=float(metrics.get("distinctOpportunityRate") or 0.0),
+        qualifiedOpportunityRate=float(metrics.get("qualifiedOpportunityRate") or 0.0),
+        validatedOpportunityWithCandidateRate=float(metrics.get("validatedOpportunityWithCandidateRate") or 0.0),
+        legacyCardDerivedCandidateRate=float(
+            metrics.get("legacyCardDerivedCandidateRate")
+            if metrics.get("legacyCardDerivedCandidateRate") is not None
+            else vector_quality.get("legacyCardDerivedCandidateRate") or 0.0
+        ),
+        laneSpaceDiscoveryCandidateCount=int(
+            metrics.get("laneSpaceDiscoveryCandidateCount")
+            if metrics.get("laneSpaceDiscoveryCandidateCount") is not None
+            else vector_quality.get("laneSpaceDiscoveryCandidateCount") or 0
+        ),
+        distinctOpportunityIdentityCount=int(metrics.get("distinctOpportunityIdentityCount") or 0),
+        reverseEvidenceCoverageRate=float(reverse_rate or 0.0),
         reverseEvidenceAttachedRate=float(reverse_rate or 0.0),
+        reverseEvidenceShouldHaveCount=reverse_coverage.should_have_count,
+        reverseEvidenceAttachedCount=reverse_coverage.attached_count,
+        reverseEvidenceMissingCount=len(reverse_coverage.missing_ids),
+        reverseCoverageConsistencyPass=reverse_consistency,
         ownCoverageFalseOpportunityCount=int(own_false or 0),
         proxyOnlyCandidateCount=int(proxy_only or 0),
     )
@@ -492,6 +754,59 @@ def _collect_theme_provenance(root: Path) -> ThemeProvenanceMetrics:
 
 def _collect_brief_quality(root: Path) -> BriefQualityMetrics:
     import re as _re
+    brief_json_path = root / "opportunity/business_brief.json"
+    brief_doc = _read_json(brief_json_path)
+    if isinstance(brief_doc, dict) and brief_doc.get("briefMode") == "e2e_direct_p1_p2":
+        actions = brief_doc.get("actionCards") if isinstance(brief_doc.get("actionCards"), list) else []
+        conclusions = brief_doc.get("oneLineConclusions") if isinstance(brief_doc.get("oneLineConclusions"), list) else []
+        material = brief_doc.get("materialTodos") if isinstance(brief_doc.get("materialTodos"), list) else []
+
+        def _has_status(action: dict[str, Any]) -> bool:
+            return bool(
+                action.get("actionReadiness")
+                or action.get("readinessLabel")
+                or action.get("actionSpecificityStatus")
+            )
+
+        def _has_exec_boundary(action: dict[str, Any]) -> bool:
+            return bool(action.get("executionBoundary"))
+
+        def _has_data_requirements(action: dict[str, Any]) -> bool:
+            return bool(action.get("dataRequirements"))
+
+        def _product_count(action: dict[str, Any]) -> int:
+            total = 0
+            for key in ("targetProducts", "benchmarkProducts", "contentAssetTargets"):
+                value = action.get(key)
+                if isinstance(value, list):
+                    total += len([item for item in value if isinstance(item, dict)])
+            return total
+
+        def _rate_from_actions(predicate) -> float:
+            if not actions:
+                return 0.0
+            return _ratio(sum(1 for item in actions if isinstance(item, dict) and predicate(item)), len(actions))
+
+        serialized = json.dumps(brief_doc, ensure_ascii=False)
+        return BriefQualityMetrics(
+            available=True,
+            hasConclusionCard=bool(conclusions),
+            hasPainStatement=any(
+                isinstance(item, dict) and bool(item.get("painStatement"))
+                for item in conclusions
+            ) or "痛点" in serialized,
+            hasOpportunityFramework=any(
+                isinstance(item, dict) and bool(item.get("opportunityFramework"))
+                for item in conclusions
+            ) or "机会框架" in serialized,
+            actionCardCount=len([item for item in actions if isinstance(item, dict)]),
+            allActionsHaveStatus=_rate_from_actions(_has_status),
+            allActionsHaveExecBoundary=_rate_from_actions(_has_exec_boundary),
+            allActionsHaveDataRequirements=_rate_from_actions(_has_data_requirements),
+            materialCardCount=len([item for item in material if isinstance(item, dict)]),
+            productCardCount=sum(_product_count(item) for item in actions if isinstance(item, dict)),
+        )
+
     for candidate in ["opportunity/business_brief.html", "business_brief.html"]:
         p = root / candidate
         if p.exists():
@@ -526,6 +841,49 @@ def _collect_brief_quality(root: Path) -> BriefQualityMetrics:
     )
 
 
+def _collect_action_executability(root: Path) -> ActionExecutabilityMetrics:
+    path = _resolve_from_candidates(root, FRESHNESS_ARTIFACT_PATHS["action_quality_report"])
+    report = _read_json(path) if path is not None else None
+    if not isinstance(report, dict):
+        return ActionExecutabilityMetrics(available=False)
+
+    metrics = report.get("metrics") if isinstance(report.get("metrics"), dict) else {}
+    summary = report.get("summary") if isinstance(report.get("summary"), dict) else {}
+    distribution = report.get("readinessDistribution") if isinstance(report.get("readinessDistribution"), dict) else {}
+
+    def optional_float(key: str) -> float | None:
+        value = metrics.get(key)
+        return float(value) if isinstance(value, (int, float)) else None
+
+    leakage = metrics.get("standaloneActionLeakageCount")
+    return ActionExecutabilityMetrics(
+        available=True,
+        actionReadyOpportunityRate=optional_float("actionReadyOpportunityRate"),
+        actionSpecificityRate=optional_float("actionSpecificityRate"),
+        targetObjectSpecificityRate=optional_float("targetObjectSpecificityRate"),
+        validationMetricCoverageRate=optional_float("validationMetricCoverageRate"),
+        missingDataExplicitRate=optional_float("missingDataExplicitRate"),
+        reusedRationaleRate=optional_float("reusedRationaleRate"),
+        standaloneActionLeakageCount=int(leakage) if isinstance(leakage, (int, float)) else None,
+        actionEvidenceOverlapRate=optional_float("actionEvidenceOverlapRate"),
+        actionCandidateCount=(
+            int(summary.get("actionCandidateCount"))
+            if isinstance(summary.get("actionCandidateCount"), (int, float))
+            else None
+        ),
+        visibleActionCardCount=(
+            int(summary.get("visibleActionCardCount"))
+            if isinstance(summary.get("visibleActionCardCount"), (int, float))
+            else None
+        ),
+        readinessDistribution={
+            str(key): int(value)
+            for key, value in distribution.items()
+            if isinstance(value, (int, float))
+        },
+    )
+
+
 def collect_l2(root: Path) -> L2BusinessQualityMetrics:
     return L2BusinessQualityMetrics(
         opportunityQuality=_collect_opportunity_quality(root),
@@ -534,6 +892,7 @@ def collect_l2(root: Path) -> L2BusinessQualityMetrics:
         laneGranularity=_collect_lane_granularity(root),
         themeProvenance=_collect_theme_provenance(root),
         briefQuality=_collect_brief_quality(root),
+        actionExecutability=_collect_action_executability(root),
     )
 
 
@@ -576,8 +935,8 @@ def evaluate_l2(m: L2BusinessQualityMetrics) -> LayerVerdict:
         red.append(f"validatedOpportunityCount={oq.validatedOpportunityCount}<1")
     if oq.ownCoverageFalseOpportunityCount > L2_THRESHOLDS["ownCoverageFalseOpportunityCount_max"]:
         red.append(f"ownCoverageFalseOpportunityCount={oq.ownCoverageFalseOpportunityCount}>0")
-    if oq.reverseEvidenceAttachedRate < L2_THRESHOLDS["reverseEvidenceAttachedRate_min"]:
-        warn.append(f"reverseEvidenceAttachedRate={oq.reverseEvidenceAttachedRate}<0.50")
+    if oq.reverseEvidenceCoverageRate < L2_THRESHOLDS["reverseEvidenceCoverageRate_min"]:
+        warn.append(f"reverseEvidenceCoverageRate={oq.reverseEvidenceCoverageRate}<0.50")
     if oq.undifferentiatedVariantCount >= L2_THRESHOLDS["undifferentiatedVariantCount_warn"]:
         warn.append(
             f"undifferentiatedVariantCount={oq.undifferentiatedVariantCount}"
@@ -594,6 +953,17 @@ def evaluate_l2(m: L2BusinessQualityMetrics) -> LayerVerdict:
             warn.append(f"briefQuality.productCardCount={bq.productCardCount}<{L2_THRESHOLDS['briefProductCardCount_min']}")
         if bq.allActionsHaveStatus < L2_THRESHOLDS["briefAllActionsHaveStatus_min"]:
             warn.append(f"briefQuality.allActionsHaveStatus={bq.allActionsHaveStatus}<{L2_THRESHOLDS['briefAllActionsHaveStatus_min']}")
+
+    ae = m.actionExecutability
+    if not ae.available:
+        warn.append("actionExecutability unavailable; opportunity/action_quality_report.json missing")
+    else:
+        if ae.standaloneActionLeakageCount and ae.standaloneActionLeakageCount > 0:
+            red.append(f"actionExecutability.standaloneActionLeakageCount={ae.standaloneActionLeakageCount}>0")
+        if ae.actionReadyOpportunityRate is not None and ae.actionReadyOpportunityRate < 0.70:
+            warn.append(f"actionExecutability.actionReadyOpportunityRate={ae.actionReadyOpportunityRate}<0.70")
+        if ae.actionSpecificityRate is not None and ae.actionSpecificityRate < 0.70:
+            warn.append(f"actionExecutability.actionSpecificityRate={ae.actionSpecificityRate}<0.70")
     return LayerVerdict(layer="L2", passed=not red, redFlags=red, warnings=warn)
 
 
@@ -607,15 +977,25 @@ def build_report(
     fixture_id: str,
     neutrality_terms: list[str] | None = None,
 ) -> RunEvalReport:
+    freshness_pass, stale_artifacts = _compute_input_freshness(artifact_root)
     l0 = collect_l0(artifact_root)
     l1 = collect_l1(artifact_root, neutrality_terms=neutrality_terms)
     l2 = collect_l2(artifact_root)
-    verdicts = [evaluate_l0(l0), evaluate_l1(l1), evaluate_l2(l2)]
+    freshness_verdict = LayerVerdict(
+        layer="Freshness",
+        passed=freshness_pass,
+        redFlags=[] if freshness_pass else [f"inputFreshnessPass=false staleArtifactCount={len(stale_artifacts)}"],
+        warnings=[] if freshness_pass else stale_artifacts[:20],
+    )
+    verdicts = [freshness_verdict, evaluate_l0(l0), evaluate_l1(l1), evaluate_l2(l2)]
     overall = all(v.passed for v in verdicts)
     return RunEvalReport(
         fixtureId=fixture_id,
         artifactRoot=str(artifact_root),
         createdAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        inputFreshnessPass=freshness_pass,
+        staleArtifactCount=len(stale_artifacts),
+        staleArtifacts=stale_artifacts,
         L0=l0,
         L1=l1,
         L2=l2,

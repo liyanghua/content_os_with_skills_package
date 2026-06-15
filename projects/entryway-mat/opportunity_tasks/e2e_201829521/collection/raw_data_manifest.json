@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "2.0",
+  "taskId": "e2e_201829521",
+  "collector": "tikhub",
+  "collectorVersion": "app_v2",
+  "collectedAt": "2026-06-14T05:35:05.586799+00:00",
+  "sources": [
+    {
+      "datasetId": "xhs_content_tikhub",
+      "platform": "xhs",
+      "toolAdapter": "tikhub",
+      "jobType": "keyword_search",
+      "keywords": [
+        "入户地垫",
+        "门口地垫",
+        "玄关地垫"
+      ],
+      "outputRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection",
+      "contentFiles": [
+        {
+          "fileName": "xhs_content_notes_2026-06-14.jsonl",
+          "format": "jsonl",
+          "recordCount": 51,
+          "status": "available",
+          "idKey": "note_id",
+          "capturedAt": "2026-06-14T02:59:12.584878+00:00"
+        }
+      ],
+      "commentFiles": [
+        {
+          "fileName": "xhs_note_comments_2026-06-14.jsonl",
+          "format": "jsonl",
+          "recordCount": 36,
+          "status": "available",
+          "joinKey": "note_id",
+          "capturedAt": "2026-06-14T02:59:12.584879+00:00"
+        }
+      ],
+      "loader": "tikhub_xhs_content_loader",
+      "contentIdKey": "note_id",
+      "commentJoinKey": "note_id",
+      "contentCommentExecutionSummary": {
+        "status": "available",
+        "searchPages": 1,
+        "searchPageSize": 20,
+        "commentsMaxPages": 1,
+        "maxCommentNotes": 10,
+        "contentNoteCount": 51,
+        "commentCount": 36,
+        "commentSuccessNoteCount": 10,
+        "searchFailureCount": 0,
+        "commentFailureCount": 0,
+        "pageStopReasons": [
+          {
+            "noteId": "6a251dc30000000017008704",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a261c80000000002103eb6d",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2964140000000036003e67",
+            "reason": "max_pages",
+            "page": 1
+          },
+          {
+            "noteId": "6a2675ca000000001702d6c2",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2e1512000000002200be11",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2cd490000000001702b458",
+            "reason": "max_pages",
+            "page": 1
+          },
+          {
+            "noteId": "6a2615c600000000080321f0",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2b47c10000000017029f8c",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a2be7b600000000350291dc",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "noteId": "6a28b6a7000000001c0266c3",
+            "reason": "max_pages",
+            "page": 1
+          }
+        ],
+        "warnings": [],
+        "searchFailures": [],
+        "commentFailures": []
+      },
+      "status": "completed"
+    },
+    {
+      "datasetId": "xhs_persona_tikhub",
+      "platform": "xhs",
+      "toolAdapter": "tikhub",
+      "jobType": "keyword_search",
+      "keywords": [
+        "入户地垫",
+        "门口地垫",
+        "玄关地垫"
+      ],
+      "outputRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection",
+      "contentFiles": [
+        {
+          "fileName": "xhs_search_notes_2026-06-14.jsonl",
+          "format": "jsonl",
+          "recordCount": 180,
+          "status": "available",
+          "idKey": "note_id",
+          "capturedAt": "2026-06-14T05:11:52.627401+00:00"
+        }
+      ],
+      "commentFiles": [],
+      "loader": "tikhub_xhs_persona_loader",
+      "contentIdKey": "note_id",
+      "commentJoinKey": "note_id",
+      "userProfileFiles": [
+        {
+          "fileName": "xhs_user_info_2026-06-14.jsonl",
+          "format": "jsonl",
+          "recordCount": 75,
+          "status": "available",
+          "idKey": "userid",
+          "capturedAt": "2026-06-14T05:11:52.627403+00:00"
+        }
+      ],
+      "userPostedNoteFiles": [
+        {
+          "fileName": "xhs_user_posted_notes_2026-06-14.jsonl",
+          "format": "jsonl",
+          "recordCount": 1720,
+          "status": "available",
+          "joinKey": "userid",
+          "capturedAt": "2026-06-14T05:11:52.627404+00:00",
+          "selectionPolicy": {
+            "mode": "hybrid",
+            "topN": 20,
+            "timeWindowDays": 180,
+            "sortBy": "relevance_then_engagement",
+            "fallback": "if_not_enough_notes_use_recent_topN",
+            "minNotesForPersona": 8
+          }
+        }
+      ],
+      "userProfileExecutionSummary": {
+        "status": "available",
+        "maxPersonaUsers": 100,
+        "postedNotesMaxPages": 3,
+        "maxPostedNotesPerUser": 60,
+        "selectedAuthorCount": 75,
+        "userInfoSuccessCount": 75,
+        "postedNotesSuccessCount": 62,
+        "searchFailureCount": 0,
+        "failedUserCount": 0,
+        "filteredAccountCount": 13,
+        "pageStopReasons": [
+          {
+            "userId": "6667a7820000000003032264",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5fcb279a000000000101e29d",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "593a834450c4b4615fc386a8",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "67f728f4000000000e02d960",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "606ae2600000000001005c5a",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "65ec3cc1000000000b03056b",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "5b01583f6b58b71588879a4d",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "60c1b9d7000000000100a72c",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "6a01494d000000000103cc00",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "66cfe00d000000001d020c59",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5d1f75a0000000001601a44a",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5b62b1f511be100e3bbec2ae",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5acf75a1e8ac2b754aeb6e5b",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "60a53fb30000000001000199",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "67641dda0000000018015621",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "643029aa00000000120123ba",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5b152d25e8ac2b78e117f8f4",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "57e3902f6a6a6963a9efaf9d",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5a3676a54eacab5eeea15f07",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5acb6be24eacab3299a3d1b4",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "58f8ce496a6a694bb43bb290",
+            "reason": "max_pages",
+            "page": 3
+          },
+          {
+            "userId": "63aae95b0000000026004339",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "67e92539000000000d009950",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6536899b000000000301c92c",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "69132c2f000000003702a3a5",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "6a092a730000000002001802",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "67d02a5d000000000e01e497",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5930141650c4b435555a726d",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "63832bb1000000001f01fb06",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "60057e640000000001001a4c",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "624c4e6b00000000100094db",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "69fa9fa40000000001007400",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5cb1e78b00000000110246de",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5a767ca84eacab3b1a2d4a0e",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5bd78a485af0c4000147a3cc",
+            "reason": "max_pages",
+            "page": 3
+          },
+          {
+            "userId": "5bfe634a00000000080095a7",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "67bd93f0000000000a03c5d0",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "66c6007e000000001d02227a",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "5b99d058591d9d00018f51d8",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "66f4d245000000001d02335b",
+            "reason": "max_pages",
+            "page": 3
+          },
+          {
+            "userId": "531bd141b4c4d6740880d040",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "679b80e5000000000d00956d",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5c6ce8cb000000001203d6a7",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "5f6ffea20000000001008ffb",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "58c1ec7c37cec91c10122c1b",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "60ca99bf0000000001008304",
+            "reason": "max_posted_notes_per_user",
+            "page": 3
+          },
+          {
+            "userId": "6a10728c0000000002001000",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6a083407000000000d035c06",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6707ef69000000001d023453",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5e2e7df30000000001001b46",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "567ddf9b82ec3917fade36a9",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "64e1fdf10000000001005ca0",
+            "reason": "no_more",
+            "page": 2
+          },
+          {
+            "userId": "6012e8b30000000001007ccf",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5df4b5ed0000000001007b6a",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6522c2d8000000002a019be6",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5b722ca90bfff70001188ed3",
+            "reason": "no_more",
+            "page": 3
+          },
+          {
+            "userId": "6a1fb4250000000001007c01",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "69205f980000000037029604",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "68a8276c000000001901a99e",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "5780ea726a6a696797c76496",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "6a06e3490000000002002000",
+            "reason": "no_more",
+            "page": 1
+          },
+          {
+            "userId": "578cf0e13460941574ec558e",
+            "reason": "no_more",
+            "page": 1
+          }
+        ],
+        "warnings": [],
+        "searchFailures": [],
+        "profileFailures": [],
+        "postedNoteFailures": []
+      },
+      "status": "completed"
+    }
+  ],
+  "overallStatus": "completed",
+  "dataGaps": [],
+  "quality": {
+    "sourceCount": 2,
+    "contentCommentSourcePresent": true,
+    "personaSourcePresent": true,
+    "contentCommentPersonaUnified": true
+  },
+  "reconciliation": {
+    "contentManifestRef": "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/xhs_content_raw_manifest.json",
+    "personaManifestRef": "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "outputRef": "projects/entryway-mat/opportunity_tasks/e2e_201829521/collection/raw_data_manifest.json",
+    "recordCountCorrections": [
+      {
+        "sourceDatasetId": "xhs_persona_tikhub",
+        "field": "userPostedNoteFiles",
+        "fileName": "xhs_user_posted_notes_2026-06-14.jsonl",
+        "before": 1717,
+        "after": 1720
+      }
+    ]
+  }
+}

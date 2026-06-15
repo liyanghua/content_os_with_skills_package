@@ -1,0 +1,49 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 10,
+    "totalNum": 1,
+    "result": [
+      {
+        "num_total": "207",
+        "category_name": "入户地垫",
+        "keywords": "超薄\n不\n薄",
+        "pay_buyers": "100 ~ 250",
+        "business_date": "2026-05-01",
+        "previous_uv_value": null,
+        "is_top_300": "0",
+        "conver_rate_previous_pay": null,
+        "last_month_rank": "368",
+        "sales_revenue": "11737.00",
+        "by_order": "1",
+        "shop_url": "http://shop103571369.taobao.com",
+        "rank": "269",
+        "sales_ratio": "0.0002",
+        "visual_analysis": "通过大面积的俯透视真实入户场景，展示地毯与黑色玄关门极小的缝隙（物理证据），辅以侧光勾勒出的密织纹理，传递出一种理性、整洁且高效率的居家生活质感。",
+        "sycm_rank": "269",
+        "goods_name": "日系仿麻编织2MM不卡门入户超薄款地毯吸水防滑布艺玄关电梯地垫",
+        "goods_url": "https://item.taobao.com/item.htm?id=950510176481&mi_id=V4Ru5CtmOb04hMu6M93BHT_rrYF_UfuVV4nUejXDk_Ltwk3zS7E9UT5Ta-OrUhX3PVKscSBKUfnb0gqduvUUqg",
+        "sycm_last_rank": "368",
+        "shop_region": "浙江嘉兴",
+        "goods_id": "950510176481",
+        "brand_name": "",
+        "previous_customer_unit_price": null,
+        "unit_price": "56.70",
+        "shop_name": "洋小满家居",
+        "sales_revenue_month_month": null,
+        "data_source": "sycm",
+        "visitors": "1000 ~ 2500",
+        "max_price": "60",
+        "min_price": "0",
+        "sales_revenue_yearonyear": null,
+        "first_sale_date": null,
+        "selling_point": "主打“2MM超薄不卡门”核心痛点，结合仿麻编织的日式美学质感，强调吸水、防滑、耐脏、可定制尺寸等全能属性。",
+        "ai_goods_keywords": "\n\n仿麻地垫\n\n \n超薄地垫\n\n \n防滑地垫\n\n",
+        "goods_img": "https://img.alicdn.com/bao/uploaded/i2/472353756/O1CN01rmHVaf1dcIh7GBcAV_!!472353756.jpg",
+        "cid": "201829521"
+      }
+    ]
+  }
+}

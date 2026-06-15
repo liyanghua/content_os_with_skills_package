@@ -1,0 +1,491 @@
+{
+  "taskId": "",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-06-15T01:50:06.362794+00:00",
+  "source": {
+    "provider": "dataapi_growth_v2",
+    "baseUrl": {
+      "envKey": "ZICHEN_BASE_URL",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "tenantId": {
+      "envKey": "ZICHEN_TENANT_ID",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "userId": {
+      "envKey": "ZICHEN_USER_ID",
+      "present": true,
+      "visibility": "hidden"
+    },
+    "auth": {
+      "style": "tenant_user_query_plus_ca_headers",
+      "headers": {
+        "x-ca-appCodeKey": {
+          "envKey": "ZICHEN_APP_CODE_KEY",
+          "present": true,
+          "visibility": "hidden"
+        },
+        "x-ca-appCode": {
+          "envKey": "ZICHEN_APP_CODE",
+          "present": true,
+          "visibility": "hidden"
+        },
+        "Content-Type": {
+          "value": "application/json",
+          "visibility": "safe"
+        }
+      }
+    },
+    "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+  },
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫"
+  },
+  "toolExecutions": [
+    {
+      "toolName": "dataapi.growth.monthly_top_goods",
+      "legacyToolName": "sky_tree.market.monthly_top_goods",
+      "method": "POST",
+      "endpoint": "ads_rpt_category_top300_analysis",
+      "docEndpoint": "/data/ads_rpt_category_top300_analysis",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_rpt_category_top300_analysis",
+      "categoryId": "201829521",
+      "requestParams": {
+        "cid": "201829521",
+        "statist_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "period": "month:2026-05-01",
+      "rawResponsePath": "shelf/raw/monthly_top_goods.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "plan",
+        "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "toolName": "dataapi.growth.monthly_speed_goods",
+      "legacyToolName": "sky_tree.market.monthly_speed_goods",
+      "method": "POST",
+      "endpoint": "ads_ind_sycm_speed_category_goods_m",
+      "docEndpoint": "/data/ads_ind_sycm_speed_category_goods_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_ind_sycm_speed_category_goods_m",
+      "categoryId": "201829521",
+      "requestParams": {
+        "cid": "201829521",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "goods_name": "",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "period": "month:2026-05-01",
+      "rawResponsePath": "shelf/raw/monthly_speed_goods.json",
+      "recordCount": 383,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "plan",
+        "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "toolName": "dataapi.growth.weekly_top_goods",
+      "legacyToolName": "sky_tree.market.weekly_top_goods",
+      "method": "POST",
+      "endpoint": "ads_ind_trade_category_goods_w",
+      "docEndpoint": "/data/ads_ind_trade_category_goods_w",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_ind_trade_category_goods_w",
+      "categoryId": "201829521",
+      "requestParams": {
+        "cid": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "period": "week:2026-06-01",
+      "rawResponsePath": "shelf/raw/weekly_top_goods.json",
+      "recordCount": 300,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "plan",
+        "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "toolName": "dataapi.growth.weekly_speed_goods",
+      "legacyToolName": "sky_tree.market.weekly_speed_goods",
+      "method": "POST",
+      "endpoint": "ads_ind_sycm_category_speed_goods_w",
+      "docEndpoint": "/data/ads_ind_sycm_category_speed_goods_w",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_ind_sycm_category_speed_goods_w",
+      "categoryId": "201829521",
+      "requestParams": {
+        "cid": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "period": "week:2026-06-01",
+      "rawResponsePath": "shelf/raw/weekly_speed_goods.json",
+      "recordCount": 0,
+      "status": "failed",
+      "warnings": [
+        "Non-JSON response for ads_ind_sycm_category_speed_goods_w (status=200, contentType=application/cbor): responseHead='�dcodea1cmsgxMRequest processing failed; nested exception is java.lang.NullPointerExceptionddata��'"
+      ],
+      "catalogTrace": {
+        "source": "plan",
+        "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "toolName": "dataapi.growth.price_band_summary",
+      "legacyToolName": "sky_tree.market.price_band_summary",
+      "method": "POST",
+      "endpoint": "ads_price_range_rank_m",
+      "docEndpoint": "/data/ads_price_range_rank_m",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_price_range_rank_m",
+      "categoryId": "201829521",
+      "requestParams": {
+        "cid": 201829521,
+        "business_date": "2026-05-01",
+        "keywords": ""
+      },
+      "period": "month:2026-05-01",
+      "rawResponsePath": "shelf/raw/price_band_summary.json",
+      "recordCount": 6,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "plan",
+        "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "toolName": "dataapi.growth.industry_keywords_7d",
+      "legacyToolName": "sky_tree.market.industry_keywords_7d",
+      "method": "POST",
+      "endpoint": "ads_industry_keywords_7d",
+      "docEndpoint": "/data/ads_industry_keywords_7d",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_industry_keywords_7d",
+      "categoryId": "201829521",
+      "requestParams": {
+        "category_id": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "keywords": "",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "period": "7d:2026-06-01",
+      "rawResponsePath": "shelf/raw/industry_keywords_7d.json",
+      "recordCount": 0,
+      "status": "success",
+      "warnings": [],
+      "catalogTrace": {
+        "source": "plan",
+        "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      }
+    },
+    {
+      "toolName": "dataapi.growth.price_band_goods",
+      "legacyToolName": "sky_tree.market.price_band_goods",
+      "method": "POST",
+      "endpoint": "ads_goods_price_range_rank_m_cust_price",
+      "docEndpoint": "/data/ads_goods_price_range_rank_m_cust_price",
+      "relativeEndpointWhenBaseUrlIncludesData": "ads_goods_price_range_rank_m_cust_price",
+      "categoryId": "201829521",
+      "requestParams": {
+        "cid": 201829521,
+        "business_date": "2026-05-01",
+        "keywords": "入户地垫|门口地垫|玄关地垫|防滑地垫|吸水地垫|刮泥地垫|可裁剪地垫|门垫家用"
+      },
+      "period": "month:2026-05-01",
+      "rawResponsePath": "shelf/raw/price_band_goods_*.json",
+      "recordCount": 1508,
+      "status": "success",
+      "warnings": [
+        "open-ended price band used max_price=99999 as ceiling (API requires max_price)."
+      ],
+      "catalogTrace": {
+        "source": "plan",
+        "apiDocRef": "DataAPI/智能体数仓完整接口文档_整理版.md"
+      },
+      "fileBreakdown": [
+        {
+          "file": "price_band_goods_0_60_入户地垫.json",
+          "recordCount": 152,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_60_门口地垫.json",
+          "recordCount": 102,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_60_玄关地垫.json",
+          "recordCount": 1,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_60_防滑地垫.json",
+          "recordCount": 1,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_60_吸水地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_60_刮泥地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_60_可裁剪地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_0_60_门垫家用.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_入户地垫.json",
+          "recordCount": 246,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_门口地垫.json",
+          "recordCount": 166,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_玄关地垫.json",
+          "recordCount": 1,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_防滑地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_吸水地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_刮泥地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_可裁剪地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_60_130_门垫家用.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_入户地垫.json",
+          "recordCount": 237,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_门口地垫.json",
+          "recordCount": 175,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_玄关地垫.json",
+          "recordCount": 2,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_防滑地垫.json",
+          "recordCount": 2,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_吸水地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_刮泥地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_可裁剪地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_130_245_门垫家用.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_入户地垫.json",
+          "recordCount": 167,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_门口地垫.json",
+          "recordCount": 109,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_玄关地垫.json",
+          "recordCount": 2,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_防滑地垫.json",
+          "recordCount": 3,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_吸水地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_刮泥地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_可裁剪地垫.json",
+          "recordCount": 2,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_245_420_门垫家用.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_入户地垫.json",
+          "recordCount": 63,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_门口地垫.json",
+          "recordCount": 42,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_玄关地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_防滑地垫.json",
+          "recordCount": 1,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_吸水地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_刮泥地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_可裁剪地垫.json",
+          "recordCount": 2,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_420_650_门垫家用.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_入户地垫.json",
+          "recordCount": 20,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_门口地垫.json",
+          "recordCount": 11,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_玄关地垫.json",
+          "recordCount": 1,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_防滑地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_吸水地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_刮泥地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_可裁剪地垫.json",
+          "recordCount": 0,
+          "status": "success"
+        },
+        {
+          "file": "price_band_goods_650_inf_门垫家用.json",
+          "recordCount": 0,
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "overallStatus": "partial",
+  "gapsSummary": "6/7 tools executed successfully; 1 gap(s) recorded.",
+  "quality": {
+    "categoryTreeCategoryValidated": true,
+    "shelfEndpointFamilyValid": true,
+    "dataApiEndpointFamilyValid": true,
+    "dataApiHeaderAuthPresent": true,
+    "rawSecretLeakageCount": 0,
+    "shelfRawFileCount": 53,
+    "dataApiRawFileCount": 53,
+    "apiFailureReasonRecordedRate": 1.0,
+    "sampleDataSubstitutionCount": 0,
+    "firstPassInterfaceCoverageRate": 0.8571,
+    "configuredToolCoverageRate": 0.8571,
+    "unsupportedConfiguredToolCount": 0,
+    "catalogTraceCoverageRate": 1.0
+  },
+  "dataGaps": [
+    {
+      "gapType": "tool_execution_failed",
+      "source": "dataapi.growth.weekly_speed_goods",
+      "message": "Non-JSON response for ads_ind_sycm_category_speed_goods_w (status=200, contentType=application/cbor): responseHead='�dcodea1cmsgxMRequest processing failed; nested exception is java.lang.NullPointerExceptionddata��'"
+    }
+  ]
+}

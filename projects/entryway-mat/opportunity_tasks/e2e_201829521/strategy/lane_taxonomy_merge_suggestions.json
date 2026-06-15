@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "0.1.0",
+  "createdAt": "2026-06-15T03:20:20.583171+00:00",
+  "sourceMode": "data_driven_emergent_lane",
+  "inputRefs": {
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "insightFindingsRef": "insight/insight_findings.json",
+    "socialPersonaSegmentsCleanRef": "insight/social_persona_segments_clean.json",
+    "socialPersonaRelevanceReportRef": "insight/social_persona_relevance_report.json",
+    "audiencePersonaGroupsRef": "insight/audience_persona_groups.json",
+    "categoryProfileRef": "strategy/category_profile.json",
+    "triggerKeywordPlanRef": "strategy/trigger_keyword_plan.json",
+    "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json"
+  },
+  "mergeSuggestions": [
+    {
+      "laneCandidateId": "emergent_lane_001",
+      "laneType": "problemLane",
+      "candidateLabel": "购买入口/链接询问需求",
+      "relationToExistingLane": "rename",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 0.25
+      },
+      "suggestedAction": "人工审核后合并到稳定 lane taxonomy 或保留为数据驱动候选",
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_006",
+      "laneType": "scenarioLane",
+      "candidateLabel": "关键词代理：入户地垫",
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 1.0
+      },
+      "suggestedAction": "人工审核后合并到稳定 lane taxonomy 或保留为数据驱动候选",
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_007",
+      "laneType": "scenarioLane",
+      "candidateLabel": "关键词代理：门口地垫",
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 1.0
+      },
+      "suggestedAction": "人工审核后合并到稳定 lane taxonomy 或保留为数据驱动候选",
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_008",
+      "laneType": "scenarioLane",
+      "candidateLabel": "关键词代理：玄关地垫",
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "home_entry_household",
+        "laneType": "audienceLanes",
+        "label": "家用入户/玄关人群",
+        "overlapScore": 1.0
+      },
+      "suggestedAction": "人工审核后合并到稳定 lane taxonomy 或保留为数据驱动候选",
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_009",
+      "laneType": "problemLane",
+      "candidateLabel": "关键词代理：防滑地垫",
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "anti_slip_issue",
+        "laneType": "hairTypeLanes",
+        "label": "防滑安全问题",
+        "overlapScore": 1.0
+      },
+      "suggestedAction": "人工审核后合并到稳定 lane taxonomy 或保留为数据驱动候选",
+      "reviewStatus": "needs_human_review"
+    },
+    {
+      "laneCandidateId": "emergent_lane_010",
+      "laneType": "problemLane",
+      "candidateLabel": "关键词代理：可裁剪地垫",
+      "relationToExistingLane": "merge",
+      "nearestExistingLane": {
+        "laneKey": "cuttable_size_fit",
+        "laneType": "craftLanes",
+        "label": "可裁剪/尺寸适配",
+        "overlapScore": 1.0
+      },
+      "suggestedAction": "人工审核后合并到稳定 lane taxonomy 或保留为数据驱动候选",
+      "reviewStatus": "needs_human_review"
+    }
+  ],
+  "quality": {
+    "mergeSuggestionCount": 6,
+    "humanReviewRequiredRate": 1.0
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "deebd5954d47b611da23d7014d5dbd689ac514271f36392e2b6a6d95ba48747b",
+        "generatedAt": "2026-06-15T02:38:24.341018+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "ea32b486d3dbfcc876cad7e481a04b1b7241f736166a3b3e8e8a54b849e02328",
+        "generatedAt": "2026-06-15T02:38:34.490451+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "insight/insight_findings.json",
+        "sha256": "c177af900770522228771da32f0965656e022184b159e36aabff3cd5545eb0c8",
+        "generatedAt": "2026-06-15T02:38:48.833311+00:00",
+        "artifactType": "insight_findings"
+      },
+      {
+        "path": "insight/social_persona_segments_clean.json",
+        "sha256": "d05bacf3c6d856a99ca546f09f7a054a6b150ed3548a728af6fd89a189614824",
+        "generatedAt": "2026-06-15T03:19:35.415264+00:00",
+        "artifactType": "social_persona_segments_clean"
+      },
+      {
+        "path": "insight/social_persona_relevance_report.json",
+        "sha256": "619a9b671dafd9b65d39890d374c430c5e5ea09ff78e8cc356afb24f796a29d8",
+        "generatedAt": "2026-06-15T03:19:35.415599+00:00",
+        "artifactType": "social_persona_relevance_report"
+      },
+      {
+        "path": "insight/audience_persona_groups.json",
+        "sha256": "c53968d775393688a9475a40a6b9020235ab728c5ebe0a15a6f2b7b1608461ce",
+        "generatedAt": "2026-06-15T03:19:59.476459+00:00",
+        "artifactType": "audience_persona_groups"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/trigger_keyword_plan.json",
+        "sha256": "3d794227e673a05298b3f38bd0dc713323dcc30f833383de6336af590b0acbd8",
+        "generatedAt": "2026-06-12T14:30:09.750330+00:00",
+        "artifactType": "trigger_keyword_plan"
+      },
+      {
+        "path": "strategy/lane_taxonomy_resolved.json",
+        "sha256": "80fd9601e2d4f17fa869f4c922b6cb82d411c60a19f94a8cc94a4c344011151d",
+        "generatedAt": "2026-06-15T02:38:48.832739+00:00",
+        "artifactType": "lane_taxonomy_resolved"
+      }
+    ]
+  }
+}

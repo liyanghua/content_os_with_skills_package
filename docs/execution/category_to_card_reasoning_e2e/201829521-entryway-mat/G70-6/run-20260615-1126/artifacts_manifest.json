@@ -1,0 +1,56 @@
+{
+  "taskId": "G70-6",
+  "runId": "run-20260615-1126",
+  "status": "passed",
+  "roadmapRef": "docs/superpowers/plans/2026-06-15-entryway-goal70-action-specific-plan.md#task-g70-6-l2-adapter-and-freshness-reconciliation",
+  "commitHashAtRun": "d1de445",
+  "changedFiles": [
+    "skills/shared/eval/scripts/build_run_eval_report.py",
+    "tests/test_opportunity_l2_business_quality_eval.py",
+    "tests/test_run_eval_freshness_gate.py"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_segments_clean.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/social_persona_relevance_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/audience_persona_groups.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/emergent_lane_candidates.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/scene_candidate_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_candidate_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/action_quality_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_insight_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evaluation/goal_70_action_audit.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/eval/run_eval_report.json"
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_opportunity_l2_business_quality_eval.py tests/test_run_eval_freshness_gate.py tests/test_action_evaluation_skill_contract.py tests/test_e2e_business_brief_direct_renderer.py tests/test_entryway_goal_70_action_audit.py -q",
+    "python3 skills/core/social-persona-segments/scripts/build_xhs_persona_relevance_cleanup.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/social-persona-segments/scripts/build_audience_persona_groups.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-vector-optimizer/scripts/build_emergent_lane_candidates.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-vector-optimizer/scripts/build_scene_candidate_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_standard_gate.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-reasoning-report/scripts/build_opportunity_insight_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/core/opportunity-reasoning-report/scripts/build_e2e_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/shared/eval/scripts/build_goal_70_action_audit.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "python3 skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --fixture-id entryway_mat_201829521"
+  ],
+  "metrics": {
+    "runEvalOverallPass": {"target": true, "actual": true, "status": "passed"},
+    "inputFreshnessPass": {"target": true, "actual": true, "status": "passed"},
+    "staleArtifactCount": {"target": 0, "actual": 0, "status": "passed"},
+    "briefActionCardCount": {"target": ">=3", "actual": 3, "status": "passed"},
+    "allActionsHaveStatus": {"target": 1.0, "actual": 1.0, "status": "passed"},
+    "actionSpecificityRate": {"target": 1.0, "actual": 1.0, "status": "passed"},
+    "actionEvidenceOverlapRate": {"target": 0.0, "actual": 0.0, "status": "passed"},
+    "goalAuditStatus": {"target": "passed", "actual": "passed", "status": "passed"}
+  },
+  "gaps": [],
+  "derivedTaskPackages": [
+    "G70-7",
+    "G70-8",
+    "G70-10"
+  ]
+}

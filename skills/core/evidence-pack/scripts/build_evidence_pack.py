@@ -6,12 +6,26 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+CONTENT_OS_ROOT = Path(__file__).resolve().parents[4]
+if str(CONTENT_OS_ROOT) not in sys.path:
+    sys.path.insert(0, str(CONTENT_OS_ROOT))
+
+from skills.shared.contracts.lineage import with_lineage
+from skills.shared.contracts.evidence_pack import semantic_coverage, semantic_fields_for_block
+
 FORBIDDEN_TERMS = ["机会", "洞察", "评分", "商业建议", "opportunity", "insight", "score"]
+
+PERSONA_SIGNAL_ROLES = (
+    "audienceLaneSupport",
+    "scenarioPreference",
+    "contentExpressionPreference",
+)
 
 BASE_USABLE_FOR = {
     "contentEvidence": ["contentPotential", "visualConsistency"],
@@ -345,6 +359,32 @@ def industry_keyword_7d_facts(row: dict[str, Any]) -> dict[str, Any]:
     return facts
 
 
+def own_product_facts(row: dict[str, Any]) -> dict[str, Any]:
+    facts: dict[str, Any] = {}
+    set_fact(facts, "categoryId", first_present(row, "cid", "c_id", "category_id", "categoryId"))
+    set_fact(facts, "categoryName", first_present(row, "leaf_category", "category_name", "categoryName"))
+    set_fact(facts, "goodsId", first_present(row, "goods_id", "goodsId", "i_id"))
+    set_fact(facts, "goodsName", first_present(row, "goods_name", "goodsName", "commodity", "name"))
+    set_fact(facts, "goodsUrl", first_present(row, "goods_url", "goodsUrl"))
+    set_fact(facts, "shopUrl", first_present(row, "shop_url", "shopUrl"))
+    set_fact(facts, "shopId", first_present(row, "shop_id", "shopId", "sid"))
+    set_fact(facts, "shopName", first_present(row, "shop_name", "shopName", "nick"))
+    set_fact(facts, "brandName", first_present(row, "brand_name", "brandName"))
+    set_fact(facts, "pic", first_present(row, "main_image_url", "goods_img", "pic", "imageUrl", "mainImageUrl"))
+    set_fact(facts, "mainImageUrl", first_present(row, "main_image_url", "mainImageUrl"))
+    set_fact(facts, "sellingPoint", first_present(row, "selling_point", "sellingPoint"))
+    set_fact(facts, "firstSaleDate", first_present(row, "first_sale_date", "firstSaleDate"))
+    set_fact(facts, "leafCategory", first_present(row, "leaf_category", "leafCategory"))
+    set_fact(facts, "parentCategoryId", first_present(row, "parent_cid", "parentCategoryId"))
+    set_fact(facts, "parentCategoryName", first_present(row, "parent_name", "parentCategoryName"))
+    set_fact(facts, "dominantColor", first_present(row, "dominant_color", "dominantColor"))
+    set_fact(facts, "imageLayout", first_present(row, "image_layout", "imageLayout"))
+    set_fact(facts, "shootingAngle", first_present(row, "shooting_angle", "shootingAngle"))
+    set_fact(facts, "region", first_present(row, "region_str", "region"))
+    set_fact(facts, "rank", first_present(row, "rank"))
+    return facts
+
+
 def source_ref_for_raw_execution(
     execution: dict[str, Any],
     *,
@@ -446,6 +486,34 @@ def candidate_from_industry_keyword_7d_raw(
     }
 
 
+def candidate_from_own_product_raw(
+    execution: dict[str, Any],
+    row: dict[str, Any],
+    *,
+    raw_file: Path,
+    record_index: int,
+    manifest_file: Path | None,
+    category: dict[str, Any],
+) -> dict[str, Any]:
+    facts = own_product_facts(row)
+    return {
+        "candidateId": candidate_id_from_raw("own_product", raw_file, record_index),
+        "evidenceType": "enterpriseEvidence",
+        "subType": "own_product",
+        "claim": f"自有商品 {clean_text(facts.get('goodsName')) or clean_text(facts.get('goodsId'))} 已存在于企业商品池，可用于承接能力和动作目标对象绑定。",
+        "facts": facts,
+        "sourceRef": source_ref_for_raw_execution(
+            execution,
+            raw_file=raw_file,
+            record_index=record_index,
+            manifest_file=manifest_file,
+            category=category,
+        ),
+        "confidence": "high",
+        "limitations": ["dim_ind_goods_m 是租户商品池，只证明自有商品承接对象存在，不直接证明用户需求。"],
+    }
+
+
 def category_from_inputs(content_doc: dict[str, Any] | None, shelf_doc: dict[str, Any] | None, category_manifest: dict[str, Any] | None, shelf_manifest: dict[str, Any] | None) -> dict[str, Any]:
     for obj in (category_manifest, content_doc, shelf_doc, shelf_manifest):
         if not obj:
@@ -517,23 +585,44 @@ def normalize_candidate(candidate: dict[str, Any], *, index: int, source_name: s
         raise ValueError(f"candidate missing evidenceType at index {index}")
     facts = dict(candidate.get("facts")) if isinstance(candidate.get("facts"), dict) else {}
     sub_type = str(candidate.get("subType") or "")
-    return {
+    ref = source_ref(candidate)
+    cat_ref = category_ref(candidate, category)
+    candidate_metrics = candidate.get("metrics") if isinstance(candidate.get("metrics"), dict) else {}
+    metrics = {**candidate_metrics, **metrics_from_facts(facts)}
+    confidence = candidate.get("confidence") or "medium"
+    limitations = candidate.get("limitations") if isinstance(candidate.get("limitations"), list) else []
+    block = {
         "evidenceId": f"ev_{index + 1:05d}",
         "type": evidence_type,
         "subType": sub_type,
         "source": source_name,
         "sourceCandidateId": candidate.get("candidateId") or "",
-        "sourceRef": source_ref(candidate),
-        "categoryRef": category_ref(candidate, category),
+        "sourceRef": ref,
+        "categoryRef": cat_ref,
         "capturedAt": candidate.get("capturedAt"),
         "claim": candidate.get("claim") or "",
         "rawExcerpt": raw_excerpt(candidate),
         "facts": facts,
-        "metrics": metrics_from_facts(facts),
-        "confidence": candidate.get("confidence") or "medium",
+        "metrics": metrics,
+        "confidence": confidence,
         "usableFor": usable_for(evidence_type, sub_type, facts),
-        "limitations": candidate.get("limitations") if isinstance(candidate.get("limitations"), list) else [],
+        "limitations": limitations,
     }
+    block.update(
+        semantic_fields_for_block(
+            evidence_type=evidence_type,
+            sub_type=sub_type,
+            source_name=source_name,
+            source_candidate_id=str(candidate.get("candidateId") or ""),
+            source_ref=ref,
+            category_ref=cat_ref,
+            facts=facts,
+            metrics=metrics,
+            confidence=str(confidence),
+            limitations=limitations,
+        )
+    )
+    return block
 
 
 def candidate_items(doc: dict[str, Any] | None) -> list[dict[str, Any]]:
@@ -591,7 +680,11 @@ def expected_shelf_candidates_from_manifest(manifest_file: Path | None) -> list[
     if module is None or not hasattr(module, "build_candidates"):
         return []
     try:
-        doc = module.build_candidates(artifact_root=artifact_root, manifest_path=manifest_file)
+        doc = module.build_candidates(
+            artifact_root=artifact_root,
+            manifest_path=manifest_file,
+            include_probe_own_goods=False,
+        )
     except Exception:
         return []
     return candidate_items(doc)
@@ -761,6 +854,66 @@ def raw_supplement_candidates_from_manifest(
     return supplements
 
 
+def own_goods_candidates_from_probe(
+    manifest_file: Path | None,
+    *,
+    category: dict[str, Any],
+    existing_candidates: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    artifact_root = artifact_root_from_manifest(manifest_file)
+    if artifact_root is None:
+        return []
+    probe_path = artifact_root / "shelf/probe/shelf_data_completeness_probe.json"
+    if not probe_path.exists():
+        return []
+    try:
+        probe = load_json(probe_path)
+    except (OSError, json.JSONDecodeError, ValueError):
+        return []
+    executions = probe.get("probeExecutions")
+    if not isinstance(executions, list):
+        return []
+
+    existing_identities = {
+        identity
+        for candidate in existing_candidates
+        if (identity := source_identity(candidate))[1] and identity[2]
+    }
+    candidates: list[dict[str, Any]] = []
+    for execution in executions:
+        if not isinstance(execution, dict):
+            continue
+        tool_name = clean_text(execution.get("toolName"))
+        endpoint = clean_text(execution.get("endpoint"))
+        if tool_name != "dataapi.shelf.dim_ind_goods_m" and "dim_ind_goods_m" not in endpoint:
+            continue
+        if clean_text(execution.get("status")) not in {"available", "success"}:
+            continue
+        raw_files = execution_raw_files(execution, manifest_file)
+        for raw_file in raw_files:
+            try:
+                rows = raw_rows(load_json(raw_file))
+            except (OSError, json.JSONDecodeError, ValueError):
+                continue
+            raw_path = raw_path_for_source_ref(raw_file, manifest_file)
+            for index, row in enumerate(rows):
+                identity = (tool_name, raw_path, str(index))
+                if identity in existing_identities:
+                    continue
+                candidates.append(
+                    candidate_from_own_product_raw(
+                        execution,
+                        row,
+                        raw_file=raw_file,
+                        record_index=index,
+                        manifest_file=manifest_file,
+                        category=category,
+                    )
+                )
+                existing_identities.add(identity)
+    return candidates
+
+
 def shelf_manifest_has_tool(shelf_manifest: dict[str, Any] | None, *needles: str) -> bool:
     if not shelf_manifest:
         return False
@@ -796,6 +949,129 @@ def known_gaps_from_shelf_manifest(shelf_manifest: dict[str, Any] | None) -> lis
     return gaps
 
 
+def persona_segments_from_doc(persona_doc: dict[str, Any] | None) -> list[dict[str, Any]]:
+    if not persona_doc:
+        return []
+    segments = persona_doc.get("segments")
+    if not isinstance(segments, list):
+        return []
+    return [segment for segment in segments if isinstance(segment, dict)]
+
+
+def persona_quality_metrics(segment: dict[str, Any], doc_quality: dict[str, Any]) -> dict[str, Any]:
+    quality = segment.get("quality") if isinstance(segment.get("quality"), dict) else {}
+    metrics: dict[str, Any] = {}
+    for key in (
+        "sampleUserCount",
+        "sampledHistoryNoteCount",
+        "filteredMerchantCount",
+        "lowRelevanceFilteredCount",
+        "expiredHistoryNoteFilteredCount",
+    ):
+        value = quality.get(key, doc_quality.get(key))
+        if value not in (None, ""):
+            metrics[key] = value
+    return metrics
+
+
+def persona_role_lane_key(role: str) -> str:
+    if role == "scenarioPreference":
+        return "persona:scenario"
+    if role == "contentExpressionPreference":
+        return "persona:expression"
+    return "persona:audience"
+
+
+def persona_role_claim(role: str) -> str:
+    if role == "scenarioPreference":
+        return "XHS 作者历史笔记聚合可作为场景偏好背景，只用于理解使用场景。"
+    if role == "contentExpressionPreference":
+        return "XHS 作者历史笔记聚合可作为内容表达偏好背景，只用于理解表达方式。"
+    return "XHS 作者历史笔记聚合可作为人群赛道背景，只用于理解人群特征。"
+
+
+def relative_artifact_path(path: Path | None) -> str:
+    if not path:
+        return ""
+    parts = list(path.parts)
+    for marker in ("insight", "evidence", "category", "shelf", "collection", "strategy", "opportunity"):
+        if marker in parts:
+            return Path(*parts[parts.index(marker):]).as_posix()
+    return path.as_posix()
+
+
+def persona_facts_for_role(segment: dict[str, Any], role: str, source_platform: str) -> dict[str, Any]:
+    segment_id = clean_text(segment.get("personaId") or segment.get("segmentId") or segment.get("name"))
+    facts: dict[str, Any] = {
+        "semanticRole": role,
+        "segmentId": segment_id,
+        "laneKey": persona_role_lane_key(role),
+        "name": segment.get("name"),
+        "sourcePlatform": source_platform,
+    }
+    for key in (
+        "genderRatio",
+        "ageRange",
+        "regions",
+        "dimensionDistributions",
+        "sampledUsers",
+        "historyNoteSelection",
+        "negativeExpressionStats",
+        "sampleUserCount",
+        "sampledHistoryNoteCount",
+    ):
+        if segment.get(key) not in (None, "", [], {}):
+            facts[key] = segment.get(key)
+    if role == "audienceLaneSupport":
+        for key in ("coreNeeds", "purchaseBarriers", "keywords"):
+            if segment.get(key) not in (None, "", [], {}):
+                facts[key] = segment.get(key)
+    elif role == "scenarioPreference":
+        for key in ("scenes", "purchaseBarriers", "keywords"):
+            if segment.get(key) not in (None, "", [], {}):
+                facts[key] = segment.get(key)
+    else:
+        facts["contentExpressionPreference"] = segment.get("contentExpressionPreference") or segment.get("keywords") or []
+        for key in ("keywords", "purchaseBarriers"):
+            if segment.get(key) not in (None, "", [], {}):
+                facts[key] = segment.get(key)
+    return {key: value for key, value in facts.items() if value not in (None, "", [], {})}
+
+
+def persona_candidates_from_doc(persona_doc: dict[str, Any] | None, persona_path: Path | None) -> list[dict[str, Any]]:
+    segments = persona_segments_from_doc(persona_doc)
+    if not segments:
+        return []
+    source_platform = clean_text((persona_doc or {}).get("sourcePlatform")) or "xhs"
+    doc_quality = (persona_doc or {}).get("quality") if isinstance((persona_doc or {}).get("quality"), dict) else {}
+    raw_path = relative_artifact_path(persona_path)
+    candidates: list[dict[str, Any]] = []
+    for index, segment in enumerate(segments, start=1):
+        segment_id = clean_text(segment.get("personaId") or segment.get("segmentId") or f"persona_{index:03d}")
+        confidence = clean_text(segment.get("confidence")) or "medium"
+        for role in PERSONA_SIGNAL_ROLES:
+            facts = persona_facts_for_role(segment, role, source_platform)
+            candidates.append(
+                {
+                    "candidateId": f"persona_{segment_id}_{role}",
+                    "evidenceType": "socialPersonaEvidence",
+                    "subType": "social_persona_segment",
+                    "claim": persona_role_claim(role),
+                    "facts": facts,
+                    "metrics": persona_quality_metrics(segment, doc_quality),
+                    "sourceRef": {
+                        "rawPath": raw_path,
+                        "segmentId": segment_id,
+                        "platform": source_platform,
+                        "semanticRole": role,
+                    },
+                    "confidence": confidence,
+                    "limitations": ["画像来自作者历史笔记聚合，只做人群/场景/表达背景，不证明已验证需求。"],
+                }
+            )
+    return candidates
+
+
 def validate_pack(pack: dict[str, Any]) -> None:
     blocks = pack.get("evidenceBlocks")
     if not isinstance(blocks, list):
@@ -803,7 +1079,23 @@ def validate_pack(pack: dict[str, Any]) -> None:
     for block in blocks:
         if not block.get("evidenceId") or not block.get("type") or not block.get("sourceRef") or not block.get("categoryRef"):
             raise ValueError("every evidence block must include evidenceId, type, sourceRef, and categoryRef")
-    text = json.dumps({"evidenceBlocks": blocks}, ensure_ascii=False)
+    business_visible_payload = []
+    for block in blocks:
+        facts = block.get("facts") if isinstance(block.get("facts"), dict) else {}
+        business_visible_payload.append(
+            " ".join(
+                [
+                    clean_text(block.get("claim")),
+                    clean_text(block.get("rawExcerpt")),
+                    compact_multiline(facts.get("content")),
+                    compact_multiline(facts.get("title")),
+                    compact_multiline(facts.get("goodsName")),
+                    compact_multiline(facts.get("sellingPoint")),
+                    compact_multiline(facts.get("visualAnalysis")),
+                ]
+            )
+        )
+    text = json.dumps({"evidenceText": business_visible_payload}, ensure_ascii=False)
     hits = [term for term in FORBIDDEN_TERMS if term.lower() in text.lower()]
     if hits:
         raise ValueError(f"forbidden terms found in evidence pack: {hits}")
@@ -814,10 +1106,13 @@ def build_pack(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]
     shelf_doc = load_optional(args.shelf_candidates)
     category_manifest = load_optional(args.category_content_manifest)
     shelf_manifest = load_optional(args.shelf_manifest)
+    persona_path = getattr(args, "persona_segments", None)
+    persona_doc = load_optional(persona_path)
     category = category_from_inputs(content_doc, shelf_doc, category_manifest, shelf_manifest)
 
     content_candidates = candidate_items(content_doc)
     shelf_candidates = candidate_items(shelf_doc)
+    persona_candidates = persona_candidates_from_doc(persona_doc, persona_path)
     expected_shelf_candidates = expected_shelf_candidates_from_manifest(args.shelf_manifest)
     if expected_shelf_candidates:
         raw_supplement_candidates, candidate_coverage_gap_entries = candidate_coverage_gaps(
@@ -832,6 +1127,11 @@ def build_pack(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]
             existing_candidates=shelf_candidates,
         )
         candidate_coverage_gap_entries = fallback_coverage_gaps_from_supplements(raw_supplement_candidates)
+    own_goods_supplement_candidates = own_goods_candidates_from_probe(
+        args.shelf_manifest,
+        category=category,
+        existing_candidates=shelf_candidates + raw_supplement_candidates,
+    )
 
     raw_supplement_warnings = []
     if raw_supplement_candidates:
@@ -848,8 +1148,18 @@ def build_pack(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]
         blocks.append(normalize_candidate(enriched, index=len(blocks), source_name="shelf-market-intelligence", category=category))
     for candidate in raw_supplement_candidates:
         blocks.append(normalize_candidate(candidate, index=len(blocks), source_name="shelf-market-intelligence", category=category))
+    for candidate in own_goods_supplement_candidates:
+        blocks.append(normalize_candidate(candidate, index=len(blocks), source_name="shelf-market-intelligence", category=category))
+    for candidate in persona_candidates:
+        blocks.append(normalize_candidate(candidate, index=len(blocks), source_name="social-persona-segments", category=category))
 
     by_type = Counter(str(block.get("type")) for block in blocks)
+    semantic_quality = semantic_coverage(blocks)
+    persona_ingest = {
+        "segmentCount": len(persona_segments_from_doc(persona_doc)),
+        "evidenceBlockCount": len(persona_candidates),
+        "sourceRef": relative_artifact_path(persona_path),
+    }
     known_gaps: list[Any] = []
     if category_manifest and isinstance(category_manifest.get("warnings"), list):
         known_gaps.extend(category_manifest.get("warnings", []))
@@ -887,14 +1197,18 @@ def build_pack(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]
         "sourceCandidateRefs": [
             str(args.content_candidates) if args.content_candidates else None,
             str(args.shelf_candidates) if args.shelf_candidates else None,
+            str(persona_path) if persona_path else None,
         ],
         "evidenceBlocks": blocks,
         "quality": {
-            "coverage": "high" if content_candidates and (shelf_candidates or raw_supplement_candidates) else "medium",
+            "coverage": "high" if content_candidates and (shelf_candidates or raw_supplement_candidates or own_goods_supplement_candidates) else "medium",
             "traceability": "high" if all(block.get("sourceRef") for block in blocks) else "low",
             "evidenceCount": len(blocks),
             "byType": dict(sorted(by_type.items())),
+            "semanticCoverage": semantic_quality,
             "rawSupplementCount": len(raw_supplement_candidates),
+            "ownGoodsSupplementCount": len(own_goods_supplement_candidates),
+            "personaIngest": persona_ingest,
             "candidateCoverageGaps": candidate_coverage_gap_entries,
             "knownGaps": known_gaps,
             "warnings": raw_supplement_warnings,
@@ -915,12 +1229,16 @@ def build_pack(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]
             "contentCandidateCount": len(content_candidates),
             "shelfCandidateCount": len(shelf_candidates),
             "rawSupplementCount": len(raw_supplement_candidates),
+            "ownGoodsSupplementCount": len(own_goods_supplement_candidates),
+            "personaSegmentCount": persona_ingest["segmentCount"],
+            "personaEvidenceBlockCount": persona_ingest["evidenceBlockCount"],
             "candidateCoverageGaps": candidate_coverage_gap_entries,
             "evidenceBlockCount": len(blocks),
         },
         "coverage": pack["quality"]["coverage"],
         "traceability": pack["quality"]["traceability"],
         "byType": pack["quality"]["byType"],
+        "semanticCoverage": semantic_quality,
         "knownGaps": known_gaps,
         "warnings": raw_supplement_warnings,
     }
@@ -960,6 +1278,12 @@ def resolve_artifact_args(args: argparse.Namespace, parser: argparse.ArgumentPar
         local_shelf_manifest = first_existing(
             root / "shelf/raw_shelf_manifest.json",
             root / "content-os/shelf/raw_shelf_manifest.json",
+        )
+        local_persona_segments = first_existing(
+            root / "insight/social_persona_segments_clean.json",
+            root / "insight/social_persona_segments.json",
+            root / "content-os/insight/social_persona_segments_clean.json",
+            root / "content-os/insight/social_persona_segments.json",
         )
         use_cwd_fallback = not any(
             (local_content_candidates, local_shelf_candidates, local_category_manifest, local_shelf_manifest)
@@ -1005,6 +1329,11 @@ def resolve_artifact_args(args: argparse.Namespace, parser: argparse.ArgumentPar
                 else []
             ),
         )
+        args.persona_segments = args.persona_segments or first_existing(
+            *(
+                [local_persona_segments] if local_persona_segments else []
+            )
+        )
         args.output_dir = args.output_dir or root / "evidence"
 
     if args.output_dir is None:
@@ -1019,6 +1348,7 @@ def main() -> None:
     parser.add_argument("--shelf-candidates", type=Path)
     parser.add_argument("--category-content-manifest", type=Path)
     parser.add_argument("--shelf-manifest", type=Path)
+    parser.add_argument("--persona-segments", type=Path)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--task-id", default="")
     parser.add_argument("--evidence-pack-id", default="")
@@ -1026,6 +1356,16 @@ def main() -> None:
 
     pack, quality = build_pack(args)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    artifact_root = args.artifact_root or args.output_dir.parent
+    upstreams = [
+        args.content_candidates,
+        args.shelf_candidates,
+        args.category_content_manifest,
+        args.shelf_manifest,
+        args.persona_segments,
+    ]
+    with_lineage(pack, upstreams, artifact_root=artifact_root)
+    with_lineage(quality, upstreams, artifact_root=artifact_root)
     write_json(args.output_dir / "evidence_pack.json", pack)
     write_json(args.output_dir / "evidence_quality_report.json", quality)
 

@@ -1,0 +1,740 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "candidate-opportunity-card",
+  "createdAt": "2026-06-14T05:39:27.425932+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "insightReportRef": "insight/insight_report.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "candidateOpportunityCards": [
+    {
+      "opportunityId": "opportunity_001",
+      "themeId": "theme_001",
+      "title": "待验证：当前证据不足以形成综合洞察验证机会：用待验证：当前证据不足以形成综合洞察承接该场景用户，并补齐该场景专属需求和转化证据",
+      "legacyTitle": "待验证：当前证据不足以形成综合洞察",
+      "oneLineOpportunity": "待验证：当前证据不足以形成综合洞察验证机会：用待验证：当前证据不足以形成综合洞察承接该场景用户，并补齐该场景专属需求和转化证据",
+      "businessMeaning": "当前洞察仍需进一步补证。",
+      "businessOpportunityThesis": {
+        "title": "待验证：当前证据不足以形成综合洞察验证机会：用待验证：当前证据不足以形成综合洞察承接该场景用户，并补齐该场景专属需求和转化证据",
+        "validatedDemand": "当前洞察仍需进一步补证。",
+        "trendOrGrowthSignal": "该主题来自本轮洞察线程，仍需补充专属趋势或成交增长验证。",
+        "supplyGap": "缺少该主题独立的货架承接、竞品对比和我方 SKU 证明。",
+        "ownFeasibility": "暂未发现可直接承接的自有商品，需先做内容或小样验证。",
+        "verifiableAction": "补齐该场景专属需求和转化证据",
+        "proofGap": "缺少该主题专属需求、货架和转化证据。"
+      },
+      "themeProvenance": {
+        "origin": "emergent",
+        "themeKey": "primary",
+        "label": "待验证：当前证据不足以形成综合洞察",
+        "matchedTerms": [],
+        "sourceThreadIds": [],
+        "sourceEvidenceRefs": [],
+        "linkedSignalRefs": {
+          "demand": [],
+          "trend": [],
+          "visual": [],
+          "shelf": []
+        },
+        "provenanceNote": "未发现可用 insight thread，按核心洞察生成本轮涌现主题。"
+      },
+      "linkedInsightThreadIds": [],
+      "sourceEvidenceRefs": [],
+      "sourceMetricRefs": [
+        "metrics/metric_matrix.json"
+      ],
+      "keyTerms": [],
+      "crossStagePatterns": [],
+      "evidenceChain": {
+        "demand": {
+          "stage": "demand",
+          "title": "需求事实",
+          "summary": "缺少需求事实",
+          "keyFacts": [
+            "用户人群待补",
+            "使用场景待补",
+            "痛点/任务待补",
+            "期待结果待补"
+          ],
+          "detailFacts": [
+            {
+              "label": "用户人群",
+              "value": "待补"
+            },
+            {
+              "label": "典型场景",
+              "value": "待补"
+            },
+            {
+              "label": "痛点/任务",
+              "value": "待补"
+            },
+            {
+              "label": "期待结果",
+              "value": "待补"
+            },
+            {
+              "label": "需求判断",
+              "value": "待补"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "alternativeSignalIds": [],
+          "coverageNote": "",
+          "status": "missing"
+        },
+        "trend": {
+          "stage": "trend",
+          "title": "趋势事实",
+          "summary": "缺少趋势事实",
+          "keyFacts": [
+            "趋势名称待补",
+            "变化方向待补",
+            "生命周期待补",
+            "趋势与需求边界待补"
+          ],
+          "detailFacts": [
+            {
+              "label": "趋势名称",
+              "value": "待补"
+            },
+            {
+              "label": "变化方向",
+              "value": "待补"
+            },
+            {
+              "label": "生命周期",
+              "value": "待补"
+            },
+            {
+              "label": "扩散依据",
+              "value": "待补"
+            },
+            {
+              "label": "边界",
+              "value": "待补"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "status": "missing"
+        },
+        "visual": {
+          "stage": "visual",
+          "title": "视觉事实",
+          "summary": "缺少视觉事实",
+          "keyFacts": [
+            "视觉承诺待补",
+            "证明方式待补",
+            "可见元素待补",
+            "视觉承诺不是需求证明"
+          ],
+          "detailFacts": [
+            {
+              "label": "视觉承诺",
+              "value": "待补"
+            },
+            {
+              "label": "证明方式",
+              "value": "待补"
+            },
+            {
+              "label": "可见元素",
+              "value": "待补"
+            },
+            {
+              "label": "视觉判断",
+              "value": "待补"
+            },
+            {
+              "label": "需求边界",
+              "value": "视觉承诺不是需求证明"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "status": "missing"
+        },
+        "shelf": {
+          "stage": "shelf",
+          "title": "货架事实",
+          "summary": "竞品承接：unknown",
+          "keyFacts": [
+            "承接方向待补",
+            "市场承接待补",
+            "真实竞品：待补",
+            "差异化：待补",
+            ""
+          ],
+          "detailFacts": [
+            {
+              "label": "承接方向",
+              "value": "待补"
+            },
+            {
+              "label": "自有市场表现",
+              "value": "待补"
+            },
+            {
+              "label": "真实竞品",
+              "value": "待补"
+            },
+            {
+              "label": "差异化",
+              "value": "待补"
+            },
+            {
+              "label": "同质化风险",
+              "value": "待补"
+            },
+            {
+              "label": "企业缺口",
+              "value": "待补"
+            },
+            {
+              "label": "货架缺口",
+              "value": "待补"
+            },
+            {
+              "label": "信号",
+              "value": "待补"
+            },
+            {
+              "label": "证据",
+              "value": "待补"
+            }
+          ],
+          "signalIds": [],
+          "evidenceIds": [],
+          "counterEvidenceIds": [],
+          "status": "missing"
+        }
+      },
+      "optimizationHints": [],
+      "metricSupport": {
+        "contentEngagement": {
+          "summary": {
+            "contentCount": 14,
+            "likedCount": 645433,
+            "collectedCount": 195586,
+            "commentCount": 9416,
+            "shareCount": 124985,
+            "interactionCount": 975420
+          },
+          "metrics": [
+            {
+              "metricKey": "contentCount",
+              "displayLabel": "内容样本数",
+              "value": 14,
+              "formattedValue": "14",
+              "unit": "item",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "likedCount",
+              "displayLabel": "点赞总量",
+              "value": 645433,
+              "formattedValue": "64.5万",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "collectedCount",
+              "displayLabel": "收藏总量",
+              "value": 195586,
+              "formattedValue": "19.6万",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "commentCount",
+              "displayLabel": "评论总量",
+              "value": 9416,
+              "formattedValue": "9,416",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "shareCount",
+              "displayLabel": "分享总量",
+              "value": 124985,
+              "formattedValue": "12.5万",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "interactionCount",
+              "displayLabel": "互动总量",
+              "value": 975420,
+              "formattedValue": "97.5万",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            }
+          ],
+          "topContent": [
+            {
+              "contentId": "7637821564901970277",
+              "title": "假刘海我喜欢你！\n#发型分享 #柯颜假发",
+              "likedCount": 208131,
+              "collectedCount": 29038,
+              "commentCount": 1142,
+              "shareCount": 20484,
+              "interactionCount": 258795,
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ]
+            },
+            {
+              "contentId": "7579211336841138542",
+              "title": "你们要的漫画刘海片修理教程来咯",
+              "likedCount": 69798,
+              "collectedCount": 42653,
+              "commentCount": 1208,
+              "shareCount": 13938,
+              "interactionCount": 127597,
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ]
+            },
+            {
+              "contentId": "7623218097046048050",
+              "title": "告别扁塌头补发片才是第一步#拯救发际线#发根蓬松#高颅顶假发片#增加发量",
+              "likedCount": 56469,
+              "collectedCount": 31934,
+              "commentCount": 1400,
+              "shareCount": 31987,
+              "interactionCount": 121790,
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ]
+            },
+            {
+              "contentId": "7635832984013424485",
+              "title": "我再也不卖萌了根本没人买(T ^ T)  #洛丝娜假发 #假发分享  #假刘海#假发片",
+              "likedCount": 99011,
+              "collectedCount": 6829,
+              "commentCount": 1126,
+              "shareCount": 6082,
+              "interactionCount": 113048,
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ]
+            },
+            {
+              "contentId": "7508715871222598972",
+              "title": "现在眼见不一定为实了，脑袋瓜一掀整个呆住#魅丝秀假发#假发片头顶#全真发假发#假发片#刘海假发",
+              "likedCount": 48778,
+              "collectedCount": 20576,
+              "commentCount": 1322,
+              "shareCount": 21340,
+              "interactionCount": 92016,
+              "sourceRefs": [
+                "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+              ]
+            }
+          ]
+        },
+        "marketCompetition": {
+          "ownMarketPerformance": {
+            "qualityStatus": "needs_review",
+            "topRevenueGoods": [],
+            "topGrowthGoods": []
+          },
+          "trueCompetitors": {
+            "qualityStatus": "needs_review",
+            "topRevenueGoods": [],
+            "topGrowthGoods": []
+          },
+          "priceBands": [
+            {
+              "priceBand": "0-60",
+              "salesRevenue": 8775721.65,
+              "goodsCount": 0,
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+              ]
+            },
+            {
+              "priceBand": "60-130",
+              "salesRevenue": 5986113.28,
+              "goodsCount": 0,
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+              ]
+            },
+            {
+              "priceBand": "130-245",
+              "salesRevenue": 4259970.17,
+              "goodsCount": 0,
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+              ]
+            },
+            {
+              "priceBand": "245-420",
+              "salesRevenue": 1723002.68,
+              "goodsCount": 0,
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+              ]
+            },
+            {
+              "priceBand": "420-650",
+              "salesRevenue": 874236.28,
+              "goodsCount": 0,
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+              ]
+            },
+            {
+              "priceBand": "650-+",
+              "salesRevenue": 786094.54,
+              "goodsCount": 0,
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+              ]
+            }
+          ],
+          "ownershipResolution": {
+            "identitySource": "strategy/resolved_parameter_pack.json.enterpriseIdentity",
+            "ownershipUnknown": true,
+            "counts": {
+              "unknown": 983
+            },
+            "ownershipConflicts": [],
+            "warnings": [
+              "缺少企业身份配置，真实竞品指标需要复核。"
+            ]
+          }
+        },
+        "ownProductPerformance": {
+          "summary": {
+            "ownGoodsCount": 0,
+            "observationWindow": "",
+            "visitors": 0,
+            "searchVisitors": 0,
+            "goodsViewCount": 0,
+            "realAmount": 0,
+            "realBuyers": 0,
+            "realQty": 0,
+            "refundAmount": 0,
+            "conversionRate": 0.0,
+            "uvValue": 0.0
+          },
+          "metrics": [
+            {
+              "metricKey": "ownGoodsCount",
+              "displayLabel": "自有商品数",
+              "value": 0,
+              "formattedValue": "0",
+              "unit": "item",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "visitors",
+              "displayLabel": "访客数",
+              "value": 0,
+              "formattedValue": "0",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "searchVisitors",
+              "displayLabel": "搜索访客数",
+              "value": 0,
+              "formattedValue": "0",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "goodsViewCount",
+              "displayLabel": "商品浏览量",
+              "value": 0,
+              "formattedValue": "0",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "realAmount",
+              "displayLabel": "成交金额",
+              "value": 0,
+              "formattedValue": "¥0",
+              "unit": "currency",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "realBuyers",
+              "displayLabel": "成交买家数",
+              "value": 0,
+              "formattedValue": "0",
+              "unit": "count",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "conversionRate",
+              "displayLabel": "成交转化率",
+              "value": 0.0,
+              "formattedValue": "0.00%",
+              "unit": "percent",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "refundAmount",
+              "displayLabel": "退款金额",
+              "value": 0,
+              "formattedValue": "¥0",
+              "unit": "currency",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            },
+            {
+              "metricKey": "uvValue",
+              "displayLabel": "UV 价值",
+              "value": 0.0,
+              "formattedValue": "¥0",
+              "unit": "currency",
+              "period": "",
+              "trendDirection": "unknown",
+              "sourceRefs": [
+                "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+              ],
+              "qualityStatus": "verified",
+              "limitations": []
+            }
+          ],
+          "topGoods": [],
+          "dailyTrend": {
+            "firstDate": "",
+            "lastDate": "",
+            "realAmountDirection": "unknown",
+            "visitorsDirection": "unknown"
+          },
+          "dataQuality": {
+            "rawRowCount": 0,
+            "validRowCount": 0,
+            "invalidRowCount": 0,
+            "warnings": []
+          }
+        },
+        "metricSummary": {
+          "status": "available",
+          "metricMatrixRef": "metrics/metric_matrix.json",
+          "contentEngagement": {
+            "contentCount": 14,
+            "likedCount": 645433,
+            "collectedCount": 195586,
+            "commentCount": 9416,
+            "shareCount": 124985,
+            "interactionCount": 975420,
+            "topContentCount": 5
+          },
+          "marketCompetition": {
+            "ownMarketGoodsCount": 0,
+            "trueCompetitorCount": 0,
+            "ownershipConflictCount": 0,
+            "qualityStatus": "needs_review"
+          },
+          "ownProductPerformance": {
+            "ownGoodsCount": 0,
+            "observationWindow": "",
+            "visitors": 0,
+            "realAmount": 0,
+            "realBuyers": 0,
+            "conversionRate": 0.0,
+            "uvValue": 0.0,
+            "dailyTrend": {
+              "firstDate": "",
+              "lastDate": "",
+              "realAmountDirection": "unknown",
+              "visitorsDirection": "unknown"
+            }
+          },
+          "dataQualityWarnings": [
+            "缺少企业身份配置，真实竞品指标需要复核。"
+          ],
+          "qualityEval": {
+            "overallPass": false,
+            "score": 70,
+            "checks": {
+              "contentMetricsAvailable": true,
+              "marketMetricsAvailable": true,
+              "ownMetricsAvailable": false,
+              "ownershipConflictsExcluded": true
+            },
+            "issues": [
+              "own product metrics unavailable"
+            ],
+            "warnings": [
+              "缺少企业身份配置，真实竞品指标需要复核。"
+            ]
+          }
+        }
+      },
+      "clientOverlayStatus": {},
+      "enterpriseDataStatus": {},
+      "initialActionPaths": [
+        "content_validation",
+        "shelf_repair",
+        "new_product_validation"
+      ],
+      "riskAndGapSummary": {
+        "risks": [],
+        "gaps": [
+          "四源事实链覆盖不足，至少需要三组来源才能形成核心摘要",
+          "缺少可展示图片证据"
+        ],
+        "nonUpgradeableClaims": [
+          "视觉承诺不能升级为真实需求",
+          "趋势增长不能替代购买意图",
+          "自有市场表现不能替代真实竞品差异化判断"
+        ]
+      },
+      "visualEvidenceAssets": [],
+      "traceRefs": {
+        "sourceInsightThreadIds": [],
+        "sourceEvidenceRefs": [],
+        "sourceMetricRefs": [
+          "metrics/metric_matrix.json"
+        ],
+        "originalThreadHeadline": "待验证：当前证据不足以形成综合洞察",
+        "themeProvenance": {
+          "origin": "emergent",
+          "themeKey": "primary",
+          "label": "待验证：当前证据不足以形成综合洞察",
+          "matchedTerms": [],
+          "sourceThreadIds": [],
+          "sourceEvidenceRefs": [],
+          "linkedSignalRefs": {
+            "demand": [],
+            "trend": [],
+            "visual": [],
+            "shelf": []
+          },
+          "provenanceNote": "未发现可用 insight thread，按核心洞察生成本轮涌现主题。"
+        }
+      }
+    }
+  ],
+  "qualityEval": {
+    "overallPass": false,
+    "score": 60,
+    "issues": [
+      "opportunity_001: candidate must cite insight thread",
+      "opportunity_001: candidate must cite evidence"
+    ],
+    "warnings": []
+  }
+}

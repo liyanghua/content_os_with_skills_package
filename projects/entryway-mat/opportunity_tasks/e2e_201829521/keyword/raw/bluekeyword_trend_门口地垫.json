@@ -1,0 +1,113 @@
+{
+  "code": "200",
+  "msg": "成功",
+  "data": {
+    "result": [
+      {
+        "keywords": "门口地垫",
+        "pay_buyers_start": "500.00",
+        "pay_buyers": null,
+        "click_rate": "1.0200",
+        "pay_buyers_end": "750.00",
+        "demand_supply_ratio": "0.0900",
+        "pay_rate_start": "0.2000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7307",
+        "pay_rate": null,
+        "statist_date": "2026-06-07",
+        "pay_rate_end": "0.2500"
+      },
+      {
+        "keywords": "门口地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "0.8700",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.0700",
+        "pay_rate_start": "0.2000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7129",
+        "pay_rate": null,
+        "statist_date": "2026-06-04",
+        "pay_rate_end": "0.2500"
+      },
+      {
+        "keywords": "门口地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "1.0000",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.0700",
+        "pay_rate_start": "0.2000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7344",
+        "pay_rate": null,
+        "statist_date": "2026-06-02",
+        "pay_rate_end": "0.2500"
+      },
+      {
+        "keywords": "门口地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "0.9400",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.0700",
+        "pay_rate_start": "0.1500",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7308",
+        "pay_rate": null,
+        "statist_date": "2026-06-03",
+        "pay_rate_end": "0.2000"
+      },
+      {
+        "keywords": "门口地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "0.9800",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.0800",
+        "pay_rate_start": "0.2000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7331",
+        "pay_rate": null,
+        "statist_date": "2026-06-01",
+        "pay_rate_end": "0.2500"
+      },
+      {
+        "keywords": "门口地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "0.9500",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.0800",
+        "pay_rate_start": "0.2000",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7312",
+        "pay_rate": null,
+        "statist_date": "2026-06-06",
+        "pay_rate_end": "0.2500"
+      },
+      {
+        "keywords": "门口地垫",
+        "pay_buyers_start": "250.00",
+        "pay_buyers": null,
+        "click_rate": "0.9400",
+        "pay_buyers_end": "500.00",
+        "demand_supply_ratio": "0.0900",
+        "pay_rate_start": "0.1500",
+        "search_popularity": "2500 ~ 5000",
+        "search_popularity_tread": "2500",
+        "tmall_click_share": "0.7156",
+        "pay_rate": null,
+        "statist_date": "2026-06-05",
+        "pay_rate_end": "0.2000"
+      }
+    ]
+  }
+}

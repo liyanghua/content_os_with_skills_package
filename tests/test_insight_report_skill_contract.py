@@ -605,6 +605,19 @@ def test_builder_generates_insight_report_and_card_deck(tmp_path: Path) -> None:
         assert forbidden not in html
 
 
+def test_builder_degrades_when_resolved_parameter_pack_missing(tmp_path: Path) -> None:
+    builder = load_builder()
+    artifact_root = make_insight_artifact_root(tmp_path, missing="strategy/resolved_parameter_pack.json")
+
+    output = builder.build_insight_report(artifact_root=artifact_root, strict=False)
+
+    assert output["strategyContext"]["resolvedPackId"] is None
+    assert output["preflight"]["status"] == "failed"
+    assert any("missing resolved" in issue for issue in output["preflight"]["issues"])
+    assert output["qualityEval"]["overallPass"] is True
+    assert (artifact_root / "insight/candidate_opportunity_cards.json").exists()
+
+
 def test_builder_generates_candidate_opportunities_and_evaluation_matrix(tmp_path: Path) -> None:
     builder = load_builder()
     artifact_root = make_insight_artifact_root(tmp_path)

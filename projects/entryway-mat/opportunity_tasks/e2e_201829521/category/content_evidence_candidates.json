@@ -1,0 +1,5180 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "content-category-aggregation",
+  "createdAt": "2026-06-14T03:01:34.592812+00:00",
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "contentQuery": "入户地垫 / 门口地垫 / 玄关地垫",
+    "contentKeywords": [
+      "入户地垫",
+      "门口地垫",
+      "玄关地垫"
+    ],
+    "shelfCategoryName": "入户地垫"
+  },
+  "source": {
+    "provider": "tikhub",
+    "platform": "xhs",
+    "rawManifestPath": "collection/xhs_content_raw_manifest.json"
+  },
+  "evidenceCandidates": [
+    {
+      "candidateId": "xhs_tikhub_content_0001",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a251dc30000000017008704",
+        "title": "我也有严丝合缝的玄关垫啦",
+        "desc": "耗时四个小时[偷笑R] 耗费一个老公[玫瑰R]#入户门地垫  #入户门口地毯  #地垫  #软装搭配",
+        "createdAt": "2026-06-07T07:29:07+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "6667a7820000000003032264",
+        "authorRedId": "26508009480",
+        "authorNickname": "momo（软装中）",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r03213u2ql9ne005pj7ku10u8j4d7c7sho?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=102bba35e34e0c8d24b28c788884667d&t=6a2e18e4&origin=0",
+        "likedCount": 17,
+        "collectedCount": 5,
+        "commentCount": 13,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a251dc30000000017008704",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 1
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0001",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a251dc30000000017008704",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 17,
+        "collectedCount": 5,
+        "commentCount": 13,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a251dc30000000017008704",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 1
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0002",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a261c80000000002103eb6d",
+        "title": "门口红地垫+硬币，踩出暴富✨",
+        "desc": "姐妹们，你有没有注意过—— 每天回家第一脚，踩的是什么？ 如果是灰扑扑的旧地垫， 那财神爷路过都不想进门啊！ 今天教你们",
+        "createdAt": "2026-06-08T01:36:00+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "69fa9fa40000000001007400",
+        "authorRedId": "27715621332",
+        "authorNickname": "星河纳禄",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/spectrum/1040g34o3214t6b1ims105qfqjui08t00oos50sg?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=c76b5520958a2ee101cd6511fa076154&t=6a2e18e4&origin=0",
+        "likedCount": 8,
+        "collectedCount": 12,
+        "commentCount": 2,
+        "shareCount": 4,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a261c80000000002103eb6d",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 2
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0002",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a261c80000000002103eb6d",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 8,
+        "collectedCount": 12,
+        "commentCount": 2,
+        "shareCount": 4
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a261c80000000002103eb6d",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 2
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0003",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "title": "刚换的入户门地垫 还怪喜欢呢[大笑R]",
+        "desc": "刚换的入户门地垫 还怪喜欢呢[大笑R",
+        "createdAt": "2026-06-10T13:18:12+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "62a89a89000000001b02a6d8",
+        "authorRedId": "5628109676",
+        "authorNickname": "LL",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r832183m9746s705ol8ja4mt9mo67tu9uo?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=48390a6b586fa7798e6807e9abd617fa&t=6a2e18e4&origin=0",
+        "likedCount": 17,
+        "collectedCount": 6,
+        "commentCount": 20,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 3
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0003",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 17,
+        "collectedCount": 6,
+        "commentCount": 20,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 3
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0004",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2675ca000000001702d6c2",
+        "title": "好看又实用的入户玄关门垫！",
+        "desc": "#入户地垫 #家居好物 #入户地垫 #618 #618好物分享 #第一次装修 #入户玄关 #每秒都值得记录 #装修 #我",
+        "createdAt": "2026-06-08T07:56:58+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "67f728f4000000000e02d960",
+        "authorRedId": "95329190289",
+        "authorNickname": "欣欣向阳🌻",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k0321583mgg7e6g5pvn53q3lmb0ggv00a0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=9aeff432b9c6f5965e16614d3aa22e34&t=6a2e18e4&origin=0",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 2,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2675ca000000001702d6c2",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 4
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0004",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2675ca000000001702d6c2",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 2,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2675ca000000001702d6c2",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 4
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0005",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2dceff000000001702ba17",
+        "title": "新中式地毯",
+        "desc": "我定做这个尺寸大，本来还担心效果，而且下午拍的，晚上就发货了，更担心了[捂脸R]结果到了很惊喜，效果很好!当初咨询别家",
+        "createdAt": "2026-06-13T21:43:27+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "58c1ec7c37cec91c10122c1b",
+        "authorRedId": "111269192",
+        "authorNickname": "Cyan3.0",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g008321cdkrdunu6g4992vnm7ob0r86p4kg8?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=f049563d184874ea01b6df439d8a1999&t=6a2e18e4&origin=0",
+        "likedCount": 2,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2dceff000000001702ba17",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 5
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0005",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2dceff000000001702ba17",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 2,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2dceff000000001702ba17",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 5
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0006",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2e1512000000002200be11",
+        "title": "清楚的入户地垫",
+        "desc": "这款入户地垫真的超出预期！灰色编织纹理简约耐脏，和家里装修风格适配度超高。表面材质防滑耐磨，鞋底的泥沙水渍一踩就干，再也",
+        "createdAt": "2026-06-14T02:42:26+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "5cbaab8a000000001202112a",
+        "authorRedId": "206205928",
+        "authorNickname": "我心依旧",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg321cm5agn7ab05n5qle54k49amnmm9e0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=f040a49276a997b59aed373fd18f952c&t=6a2e18e4&origin=0",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 1,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2e1512000000002200be11",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 6
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0006",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2e1512000000002200be11",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 1,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2e1512000000002200be11",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 6
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0007",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a27937a0000000007027b5c",
+        "title": "回家的温馨一刻～",
+        "desc": "下班到家后打开门就有小狗迎接 感觉买房的意义在此刻具象化了 乐云家居装饰的这个波点小狗入户垫 跟我家原木奶油的装修风格适",
+        "createdAt": "2026-06-09T04:15:54+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "60a53fb30000000001000199",
+        "authorRedId": "2600798065",
+        "authorNickname": "黛译兮涩",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g0083216anu7n7a2g5o557upg80cp2jv9cp0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=d890b7a2db8c1e69ba62a52f705081e2&t=6a2e18e4&origin=0",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 2,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a27937a0000000007027b5c",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 7
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0007",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a27937a0000000007027b5c",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 2
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a27937a0000000007027b5c",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 7
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0008",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a263bbe00000000060341a4",
+        "title": "大门口，这鞋垫也太有氛围感了",
+        "desc": "新家入户垫选对真的太加分！精致花边做工扎实，打理简单，颜值实用性双在线#入户门地垫  #地毯铺装效果  #入户门后装饰",
+        "createdAt": "2026-06-08T03:49:18+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "5fcb279a000000000101e29d",
+        "authorRedId": "1066799616",
+        "authorNickname": "小洋自装日记",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg32150v2sdnke05nub4ud0boktdo4d7u0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=a078b0ed7c92c011aa58e43d7721ff6b&t=6a2e18e4&origin=0",
+        "likedCount": 1,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a263bbe00000000060341a4",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 8
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0008",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a263bbe00000000060341a4",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 1,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a263bbe00000000060341a4",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 8
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0009",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "title": "沉浸式打扫卫生之洗地垫终于来啦",
+        "desc": "⏰️今天周六终于有空把门口的地垫洗一下了 当时只为了好看买了白色的地垫 🚿这样看着还好，现实中很脏 洗完地垫简直是神清",
+        "createdAt": "2026-06-13T03:54:56+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "55bcc60262a60c10c8802c9d",
+        "authorRedId": "533391665",
+        "authorNickname": "一只仓鼠🐹",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg321be1gio7aig41143t304b4t0ig9d98?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=6053ab30d6e287e4829d2036bc9e09b3&t=6a2e18e4&origin=0",
+        "likedCount": 25,
+        "collectedCount": 9,
+        "commentCount": 33,
+        "shareCount": 1,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 9
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0009",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 25,
+        "collectedCount": 9,
+        "commentCount": 33,
+        "shareCount": 1
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 9
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0010",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2615c600000000080321f0",
+        "title": "淘汰的旧地毯这样利用",
+        "desc": "淘汰下来的旧地毯占地方，扔也没地扔，剪成小块，利用起来，好清洗，不想用了直接扔也不费劲[偷笑R]#地毯  #旧地毯改造",
+        "createdAt": "2026-06-08T01:07:18+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "626740a80000000021029944",
+        "authorRedId": "2953014549",
+        "authorNickname": "LT",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r83214sajic7a705oj782k8d6a4b2alom0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=f28298f27fc216562c37f42356877021&t=6a2e18e4&origin=0",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 4,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2615c600000000080321f0",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 10
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0010",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2615c600000000080321f0",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 4,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2615c600000000080321f0",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 10
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0011",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2b47c10000000017029f8c",
+        "title": "原来地垫之王是pvc",
+        "desc": "推荐大家用一下 极好清理#强烈推荐  #入户地垫  #地垫  #软装  #种草  #家居好物  #新家的100个快递",
+        "createdAt": "2026-06-11T23:41:53+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "558f97cc62a60c7a0ff8bbd5",
+        "authorRedId": "GDragonbaby",
+        "authorNickname": "温温的家🏠",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g0083219umi3m7a0040srbrbspeulhvp2lao?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=9816ad283e5401a6aa499c48bc0ad1f0&t=6a2e18e4&origin=0",
+        "likedCount": 52,
+        "collectedCount": 71,
+        "commentCount": 2,
+        "shareCount": 8,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2b47c10000000017029f8c",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 11
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0011",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2b47c10000000017029f8c",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 52,
+        "collectedCount": 71,
+        "commentCount": 2,
+        "shareCount": 8
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2b47c10000000017029f8c",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 11
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0012",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2be7b600000000350291dc",
+        "title": "这入户地垫真的耐脏",
+        "desc": "#穿鞋凳入户门  #玄关柜  #换个角度看我家  #鞋柜  #入户鞋帽间  #没有滤镜的家  #鞋凳鞋柜一体  #玄关换",
+        "createdAt": "2026-06-12T11:04:22+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "5b722ca90bfff70001188ed3",
+        "authorRedId": "605116886",
+        "authorNickname": "小美潘",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r0321ai637e72004adqmamaj3mjn564umg?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=980957ab644a31bf0b518511af6f8dd2&t=6a2e18e4&origin=0",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 4,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2be7b600000000350291dc",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 12
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0012",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2be7b600000000350291dc",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 4,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2be7b600000000350291dc",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 12
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0013",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a26c5480000000022014b2f",
+        "title": "奶呼呼的入户丝圈地垫",
+        "desc": "#换个角度看我家  #入户门地垫  #地毯铺装效果  #入户门口地毯  #入户玄关  #地垫  #客厅卧室地垫  #厨房",
+        "createdAt": "2026-06-08T13:36:08+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "606ae2600000000001005c5a",
+        "authorRedId": "4289026499",
+        "authorNickname": "困困小胡💤",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r83215hq5bbno705o3as9g08n2ql97b1ag?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=c6090fac0f78e973ddca7b93eda26bb8&t=6a2e18e4&origin=0",
+        "likedCount": 7,
+        "collectedCount": 3,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a26c5480000000022014b2f",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 13
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0013",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a26c5480000000022014b2f",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 7,
+        "collectedCount": 3,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a26c5480000000022014b2f",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 13
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0014",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a28b6a7000000001c0266c3",
+        "title": "姐妹们，入户门地垫有必要铺吗？",
+        "desc": "想扔掉直接空着，放个地垫反而增加家务了#入户门地垫  #入户门口地毯  #入户玄关  #客厅卧室地垫  #入户门改造",
+        "createdAt": "2026-06-10T00:58:15+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "5bd78a485af0c4000147a3cc",
+        "authorRedId": "151583207",
+        "authorNickname": "炸毛柚子",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r83217eg4cuna004bm01754h8uc2tbd9a0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=31b5c3813af767461a54c321a6bd3cdb&t=6a2e18e4&origin=0",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 6,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28b6a7000000001c0266c3",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 14
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0014",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a28b6a7000000001c0266c3",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 6,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28b6a7000000001c0266c3",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 14
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0015",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a28f2f10000000017009c66",
+        "title": "10元的玄关地垫",
+        "desc": "家里有猫🐱家庭推荐，兼顾地毯+猫爪毯作用，之前买过一块放客厅，玄关我自己裁了尺寸，很合适#入户门地垫  #入户门口地毯",
+        "createdAt": "2026-06-10T05:15:29+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "60c1b9d7000000000100a72c",
+        "authorRedId": "2629705749",
+        "authorNickname": "哟哟哟哟",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg3217lo2sg7keg5o61n7bg99pcqkqlnb8?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=f391f884e27e431c4451456ff8b202f0&t=6a2e18e4&origin=0",
+        "likedCount": 13,
+        "collectedCount": 3,
+        "commentCount": 2,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28f2f10000000017009c66",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 15
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0015",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a28f2f10000000017009c66",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 13,
+        "collectedCount": 3,
+        "commentCount": 2,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28f2f10000000017009c66",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 15
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0016",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a29160e00000000160275f5",
+        "title": "家人们 地毯到了 留还是退啊",
+        "desc": "#自装日记  #装修新手村  #装修避坑  #装修新手村  #地毯  #氛围感地毯  #入户门地垫  #家居地毯地垫",
+        "createdAt": "2026-06-10T07:45:18+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "67641dda0000000018015621",
+        "authorRedId": "95670656882",
+        "authorNickname": "Yi的自装日记",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_uhdr/1040g3qg3217q5c717o005pr43nd62lh1mqlhfg0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=d524fb760e8c2d634e650ffc2708db0d&t=6a2e18e4&origin=0",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 15,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a29160e00000000160275f5",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 16
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0016",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a29160e00000000160275f5",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 15,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a29160e00000000160275f5",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 16
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0017",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2591b4000000001702ea2f",
+        "title": "入户地垫｜提升居家整洁度小能手",
+        "desc": "在网上随手挑的入户防尘地垫，用了一段时间来聊聊感受。 除尘能力在线，下雨天带进来的水渍也能吸收，防滑效果也ok。 尺寸和",
+        "createdAt": "2026-06-07T15:43:48+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "5d1f75a0000000001601a44a",
+        "authorRedId": "302181173",
+        "authorNickname": "Tina🐑",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g0083214c4mdm7e005n8vemg5j92a4c5e9ho?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=a71e907114260a7f15c2b7b5288a6b17&t=6a2e18e4&origin=0",
+        "likedCount": 1,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2591b4000000001702ea2f",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 17
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0017",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2591b4000000001702ea2f",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 1,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2591b4000000001702ea2f",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 17
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0018",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a262fde000000000803c6d9",
+        "title": "拼接地毯通铺",
+        "desc": "#入户门地垫  #地毯  #氛围感地毯",
+        "createdAt": "2026-06-08T02:58:38+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "5b62b1f511be100e3bbec2ae",
+        "authorRedId": "805297967",
+        "authorNickname": "李乔伊JOY",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k03214viemf7o004a876vovbglejn4c1to?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=19522355e462c2d9449fe3e65cf2e69f&t=6a2e18e4&origin=0",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a262fde000000000803c6d9",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 18
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0018",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a262fde000000000803c6d9",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a262fde000000000803c6d9",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 18
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0019",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a28f94b000000001503e0dd",
+        "title": "新家的100个快递（2/100）门口的地垫有啦",
+        "desc": "#狗狗成精了  #宠物快乐如此简单  #养狗的人都懂  #入户门后装饰  #新家的一百个快递  #新家快递  #入户垫",
+        "createdAt": "2026-06-10T05:42:35+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "69205f980000000037029604",
+        "authorRedId": "42047858810",
+        "authorNickname": "一只小小鱼",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g0083216dqkfn7o105q90bucdt5g46eg9j60?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=aac64ed926fccdda3b803443fccf9282&t=6a2e18e4&origin=0",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 1,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28f94b000000001503e0dd",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 19
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0019",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a28f94b000000001503e0dd",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 1,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28f94b000000001503e0dd",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 19
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0020",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2a910f000000001700b667",
+        "title": "谁懂啊，小花地垫真的好显质感！",
+        "desc": "买的时候两种颜色都有 搭配起来很好看 但是黑绿搭配更绝呀[害羞R][害羞R][害羞R] 越来越喜欢往家里面添加各种喜欢的",
+        "createdAt": "2026-06-11T10:42:23+00:00",
+        "sourceKeyword": "入户地垫",
+        "authorUserId": "643029aa00000000120123ba",
+        "authorRedId": "9605230832",
+        "authorNickname": "不爱吃糖",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r832197nci5nk7g5p1g56l4i8tqcgh0q08?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=010877d2b6122c6391af0af7c1d03990&t=6a2e18e4&origin=0",
+        "likedCount": 3,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2a910f000000001700b667",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 20
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0020",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2a910f000000001700b667",
+        "sourceKeyword": "入户地垫",
+        "likedCount": 3,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2a910f000000001700b667",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 20
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0021",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a26c594000000000802579e",
+        "title": "好清透的浴室地垫啊！！！",
+        "desc": "#浴室地垫  #入户门口地毯  #地垫  #氛围感地毯  #防滑垫  #浴室  #高颜值沥水垫  #地毯",
+        "createdAt": "2026-06-08T13:37:24+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "606ae2600000000001005c5a",
+        "authorRedId": "4289026499",
+        "authorNickname": "困困小胡💤",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r83215hq5bbnob05o3as9g08n2qgjd9qt0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=57c2695ad7488ebfe7049cb5a291c506&t=6a2e18e7&origin=0",
+        "likedCount": 1097,
+        "collectedCount": 452,
+        "commentCount": 31,
+        "shareCount": 106,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a26c594000000000802579e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 21
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0021",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a26c594000000000802579e",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 1097,
+        "collectedCount": 452,
+        "commentCount": 31,
+        "shareCount": 106
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a26c594000000000802579e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 21
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0022",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2675ca00000002170253f8",
+        "title": "好看又实用的入户玄关门垫！",
+        "desc": "#入户地垫 #家居好物 #入户地垫 #618 #618好物分享 #第一次装修 #入户玄关 #每秒都值得记录 #装修 #我",
+        "createdAt": "2026-06-08T07:56:58+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "67f728f4000000000e02d960",
+        "authorRedId": "95329190289",
+        "authorNickname": "欣欣向阳🌻",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k0321583mgg7e6g5pvn53q3lmb0ggv00a0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=857d6624290948fc24373399d84c8f00&t=6a2e18e7&origin=0",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 2,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2675ca00000002170253f8",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 22
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0022",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2675ca00000002170253f8",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 2,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2675ca00000002170253f8",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 22
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0023",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a26899200000002210133a9",
+        "title": "对入户垫满满敌意",
+        "desc": "家里什么都不拆！只拆入户垫，何意味 #柴犬  #狗狗日记  #入户门地垫  #拆家",
+        "createdAt": "2026-06-08T09:21:22+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "5dd358d1000000000100a698",
+        "authorRedId": "706474989",
+        "authorNickname": "小土豆🥔",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r83215afgieno705nejb38g99koj43kme0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=c8580723cfb80fbd101bd37779ad2ad8&t=6a2e18e7&origin=0",
+        "likedCount": 9,
+        "collectedCount": 0,
+        "commentCount": 2,
+        "shareCount": 4,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a26899200000002210133a9",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 23
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0023",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a26899200000002210133a9",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 9,
+        "collectedCount": 0,
+        "commentCount": 2,
+        "shareCount": 4
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a26899200000002210133a9",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 23
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0024",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a29382000000000060232a3",
+        "title": "浴室焕新！",
+        "desc": "给浴室门口换了一块新的地垫！非常符合夏天的气息！感觉跟我这风格也特别的搭！大小把洗手池这里也覆盖了，这样洗手溅水下来也不",
+        "createdAt": "2026-06-10T10:10:40+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "5afa5ec64eacab292fddee65",
+        "authorRedId": "YLYH_099",
+        "authorNickname": "暂时想不到取什么名字",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_uhdr/1040g3qg3217uauvrne004a5b83fcdrj5e44mlpo?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=4ba8d7c1651cdea571badda727522ac3&t=6a2e18e7&origin=0",
+        "likedCount": 17,
+        "collectedCount": 2,
+        "commentCount": 7,
+        "shareCount": 1,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a29382000000000060232a3",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 24
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0024",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a29382000000000060232a3",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 17,
+        "collectedCount": 2,
+        "commentCount": 7,
+        "shareCount": 1
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a29382000000000060232a3",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 24
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0025",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a26bc290000000021023214",
+        "title": "终于把玄关收拾成了自己喜欢的样子✨",
+        "desc": "以前进门就是乱糟糟的鞋子、灰尘，连打扫都没动力。 现在换了软乎乎的地垫，添了窄鞋架和换鞋凳， 连吸尘器都成了治愈日常的小",
+        "createdAt": "2026-06-08T12:57:13+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "5b01583f6b58b71588879a4d",
+        "authorRedId": "944094124",
+        "authorNickname": "yummy",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k03215gm4s77a004a5g6ac3v6idg6g93eg?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=c0953f82de1b724bcb791c11e5399f14&t=6a2e18e7&origin=0",
+        "likedCount": 8,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a26bc290000000021023214",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 25
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0025",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a26bc290000000021023214",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 8,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a26bc290000000021023214",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 25
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0026",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2a78e7000000000e031401",
+        "title": "旋切术后两周，我把家里所有地垫都洗了一遍",
+        "desc": "林👨‍⚕️主任说可以正-常-活动了。周末天气好，把门口、卫生间、厨房的地垫全拿到阳台，刷子蘸洗衣液，一块块刷。水流下来",
+        "createdAt": "2026-06-11T08:59:19+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "6a083407000000000d035c06",
+        "authorRedId": "63578273267",
+        "authorNickname": "贝贝呀",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/oss-sg/notes/1040g3l032195g33n7i005qg86g3jen06qrsfds0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=084c5e5e7fb2990caddd23b827274ced&t=6a2e18e7&origin=0",
+        "likedCount": 0,
+        "collectedCount": 1,
+        "commentCount": 2,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2a78e7000000000e031401",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 26
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0026",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2a78e7000000000e031401",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 0,
+        "collectedCount": 1,
+        "commentCount": 2,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2a78e7000000000e031401",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 26
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0027",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2cd4900000000217023162",
+        "title": "沉浸式打扫卫生之洗地垫终于来啦",
+        "desc": "⏰️今天周六终于有空把门口的地垫洗一下了 当时只为了好看买了白色的地垫 🚿这样看着还好，现实中很脏 洗完地垫简直是神清",
+        "createdAt": "2026-06-13T03:54:56+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "55bcc60262a60c10c8802c9d",
+        "authorRedId": "533391665",
+        "authorNickname": "一只仓鼠🐹",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg321be1gio7aig41143t304b4t0ig9d98?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=b153686cf6d6556e7c2ea7154a5d9e4c&t=6a2e18e7&origin=0",
+        "likedCount": 25,
+        "collectedCount": 9,
+        "commentCount": 33,
+        "shareCount": 1,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2cd4900000000217023162",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 27
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0027",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2cd4900000000217023162",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 25,
+        "collectedCount": 9,
+        "commentCount": 33,
+        "shareCount": 1
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2cd4900000000217023162",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 27
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0028",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a251dc3000000021700023e",
+        "title": "我也有严丝合缝的玄关垫啦",
+        "desc": "耗时四个小时[偷笑R] 耗费一个老公[玫瑰R]#入户门地垫  #入户门口地毯  #地垫  #软装搭配",
+        "createdAt": "2026-06-07T07:29:07+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "6667a7820000000003032264",
+        "authorRedId": "26508009480",
+        "authorNickname": "momo（软装中）",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r03213u2ql9ne005pj7ku10u8j4d7c7sho?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=83e00b38ac5faa623a9a69654e07a922&t=6a2e18e7&origin=0",
+        "likedCount": 17,
+        "collectedCount": 5,
+        "commentCount": 13,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a251dc3000000021700023e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 28
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0028",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a251dc3000000021700023e",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 17,
+        "collectedCount": 5,
+        "commentCount": 13,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a251dc3000000021700023e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 28
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0029",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2591b40000000217026f15",
+        "title": "入户地垫｜提升居家整洁度小能手",
+        "desc": "在网上随手挑的入户防尘地垫，用了一段时间来聊聊感受。 除尘能力在线，下雨天带进来的水渍也能吸收，防滑效果也ok。 尺寸和",
+        "createdAt": "2026-06-07T15:43:48+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "5d1f75a0000000001601a44a",
+        "authorRedId": "302181173",
+        "authorNickname": "Tina🐑",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g0083214c4mdm7e005n8vemg5j92a4c5e9ho?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=e4039e412dfc01c162d4ac7dce5b1fda&t=6a2e18e7&origin=0",
+        "likedCount": 1,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2591b40000000217026f15",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 29
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0029",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2591b40000000217026f15",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 1,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2591b40000000217026f15",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 29
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0030",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a280167000000001603e5cd",
+        "title": "小家小改造之换·地·垫",
+        "desc": "换掉了之前的地垫，这个新地垫看起来清爽了不少，但是这个米白让家里又多了一种五颜六色的白……而且只能竖着放，如果横放就需要",
+        "createdAt": "2026-06-09T12:04:55+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "57e3902f6a6a6963a9efaf9d",
+        "authorRedId": "104815981",
+        "authorNickname": "不在早上也请morning",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r03216nvl8jnk1g48n5ss82vbstmoh5r4g?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=52c9204d381ba34351de778693460c81&t=6a2e18e7&origin=0",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a280167000000001603e5cd",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 30
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0030",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a280167000000001603e5cd",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 1,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a280167000000001603e5cd",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 30
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0031",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2a16da0000000008025910",
+        "title": "卫生间再也不怕踩水了！",
+        "desc": "浴室门口吸水小能手👏再也不怕踩水出来啦，馨仪的浴室垫吸水速度很快🤩踩上去不黏脚还防滑。不规则的轮廓非常特别，中古风浴",
+        "createdAt": "2026-06-11T02:00:58+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "5e2e7df30000000001001b46",
+        "authorRedId": "445616344",
+        "authorNickname": "小饼干装修日记🍪（软装版）",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_uhdr/1040g3qo3218pgpnhno705nhefnpg86q64sqbk4g?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=f8c2d02ef0a692220f9e86cee14fec58&t=6a2e18e7&origin=0",
+        "likedCount": 3,
+        "collectedCount": 3,
+        "commentCount": 0,
+        "shareCount": 3,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2a16da0000000008025910",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 31
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0031",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2a16da0000000008025910",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 3,
+        "collectedCount": 3,
+        "commentCount": 0,
+        "shareCount": 3
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2a16da0000000008025910",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 31
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0032",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a29992a000000001c0272e5",
+        "title": "一眼就爱上的地垫长什么样",
+        "desc": "铺在浴室门口真的太有氛围感了～超可爱🥰#氛围感地毯  #浴室地垫",
+        "createdAt": "2026-06-10T17:04:42+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "6a10728c0000000002001000",
+        "authorRedId": "26400697161",
+        "authorNickname": "小红薯6A117219",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k83218a4n8vnu705qggea60g400k9307bg?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=a872a6aee2dcb00646765f32eae5d367&t=6a2e18e7&origin=0",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a29992a000000001c0272e5",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 32
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0032",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a29992a000000001c0272e5",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a29992a000000001c0272e5",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 32
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0033",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2e1643000000001702b019",
+        "title": "新家的100件快递｜🚿浴室地垫",
+        "desc": "大家好啊 今天继续我的装修碎碎念✨ 我家硬装顺利收官 正式迈入软装布置阶段～ 🏠建面108m²套内85m² 4m²干湿",
+        "createdAt": "2026-06-14T02:47:31+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "60ca99bf0000000001008304",
+        "authorRedId": "6389956653",
+        "authorNickname": "奇妙的装修日记🏠",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_uhdr/1040g3qg321cmeelg7a005o6aj6vg90o47o3eih0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=1ea7d2f080f50186623156be3d6e0a24&t=6a2e18e7&origin=0",
+        "likedCount": 0,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 1,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2e1643000000001702b019",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 33
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0033",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2e1643000000001702b019",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 0,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 1
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2e1643000000001702b019",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 33
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0034",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a28f94b00000002150365e7",
+        "title": "新家的100个快递（2/100）门口的地垫有啦",
+        "desc": "#狗狗成精了  #宠物快乐如此简单  #养狗的人都懂  #入户门后装饰  #新家的一百个快递  #新家快递  #入户垫",
+        "createdAt": "2026-06-10T05:42:35+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "69205f980000000037029604",
+        "authorRedId": "42047858810",
+        "authorNickname": "一只小小鱼",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g0083216dqkfn7o105q90bucdt5g46eg9j60?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=ae067471fc9dc363d55da4fee4ea06c0&t=6a2e18e7&origin=0",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 1,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a28f94b00000002150365e7",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 34
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0034",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a28f94b00000002150365e7",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 1,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a28f94b00000002150365e7",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 34
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0035",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2cbb65000000022202c312",
+        "title": "入户地垫都像🎨画一样了……",
+        "desc": "#入户门地垫  #地垫  #入户门口地毯  #地垫  #丝圈地垫  #地垫地毯  #新家的100个快递",
+        "createdAt": "2026-06-13T03:07:01+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "60b736a900000000010095e7",
+        "authorRedId": "2621822357",
+        "authorNickname": "LULU HOUSE 家居馆",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg321bbv4rc720g5o5n6qkg95f77743l10?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=2f25a4e819354c5930eb2e326c92e2d6&t=6a2e18e7&origin=0",
+        "likedCount": 11,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2cbb65000000022202c312",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 35
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0035",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2cbb65000000022202c312",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 11,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2cbb65000000022202c312",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 35
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0036",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2719de00000000220152ec",
+        "title": "人在低谷时期真的很狭隘",
+        "desc": "这也是我这些年反复验证之后得到的结论。 人还是要顺境一些。 我记得我喜欢看一个账号，采访的就是清华的学子，里面有一个常规",
+        "createdAt": "2026-06-08T19:37:02+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "531bd141b4c4d6740880d040",
+        "authorRedId": "107751339",
+        "authorNickname": "_某某某很忙",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r83215rqcf97a7040026b8k3k204v3ef6o?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=630d3ea70525b787cc5438178cf8be4f&t=6a2e18e7&origin=0",
+        "likedCount": 1554,
+        "collectedCount": 428,
+        "commentCount": 134,
+        "shareCount": 105,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2719de00000000220152ec",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 36
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0036",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2719de00000000220152ec",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 1554,
+        "collectedCount": 428,
+        "commentCount": 134,
+        "shareCount": 105
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2719de00000000220152ec",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 36
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0037",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2e0b0c0000000022028bdf",
+        "title": "人，地垫长猫了",
+        "desc": "#奶牛猫  #地毯  #客厅卧室地垫  #地垫推荐  #家有奶牛猫  #猫的松弛感  #入户门口地毯  #氛围感地毯",
+        "createdAt": "2026-06-14T01:59:40+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "679b80e5000000000d00956d",
+        "authorRedId": "95302123387",
+        "authorNickname": "粿条是只小奶牛",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k0321ckrufa72005psrg3ij95bdjjgbmng?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=230e8d23e439c1e1614897b3933f3c88&t=6a2e18e7&origin=0",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2e0b0c0000000022028bdf",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 37
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0037",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2e0b0c0000000022028bdf",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a2e0b0c0000000022028bdf",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 37
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0038",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a280be600000002350304be",
+        "title": "分享新到手的入户门垫！",
+        "desc": "是最喜欢的绿色～只要一进门就被颜值戳中，玄关瞬间都变温馨了[皱眉R]#入户门地垫  #氛围感地毯  #好物分享  #家居",
+        "createdAt": "2026-06-09T12:49:42+00:00",
+        "sourceKeyword": "门口地垫",
+        "authorUserId": "6a01494d000000000103cc00",
+        "authorRedId": "95839559593",
+        "authorNickname": "椰椰",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg3216pl12s6sf05qg1956gfj00hnn0ul8?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=598745b8c1b29fe9d090daaa92d651be&t=6a2e18e7&origin=0",
+        "likedCount": 2,
+        "collectedCount": 2,
+        "commentCount": 2,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a280be600000002350304be",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 38
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0038",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a280be600000002350304be",
+        "sourceKeyword": "门口地垫",
+        "likedCount": 2,
+        "collectedCount": 2,
+        "commentCount": 2,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "门口地垫",
+        "contentId": "6a280be600000002350304be",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 38
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0039",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2beae1000000000803d1fb",
+        "title": "💰10！！买到一个超划算的平价大地毯～",
+        "desc": "今天给大家分享一个平价仿剑麻地毯，质量很扎实，我家里地毯都换成这个了！#家居地毯地垫  #入户门地毯  #平价地毯",
+        "createdAt": "2026-06-12T11:17:53+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "69a6b3ce000000001d01e140",
+        "authorRedId": "49998431300",
+        "authorNickname": "是小星呀～",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg321aijjrb7okg5qd6mf77boa0nve6rjo?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=dc2194e802e4ca018f7a587cb75688e0&t=6a2e18ea&origin=0",
+        "likedCount": 1040,
+        "collectedCount": 768,
+        "commentCount": 28,
+        "shareCount": 50,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2beae1000000000803d1fb",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 39
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0039",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2beae1000000000803d1fb",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 1040,
+        "collectedCount": 768,
+        "commentCount": 28,
+        "shareCount": 50
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2beae1000000000803d1fb",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 39
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0040",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2514f10000000022015017",
+        "title": "好喜欢我的入户垫",
+        "desc": "皮质的表面材质易于打理 只需轻轻一擦，就能保持地垫的干净整洁。 #入户鞋柜  #鞋柜  #地垫  #入户地垫  #防滑地",
+        "createdAt": "2026-06-07T06:51:29+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "5bfe634a00000000080095a7",
+        "authorRedId": "675256381",
+        "authorNickname": "温柔",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg3213skkkvnk005o54tbag846i6hg50ro?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=7f0be804553fda72b33974c0e4fa41e6&t=6a2e18ea&origin=0",
+        "likedCount": 49,
+        "collectedCount": 9,
+        "commentCount": 2,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2514f10000000022015017",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 40
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0040",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2514f10000000022015017",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 49,
+        "collectedCount": 9,
+        "commentCount": 2,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2514f10000000022015017",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 40
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0041",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2590650000000007025000",
+        "title": "入户地垫｜红棕腊肠狗也太有氛围感了吧",
+        "desc": "谁懂啊！终于挖到了适配我家的入户地垫！ 奶白底+红方格边框，中间是软乎乎的腊肠狗图案，复古又治愈，一开门就被戳中！ 材质",
+        "createdAt": "2026-06-07T15:38:13+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "62a6ed0e0000000019028c8c",
+        "authorRedId": "5621444164",
+        "authorNickname": "番茄的装修日记🍅",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k03214bvt3inu6g5ol6tk76d34crigta68?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=8cc9b49e470a2d3b7250662177f81976&t=6a2e18ea&origin=0",
+        "likedCount": 10,
+        "collectedCount": 2,
+        "commentCount": 20,
+        "shareCount": 1,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2590650000000007025000",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 41
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0041",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2590650000000007025000",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 10,
+        "collectedCount": 2,
+        "commentCount": 20,
+        "shareCount": 1
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2590650000000007025000",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 41
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0042",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2be33b0000000007026f9a",
+        "title": "家的1%幸福效应｜左滑解锁！3款高颜值地垫",
+        "desc": "分享三个让我幸福感提升的小角落： 黑白几何格 🖤🤍 铺在卫生间或玄关，极简又耐看。原本单调的木地板瞬间有了层次，每次",
+        "createdAt": "2026-06-12T10:50:05+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "66c6007e000000001d02227a",
+        "authorRedId": "95497566774",
+        "authorNickname": "达总旺家记",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k0321ahna5f7e6g5pm601v7c8jqgcl5be0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=19dace0326035dfa1a4e7f3fc7263852&t=6a2e18ea&origin=0",
+        "likedCount": 3,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2be33b0000000007026f9a",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 42
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0042",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2be33b0000000007026f9a",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 3,
+        "collectedCount": 1,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2be33b0000000007026f9a",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 42
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0043",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2c0c09000000000803c10b",
+        "title": "地垫图案设计第二弹 | 森系",
+        "desc": "专门为居家地垫创作的地垫图案，以绿野山林为核心氛围，搭配多款软萌小动物：树洞浣熊、蘑菇刺猬、林间小鹿、熟睡考拉、林间猫头",
+        "createdAt": "2026-06-12T13:39:21+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "65105719000000000200d6e2",
+        "authorRedId": "9395547346",
+        "authorNickname": "受气包",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/spectrum/1040g34o321amfptnn4105p8gascghln2nv9vpeg?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=e765e4ec8941124cb431e73501ba161a&t=6a2e18ea&origin=0",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2c0c09000000000803c10b",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 43
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0043",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2c0c09000000000803c10b",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2c0c09000000000803c10b",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 43
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0044",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2b837d000000001702eada",
+        "title": "🏠实用主义的入户门玄关布置（超详细版",
+        "desc": "已经搬家一周了，迫不及待给大家分享我们家套内72.8平的入户门布置，看看如何布置让入户空间虽小却十分实用🧐 门外地垫",
+        "createdAt": "2026-06-12T03:56:45+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "5b152d25e8ac2b78e117f8f4",
+        "authorRedId": "425203278",
+        "authorNickname": "zz.zhangzhe",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_pre_post/1040g3k8321a5opt5nu704a5u8umibu7kbbc3v5g?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=01ae5cb3c183a4d136034cdbc23ac403&t=6a2e18ea&origin=0",
+        "likedCount": 8,
+        "collectedCount": 8,
+        "commentCount": 4,
+        "shareCount": 2,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2b837d000000001702eada",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 44
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0044",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2b837d000000001702eada",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 8,
+        "collectedCount": 8,
+        "commentCount": 4,
+        "shareCount": 2
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2b837d000000001702eada",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 44
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0045",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2683df000000002101a28e",
+        "title": "阴雨连绵 剑麻地毯怎么护理",
+        "desc": "杭州的雨断断续续下了好久 阳台晾的衣服能拧出水，玄关的剑麻垫也摸着潮潮的 很多人都在担心剑麻地毯发霉怎么办 别慌，剑麻没",
+        "createdAt": "2026-06-08T08:57:03+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "68a8276c000000001901a99e",
+        "authorRedId": "sisalrome",
+        "authorNickname": "麻里homie",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/spectrum/1040g0k03215942106u005q584tm6bacumquj8g0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=7ffb835ab528f2ae0146e4a09b30be62&t=6a2e18ea&origin=0",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2683df000000002101a28e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 45
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0045",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2683df000000002101a28e",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 2,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2683df000000002101a28e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 45
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0046",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2cd32a000000003501eca9",
+        "title": "🔵🟠🟡🔴ENFP的家，拒绝千篇一律的装修",
+        "desc": "作为兴趣爱好广泛的ENFP 装修的时候当然没办法被一种风格局限 拒绝千篇一律！ 我装修的原则就是：我喜欢！ 但是为了整体",
+        "createdAt": "2026-06-13T03:48:58+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "69783edd0000000021022839",
+        "authorRedId": "27749130191",
+        "authorNickname": "Lucky伽儿（宅家版）",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_uhdr/1040g3qo321bf0ht972705qbo7reoca1pn9lb8g0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=b259ef574a0d68dcc81a3bcbbe4b407b&t=6a2e18ea&origin=0",
+        "likedCount": 44,
+        "collectedCount": 26,
+        "commentCount": 18,
+        "shareCount": 8,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2cd32a000000003501eca9",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 46
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0046",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2cd32a000000003501eca9",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 44,
+        "collectedCount": 26,
+        "commentCount": 18,
+        "shareCount": 8
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2cd32a000000003501eca9",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 46
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0047",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a26f14200000000070279a8",
+        "title": "入户花花地毯推荐",
+        "desc": "入户地毯我选择了丝圈的 耐脏 进门跺跺脚能下灰，硅藻泥地毯太容易脏了 我浴室门用的那个#入户门地垫  #入户门口地毯",
+        "createdAt": "2026-06-08T16:43:46+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "67bd93f0000000000a03c5d0",
+        "authorRedId": "26701360332",
+        "authorNickname": "momo",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g0083215n2c397a0g5pttifo2nhege53eb4g?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=fae666fbbacb46931633542ebe7aa751&t=6a2e18ea&origin=0",
+        "likedCount": 7,
+        "collectedCount": 1,
+        "commentCount": 2,
+        "shareCount": 0,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a26f14200000000070279a8",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 47
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0047",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a26f14200000000070279a8",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 7,
+        "collectedCount": 1,
+        "commentCount": 2,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a26f14200000000070279a8",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 47
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0048",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2578250000000006022810",
+        "title": "家里新到的几个踩脚垫～",
+        "desc": "我称之为中古风脚垫 卫生间门口：买的硅藻泥材质 卧室和大门的门口：买的亚麻材质 #地垫  #硅藻泥吸水垫  #入户门地垫",
+        "createdAt": "2026-06-07T13:54:45+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "65ec3cc1000000000b03056b",
+        "authorRedId": "49489582594",
+        "authorNickname": "依依的装修日记",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/note_pre_post_uhdr/1040g3r0321492sbpnu305pfc7j0iu1bb717kam8?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=c9035ccc175ed57d3839e763ed633ac1&t=6a2e18ea&origin=0",
+        "likedCount": 2,
+        "collectedCount": 3,
+        "commentCount": 9,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2578250000000006022810",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 48
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0048",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2578250000000006022810",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 2,
+        "collectedCount": 3,
+        "commentCount": 9,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2578250000000006022810",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 48
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0049",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2d2da00000000022009289",
+        "title": "▫️ 玄关的一抹蓝，是家的温柔底色",
+        "desc": "最近的快乐，是进门时看到这块地垫开始的。 画面里的小房子🏠 两个小朋友和摇尾巴的小狗🐕 像一个小小的童话世界，把“家",
+        "createdAt": "2026-06-13T10:14:56+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "6536899b000000000301c92c",
+        "authorRedId": "DOU451860",
+        "authorNickname": "猪大哥的家🏠",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/notes_uhdr/1040g3qg321bnno7jn00g5pp73qm739gotk7q8o0?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=29aeaff592f94e7b7593a8d9caf6eb2a&t=6a2e18ea&origin=0",
+        "likedCount": 6,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2d2da00000000022009289",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 49
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0049",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2d2da00000000022009289",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 6,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2d2da00000000022009289",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 49
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0050",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a27bb6d00000000080039dd",
+        "title": "新家礼物No.11｜谁懂！定制宠物🐶地垫超简单",
+        "desc": "逛遍全网找不到合心意的入户地垫 干脆自己上手 手绘了Happy🐶的专属款地垫 主标语写「Welcome to Happ",
+        "createdAt": "2026-06-09T10:06:02+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "593a834450c4b4615fc386a8",
+        "authorRedId": "113000747",
+        "authorNickname": "土豆泥美",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg3216fchnn7o7049jf081k91l88agappg?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=e54200374bcdf6a817caaea2a7418bc1&t=6a2e18ea&origin=0",
+        "likedCount": 13,
+        "collectedCount": 0,
+        "commentCount": 4,
+        "shareCount": 1,
+        "contentType": "video"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a27bb6d00000000080039dd",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 50
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0050",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a27bb6d00000000080039dd",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 13,
+        "collectedCount": 0,
+        "commentCount": 4,
+        "shareCount": 1
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a27bb6d00000000080039dd",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 50
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_content_0051",
+      "evidenceType": "contentEvidence",
+      "subType": "platform_content",
+      "claim": "内容平台笔记提供场景、表达和素材上下文。",
+      "facts": {
+        "contentId": "6a2cfcf0000000000702858e",
+        "title": "入户厅",
+        "desc": "给入户铺上地毯，一下就温馨了呢！量了尺寸，选好了图案，就在网上找了一家下单了。丝圈地垫只能拼接没办法一整块，只能拼接，不",
+        "createdAt": "2026-06-13T06:47:12+00:00",
+        "sourceKeyword": "玄关地垫",
+        "authorUserId": "578cf0e13460941574ec558e",
+        "authorRedId": "290927121",
+        "authorNickname": "雀斑亨亨",
+        "coverUrl": "https://sns-na-i11.xhscdn.com/1040g2sg321bjqalh7u6g48i47koe2lce0itjm4o?imageView2/2/w/576/format/webp/q/87%7CimageMogr2/strip&redImage/frame/0&ap=5&sc=SRH_PRV&sign=a9a601c3e7ea76346644b8aab2048346&t=6a2e18ea&origin=0",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0,
+        "contentType": "normal"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2cfcf0000000000702858e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 51
+      },
+      "confidence": "high",
+      "limitations": [
+        "Content record shows platform expression and reach context, not verified user demand by itself."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_engagement_0051",
+      "evidenceType": "engagementEvidence",
+      "subType": "platform_content_engagement",
+      "claim": "内容互动指标提供热度代理。",
+      "facts": {
+        "contentId": "6a2cfcf0000000000702858e",
+        "sourceKeyword": "玄关地垫",
+        "likedCount": 0,
+        "collectedCount": 0,
+        "commentCount": 0,
+        "shareCount": 0
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "玄关地垫",
+        "contentId": "6a2cfcf0000000000702858e",
+        "rawPath": "collection/xhs_content_notes_2026-06-14.jsonl",
+        "rawLine": 51
+      },
+      "confidence": "medium",
+      "limitations": [
+        "Engagement is a reach and interaction proxy, not purchase intent or demand strength."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0001",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a25ad9c000000002b003822",
+        "content": "有链接吗",
+        "createdAt": "2026-06-07T17:42:53+00:00",
+        "ipLocation": "Shaanxi",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "af52ddb7f28db66e0774fe956d54f",
+        "authorRedId": "422139921",
+        "authorNickname": "榴莲味的鸡蛋羹",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "我也有严丝合缝的玄关垫啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a25ad9c000000002b003822",
+        "commentUserRedId": "422139921",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 1
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0002",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a25797a000000002901375a",
+        "content": "有🔗吗[举手R]",
+        "createdAt": "2026-06-07T14:00:27+00:00",
+        "ipLocation": "Henan",
+        "likeCount": 0,
+        "subCommentCount": 6,
+        "parentCommentId": "0",
+        "authorUserId": "a984eac791ac4cd06b8f9e6528d26",
+        "authorRedId": "604767116",
+        "authorNickname": "乖.",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "我也有严丝合缝的玄关垫啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a25797a000000002901375a",
+        "commentUserRedId": "604767116",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 2
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0003",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a257727000000002903772a",
+        "content": "买的是那种呀",
+        "createdAt": "2026-06-07T13:50:31+00:00",
+        "ipLocation": "Jiangsu",
+        "likeCount": 0,
+        "subCommentCount": 2,
+        "parentCommentId": "0",
+        "authorUserId": "a4bd6506270c67c43f2cfac7811fe",
+        "authorRedId": "382145594",
+        "authorNickname": "Again",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "我也有严丝合缝的玄关垫啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a257727000000002903772a",
+        "commentUserRedId": "382145594",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 3
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0004",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a25595d000000002901351e",
+        "content": "有地址吗？",
+        "createdAt": "2026-06-07T11:43:25+00:00",
+        "ipLocation": "Zhejiang",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "a209f71288413f7cbbe0e1758adb4",
+        "authorRedId": "954301379",
+        "authorNickname": "多多Mami",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "我也有严丝合缝的玄关垫啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a251dc30000000017008704",
+        "commentId": "6a25595d000000002901351e",
+        "commentUserRedId": "954301379",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 4
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0005",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a261c80000000002103eb6d",
+        "commentId": "6a26d9af000000002b026f62",
+        "content": "硬币怎么摆放没说，字体还是花向上👆",
+        "createdAt": "2026-06-08T15:03:11+00:00",
+        "ipLocation": "Hainan",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "af8beafa3a02847872501c4c9cc5d",
+        "authorRedId": "101463548",
+        "authorNickname": "TAN",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "门口红地垫+硬币，踩出暴富✨"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a261c80000000002103eb6d",
+        "commentId": "6a26d9af000000002b026f62",
+        "commentUserRedId": "101463548",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 5
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0006",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2ded920000000029010300",
+        "content": "求链接[皱眉R][皱眉R]",
+        "createdAt": "2026-06-13T23:53:54+00:00",
+        "ipLocation": "Hunan",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "a0861199f2a5bb37df9ee8c21d57d",
+        "authorRedId": "110847890",
+        "authorNickname": "……",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2ded920000000029010300",
+        "commentUserRedId": "110847890",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 6
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0007",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2dc5e9000000002a024b43",
+        "content": "求链接",
+        "createdAt": "2026-06-13T21:04:41+00:00",
+        "ipLocation": "Hebei",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "af44904c375e4cb0c3c3f617fa107",
+        "authorRedId": "jiaxue1028",
+        "authorNickname": "a.惜💭",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2dc5e9000000002a024b43",
+        "commentUserRedId": "jiaxue1028",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 7
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0008",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2d67be000000002b02497b",
+        "content": "求",
+        "createdAt": "2026-06-13T14:22:54+00:00",
+        "ipLocation": "Jiangsu",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "a754461d73b2b5e0d49211247c84c",
+        "authorRedId": "114814590",
+        "authorNickname": "Xiny",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2d67be000000002b02497b",
+        "commentUserRedId": "114814590",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 8
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0009",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2d5f32000000002803532f",
+        "content": "求链接",
+        "createdAt": "2026-06-13T13:46:26+00:00",
+        "ipLocation": "Hubei",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "a0795a908bf2b07f38801e8765c86",
+        "authorRedId": "485241298",
+        "authorNickname": "嘻嘻呀",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2d5f32000000002803532f",
+        "commentUserRedId": "485241298",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 9
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0010",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2bcc6500000000290110fb",
+        "content": "链接",
+        "createdAt": "2026-06-12T09:07:49+00:00",
+        "ipLocation": "Zhejiang",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "a99d8170c83f5e7ed4eb0f401d843",
+        "authorRedId": "5672925516",
+        "authorNickname": "7.",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2bcc6500000000290110fb",
+        "commentUserRedId": "5672925516",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 10
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0011",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2bb343000000002b00329d",
+        "content": "求链接[哇R]",
+        "createdAt": "2026-06-12T07:20:36+00:00",
+        "ipLocation": "Guangdong",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "aecbdd16ade89d4cf451f089d1469",
+        "authorRedId": "181296464",
+        "authorNickname": "chayityy",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2bb343000000002b00329d",
+        "commentUserRedId": "181296464",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 11
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0012",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2b8282000000002901b07b",
+        "content": "求链接",
+        "createdAt": "2026-06-12T03:52:35+00:00",
+        "ipLocation": "Shanxi",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "ab2dd3c74a28d0277dec52c0e4bba",
+        "authorRedId": "270289621",
+        "authorNickname": "可爱小杨",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2b8282000000002901b07b",
+        "commentUserRedId": "270289621",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 12
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0013",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2b6395000000002901a506",
+        "content": "求链接，宝",
+        "createdAt": "2026-06-12T01:40:37+00:00",
+        "ipLocation": "Hunan",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "ad147e8094b1867d89ac4dd6cf9de",
+        "authorRedId": "9496521468",
+        "authorNickname": "快乐小李",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2b6395000000002901a506",
+        "commentUserRedId": "9496521468",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 13
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0014",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2ad55b000000002b028cb0",
+        "content": "推荐",
+        "createdAt": "2026-06-11T15:33:48+00:00",
+        "ipLocation": "Jiangxi",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "ae62d410ce3516c7c9371de611b45",
+        "authorRedId": "490475260",
+        "authorNickname": "三日",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2ad55b000000002b028cb0",
+        "commentUserRedId": "490475260",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 14
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0015",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2acd8a000000002803b083",
+        "content": "可以推荐一下吗",
+        "createdAt": "2026-06-11T15:00:26+00:00",
+        "ipLocation": "Xinjiang",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "aa102fa5cba07bc4d5ed8cf4dd318",
+        "authorRedId": "36375189",
+        "authorNickname": "我予我梦",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "刚换的入户门地垫 还怪喜欢呢[大笑R]"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2964140000000036003e67",
+        "commentId": "6a2acd8a000000002803b083",
+        "commentUserRedId": "36375189",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 15
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0016",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2675ca000000001702d6c2",
+        "commentId": "6a26ce710000000028032674",
+        "content": "哪一家的",
+        "createdAt": "2026-06-08T14:15:13+00:00",
+        "ipLocation": "Henan",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "a282857333ad4b171d178df4c66e2",
+        "authorRedId": "206139230",
+        "authorNickname": "贝果🏡",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "好看又实用的入户玄关门垫！"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2675ca000000001702d6c2",
+        "commentId": "6a26ce710000000028032674",
+        "commentUserRedId": "206139230",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 16
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0017",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2e1512000000002200be11",
+        "commentId": "6a2e173a0000000029011da5",
+        "content": "链接，姐妹！",
+        "createdAt": "2026-06-14T02:51:38+00:00",
+        "ipLocation": "Guangxi",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "a169d11accc5deb595d2d8e4c9a66",
+        "authorRedId": "277817593",
+        "authorNickname": "小小锦鲤附体吧",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "清楚的入户地垫"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2e1512000000002200be11",
+        "commentId": "6a2e173a0000000029011da5",
+        "commentUserRedId": "277817593",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 17
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0018",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2df359000000002800977d",
+        "content": "的确很解压[笑哭R]",
+        "createdAt": "2026-06-14T00:18:33+00:00",
+        "ipLocation": "Shandong",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "a1fbee48f5603dc4d692cd10a0627",
+        "authorRedId": "265410927",
+        "authorNickname": "露露家",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2df359000000002800977d",
+        "commentUserRedId": "265410927",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 18
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0019",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d7088000000002a02df5a",
+        "content": "出个沉浸式擦镜柜吧",
+        "createdAt": "2026-06-13T15:00:25+00:00",
+        "ipLocation": "Shandong",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "afa516f1225291d6c38236ac1b850",
+        "authorRedId": "493885572",
+        "authorNickname": "不是辛德瑞拉",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d7088000000002a02df5a",
+        "commentUserRedId": "493885572",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 19
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0020",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d5cd80000000028037a40",
+        "content": "好解压！！我家有4个地毯寄给你[doge]哈哈哈",
+        "createdAt": "2026-06-13T13:36:25+00:00",
+        "ipLocation": "Anhui",
+        "likeCount": 0,
+        "subCommentCount": 2,
+        "parentCommentId": "0",
+        "authorUserId": "a0d9880f9f96242d54bab03740955",
+        "authorRedId": "Luna_pear",
+        "authorNickname": "梨花厨房日记🍐",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d5cd80000000028037a40",
+        "commentUserRedId": "Luna_pear",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 20
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0021",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d53c2000000002900ff2b",
+        "content": "干净麻利",
+        "createdAt": "2026-06-13T12:57:38+00:00",
+        "ipLocation": "Shandong",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "aae028f745dd561a4bfa73d8ec1fa",
+        "authorRedId": "26465425426",
+        "authorNickname": "秀丽年华",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d53c2000000002900ff2b",
+        "commentUserRedId": "26465425426",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 21
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0022",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d3dfd0000000028031567",
+        "content": "收拾的真干净啊。",
+        "createdAt": "2026-06-13T11:24:46+00:00",
+        "ipLocation": "Shandong",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "a487d70f7b4e798197143b95c104f",
+        "authorRedId": "319575389",
+        "authorNickname": "Lightning",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2d3dfd0000000028031567",
+        "commentUserRedId": "319575389",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 22
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0023",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2cfebd00000000290251bc",
+        "content": "来啦[飞吻R]",
+        "createdAt": "2026-06-13T06:54:53+00:00",
+        "ipLocation": "Shandong",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "a4660315b01e9db7a004777b9a8f8",
+        "authorRedId": "256160980",
+        "authorNickname": "沐然💘",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2cfebd00000000290251bc",
+        "commentUserRedId": "256160980",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 23
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0024",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2cf287000000002800bdc8",
+        "content": "下午好～",
+        "createdAt": "2026-06-13T06:02:48+00:00",
+        "ipLocation": "Jilin",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "ad7f098337b84bef975714b3edb61",
+        "authorRedId": "607420847",
+        "authorNickname": "刘亦菲",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2cf287000000002800bdc8",
+        "commentUserRedId": "607420847",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 24
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0025",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2ce65a0000000027020ca3",
+        "content": "真的没想到，还是干家务的好手。[派对R][派对R][派对R]",
+        "createdAt": "2026-06-13T05:10:51+00:00",
+        "ipLocation": "Shandong",
+        "likeCount": 0,
+        "subCommentCount": 1,
+        "parentCommentId": "0",
+        "authorUserId": "a49c31fb5e8f59b0c2f0b01975f4f",
+        "authorRedId": "1691052930",
+        "authorNickname": "微尘",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2ce65a0000000027020ca3",
+        "commentUserRedId": "1691052930",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 25
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0026",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2ce372000000002803c392",
+        "content": "哈咯哈咯[派对R]",
+        "createdAt": "2026-06-13T04:58:26+00:00",
+        "ipLocation": "Jilin",
+        "likeCount": 0,
+        "subCommentCount": 4,
+        "parentCommentId": "0",
+        "authorUserId": "a0625bd49393fe43e5cdbab75d5d2",
+        "authorRedId": "989401876",
+        "authorNickname": "阿巴阿巴",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2ce372000000002803c392",
+        "commentUserRedId": "989401876",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 26
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0027",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2cd97b0000000028035c22",
+        "content": "我来了老婆，解压版清洁篇[哇R][哇R][哇R]",
+        "createdAt": "2026-06-13T04:15:56+00:00",
+        "ipLocation": "Hubei",
+        "likeCount": 0,
+        "subCommentCount": 8,
+        "parentCommentId": "0",
+        "authorUserId": "a887244e24188cb65790fa0e783d6",
+        "authorRedId": "42964856890",
+        "authorNickname": "🦈🌧",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "沉浸式打扫卫生之洗地垫终于来啦"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2cd490000000001702b458",
+        "commentId": "6a2cd97b0000000028035c22",
+        "commentUserRedId": "42964856890",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 27
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0028",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2615c600000000080321f0",
+        "commentId": "6a2617fb000000002800a6a3",
+        "content": "剪成小块放门口，厨房，都是得经常换的",
+        "createdAt": "2026-06-08T01:16:43+00:00",
+        "ipLocation": "Tianjin",
+        "likeCount": 0,
+        "subCommentCount": 3,
+        "parentCommentId": "0",
+        "authorUserId": "af50c8b8b5f185033c62b2bcdb802",
+        "authorRedId": "liz_00_00",
+        "authorNickname": "地毯工厂店（大学生自力更生养流浪猫狗版）",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "淘汰的旧地毯这样利用"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2615c600000000080321f0",
+        "commentId": "6a2617fb000000002800a6a3",
+        "commentUserRedId": "liz_00_00",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 28
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0029",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2b47c10000000017029f8c",
+        "commentId": "6a2b84bb000000002701ddda",
+        "content": "那一家呀",
+        "createdAt": "2026-06-12T04:02:03+00:00",
+        "ipLocation": "Fujian",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "a629976f9e02e4dd6e3a832796409",
+        "authorRedId": "49764911191",
+        "authorNickname": "小红薯690C1F6F",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "原来地垫之王是pvc"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2b47c10000000017029f8c",
+        "commentId": "6a2b84bb000000002701ddda",
+        "commentUserRedId": "49764911191",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 29
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0030",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2b47c10000000017029f8c",
+        "commentId": "6a2b7e3c0000000029010b93",
+        "content": "求链接",
+        "createdAt": "2026-06-12T03:34:20+00:00",
+        "ipLocation": "Beijing",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "a9c30d3c398a7d88d3422235380de",
+        "authorRedId": "11000450615",
+        "authorNickname": "高",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "原来地垫之王是pvc"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2b47c10000000017029f8c",
+        "commentId": "6a2b7e3c0000000029010b93",
+        "commentUserRedId": "11000450615",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 30
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0031",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a2be7b600000000350291dc",
+        "commentId": "6a2c91de00000000280378c2",
+        "content": "看着也很好看，求链接[皱眉R]",
+        "createdAt": "2026-06-12T23:10:22+00:00",
+        "ipLocation": "Jiangsu",
+        "likeCount": 0,
+        "subCommentCount": 3,
+        "parentCommentId": "0",
+        "authorUserId": "ac4030896d7717ee71389b31c40b2",
+        "authorRedId": "4928719037",
+        "authorNickname": "momo",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "这入户地垫真的耐脏"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a2be7b600000000350291dc",
+        "commentId": "6a2c91de00000000280378c2",
+        "commentUserRedId": "4928719037",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 31
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0032",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28c7ed00000000290276c3",
+        "content": "要铺的，我之前没垫，砖都有色差了",
+        "createdAt": "2026-06-10T02:11:58+00:00",
+        "ipLocation": "Shanghai",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "ab2c1c54267caeb3992ae61acca00",
+        "authorRedId": "493225320",
+        "authorNickname": "嘻嘻",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "姐妹们，入户门地垫有必要铺吗？"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28c7ed00000000290276c3",
+        "commentUserRedId": "493225320",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 32
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0033",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28c398000000002803b3fa",
+        "content": "我是门口放了一块小门垫 用来脱了鞋之后踩脚的 进门就不放了",
+        "createdAt": "2026-06-10T01:53:29+00:00",
+        "ipLocation": "Hunan",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "aeb96cacd387c2ee972a97b5c8bf6",
+        "authorRedId": "103835187",
+        "authorNickname": "wallawalla",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "姐妹们，入户门地垫有必要铺吗？"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28c398000000002803b3fa",
+        "commentUserRedId": "103835187",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 33
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0034",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28c025000000002901a19c",
+        "content": "我家里外都放了，门口是 #宜家菠萝圈[搜索高亮]# ，里面是剑麻",
+        "createdAt": "2026-06-10T01:38:46+00:00",
+        "ipLocation": "Sichuan",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "aa5cbfa66c1cb4b0717aafe031d02",
+        "authorRedId": "304156133",
+        "authorNickname": "梨花白 的家🍃",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "姐妹们，入户门地垫有必要铺吗？"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28c025000000002901a19c",
+        "commentUserRedId": "304156133",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 34
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0035",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28bbe700000000270207ca",
+        "content": "我觉得需要吧，如果下雨下雪起码只脏垫子。如果鞋可以放外面就当我没说[doge]",
+        "createdAt": "2026-06-10T01:20:40+00:00",
+        "ipLocation": "Liaoning",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "adc9e0237d402fd44644c53ae0253",
+        "authorRedId": "375123986",
+        "authorNickname": "我画",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "姐妹们，入户门地垫有必要铺吗？"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28bbe700000000270207ca",
+        "commentUserRedId": "375123986",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 35
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    },
+    {
+      "candidateId": "xhs_tikhub_comment_0036",
+      "evidenceType": "commentEvidence",
+      "subType": "platform_comment",
+      "claim": "评论原文提供可追溯用户表达。",
+      "facts": {
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28b8c2000000002a004d1c",
+        "content": "没必要，反倒是卫生死角",
+        "createdAt": "2026-06-10T01:07:15+00:00",
+        "ipLocation": "Inner Mongolia",
+        "likeCount": 0,
+        "subCommentCount": 0,
+        "parentCommentId": "0",
+        "authorUserId": "af08e5357303e54e97afb1fd9ae3d",
+        "authorRedId": "957452950",
+        "authorNickname": "momo",
+        "sourceKeyword": "入户地垫",
+        "sourceNoteTitle": "姐妹们，入户门地垫有必要铺吗？"
+      },
+      "categoryRef": {
+        "categoryId": "201829521",
+        "categoryName": "入户地垫"
+      },
+      "sourceRef": {
+        "collectionTaskId": "e2e_201829521",
+        "platform": "xhs",
+        "channel": "xhs",
+        "toolAdapter": "tikhub",
+        "keyword": "入户地垫",
+        "contentId": "6a28b6a7000000001c0266c3",
+        "commentId": "6a28b8c2000000002a004d1c",
+        "commentUserRedId": "957452950",
+        "rawPath": "collection/xhs_note_comments_2026-06-14.jsonl",
+        "rawLine": 36
+      },
+      "confidence": "high",
+      "limitations": [
+        "Comment text is raw user expression; downstream logic decides demand strength and scenario role."
+      ]
+    }
+  ],
+  "quality": {
+    "candidateCount": 138,
+    "byEvidenceType": {
+      "commentEvidence": 36,
+      "contentEvidence": 51,
+      "engagementEvidence": 51
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "taskId": "TP-P0-1",
+  "runId": "run-20260610-1617",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P0-1",
+  "startedAt": "2026-06-10T16:17:00+0800",
+  "completedAt": "2026-06-10T16:51:09+0800",
+  "changedFiles": [
+    "skills/shared/contracts/lineage.py",
+    "tests/test_lineage_contract.py",
+    "skills/core/evidence-pack/scripts/build_evidence_pack.py",
+    "skills/core/social-persona-segments/scripts/build_social_persona_segments.py",
+    "skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py",
+    "skills/core/opportunity-score-gate/scripts/build_score_gate_result.py",
+    "skills/reasoning/opportunity-execution-blueprint/scripts/build_execution_blueprint.py",
+    "skills/core/opportunity-action-plan/scripts/build_opportunity_action_plan.py",
+    "skills/core/opportunity-reasoning-report/scripts/build_business_brief.py"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/evidence/evidence_pack.json",
+      "sha256": "1e8429966194339ddfa093c66548387c8da4173a64f0aff7494e6b3bacb79ec0"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/social_persona_segments.json",
+      "sha256": "d1a8be6afb536968500c4c67a26a847ac4a043acb81b2b667532259e936dbcf9"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json",
+      "sha256": "e7d77d1d4020d6ac0364824c6bfc2a5d75703ac7f3897fea3b839f1fb215128c"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/score_gate_result.json",
+      "sha256": "c3304ea84d72d7f51e837619b0a6a49fd52ca5fdb3d7310d696a101a0f2284ee"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/blueprints/execution_blueprint.json",
+      "sha256": "d3b03465f1125d39e1e3bddcdc9cbaf6a2d5e0199e22f30bdef913f9c962cdaf"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/opportunity_action_plan.json",
+      "sha256": "29dc34b4e598e05c02495a265ee5acbfe6991f75f40ea24bd6292945bd9cff62"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/business_brief.json",
+      "sha256": "c64ab1467891800008465564dfa9ffe3111b63bc5e4481f2c2f2edcf433c20ae"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_lineage_contract.py -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m py_compile ...",
+      "status": "pass"
+    },
+    {
+      "cmd": "7 TP-P0-1 builders on g1 artifact root",
+      "status": "pass"
+    },
+    {
+      "cmd": "lineage coverage check",
+      "status": "pass"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root ... --fixture-id wig",
+      "status": "diagnostic_overallPass_false"
+    }
+  ],
+  "metrics": {
+    "lineageBlockCoverageRate": {
+      "target": 1.0,
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "runEvalOverallPass": {
+      "target": null,
+      "actual": false,
+      "status": "diagnostic"
+    }
+  },
+  "gaps": [
+    {
+      "id": "gap-l2-overall-pass",
+      "blocking": false,
+      "summary": "run_eval_report overallPass=false; TP-P0-2/3 not implemented yet"
+    },
+    {
+      "id": "gap-business-brief-regression",
+      "blocking": false,
+      "summary": "blockedTodos expected visual gap x2 but rebuilt artifact emits x3"
+    }
+  ],
+  "derivedTaskPackages": [
+    {
+      "taskId": "TP-P0-1a",
+      "title": "business brief blockedTodos visual gap count assertion follow-up",
+      "blocking": false
+    }
+  ]
+}

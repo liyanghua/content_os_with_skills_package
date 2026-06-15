@@ -1,0 +1,108 @@
+{
+  "taskId": "G70-2",
+  "runId": "run-20260615-1047",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/entryway_mat_goal_70_opportunity_3_actions_plan.md#task-g70-2-own-vs-competitor-proof-binder",
+  "startedAt": "2026-06-15T10:13:00+08:00",
+  "completedAt": "2026-06-15T10:47:00+08:00",
+  "changedFiles": [
+    "skills/core/shelf-market-intelligence/scripts/build_shelf_evidence_candidates.py",
+    "skills/shared/contracts/evidence_pack.py",
+    "skills/core/evidence-pack/scripts/build_evidence_pack.py",
+    "skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py",
+    "skills/core/opportunity-reasoning-report/scripts/validate_e2e_business_brief.py",
+    "skills/shared/eval/scripts/build_goal_70_action_audit.py",
+    "tests/test_shelf_evidence_candidates_full_contract.py",
+    "tests/test_evidence_pack_mapping.py",
+    "tests/test_normalized_fact_matrix.py",
+    "tests/test_e2e_business_brief_direct_renderer.py",
+    "tests/test_entryway_goal_70_action_audit.py"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/own_competitor_proof_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_evidence_candidates.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evidence/evidence_pack.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/normalized_fact_matrix.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/insight/insight_findings.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/opportunity_standard_gate.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evaluation/goal_70_action_audit.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/eval/run_eval_report.json"
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_shelf_evidence_candidates_full_contract.py tests/test_evidence_pack_mapping.py tests/test_normalized_fact_matrix.py tests/test_e2e_business_brief_direct_renderer.py tests/test_entryway_goal_70_action_audit.py -q",
+      "status": "passed",
+      "summary": "41 passed"
+    },
+    {
+      "cmd": "python3 skills/core/shelf-market-intelligence/scripts/build_shelf_evidence_candidates.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "candidateCount=2212"
+    },
+    {
+      "cmd": "python3 skills/core/evidence-pack/scripts/build_evidence_pack.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "evidenceBlockCount=2353"
+    },
+    {
+      "cmd": "python3 skills/core/evidence-pack/scripts/build_normalized_fact_matrix.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "reverseEvidenceCount=8"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_vector_optimizer.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "overallPass=True validated=1"
+    },
+    {
+      "cmd": "python3 skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "actionReadyOpportunityRate=1.0"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_standard_gate.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "standard gate rebuilt"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-report/scripts/validate_e2e_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed",
+      "summary": "ok: e2e business brief valid"
+    },
+    {
+      "cmd": "python3 skills/shared/eval/scripts/build_goal_70_action_audit.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "expected_failed",
+      "summary": "formal opportunity metrics passed; action specificity metrics failed"
+    },
+    {
+      "cmd": "python3 skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --fixture-id entryway_mat_201829521",
+      "status": "passed_with_overall_false",
+      "summary": "overallPass=False; actionExecutability remains below target"
+    }
+  ],
+  "metrics": {
+    "ownGoodsCount": {"target": ">= 1", "actual": 2, "status": "passed"},
+    "proofGapCount": {"target": ">= 1", "actual": 8, "status": "passed"},
+    "reverseEvidenceCount": {"target": "> 0", "actual": 8, "status": "passed"},
+    "supplyCarryGap": {"target": "pass", "actual": "pass", "status": "passed"},
+    "formalOpportunityCount": {"target": ">= 1", "actual": 10, "status": "passed"},
+    "maxFormalOpportunityScore": {"target": "> 70", "actual": 100.0, "status": "passed"},
+    "businessBriefVisibleOpportunityCount": {"target": ">= 1", "actual": 10, "status": "passed"},
+    "visibleActionCardsWithSpecificCauseAnalysis": {"target": ">= 3", "actual": 1, "status": "failed"},
+    "actionSpecificityRate": {"target": ">= 0.85", "actual": 0.3333, "status": "failed"},
+    "actionEvidenceOverlapRate": {"target": "<= 0.10", "actual": 0.6667, "status": "failed"},
+    "oldCategoryTermLeakageCount": {"target": "== 0", "actual": 0, "status": "passed"}
+  },
+  "gaps": [
+    "Action-specific cause analysis remains 1/3.",
+    "actionSpecificityRate remains 0.3333.",
+    "actionEvidenceOverlapRate remains 0.6667.",
+    "L2 briefQuality still reads legacy brief structure."
+  ],
+  "derivedTaskPackages": [
+    "G70-5a",
+    "G70-5b",
+    "G70-6a"
+  ]
+}

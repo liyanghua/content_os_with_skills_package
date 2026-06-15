@@ -26,7 +26,10 @@
     {"alias": "polishedReasoningCardHtml", "relativePath": "opportunity/reasoning_card_report_polished.html", "format": "html", "description": "optional polish output; produced only by polish script"},
     {"alias": "businessBriefJson", "relativePath": "opportunity/business_brief.json", "format": "json", "schemaRef": "shared/schemas.md#BusinessBriefReport", "description": "业务皮 source of truth；只保留业务字段和必要 sourceRefs"},
     {"alias": "businessBriefMd", "relativePath": "opportunity/business_brief.md", "format": "markdown", "description": "面向运营总监的商机洞察业务简报，展示结论、趋势、机会详情、动作卡、待补材料和评级依据"},
-    {"alias": "businessBriefHtml", "relativePath": "opportunity/business_brief.html", "format": "html", "description": "业务皮 HTML 渲染版，与 md 同源同章节"}
+    {"alias": "businessBriefHtml", "relativePath": "opportunity/business_brief.html", "format": "html", "description": "业务皮 HTML 渲染版，与 md 同源同章节"},
+    {"alias": "opportunityInsightReportJson", "relativePath": "opportunity/opportunity_insight_report.json", "format": "json"},
+    {"alias": "opportunityInsightReportMd", "relativePath": "opportunity/opportunity_insight_report.md", "format": "markdown"},
+    {"alias": "opportunityInsightReportHtml", "relativePath": "opportunity/opportunity_insight_report.html", "format": "html"}
   ],
   "scripts": [
     {"name": "build", "entry": "scripts/build_opportunity_reasoning_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
@@ -34,7 +37,11 @@
     {"name": "polish", "entry": "scripts/polish_opportunity_reasoning_report.py", "args": ["--artifact-root", "{artifactRoot}", "--provider", "none"], "blocking": false, "timeoutSec": 30},
     {"name": "validate-polished", "entry": "scripts/validate_polished_opportunity_reasoning_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10},
     {"name": "build-business-brief", "entry": "scripts/build_business_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 15},
-    {"name": "validate-business-brief", "entry": "scripts/validate_business_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10}
+    {"name": "validate-business-brief", "entry": "scripts/validate_business_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10},
+    {"name": "build-opportunity-insight-report", "entry": "scripts/build_opportunity_insight_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 15},
+    {"name": "validate-opportunity-insight-report", "entry": "scripts/validate_opportunity_insight_report.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10},
+    {"name": "build-e2e-business-brief", "entry": "scripts/build_e2e_business_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 15},
+    {"name": "validate-e2e-business-brief", "entry": "scripts/validate_e2e_business_brief.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": false, "timeoutSec": 10}
   ],
   "consumes": [
     {"contract": "CandidateOpportunityCards", "optional": false, "source": "insight-report"},

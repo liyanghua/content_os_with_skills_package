@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "0.1.0",
+  "artifactType": "card_reasoning_quality_report",
+  "createdAt": "2026-06-15T01:35:34.747925+00:00",
+  "inputRefs": {
+    "evidencePackRef": "evidence/evidence_pack.json",
+    "normalizedFactMatrixRef": "insight/normalized_fact_matrix.json",
+    "insightFindingsRef": "insight/insight_findings.json",
+    "opportunityStandardGateRef": "opportunity/opportunity_standard_gate.json",
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json",
+    "actionQualityReportRef": "opportunity/action_quality_report.json",
+    "businessBriefRef": "opportunity/business_brief.json",
+    "categoryProfileRef": "strategy/category_profile.json"
+  },
+  "metrics": {
+    "cardTraceCoverageRate": 1.0,
+    "rawTraceCoverageRate": 1.0,
+    "wikiRuleCoverageRate": 1.0,
+    "unsupportedClaimCount": 0,
+    "proxyMisuseViolationCount": 0,
+    "forbiddenEdgeCount": 0,
+    "knowhowAsEvidenceViolationCount": 0,
+    "categoryRuleLeakageCount": 0,
+    "actionEvidenceOverlapRate": 0.6667
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "874e5d953762de0552465ad7f4ab5fd94ec21584fd2f53b880c6767c26360be6",
+        "generatedAt": "2026-06-15T01:31:56.093872+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/normalized_fact_matrix.json",
+        "sha256": "2b7c84c7f502f149e2a7d616896ed6a7a00b557209b0bd831b1b78325f62896f",
+        "generatedAt": "2026-06-15T01:32:11.832501+00:00",
+        "artifactType": "normalized_fact_matrix"
+      },
+      {
+        "path": "insight/insight_findings.json",
+        "sha256": "48935f72486c512e2806744430116911aebc805486b77e4976183ef1e33f2b49",
+        "generatedAt": "2026-06-15T01:34:43.513716+00:00",
+        "artifactType": "insight_findings"
+      },
+      {
+        "path": "opportunity/opportunity_standard_gate.json",
+        "sha256": "21c6ee253cb5954d9788088ecc3441468a416ce00b97bd3f131b864612ec2ac4",
+        "generatedAt": "2026-06-15T01:35:08.710082+00:00",
+        "artifactType": "opportunity_standard_gate"
+      },
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "eb0fc08b1d63a8bc1c24b81edcea8c07f4c2232e8b432eb97dd1f5ccadba9070",
+        "generatedAt": "2026-06-15T01:34:57.259559+00:00",
+        "artifactType": "action_candidate_matrix"
+      },
+      {
+        "path": "opportunity/action_quality_report.json",
+        "sha256": "1ff3fd967c931753b6ceeb6ec3c8b7cf8edfa4353b3df53a1af1b0851b722acb",
+        "generatedAt": "2026-06-15T01:34:57.260583+00:00",
+        "artifactType": "action_quality_report"
+      },
+      {
+        "path": "opportunity/business_brief.json",
+        "sha256": "a56e805835d741e5d1552e4ab07bcef357cee5026c383932ebd5376bf4641227",
+        "generatedAt": "2026-06-15T01:35:25.974505+00:00",
+        "artifactType": "business_brief"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      }
+    ]
+  }
+}

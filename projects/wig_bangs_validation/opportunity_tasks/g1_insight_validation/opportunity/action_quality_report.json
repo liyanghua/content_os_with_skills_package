@@ -1,0 +1,755 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "g1_insight_validation",
+  "skillName": "action-evaluation",
+  "createdAt": "2026-06-11T12:47:48.264537+00:00",
+  "phase": "TP-P2-3-action-quality-report",
+  "inputRefs": {
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json"
+  },
+  "summary": {
+    "actionCandidateCount": 15,
+    "visibleActionCardCount": 15,
+    "distinctOpportunityCount": 5,
+    "actionReadyOpportunityCount": 5,
+    "readinessFinalized": true
+  },
+  "metrics": {
+    "actionReadyOpportunityRate": 1.0,
+    "actionSpecificityRate": 0.7333,
+    "targetObjectSpecificityRate": 1.0,
+    "validationMetricCoverageRate": 1.0,
+    "missingDataExplicitRate": 0.0,
+    "reusedRationaleRate": 0.0,
+    "standaloneActionLeakageCount": 0,
+    "actionEvidenceOverlapRate": 0.2667
+  },
+  "metricBreakdown": {
+    "actionReadyOpportunityRate": {
+      "value": 1.0,
+      "numerator": 5,
+      "denominator": 5
+    },
+    "actionSpecificityRate": {
+      "value": 0.7333,
+      "numerator": 11,
+      "denominator": 15
+    },
+    "targetObjectSpecificityRate": {
+      "value": 1.0,
+      "numerator": 15,
+      "denominator": 15
+    },
+    "validationMetricCoverageRate": {
+      "value": 1.0,
+      "numerator": 15,
+      "denominator": 15
+    },
+    "missingDataExplicitRate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "reusedRationaleRate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 15
+    },
+    "standaloneActionLeakageCount": {
+      "value": 0,
+      "numerator": 0
+    },
+    "actionEvidenceOverlapRate": {
+      "value": 0.2667,
+      "numerator": 4,
+      "denominator": 15
+    }
+  },
+  "readinessDistribution": {
+    "action_ready": 15,
+    "proof_ready": 0,
+    "data_needed": 0,
+    "blocked": 0
+  },
+  "actions": [
+    {
+      "actionId": "lane_opportunity_purchase_entry::link_fission",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::link_fission",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "7ab8eeb638533f4716640db5c2667555501a7b0793bead948989118dbf75c4dc",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "title_optimizer",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::title_optimizer",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备",
+        "动作专属证据与机会依据存在重叠，需要补动作专属证明"
+      ],
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "actionEvidenceOverlapRefs": [
+        "ev_00003",
+        "ev_00004",
+        "ev_00005",
+        "ev_00006",
+        "ev_00007",
+        "ev_00008",
+        "ev_00009",
+        "ev_00010"
+      ],
+      "actionRationaleHash": "1b06fcb229378347cafbef30110152e36eb313f51b6ff5b7fd9cef367a5d6b59",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "validationMetric": {
+        "intent": "点击率、搜索进店率、加购率、咨询率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::content_script",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:purchase_entry|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:内容种草后找不到明确购买入口_色号或可下单款式|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "content_script",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::content_script",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备",
+        "动作专属证据与机会依据存在重叠，需要补动作专属证明"
+      ],
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "actionEvidenceOverlapRefs": [
+        "ev_00003",
+        "ev_00004",
+        "ev_00005",
+        "ev_00006",
+        "ev_00007",
+        "ev_00008",
+        "ev_00009",
+        "ev_00010"
+      ],
+      "actionRationaleHash": "cf52b2b55fef84e31437eefdcee86ba538e095884aa3f3e205fa9c0f39fb4a03",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "validationMetric": {
+        "intent": "完播率、互动率、评论购买询问、链接点击率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_price_barrier::title_optimizer",
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "actionType": "title_optimizer",
+      "sourceActionIntentRef": "lane_opportunity_price_barrier::title_optimizer",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备",
+        "动作专属证据与机会依据存在重叠，需要补动作专属证明"
+      ],
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "actionEvidenceOverlapRefs": [
+        "ev_00003",
+        "ev_00004",
+        "ev_00005",
+        "ev_00006",
+        "ev_00007",
+        "ev_00008",
+        "ev_00009",
+        "ev_00010"
+      ],
+      "actionRationaleHash": "f61c7f50653002478f9f4c1eeb628e053154fee80846de2b71a3ea95bd37e629",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "validationMetric": {
+        "intent": "点击率、搜索进店率、加购率、咨询率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_price_barrier::link_fission",
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_price_barrier::link_fission",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "dfb163c88e62908900b7ca1c72469dcb4114062e7a2f8df784bbf913426f20bb",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_price_barrier::detail_page_builder",
+      "opportunityId": "lane_opportunity_price_barrier",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:price_barrier|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:有购买意愿但对价格_平替和成交理由有顾虑|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:unknown",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "lane_opportunity_price_barrier::detail_page_builder",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "d15dbaa25c505969cf55867cb89556c104824dd4234fd57f1700a23e1bd57e56",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_naturalness_quality::main_image_spec",
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "main_image_spec",
+      "sourceActionIntentRef": "lane_opportunity_naturalness_quality::main_image_spec",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "69c7d33e798e6e62619339adcc32b55ddef576f22f690f258278eccc8528135f",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有主图/素材",
+        "竞品主图/买家秀/前后对比样本",
+        "视觉相关咨询和评价"
+      ],
+      "analysisNeeded": [
+        "拆解假发感/厚重/自然度顾虑对应的视觉证明",
+        "对比自有和竞品主图证明强度"
+      ],
+      "validationMetric": {
+        "intent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_naturalness_quality::detail_page_builder",
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "lane_opportunity_naturalness_quality::detail_page_builder",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "8447b52b9589227220bf356434d948be27c0e087da3e33eb4c2bce7df9cf0717",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_naturalness_quality::content_script",
+      "opportunityId": "lane_opportunity_naturalness_quality",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:naturalness_quality|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:担心到手厚重_不自然_色差_闷油或佩戴不稳|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "content_script",
+      "sourceActionIntentRef": "lane_opportunity_naturalness_quality::content_script",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备",
+        "动作专属证据与机会依据存在重叠，需要补动作专属证明"
+      ],
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "actionEvidenceOverlapRefs": [
+        "ev_00003",
+        "ev_00004",
+        "ev_00005",
+        "ev_00006",
+        "ev_00007",
+        "ev_00008",
+        "ev_00009",
+        "ev_00010"
+      ],
+      "actionRationaleHash": "ce8295125accb0ac76d6dd85cde44470c3febd120fec48171d55dcff35751f64",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "validationMetric": {
+        "intent": "完播率、互动率、评论购买询问、链接点击率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_hair_problem::main_image_spec",
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "main_image_spec",
+      "sourceActionIntentRef": "lane_opportunity_hair_problem::main_image_spec",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "85e2592b1d1da084110bdbb65a18ed2775a3348cd5d69975ec81e484f0a5589f",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有主图/素材",
+        "竞品主图/买家秀/前后对比样本",
+        "视觉相关咨询和评价"
+      ],
+      "analysisNeeded": [
+        "拆解假发感/厚重/自然度顾虑对应的视觉证明",
+        "对比自有和竞品主图证明强度"
+      ],
+      "validationMetric": {
+        "intent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_hair_problem::detail_page_builder",
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "lane_opportunity_hair_problem::detail_page_builder",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "cf6d6a9c9c15225f098c8421a92dae833d3821ac1a61663cf16545a33c7beec2",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_hair_problem::link_fission",
+      "opportunityId": "lane_opportunity_hair_problem",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:hair_problem|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:需要修饰发际线_头顶发缝_发量少或白发遮盖问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:visual_proof_gap|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_hair_problem::link_fission",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "3ec0472bb80da4b248711566120cf7adc2b502e923bd91d452922c25580a8950",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "opportunity_001::modify_product",
+      "opportunityId": "opportunity_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "actionType": "modify_product",
+      "sourceActionIntentRef": "opportunity_001::modify_product",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "d7b26d3e8eb73ebf3e8cb84b1416dcd8cd431943ada4e2a2e9db2b6c6e3667e9",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "可改自有 SKU",
+        "评价、退款、客服咨询原因",
+        "竞品结构和自有高销款参照"
+      ],
+      "analysisNeeded": [
+        "定位自有承接弱项",
+        "对比改前改后退款、差评、咨询原因"
+      ],
+      "validationMetric": {
+        "intent": "转化率、退款率、差评原因、客服咨询原因、复购/加购",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "评价/退款/客服弱项未定位前不放大；改后弱项不下降时停止",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "opportunity_001::detail_page_builder",
+      "opportunityId": "opportunity_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "actionType": "detail_page_builder",
+      "sourceActionIntentRef": "opportunity_001::detail_page_builder",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "77d66de691ac62509b0c5f3fe133e69a5e613b7010039e081acd231016a3a7e2",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有详情页 9 图拆解",
+        "竞品详情页 9 图/9 模块拆解",
+        "评价、退款、客服咨询原因"
+      ],
+      "analysisNeeded": [
+        "拆解自有/竞品详情页证明顺序",
+        "定位购买顾虑在详情页中的缺口"
+      ],
+      "validationMetric": {
+        "intent": "详情页停留、加购率、成交率、客服疑问下降、退款原因变化",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "9 图拆解补齐后成交和疑问无改善，或退款原因未下降时降级",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "opportunity_001::main_image_spec",
+      "opportunityId": "opportunity_001",
+      "opportunityIdentityKey": "categoryId:50023285|demandClusterId:high_scalp_white_hair|audienceLaneKey:hair_volume_anxiety_users|scenarioLaneKey:purchase_entry_scene|hairProblemLaneKey:hair_parting_scalp_issue|painJobFingerprint:找不到合适款式或购买入口_需要遮白发但不想牺牲自然感_需要修饰发缝_发量问题|craftOrStyleLaneKey:thin_invisible_edge_craft|competitionGapType:price_gap|ownCoverageState:fully_covered",
+      "actionType": "main_image_spec",
+      "sourceActionIntentRef": "opportunity_001::main_image_spec",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "fe0dfda306fc4c5157d865a1407a2f69fd9eef46b9fabbb0d90ac2aa5a9da994",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有主图/素材",
+        "竞品主图/买家秀/前后对比样本",
+        "视觉相关咨询和评价"
+      ],
+      "analysisNeeded": [
+        "拆解假发感/厚重/自然度顾虑对应的视觉证明",
+        "对比自有和竞品主图证明强度"
+      ],
+      "validationMetric": {
+        "intent": "首图点击率、收藏率、加购率、视觉相关咨询占比",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "补图后点击和加购无改善，或用户仍集中质疑真实性时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    }
+  ],
+  "diagnostics": {
+    "overlapActions": [
+      {
+        "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+        "actionType": "title_optimizer",
+        "overlapRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "recommendedFix": "补动作专属证据，避免用机会依据替代动作依据"
+      },
+      {
+        "actionId": "lane_opportunity_purchase_entry::content_script",
+        "actionType": "content_script",
+        "overlapRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "recommendedFix": "补动作专属证据，避免用机会依据替代动作依据"
+      },
+      {
+        "actionId": "lane_opportunity_price_barrier::title_optimizer",
+        "actionType": "title_optimizer",
+        "overlapRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "recommendedFix": "补动作专属证据，避免用机会依据替代动作依据"
+      },
+      {
+        "actionId": "lane_opportunity_naturalness_quality::content_script",
+        "actionType": "content_script",
+        "overlapRefs": [
+          "ev_00003",
+          "ev_00004",
+          "ev_00005",
+          "ev_00006",
+          "ev_00007",
+          "ev_00008",
+          "ev_00009",
+          "ev_00010"
+        ],
+        "recommendedFix": "补动作专属证据，避免用机会依据替代动作依据"
+      }
+    ],
+    "reusedRationaleGroups": [],
+    "standaloneActions": [],
+    "dataNeededActions": []
+  },
+  "quality": {
+    "overallPass": true,
+    "issues": [],
+    "warnings": [
+      "Business brief consumption is deferred to TP-P2-5."
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "c5235b48539d7542138b7d552d0f002fd4b7660e1bbdd0dd6359eb4fd56e7951",
+        "generatedAt": "2026-06-11T12:47:48.263393+00:00",
+        "artifactType": "action_candidate_matrix"
+      }
+    ]
+  }
+}

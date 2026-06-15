@@ -1,0 +1,97 @@
+{
+  "taskId": "G70-0",
+  "runId": "run-20260615-1002",
+  "status": "passed",
+  "roadmapRef": "docs/specs/entryway_mat_goal_70_opportunity_3_actions_plan.md#task-g70-0-baseline-goal-audit-and-canonical-metric-probe",
+  "startedAt": "2026-06-15T10:00:00+08:00",
+  "completedAt": "2026-06-15T10:02:00+08:00",
+  "changedFiles": [
+    "skills/shared/eval/scripts/build_goal_70_action_audit.py",
+    "tests/test_entryway_goal_70_action_audit.py"
+  ],
+  "generatedArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evaluation/goal_70_action_audit.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/evaluation/goal_70_action_audit.md"
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_entryway_goal_70_action_audit.py -q",
+      "exitCode": 0,
+      "summary": "3 passed in 0.02s"
+    },
+    {
+      "cmd": "python3 skills/shared/eval/scripts/build_goal_70_action_audit.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "exitCode": 1,
+      "summary": "Expected baseline failure; audit outputs generated."
+    }
+  ],
+  "metrics": {
+    "formalOpportunityCount": {
+      "target": ">= 1",
+      "actual": 0,
+      "status": "failed"
+    },
+    "maxFormalOpportunityScore": {
+      "target": "> 70",
+      "actual": 0,
+      "status": "failed"
+    },
+    "businessBriefVisibleOpportunityCount": {
+      "target": ">= 1",
+      "actual": 0,
+      "status": "failed"
+    },
+    "visibleActionCardCount": {
+      "target": ">= 3",
+      "actual": 3,
+      "status": "passed"
+    },
+    "visibleActionCardsWithSpecificCauseAnalysis": {
+      "target": ">= 3",
+      "actual": 1,
+      "status": "failed"
+    },
+    "actionSpecificityRate": {
+      "target": ">= 0.85",
+      "actual": 0.3333,
+      "status": "failed"
+    },
+    "actionEvidenceOverlapRate": {
+      "target": "<= 0.10",
+      "actual": 0.6667,
+      "status": "failed"
+    },
+    "targetObjectSpecificityRate": {
+      "target": "== 1.0",
+      "actual": 1.0,
+      "status": "passed"
+    },
+    "validationMetricCoverageRate": {
+      "target": "== 1.0",
+      "actual": 1.0,
+      "status": "passed"
+    },
+    "oldCategoryOpportunityLeakageCount": {
+      "target": "== 0",
+      "actual": 0,
+      "status": "passed"
+    },
+    "oldCategoryTermLeakageCount": {
+      "target": "== 0",
+      "actual": 0,
+      "status": "passed"
+    }
+  },
+  "gaps": [
+    "formalOpportunityCount below target",
+    "maxFormalOpportunityScore below target",
+    "businessBriefVisibleOpportunityCount below target",
+    "visibleActionCardsWithSpecificCauseAnalysis below target",
+    "actionSpecificityRate below target",
+    "actionEvidenceOverlapRate above target"
+  ],
+  "derivedTaskPackages": [
+    "G70-1",
+    "G70-5"
+  ]
+}

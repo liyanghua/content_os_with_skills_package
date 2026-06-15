@@ -1,0 +1,10 @@
+profile: ContentOSExpertGuidance
+rules:
+  - 先判断 evidence proofPower，再判断业务含义。
+  - proxy/context 不得升级为 direct demand。
+  - 人群画像只支持 audience/scenario/context。
+  - 关键词和货架指标只能作为 proxy。
+  - 机会卡先判断 identityKey 和 lane 差异，再判断标题表达。
+  - 动作卡必须区分机会依据和动作专属依据。
+  - know-how 只能生成 proof requirement、ruleApplied、missingProofTask。
+  - 缺证据时输出 data gap，不补写事实。

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "social-persona-segments",
+  "artifactType": "audience_persona_groups",
+  "createdAt": "2026-06-15T03:19:59.474922+00:00",
+  "sourcePlatform": "xhs",
+  "inputRefs": {
+    "rawDataManifestRef": "collection/raw_data_manifest.json",
+    "socialPersonaSegmentsCleanRef": "insight/social_persona_segments_clean.json",
+    "socialPersonaRelevanceReportRef": "insight/social_persona_relevance_report.json",
+    "categoryProfileRef": "strategy/category_profile.json",
+    "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json"
+  },
+  "category": {
+    "categoryName": "入户地垫",
+    "categoryId": "201829521"
+  },
+  "groupingPolicy": {
+    "method": "deterministic_term_rules",
+    "evidenceBoundary": "audience/context only; not direct demand proof",
+    "ruleCount": 5
+  },
+  "groups": [],
+  "quality": {
+    "audiencePersonaGroupCount": 0,
+    "personaGroupEvidenceCoverageRate": 0.0,
+    "personaGroupAttributeCoverage": {
+      "gender": 0.0,
+      "ageTags": 0.0,
+      "regions": 0.0
+    },
+    "dominantPersonaGroupCoverageRate": 0,
+    "oldCategoryPersonaLeakageCount": 0,
+    "personaGroupDemandStrengthLeakageCount": 0,
+    "rawProfileCount": 75,
+    "categoryRelevantHistoryNoteCount": 351,
+    "dataGaps": [
+      "audience_persona_group_rules_no_match"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "collection/raw_data_manifest.json",
+        "sha256": "63485a6a48ac5fad51a87b717dd68944108e1dc61c88e58cc3b4d214e5169b85",
+        "generatedAt": "2026-06-14T05:35:05.587329+00:00",
+        "artifactType": "raw_data_manifest"
+      },
+      {
+        "path": "insight/social_persona_segments_clean.json",
+        "sha256": "d05bacf3c6d856a99ca546f09f7a054a6b150ed3548a728af6fd89a189614824",
+        "generatedAt": "2026-06-15T03:19:35.415264+00:00",
+        "artifactType": "social_persona_segments_clean"
+      },
+      {
+        "path": "insight/social_persona_relevance_report.json",
+        "sha256": "619a9b671dafd9b65d39890d374c430c5e5ea09ff78e8cc356afb24f796a29d8",
+        "generatedAt": "2026-06-15T03:19:35.415599+00:00",
+        "artifactType": "social_persona_relevance_report"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "7078f038713e91599610db221066722e837b60b6f86582b36a0ca3e957240b35",
+        "generatedAt": "2026-06-12T06:42:30.673949+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/lane_taxonomy_resolved.json",
+        "sha256": "80fd9601e2d4f17fa869f4c922b6cb82d411c60a19f94a8cc94a4c344011151d",
+        "generatedAt": "2026-06-15T02:38:48.832739+00:00",
+        "artifactType": "lane_taxonomy_resolved"
+      }
+    ]
+  }
+}

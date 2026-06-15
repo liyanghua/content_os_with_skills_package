@@ -1,0 +1,121 @@
+{
+  "taskId": "TP-P2-2",
+  "runId": "run-20260611-1202",
+  "status": "passed",
+  "roadmapRef": "docs/specs/implementation_roadmap_p0_p1_p2.md#TP-P2-2",
+  "startedAt": "2026-06-11T12:02:00+08:00",
+  "completedAt": "2026-06-11T12:02:00+08:00",
+  "changedFiles": [
+    {
+      "path": "skills/reasoning/action-evaluation/scripts/build_action_evaluation.py",
+      "sha256": "b99986dfb5a9caf5edf91e2f07c77602975ce0df322850528c61aea523b9826d"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/scripts/validate_action_evaluation.py",
+      "sha256": "af8fcf60aff523c5d4bb6e3afdf65e74a05b29b83444f8dae2b0ddf85508bd6a"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/skill_manifest.json",
+      "sha256": "5f0680f315d762cbe831af64b056828071c67ec5e6d27be4240b7639d78b0716"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/SKILL.md",
+      "sha256": "309d7ae9d2d49cf5965388f3d6d483a5673e9209776a72369dc5c847a0ee83f5"
+    },
+    {
+      "path": "skills/reasoning/action-evaluation/openclaw.yaml",
+      "sha256": "31eb88ddbf236509f37d5af6de6a17eb39bd17d2dcb07699d5113ba6301afe91"
+    },
+    {
+      "path": "skills/shared/schemas.md",
+      "sha256": "76b78a0d06988df10e014973c82dfff50dabf8be5f075023d758b966afb9cf49"
+    },
+    {
+      "path": "tests/test_action_evaluation_skill_contract.py",
+      "sha256": "274a0e9b9951b224b33cbcdaa766024703b234945dff3f9767f2fdade38e8bc3"
+    }
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_candidate_matrix.json",
+      "sha256": "73f75e9754f7b26d4183d62503820c134c1555944e6d1cb4162753266864b263"
+    },
+    {
+      "path": "projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_evaluation_status.json",
+      "sha256": "ba58d847e4bc93aeddacfc519c8d95616817eac0f9d5b9dff4ae5e75f74f9fa5"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_action_evaluation_skill_contract.py -q",
+      "result": "4 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/build_action_evaluation.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "result": "passed; actionEvidenceBundleCompleteRate=1.0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/reasoning/action-evaluation/scripts/validate_action_evaluation.py --artifact-root projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation",
+      "result": "overallPass=True phase=TP-P2-2-action-candidate-matrix actionEvidenceBundleCompleteRate=1.0"
+    },
+    {
+      "cmd": "jq '[.actions[].actionEvidenceBundle | (.opportunityEvidenceRefs|length>0) and (.actionSpecificEvidenceRefs|length>0)] | (map(select(.))|length) / length' projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/opportunity/action_candidate_matrix.json",
+      "result": "1"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python -m pytest tests/test_action_evaluation_skill_contract.py tests/test_opportunity_vector_optimizer.py tests/test_opportunity_l2_business_quality_eval.py tests/test_insight_findings.py tests/test_normalized_fact_matrix.py -q",
+      "result": "23 passed"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/validate_skill_manifests.py",
+      "result": "ok: 43 manifests validated"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/hermes_loader.py --check",
+      "result": "ok (check); drift=0"
+    },
+    {
+      "cmd": "content-os/.venv/bin/python skills/adapters/openclaw_loader.py --check",
+      "result": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "actionEvidenceBundleCompleteRate": {
+      "target": 0.9,
+      "actual": 1.0,
+      "status": "passed"
+    },
+    "validatedOpportunityCount": {
+      "target": "informational",
+      "actual": 5,
+      "status": "recorded"
+    },
+    "actionIntentCount": {
+      "target": "informational",
+      "actual": 15,
+      "status": "recorded"
+    },
+    "actionCandidateCount": {
+      "target": "informational",
+      "actual": 15,
+      "status": "recorded"
+    },
+    "readinessFinalized": {
+      "target": false,
+      "actual": false,
+      "status": "passed"
+    }
+  },
+  "gaps": [
+    "Final action readiness is deferred to TP-P2-3.",
+    "Action quality report json/md is deferred to TP-P2-3.",
+    "4/15 action candidates have overlap between opportunityEvidenceRefs and actionSpecificEvidenceRefs; add action-specific evidence separation diagnostics.",
+    "Business brief consumption is deferred to TP-P2-5."
+  ],
+  "derivedTaskPackages": [
+    "TP-P2-3",
+    "TP-P2-3a-object-labeling",
+    "TP-P2-3b-detail-page-proof-depth",
+    "TP-P2-3c-action-specific-evidence-separation"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "taskId": "shelf_entryway_mat_201829521_e2e2_20260612",
+  "skillName": "shelf-market-intelligence",
+  "createdAt": "2026-06-12T14:39:00+08:00",
+  "tenantProfile": {
+    "tenantId": "572130",
+    "userId": "1983420822379380738",
+    "enterpriseName": "hidden"
+  },
+  "source": {
+    "baseUrl": "http://122.227.49.54:30404/openApi/api/1958050182385065986/5/data/"
+  },
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "parentCategory": "家居饰品",
+    "keywordSeeds": [
+      "入户地垫",
+      "防滑地垫",
+      "吸水地垫",
+      "门口地垫"
+    ],
+    "ownBrandNames": [],
+    "ownShopIds": []
+  },
+  "dateRange": {
+    "businessDate": "2026-05-01",
+    "monthStartDate": "2026-05-01",
+    "monthEndDate": "2026-05-01",
+    "weekStartDate": "2026-06-01",
+    "weekEndDate": "2026-06-07",
+    "ownMetricsStartDate": "2026-06-01",
+    "ownMetricsEndDate": "2026-06-08",
+    "dateSelectionReason": "bootstrap_latest_completed_month_and_latest_completed_week_needs_dataapi_validation"
+  },
+  "toolCalls": [
+    {
+      "toolName": "sky_tree.market.monthly_top_goods",
+      "enabled": true,
+      "params": {
+        "cid": "201829521",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/monthly_top_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.monthly_speed_goods",
+      "enabled": true,
+      "params": {
+        "cid": "201829521",
+        "start_date": "2026-05-01",
+        "end_date": "2026-05-01",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/monthly_speed_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.weekly_top_goods",
+      "enabled": true,
+      "params": {
+        "cid": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/weekly_top_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.weekly_speed_goods",
+      "enabled": true,
+      "params": {
+        "cid": "201829521",
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-07",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/weekly_speed_goods.json"
+    },
+    {
+      "toolName": "sky_tree.market.price_band_summary",
+      "enabled": true,
+      "params": {
+        "cid": "201829521",
+        "business_date": "2026-05-01",
+        "is_top300": null,
+        "keywords": ""
+      },
+      "outputPath": "shelf/raw/price_band_summary.json"
+    },
+    {
+      "toolName": "sky_tree.market.industry_keywords_7d",
+      "enabled": true,
+      "params": {
+        "category_id": "201829521",
+        "start_date": "2026-06-08",
+        "end_date": "2026-06-08",
+        "pageNum": 1,
+        "pageSize": 100
+      },
+      "outputPath": "shelf/raw/industry_keywords_7d.json"
+    },
+    {
+      "toolName": "sky_tree.market.price_band_goods",
+      "enabled": true,
+      "params": {
+        "cid": "201829521",
+        "business_date": "2026-05-01",
+        "min_price": "__FROM_PRICE_BAND_SUMMARY__",
+        "max_price": "__FROM_PRICE_BAND_SUMMARY__",
+        "keywords": "__KEYWORD_ITERATION__",
+        "is_top300": null,
+        "pageNum": 1,
+        "pageSize": 50
+      },
+      "outputPath": "shelf/raw/price_band_goods_*.json",
+      "note": "Depends on price_band_summary results. One call per (price_band × keyword) combination."
+    },
+    {
+      "toolName": "sky_tree.self.goods_list",
+      "enabled": false,
+      "params": {
+        "cid": "201829521"
+      },
+      "outputPath": "shelf/raw/own_goods.json",
+      "note": "Disabled until ownBrandNames/ownShopIds/ownGoodsCandidates are reviewed."
+    },
+    {
+      "toolName": "sky_tree.self.goods_metrics_nd",
+      "enabled": false,
+      "params": {
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-08",
+        "goods_id_list": "__FROM_OWN_GOODS_LIST__"
+      },
+      "outputPath": "shelf/raw/own_goods_metrics_nd.json",
+      "note": "Disabled until own_goods is collected."
+    }
+  ],
+  "guardrails": {
+    "noFinalInsight": true,
+    "noOpportunityCard": true,
+    "noScore": true,
+    "preserveRawResponses": true,
+    "dateRangeNeedsReview": true
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "opportunity-evaluation-matrix",
+  "createdAt": "2026-06-14T05:39:27.425984+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "candidateOpportunityCardsRef": "insight/candidate_opportunity_cards.json",
+    "insightReportRef": "insight/insight_report.json",
+    "metricMatrixRef": "metrics/metric_matrix.json",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "evaluationProfile": {
+    "dimensionVersion": "0.1.0",
+    "genericTrackAvailable": true,
+    "clientOverlayAvailable": false
+  },
+  "opportunityEvaluations": [
+    {
+      "opportunityId": "opportunity_001",
+      "baseDimensionFacts": {
+        "demandStrength": {
+          "level": "weak",
+          "numericHint": 0.35,
+          "businessReason": "需求证据不足，不能仅凭视觉或货架信号判断需求成立。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "用户人群待补",
+            "使用场景待补",
+            "痛点/任务待补",
+            "期待结果待补"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "trendStrength": {
+          "level": "weak",
+          "numericHint": 0.4,
+          "businessReason": "趋势证据不足。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "趋势名称待补",
+            "变化方向待补",
+            "生命周期待补",
+            "趋势与需求边界待补"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "contentPotential": {
+          "level": "strong",
+          "numericHint": 0.88,
+          "businessReason": "内容互动指标可支持低成本内容验证。",
+          "supportingFactRefs": [
+            "metric_matrix.contentEngagement"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [],
+          "qualityStatus": "supported"
+        },
+        "visualConsistency": {
+          "level": "weak",
+          "numericHint": 0.42,
+          "businessReason": "视觉证据能证明展示方式和视觉承诺，但不能单独证明真实需求。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "视觉承诺待补",
+            "证明方式待补",
+            "可见元素待补"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "shelfFit": {
+          "level": "weak",
+          "numericHint": 0.38,
+          "businessReason": "货架承接证据不足。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "承接方向待补",
+            "市场承接待补",
+            "真实竞品：待补",
+            "差异化：待补"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "competitionGap": {
+          "level": "weak",
+          "numericHint": 0.45,
+          "businessReason": "真实竞品与差异化信息需要纳入后续验证。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少真实竞品对比证据。"
+          ],
+          "qualityStatus": "needs_evidence"
+        },
+        "dataQuality": {
+          "level": "weak",
+          "numericHint": 0.45,
+          "businessReason": "综合报告质量与指标矩阵质量决定该机会是否适合进入评分。",
+          "supportingFactRefs": [
+            "insight_report.qualityEval",
+            "metric_matrix.qualityEval"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少企业身份配置，真实竞品指标需要复核。"
+          ],
+          "qualityStatus": "needs_review"
+        },
+        "executionFeasibility": {
+          "level": "medium",
+          "numericHint": 0.67,
+          "businessReason": "候选机会已有初步验证路径，可进入 score-gate 排序。",
+          "supportingFactRefs": [
+            "actionPath:content_validation",
+            "actionPath:shelf_repair",
+            "actionPath:new_product_validation"
+          ],
+          "supportingEvidenceIds": [],
+          "gaps": [],
+          "qualityStatus": "supported"
+        }
+      },
+      "clientOverlayDimensionFacts": {
+        "clientPolicyFit": {
+          "level": "unavailable",
+          "numericHint": 0.5,
+          "businessReason": "未提供客户策略，保持通用品类判断。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [],
+          "qualityStatus": "unavailable"
+        },
+        "ownProductFit": {
+          "level": "unknown",
+          "numericHint": 0.5,
+          "businessReason": "未发现可用自有商品指标，暂不判断企业承接能力。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少自有商品目录或经营指标。"
+          ],
+          "qualityStatus": "unknown"
+        },
+        "enterpriseCapabilityFit": {
+          "level": "unknown",
+          "numericHint": 0.5,
+          "businessReason": "本轮未读取企业能力画像，执行能力仅能按验证假设处理。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少 enterprise capability/constraint/evidence 输入。"
+          ],
+          "qualityStatus": "unknown"
+        },
+        "constraintRisk": {
+          "level": "medium",
+          "numericHint": 0.5,
+          "businessReason": "未发现明确强约束，但正式执行前仍需复核合规、供应链和素材约束。",
+          "supportingFactRefs": [],
+          "supportingEvidenceIds": [],
+          "gaps": [
+            "缺少企业约束画像。"
+          ],
+          "qualityStatus": "unknown"
+        }
+      },
+      "candidateTriggeredGateFacts": [
+        {
+          "gate": "promiseProofGap",
+          "triggerCandidate": true,
+          "businessReason": "主图、评价、需求或货架证明仍存在缺口。",
+          "sourceFactRefs": [
+            "riskAndGapSummary"
+          ]
+        },
+        {
+          "gate": "noDemandEvidence",
+          "triggerCandidate": true,
+          "businessReason": "候选机会缺少真实需求证据。",
+          "sourceFactRefs": []
+        }
+      ],
+      "evaluationBoundary": "维度事实用于评分输入，不代表最终排序或立项决策。"
+    }
+  ],
+  "qualityEval": {
+    "overallPass": false,
+    "score": 60,
+    "issues": [
+      "opportunity_001: strong contentPotential must cite evidence",
+      "opportunity_001: visual evidence cannot be the only demandStrength support"
+    ],
+    "warnings": []
+  }
+}

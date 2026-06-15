@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P1 Opportunity Cards After TP-P1-6</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #607080;
+      --line: #d8e0e8;
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --accent: #176b87;
+      --ok: #1f7a4d;
+      --warn: #9a5b10;
+      --risk: #9a2d2d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header {
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0 0 8px;
+      letter-spacing: 0;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .metric b {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      letter-spacing: 0;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 8px;
+      color: var(--muted);
+      font-size: 12px;
+      background: #fbfcfd;
+    }
+    .pill.ok { color: var(--ok); border-color: #b9d9c8; background: #f0f8f4; }
+    .pill.warn { color: var(--warn); border-color: #ead2ad; background: #fff8ec; }
+    .pill.risk { color: var(--risk); border-color: #ecc1c1; background: #fff4f4; }
+    .section-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 14px 0 6px;
+      font-weight: 700;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 5px 8px;
+      margin: 0;
+      font-size: 13px;
+    }
+    dt { color: var(--muted); }
+    dd { margin: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-top: 1px solid var(--line);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .foot {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>P1 机会卡可视化列表</h1>
+    <p class="sub">TP-P1-6 后生成。这里只展示 opportunity + action intent，不展示 P2 动作卡。</p>
+  </header>
+
+  <section class="metrics">
+    <div class="metric"><b>5</b><span>validated opportunities</span></div>
+    <div class="metric"><b>1.0</b><span>validatedOpportunityWithCandidateRate</span></div>
+    <div class="metric"><b>1.0</b><span>distinctOpportunityRate</span></div>
+    <div class="metric"><b>0.625</b><span>qualifiedOpportunityRate</span></div>
+    <div class="metric"><b>1</b><span>ownCoverage false opportunity risk</span></div>
+  </section>
+
+  <section class="grid">
+    <article>
+      <h2>购买入口需求：链接</h2>
+      <div class="meta">
+        <span class="pill ok">purchase_entry</span>
+        <span class="pill">score 0.3628</span>
+        <span class="pill warn">needs proof/data</span>
+      </div>
+      <div class="section-title">Lane Summary</div>
+      <dl>
+        <dt>人群</dt><dd>发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群</dd>
+        <dt>场景</dt><dd>抖音评论区购买入口、通勤快速出门、职场、旅行拍照</dd>
+        <dt>发性</dt><dd>发缝/头顶问题、白发问题、脱发/发量少</dd>
+        <dt>工艺</dt><dd>轻薄无边</dd>
+        <dt>风格</dt><dd>自然无感、高颅顶、八字刘海</dd>
+      </dl>
+      <div class="section-title">Action Intents</div>
+      <table><thead><tr><th>动作</th><th>种子状态</th><th>验证指标意图</th></tr></thead><tbody>
+        <tr><td>link_fission</td><td>needs_proof</td><td>链接点击率、加购率、成交率、退款率、咨询关键词</td></tr>
+        <tr><td>title_optimizer</td><td>needs_proof</td><td>点击率、搜索进店率、加购率、咨询率</td></tr>
+        <tr><td>content_script</td><td>needs_data</td><td>完播率、互动率、评论购买询问、链接点击率</td></tr>
+      </tbody></table>
+    </article>
+
+    <article>
+      <h2>价格顾虑：贵</h2>
+      <div class="meta">
+        <span class="pill ok">price_barrier</span>
+        <span class="pill">score 0.3628</span>
+        <span class="pill warn">needs proof/data</span>
+      </div>
+      <div class="section-title">Lane Summary</div>
+      <dl>
+        <dt>人群</dt><dd>发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群</dd>
+        <dt>场景</dt><dd>抖音评论区购买入口、通勤快速出门、职场、旅行拍照</dd>
+        <dt>发性</dt><dd>发缝/头顶问题、白发问题、脱发/发量少</dd>
+        <dt>工艺</dt><dd>轻薄无边</dd>
+        <dt>风格</dt><dd>自然无感、高颅顶、八字刘海</dd>
+      </dl>
+      <div class="section-title">Action Intents</div>
+      <table><thead><tr><th>动作</th><th>种子状态</th><th>验证指标意图</th></tr></thead><tbody>
+        <tr><td>title_optimizer</td><td>needs_proof</td><td>点击率、搜索进店率、加购率、咨询率</td></tr>
+        <tr><td>link_fission</td><td>needs_proof</td><td>链接点击率、加购率、成交率、退款率、咨询关键词</td></tr>
+        <tr><td>detail_page_builder</td><td>needs_data</td><td>详情页停留、加购率、成交率、客服疑问下降、退款原因变化</td></tr>
+      </tbody></table>
+    </article>
+
+    <article>
+      <h2>自然度与到手质量顾虑</h2>
+      <div class="meta">
+        <span class="pill ok">naturalness_quality</span>
+        <span class="pill">score 0.3628</span>
+        <span class="pill warn">needs data</span>
+      </div>
+      <div class="section-title">Lane Summary</div>
+      <dl>
+        <dt>人群</dt><dd>发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群</dd>
+        <dt>场景</dt><dd>抖音评论区购买入口、通勤快速出门、职场、旅行拍照</dd>
+        <dt>发性</dt><dd>发缝/头顶问题、白发问题、脱发/发量少</dd>
+        <dt>工艺</dt><dd>轻薄无边、仿真头皮</dd>
+        <dt>风格</dt><dd>自然无感、高颅顶、八字刘海</dd>
+      </dl>
+      <div class="section-title">Action Intents</div>
+      <table><thead><tr><th>动作</th><th>种子状态</th><th>验证指标意图</th></tr></thead><tbody>
+        <tr><td>main_image_spec</td><td>needs_data</td><td>首图点击率、收藏率、加购率、视觉相关咨询占比</td></tr>
+        <tr><td>detail_page_builder</td><td>needs_data</td><td>详情页停留、加购率、成交率、客服疑问下降、退款原因变化</td></tr>
+        <tr><td>content_script</td><td>needs_data</td><td>完播率、互动率、评论购买询问、链接点击率</td></tr>
+      </tbody></table>
+    </article>
+
+    <article>
+      <h2>发量/发缝/遮白发问题</h2>
+      <div class="meta">
+        <span class="pill ok">hair_problem</span>
+        <span class="pill">score 0.3628</span>
+        <span class="pill warn">needs proof/data</span>
+      </div>
+      <div class="section-title">Lane Summary</div>
+      <dl>
+        <dt>人群</dt><dd>发量焦虑/防脱人群、年轻风格尝鲜人群、遮白发人群</dd>
+        <dt>场景</dt><dd>抖音评论区购买入口、通勤快速出门、职场、旅行拍照</dd>
+        <dt>发性</dt><dd>发缝/头顶问题、脱发/发量少、白发问题</dd>
+        <dt>工艺</dt><dd>轻薄无边</dd>
+        <dt>风格</dt><dd>自然无感、八字刘海、高颅顶</dd>
+      </dl>
+      <div class="section-title">Action Intents</div>
+      <table><thead><tr><th>动作</th><th>种子状态</th><th>验证指标意图</th></tr></thead><tbody>
+        <tr><td>main_image_spec</td><td>needs_data</td><td>首图点击率、收藏率、加购率、视觉相关咨询占比</td></tr>
+        <tr><td>detail_page_builder</td><td>needs_data</td><td>详情页停留、加购率、成交率、客服疑问下降、退款原因变化</td></tr>
+        <tr><td>link_fission</td><td>needs_proof</td><td>链接点击率、加购率、成交率、退款率、咨询关键词</td></tr>
+      </tbody></table>
+    </article>
+
+    <article>
+      <h2>自然轻薄刘海补发片·高颅顶遮白发</h2>
+      <div class="meta">
+        <span class="pill risk">legacy_recall_anchor</span>
+        <span class="pill">score 0.4978</span>
+        <span class="pill risk">own coverage risk</span>
+      </div>
+      <div class="section-title">Lane Summary</div>
+      <dl>
+        <dt>人群</dt><dd>发量焦虑/防脱人群、遮白发人群、年轻风格尝鲜人群</dd>
+        <dt>场景</dt><dd>抖音评论区购买入口、通勤快速出门、职场、旅行拍照</dd>
+        <dt>发性</dt><dd>发缝/头顶问题、脱发/发量少、白发问题</dd>
+        <dt>工艺</dt><dd>轻薄无边、递针手织</dd>
+        <dt>风格</dt><dd>自然无感、空气刘海、高颅顶、八字刘海</dd>
+      </dl>
+      <div class="section-title">Action Intents</div>
+      <table><thead><tr><th>动作</th><th>种子状态</th><th>验证指标意图</th></tr></thead><tbody>
+        <tr><td>modify_product</td><td>needs_proof</td><td>转化率、退款率、差评原因、客服咨询原因、复购/加购</td></tr>
+        <tr><td>detail_page_builder</td><td>needs_proof</td><td>详情页停留、加购率、成交率、客服疑问下降、退款原因变化</td></tr>
+        <tr><td>main_image_spec</td><td>needs_proof</td><td>首图点击率、收藏率、加购率、视觉相关咨询占比</td></tr>
+      </tbody></table>
+    </article>
+  </section>
+
+  <p class="foot">Generated from <code>projects/wig_bangs_validation/opportunity_tasks/g1_insight_validation/insight/opportunity_optimization_result.json</code>. Business brief is intentionally not regenerated in P1.</p>
+</main>
+</body>
+</html>

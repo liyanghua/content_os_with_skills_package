@@ -1,48 +1,85 @@
-<!doctype html><html><head><meta charset="utf-8"><title>机会动作卡 — g1_insight_validation</title><style>:root{color-scheme:light;--ink:#162026;--muted:#65717c;--line:#d9e0e6;--soft:#f7f9fb;--ready:#177245;--blocked:#b42318;--skipped:#725c00;--accent:#2457c5}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:#fff;line-height:1.5}main{max-width:1240px;margin:0 auto;padding:28px 24px 56px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}h1{font-size:28px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:0 0 12px}h3{font-size:15px;margin:22px 0 10px;color:#25313a}p{margin:8px 0}.lead{font-size:15px;color:#38444d;max-width:860px}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.metric{border:1px solid var(--line);background:var(--soft);padding:10px;border-radius:6px}.metric b{display:block;font-size:20px}.metric span{color:var(--muted);font-size:12px}.opportunity-card{border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0 24px;background:#fff}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:12px;background:var(--soft)}table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px}th,td{border:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left}th{background:#f2f5f8;font-weight:600}.handoff-table th:nth-child(1),.handoff-table td:nth-child(1){width:82px}.handoff-table th:nth-child(2),.handoff-table td:nth-child(2){width:92px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f5f8;border:1px solid #e5ebf0;border-radius:4px;padding:1px 4px;font-size:12px}pre{white-space:pre-wrap;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}.status{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}.status.ready{background:#e8f6ef;color:var(--ready)}.status.blocked{background:#fdeceb;color:var(--blocked)}.status.skipped{background:#fff7d6;color:var(--skipped)}.quality{font-weight:700}.quality.supported{color:var(--ready)}.quality.partial{color:#8a5b00}.quality.missing{color:var(--blocked)}.muted{color:var(--muted)}.refs{font-size:12px;color:var(--muted)}.report-link{display:inline-flex;margin-top:10px;color:var(--accent);font-weight:700;text-decoration:none}.gaprefs{margin:0;padding-left:16px}.gaprefs li{margin:0 0 6px}.gaprefs small{display:block;color:var(--muted)}.issues li{margin-bottom:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.next-step{border-left:3px solid var(--accent);padding:8px 12px;background:#f6f8fc;margin:12px 0 14px}details.technical-trace{border:1px dashed var(--line);border-radius:6px;padding:10px;margin-top:14px;background:#fbfcfd}details.technical-trace summary{cursor:pointer;color:var(--muted);font-size:13px}@media(max-width:860px){main{padding:18px 12px}.grid2{grid-template-columns:1fr}table{font-size:12px}}</style></head><body><main><header><h1>机会动作卡 — g1_insight_validation</h1><p class="lead">默认视图只展示业务动作、证据覆盖、阻断原因和下一步；完整技术溯源保留在折叠区。</p><a class="report-link" href="reasoning_card_report.html">查看完整机会推理卡片报告</a><p class="muted">生成时间：2026-06-07T14:22:00.672285+00:00</p><div class="summary"><div class="metric"><b>3</b><span>机会数</span></div><div class="metric"><b>存在执行阻断</b><span>执行链状态</span></div><div class="metric"><b>9</b><span>可执行动作</span></div><div class="metric"><b>10</b><span>需补证据动作</span></div><div class="metric"><b>10</b><span>阻断数</span></div><div class="metric"><b>4</b><span>预警数</span></div></div></header><section class="opportunity-card"><h2>机会 opportunity_001</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：优化现有商品</span><span class="pill">货架承接：是</span><span class="pill">内容种草：是</span><span class="pill">需补证据：5</span></div><div class="next-step"><strong>下一步：</strong>先补齐视觉承诺缺少可验证的证据素材，再推进主图方案。</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality supported">证据充分</span></td><td>信号/指标 1；证据 47；评分事实 1</td></tr><tr><th>趋势变化</th><td><span class="quality supported">证据充分</span></td><td>信号/指标 1；证据 10；评分事实 1</td></tr><tr><th>视觉证明</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 1；证据 9；评分事实 1</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 1；证据 0；评分事实 4</td></tr><tr><th>货架承接</th><td><span class="quality supported">证据充分</span></td><td>信号/指标 1；证据 15；评分事实 1</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>标题与首屏文案</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>标题与首屏文案</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>主图方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：<span class="muted">—</span></td><td><ul class="gaprefs"><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>详情页模块</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>短视频分镜</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>短视频分镜</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>内容脚本</td><td>内容种草</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>链接分流方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化</td><td><ul class="gaprefs"><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li></ul></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>新品验证方案</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化、视觉证明</td><td><ul class="gaprefs"><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li></ul></td></tr></tbody></table><h3>阻断原因</h3><ul class="issues"><li><strong>主图方案</strong>：high-severity gap visual_proof_missing blocks main-image-spec</li><li><strong>短视频分镜</strong>：high-severity gap visual_proof_missing blocks video-storyboard</li><li><strong>短视频分镜</strong>：high-severity gap visual_proof_missing blocks video-storyboard</li></ul><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/score_gate_result.json#rankedOpportunityCards/0</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_001/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
-  "demandSignalId": "ds_001",
-  "visualPromiseId": "vp_001",
-  "shelfFitSignalId": "sf_001"
-}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>opportunity_001__opportunity_001_shelf_side__title-optimizer</code></td><td><code>title-optimizer</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side</code></td><td><pre>{
+<!doctype html><html><head><meta charset="utf-8"><title>机会动作卡 — g1_insight_validation</title><style>:root{color-scheme:light;--ink:#162026;--muted:#65717c;--line:#d9e0e6;--soft:#f7f9fb;--ready:#177245;--blocked:#b42318;--skipped:#725c00;--accent:#2457c5}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:#fff;line-height:1.5}main{max-width:1240px;margin:0 auto;padding:28px 24px 56px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}h1{font-size:28px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:0 0 12px}h3{font-size:15px;margin:22px 0 10px;color:#25313a}p{margin:8px 0}.lead{font-size:15px;color:#38444d;max-width:860px}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.metric{border:1px solid var(--line);background:var(--soft);padding:10px;border-radius:6px}.metric b{display:block;font-size:20px}.metric span{color:var(--muted);font-size:12px}.opportunity-card{border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0 24px;background:#fff}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:12px;background:var(--soft)}table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px}th,td{border:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left}th{background:#f2f5f8;font-weight:600}.handoff-table th:nth-child(1),.handoff-table td:nth-child(1){width:82px}.handoff-table th:nth-child(2),.handoff-table td:nth-child(2){width:92px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f5f8;border:1px solid #e5ebf0;border-radius:4px;padding:1px 4px;font-size:12px}pre{white-space:pre-wrap;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}.status{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}.status.ready{background:#e8f6ef;color:var(--ready)}.status.blocked{background:#fdeceb;color:var(--blocked)}.status.skipped{background:#fff7d6;color:var(--skipped)}.quality{font-weight:700}.quality.supported{color:var(--ready)}.quality.partial{color:#8a5b00}.quality.missing{color:var(--blocked)}.muted{color:var(--muted)}.refs{font-size:12px;color:var(--muted)}.report-link{display:inline-flex;margin-top:10px;color:var(--accent);font-weight:700;text-decoration:none}.gaprefs{margin:0;padding-left:16px}.gaprefs li{margin:0 0 6px}.gaprefs small{display:block;color:var(--muted)}.issues li{margin-bottom:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.next-step{border-left:3px solid var(--accent);padding:8px 12px;background:#f6f8fc;margin:12px 0 14px}details.technical-trace{border:1px dashed var(--line);border-radius:6px;padding:10px;margin-top:14px;background:#fbfcfd}details.technical-trace summary{cursor:pointer;color:var(--muted);font-size:13px}@media(max-width:860px){main{padding:18px 12px}.grid2{grid-template-columns:1fr}table{font-size:12px}}</style></head><body><main><header><h1>机会动作卡 — g1_insight_validation</h1><p class="lead">默认视图只展示业务动作、证据覆盖、阻断原因和下一步；完整技术溯源保留在折叠区。</p><a class="report-link" href="reasoning_card_report.html">查看完整机会推理卡片报告</a><p class="muted">生成时间：2026-06-11T12:48:04.385280+00:00</p><div class="summary"><div class="metric"><b>5</b><span>机会数</span></div><div class="metric"><b>可执行</b><span>执行链状态</span></div><div class="metric"><b>15</b><span>可执行动作</span></div><div class="metric"><b>0</b><span>需补证据动作</span></div><div class="metric"><b>0</b><span>阻断数</span></div><div class="metric"><b>0</b><span>预警数</span></div></div></header><section class="opportunity-card"><h2>机会 opportunity_001</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：action_candidate_matrix</span><span class="pill">货架承接：是</span><span class="pill">内容种草：否</span><span class="pill">需补证据：0</span></div><div class="next-step"><strong>下一步：</strong>可直接进入执行：新品验证方案, 详情页模块, 主图方案</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 58；评分事实 0</td></tr><tr><th>趋势变化</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 0</td></tr><tr><th>视觉证明</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 58；评分事实 0</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 58；评分事实 0</td></tr><tr><th>货架承接</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 58；评分事实 0</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>新品验证方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化、视觉证明</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>详情页模块</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>主图方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：<span class="muted">—</span></td><td><span class="muted">—</span></td></tr></tbody></table><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/score_gate_result.json#rankedOpportunityCards/0</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_001/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
+  "demandSignalId": null,
+  "visualPromiseId": null,
+  "shelfFitSignalId": null
+}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>opportunity_001__opportunity_001_modify_product_1_shelf_side__new-product-validation</code></td><td><code>new-product-validation</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_modify_product_1_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
-    "demand"
+    "demand",
+    "shelf",
+    "metric"
   ],
   "contextDimensions": [
     "trend",
-    "metric"
+    "visual"
   ]
-}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_content_side__title-optimizer</code></td><td><code>title-optimizer</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side</code></td><td><pre>{
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_detail_page_builder_2_shelf_side__detail-page-builder</code></td><td><code>detail-page-builder</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_detail_page_builder_2_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
-    "demand"
+    "demand",
+    "visual",
+    "shelf"
   ],
   "contextDimensions": [
-    "trend",
     "metric"
   ]
-}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_shelf_side__main-image-spec</code></td><td><code>main-image-spec</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side</code></td><td><pre>{
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_main_image_spec_3_shelf_side__main-image-spec</code></td><td><code>main-image-spec</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_main_image_spec_3_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
     "demand",
     "visual",
     "shelf"
   ],
   "contextDimensions": []
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_001__visual_proof_missing__b096b385",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  }
-]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_shelf_side__detail-page-builder</code></td><td><code>detail-page-builder</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side</code></td><td><pre>{
+}</pre></td><td><pre>[]</pre></td></tr></tbody></table></details></section><section class="opportunity-card"><h2>机会 lane_opportunity_purchase_entry</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：action_candidate_matrix</span><span class="pill">货架承接：是</span><span class="pill">内容种草：是</span><span class="pill">需补证据：0</span></div><div class="next-step"><strong>下一步：</strong>可直接进入执行：链接分流方案, 标题与首屏文案, 内容脚本</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 64；评分事实 0</td></tr><tr><th>趋势变化</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 0</td></tr><tr><th>视觉证明</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 64；评分事实 0</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 64；评分事实 0</td></tr><tr><th>货架承接</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 64；评分事实 0</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>链接分流方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>标题与首屏文案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>内容脚本</td><td>内容种草</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><span class="muted">—</span></td></tr></tbody></table><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/action_candidate_matrix.json#actions/0</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_lane_opportunity_purchase_entry/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
+  "demandSignalId": null,
+  "visualPromiseId": null,
+  "shelfFitSignalId": null
+}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>lane_opportunity_purchase_entry__lane_opportunity_purchase_entry_link_fission_1_shelf_side__link-fission-planner</code></td><td><code>link-fission-planner</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_purchase_entry/lane_opportunity_purchase_entry_link_fission_1_shelf_side</code></td><td><pre>{
+  "requiredDimensions": [
+    "demand",
+    "shelf",
+    "metric"
+  ],
+  "contextDimensions": [
+    "trend"
+  ]
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_purchase_entry__lane_opportunity_purchase_entry_title_optimizer_2_shelf_side__title-optimizer</code></td><td><code>title-optimizer</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_purchase_entry/lane_opportunity_purchase_entry_title_optimizer_2_shelf_side</code></td><td><pre>{
+  "requiredDimensions": [
+    "demand"
+  ],
+  "contextDimensions": [
+    "trend",
+    "metric"
+  ]
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_purchase_entry__lane_opportunity_purchase_entry_content_script_3_content_side__content-script</code></td><td><code>content-script</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_purchase_entry/lane_opportunity_purchase_entry_content_script_3_content_side</code></td><td><pre>{
+  "requiredDimensions": [
+    "demand",
+    "visual"
+  ],
+  "contextDimensions": [
+    "trend",
+    "metric"
+  ]
+}</pre></td><td><pre>[]</pre></td></tr></tbody></table></details></section><section class="opportunity-card"><h2>机会 lane_opportunity_price_barrier</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：action_candidate_matrix</span><span class="pill">货架承接：是</span><span class="pill">内容种草：否</span><span class="pill">需补证据：0</span></div><div class="next-step"><strong>下一步：</strong>可直接进入执行：标题与首屏文案, 链接分流方案, 详情页模块</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 76；评分事实 0</td></tr><tr><th>趋势变化</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 0</td></tr><tr><th>视觉证明</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 76；评分事实 0</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 76；评分事实 0</td></tr><tr><th>货架承接</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 76；评分事实 0</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>标题与首屏文案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>链接分流方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>详情页模块</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：关键指标</td><td><span class="muted">—</span></td></tr></tbody></table><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/action_candidate_matrix.json#actions/3</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_lane_opportunity_price_barrier/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
+  "demandSignalId": null,
+  "visualPromiseId": null,
+  "shelfFitSignalId": null
+}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>lane_opportunity_price_barrier__lane_opportunity_price_barrier_title_optimizer_1_shelf_side__title-optimizer</code></td><td><code>title-optimizer</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_price_barrier/lane_opportunity_price_barrier_title_optimizer_1_shelf_side</code></td><td><pre>{
+  "requiredDimensions": [
+    "demand"
+  ],
+  "contextDimensions": [
+    "trend",
+    "metric"
+  ]
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_price_barrier__lane_opportunity_price_barrier_link_fission_2_shelf_side__link-fission-planner</code></td><td><code>link-fission-planner</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_price_barrier/lane_opportunity_price_barrier_link_fission_2_shelf_side</code></td><td><pre>{
+  "requiredDimensions": [
+    "demand",
+    "shelf",
+    "metric"
+  ],
+  "contextDimensions": [
+    "trend"
+  ]
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_price_barrier__lane_opportunity_price_barrier_detail_page_builder_3_shelf_side__detail-page-builder</code></td><td><code>detail-page-builder</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_price_barrier/lane_opportunity_price_barrier_detail_page_builder_3_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
     "demand",
     "visual",
@@ -51,192 +88,27 @@
   "contextDimensions": [
     "metric"
   ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_001__visual_proof_missing__b096b385",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  }
-]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_shelf_side__video-storyboard</code></td><td><code>video-storyboard</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_shelf_side</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "visual"
-  ],
-  "contextDimensions": [
-    "trend",
-    "metric"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_001__visual_proof_missing__b096b385",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  }
-]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_content_side__video-storyboard</code></td><td><code>video-storyboard</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "visual"
-  ],
-  "contextDimensions": [
-    "trend",
-    "metric"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_001__visual_proof_missing__b096b385",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  }
-]</pre></td></tr><tr><td><code>opportunity_001__opportunity_001_content_side__content-script</code></td><td><code>content-script</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001/opportunity_001_content_side</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "visual"
-  ],
-  "contextDimensions": [
-    "trend",
-    "metric"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_001__visual_proof_missing__b096b385",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_001__visual_proof_missing__bb2efc68",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  }
-]</pre></td></tr><tr><td><code>opportunity_001__opportunity_level__link-fission-planner</code></td><td><code>link-fission-planner</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "shelf",
-    "metric"
-  ],
-  "contextDimensions": [
-    "trend"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_001",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_002",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_003",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  }
-]</pre></td></tr><tr><td><code>opportunity_001__opportunity_level__new-product-validation</code></td><td><code>new-product-validation</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_001</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "shelf",
-    "metric"
-  ],
-  "contextDimensions": [
-    "trend",
-    "visual"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_001__demand_evidence_coverage_gap__acd557f4",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_001",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_001__demand_evidence_coverage_gap__f03499f3",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_002",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_001__demand_evidence_coverage_gap__61ef4acf",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_003",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  }
-]</pre></td></tr></tbody></table></details></section><section class="opportunity-card"><h2>机会 opportunity_002</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：优化现有商品</span><span class="pill">货架承接：否</span><span class="pill">内容种草：是</span><span class="pill">需补证据：5</span></div><div class="next-step"><strong>下一步：</strong>先补齐视觉承诺信号未能绑定到候选机会卡证据链，再推进短视频分镜。</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality supported">证据充分</span></td><td>信号/指标 1；证据 47；评分事实 1</td></tr><tr><th>趋势变化</th><td><span class="quality supported">证据充分</span></td><td>信号/指标 1；证据 10；评分事实 1</td></tr><tr><th>视觉证明</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 1</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 1；证据 0；评分事实 4</td></tr><tr><th>货架承接</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 1</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>标题与首屏文案</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺信号未能绑定到候选机会卡证据链</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>短视频分镜</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺信号未能绑定到候选机会卡证据链</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>内容脚本</td><td>内容种草</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺信号未能绑定到候选机会卡证据链</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>链接分流方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化</td><td><ul class="gaprefs"><li><strong>货架适配信号未能绑定到候选机会卡证据链</strong><span>严重度：高</span><small>来源：货架承接</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>新品验证方案</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化、视觉证明</td><td><ul class="gaprefs"><li><strong>货架适配信号未能绑定到候选机会卡证据链</strong><span>严重度：高</span><small>来源：货架承接</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li></ul></td></tr></tbody></table><h3>阻断原因</h3><ul class="issues"><li><strong>短视频分镜</strong>：high-severity gap visual_signal_unresolved blocks video-storyboard</li><li><strong>内容脚本</strong>：high-severity gap visual_signal_unresolved blocks content-script</li><li><strong>链接分流方案</strong>：high-severity gap shelf_signal_unresolved blocks link-fission-planner</li><li><strong>新品验证方案</strong>：high-severity gap shelf_signal_unresolved blocks new-product-validation</li></ul><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/score_gate_result.json#rankedOpportunityCards/1</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_002/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
-  "demandSignalId": "ds_001",
+}</pre></td><td><pre>[]</pre></td></tr></tbody></table></details></section><section class="opportunity-card"><h2>机会 lane_opportunity_naturalness_quality</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：action_candidate_matrix</span><span class="pill">货架承接：是</span><span class="pill">内容种草：是</span><span class="pill">需补证据：0</span></div><div class="next-step"><strong>下一步：</strong>可直接进入执行：主图方案, 详情页模块, 内容脚本</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 70；评分事实 0</td></tr><tr><th>趋势变化</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 0</td></tr><tr><th>视觉证明</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 70；评分事实 0</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 70；评分事实 0</td></tr><tr><th>货架承接</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 70；评分事实 0</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>主图方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：<span class="muted">—</span></td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>详情页模块</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>内容脚本</td><td>内容种草</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><span class="muted">—</span></td></tr></tbody></table><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/action_candidate_matrix.json#actions/6</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_lane_opportunity_naturalness_quality/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
+  "demandSignalId": null,
   "visualPromiseId": null,
   "shelfFitSignalId": null
-}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>opportunity_002__opportunity_002_content_side__title-optimizer</code></td><td><code>title-optimizer</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side</code></td><td><pre>{
+}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>lane_opportunity_naturalness_quality__lane_opportunity_naturalness_quality_main_image_spec_1_shelf_side__main-image-spec</code></td><td><code>main-image-spec</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_naturalness_quality/lane_opportunity_naturalness_quality_main_image_spec_1_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
-    "demand"
+    "demand",
+    "visual",
+    "shelf"
+  ],
+  "contextDimensions": []
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_naturalness_quality__lane_opportunity_naturalness_quality_detail_page_builder_2_shelf_side__detail-page-builder</code></td><td><code>detail-page-builder</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_naturalness_quality/lane_opportunity_naturalness_quality_detail_page_builder_2_shelf_side</code></td><td><pre>{
+  "requiredDimensions": [
+    "demand",
+    "visual",
+    "shelf"
   ],
   "contextDimensions": [
-    "trend",
     "metric"
   ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
-    "gapType": "visual_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "visual_hypotheses.visualPromises",
-    "severity": "high",
-    "severitySource": "stage signal unresolved for visual: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
-  }
-]</pre></td></tr><tr><td><code>opportunity_002__opportunity_002_content_side__video-storyboard</code></td><td><code>video-storyboard</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side</code></td><td><pre>{
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_naturalness_quality__lane_opportunity_naturalness_quality_content_script_3_content_side__content-script</code></td><td><code>content-script</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_naturalness_quality/lane_opportunity_naturalness_quality_content_script_3_content_side</code></td><td><pre>{
   "requiredDimensions": [
     "demand",
     "visual"
@@ -245,191 +117,27 @@
     "trend",
     "metric"
   ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
-    "gapType": "visual_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "visual_hypotheses.visualPromises",
-    "severity": "high",
-    "severitySource": "stage signal unresolved for visual: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
-  }
-]</pre></td></tr><tr><td><code>opportunity_002__opportunity_002_content_side__content-script</code></td><td><code>content-script</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_002/opportunity_002_content_side</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "visual"
-  ],
-  "contextDimensions": [
-    "trend",
-    "metric"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_002__visual_signal_unresolved__d7521017",
-    "gapType": "visual_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "visual_hypotheses.visualPromises",
-    "severity": "high",
-    "severitySource": "stage signal unresolved for visual: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
-  }
-]</pre></td></tr><tr><td><code>opportunity_002__opportunity_level__link-fission-planner</code></td><td><code>link-fission-planner</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_002</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "shelf",
-    "metric"
-  ],
-  "contextDimensions": [
-    "trend"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
-    "gapType": "shelf_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "shelf_fit_report.shelfFitSignals",
-    "severity": "high",
-    "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
-  },
-  {
-    "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_001",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_002",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_003",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  }
-]</pre></td></tr><tr><td><code>opportunity_002__opportunity_level__new-product-validation</code></td><td><code>new-product-validation</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_002</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "shelf",
-    "metric"
-  ],
-  "contextDimensions": [
-    "trend",
-    "visual"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_002__shelf_signal_unresolved__f568531a",
-    "gapType": "shelf_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "shelf_fit_report.shelfFitSignals",
-    "severity": "high",
-    "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
-  },
-  {
-    "gapId": "opportunity_002__demand_evidence_coverage_gap__acd557f4",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_001",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_002__demand_evidence_coverage_gap__f03499f3",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_002",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_002__demand_evidence_coverage_gap__61ef4acf",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_003",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  }
-]</pre></td></tr></tbody></table></details></section><section class="opportunity-card"><h2>机会 opportunity_003</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：优化现有商品</span><span class="pill">货架承接：否</span><span class="pill">内容种草：是</span><span class="pill">需补证据：7</span></div><div class="next-step"><strong>下一步：</strong>先补齐视觉承诺缺少可验证的证据素材，再推进短视频分镜。</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality supported">证据充分</span></td><td>信号/指标 1；证据 47；评分事实 1</td></tr><tr><th>趋势变化</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 1</td></tr><tr><th>视觉证明</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 1；证据 9；评分事实 1</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 1；证据 0；评分事实 4</td></tr><tr><th>货架承接</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 1</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>标题与首屏文案</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>短视频分镜</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li></ul></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>内容脚本</td><td>内容种草</td><td><strong>必须依赖</strong>：需求痛点、视觉证明<br><strong>参考判断</strong>：趋势变化、关键指标</td><td><ul class="gaprefs"><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>视觉承诺缺少可验证的证据素材</strong><span>严重度：高</span><small>来源：视觉证明</small></li><li><strong>趋势信号未能绑定到候选机会卡证据链</strong><span>严重度：中</span><small>来源：趋势证据</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>链接分流方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化</td><td><ul class="gaprefs"><li><strong>货架适配信号未能绑定到候选机会卡证据链</strong><span>严重度：高</span><small>来源：货架承接</small></li><li><strong>趋势信号未能绑定到候选机会卡证据链</strong><span>严重度：中</span><small>来源：趋势证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li></ul></td></tr><tr><td><span class="status blocked">需补证据</span></td><td>P1</td><td>新品验证方案</td><td>内容与货架共用</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化、视觉证明</td><td><ul class="gaprefs"><li><strong>货架适配信号未能绑定到候选机会卡证据链</strong><span>严重度：高</span><small>来源：货架承接</small></li><li><strong>趋势信号未能绑定到候选机会卡证据链</strong><span>严重度：中</span><small>来源：趋势证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li><li><strong>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</strong><span>严重度：中</span><small>来源：需求证据</small></li></ul></td></tr></tbody></table><h3>阻断原因</h3><ul class="issues"><li><strong>短视频分镜</strong>：high-severity gap visual_proof_missing blocks video-storyboard</li><li><strong>链接分流方案</strong>：high-severity gap shelf_signal_unresolved blocks link-fission-planner</li><li><strong>新品验证方案</strong>：high-severity gap shelf_signal_unresolved blocks new-product-validation</li></ul><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/score_gate_result.json#rankedOpportunityCards/2</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_opportunity_003/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
-  "demandSignalId": "ds_001",
-  "visualPromiseId": "vp_001",
+}</pre></td><td><pre>[]</pre></td></tr></tbody></table></details></section><section class="opportunity-card"><h2>机会 lane_opportunity_hair_problem</h2><div class="meta"><span class="pill">评分档位：medium</span><span class="pill">建议路径：action_candidate_matrix</span><span class="pill">货架承接：是</span><span class="pill">内容种草：否</span><span class="pill">需补证据：0</span></div><div class="next-step"><strong>下一步：</strong>可直接进入执行：主图方案, 详情页模块, 链接分流方案</div><h3>证据覆盖</h3><table><thead><tr><th>维度</th><th>覆盖状态</th><th>覆盖说明</th></tr></thead><tbody><tr><th>需求痛点</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 78；评分事实 0</td></tr><tr><th>趋势变化</th><td><span class="quality missing">缺少证据</span></td><td>信号/指标 0；证据 0；评分事实 0</td></tr><tr><th>视觉证明</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 78；评分事实 0</td></tr><tr><th>关键指标</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 78；评分事实 0</td></tr><tr><th>货架承接</th><td><span class="quality partial">证据部分覆盖</span></td><td>信号/指标 0；证据 78；评分事实 0</td></tr></tbody></table><h3>动作与证据依赖</h3><table class="handoff-table"><thead><tr><th>状态</th><th>优先级</th><th>动作项</th><th>场景</th><th>证据依赖</th><th>需补证据</th></tr></thead><tbody><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>主图方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：<span class="muted">—</span></td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>详情页模块</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、视觉证明、货架承接<br><strong>参考判断</strong>：关键指标</td><td><span class="muted">—</span></td></tr><tr><td><span class="status ready">可执行</span></td><td>P1</td><td>链接分流方案</td><td>货架承接</td><td><strong>必须依赖</strong>：需求痛点、货架承接、关键指标<br><strong>参考判断</strong>：趋势变化</td><td><span class="muted">—</span></td></tr></tbody></table><details class="technical-trace"><summary>证据链详情</summary><table><tbody><tr><th>scoreSnapshotRef</th><td><code>opportunity/action_candidate_matrix.json#actions/9</code></td></tr><tr><th>fiveDimensionTraceRef</th><td><code>blueprints/execution_blueprint.json#blueprints/blueprint_lane_opportunity_hair_problem/sourceTrace/fiveDimensionTrace</code></td></tr><tr><th>sourceTrace.primarySignals</th><td><pre>{
+  "demandSignalId": null,
+  "visualPromiseId": null,
   "shelfFitSignalId": null
-}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>opportunity_003__opportunity_003_content_side__title-optimizer</code></td><td><code>title-optimizer</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand"
-  ],
-  "contextDimensions": [
-    "trend",
-    "metric"
-  ]
-}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>opportunity_003__opportunity_003_content_side__video-storyboard</code></td><td><code>video-storyboard</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side</code></td><td><pre>{
+}</pre></td></tr></tbody></table><table><thead><tr><th>handoffId</th><th>executionSkill</th><th>scenarioRef</th><th>traceCoverage</th><th>materialGapRefs</th></tr></thead><tbody><tr><td><code>lane_opportunity_hair_problem__lane_opportunity_hair_problem_main_image_spec_1_shelf_side__main-image-spec</code></td><td><code>main-image-spec</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_hair_problem/lane_opportunity_hair_problem_main_image_spec_1_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
     "demand",
-    "visual"
+    "visual",
+    "shelf"
   ],
-  "contextDimensions": [
-    "trend",
-    "metric"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_003__visual_proof_missing__b096b385",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  }
-]</pre></td></tr><tr><td><code>opportunity_003__opportunity_003_content_side__content-script</code></td><td><code>content-script</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_003/opportunity_003_content_side</code></td><td><pre>{
+  "contextDimensions": []
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_hair_problem__lane_opportunity_hair_problem_detail_page_builder_2_shelf_side__detail-page-builder</code></td><td><code>detail-page-builder</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_hair_problem/lane_opportunity_hair_problem_detail_page_builder_2_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
     "demand",
-    "visual"
+    "visual",
+    "shelf"
   ],
   "contextDimensions": [
-    "trend",
     "metric"
   ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_003__visual_proof_missing__b096b385",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[0]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_003__visual_proof_missing__bb2efc68",
-    "gapType": "visual_proof_missing",
-    "sourceRef": "vp_001",
-    "missingFieldPath": "visual_hypotheses.visualPromises[vp_001].missingEvidence[1]",
-    "severity": "high",
-    "severitySource": "visual_promise[vp_001].confidence=medium and promiseProofGap gate active -&gt; high"
-  },
-  {
-    "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
-    "gapType": "trend_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "trend_signals.trendSignals",
-    "severity": "medium",
-    "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
-  }
-]</pre></td></tr><tr><td><code>opportunity_003__opportunity_level__link-fission-planner</code></td><td><code>link-fission-planner</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_003</code></td><td><pre>{
+}</pre></td><td><pre>[]</pre></td></tr><tr><td><code>lane_opportunity_hair_problem__lane_opportunity_hair_problem_link_fission_3_shelf_side__link-fission-planner</code></td><td><code>link-fission-planner</code></td><td><code>blueprints/execution_blueprint.json#blueprint_lane_opportunity_hair_problem/lane_opportunity_hair_problem_link_fission_3_shelf_side</code></td><td><pre>{
   "requiredDimensions": [
     "demand",
     "shelf",
@@ -438,96 +146,4 @@
   "contextDimensions": [
     "trend"
   ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
-    "gapType": "shelf_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "shelf_fit_report.shelfFitSignals",
-    "severity": "high",
-    "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
-  },
-  {
-    "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
-    "gapType": "trend_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "trend_signals.trendSignals",
-    "severity": "medium",
-    "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
-  },
-  {
-    "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_001",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_002",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_003",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  }
-]</pre></td></tr><tr><td><code>opportunity_003__opportunity_level__new-product-validation</code></td><td><code>new-product-validation</code></td><td><code>blueprints/execution_blueprint.json#blueprint_opportunity_003</code></td><td><pre>{
-  "requiredDimensions": [
-    "demand",
-    "shelf",
-    "metric"
-  ],
-  "contextDimensions": [
-    "trend",
-    "visual"
-  ]
-}</pre></td><td><pre>[
-  {
-    "gapId": "opportunity_003__shelf_signal_unresolved__f568531a",
-    "gapType": "shelf_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "shelf_fit_report.shelfFitSignals",
-    "severity": "high",
-    "severitySource": "stage signal unresolved for shelf: card cited expectedIds=[] but no matching upstream signal; treated as high by contract"
-  },
-  {
-    "gapId": "opportunity_003__trend_signal_unresolved__4197fea8",
-    "gapType": "trend_signal_unresolved",
-    "sourceRef": null,
-    "missingFieldPath": "trend_signals.trendSignals",
-    "severity": "medium",
-    "severitySource": "stage signal unresolved for trend: card cited expectedIds=[] but no matching upstream signal; treated as medium by contract"
-  },
-  {
-    "gapId": "opportunity_003__demand_evidence_coverage_gap__acd557f4",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_001",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_001]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_001].severity=medium, upstream gapType=platform_coverage (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_003__demand_evidence_coverage_gap__f03499f3",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_002",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_002]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_002].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  },
-  {
-    "gapId": "opportunity_003__demand_evidence_coverage_gap__61ef4acf",
-    "gapType": "demand_evidence_coverage_gap",
-    "sourceRef": "dg_003",
-    "missingFieldPath": "demand_signals.demandGapReport[dg_003]",
-    "severity": "medium",
-    "severitySource": "demand_signals.demandGapReport[dg_003].severity=medium, upstream gapType=evidence_type_missing (non-blocking) -&gt; degrade-only"
-  }
-]</pre></td></tr></tbody></table></details></section><section><h2>需补证据汇总</h2><table><thead><tr><th>机会</th><th>缺口</th><th>严重度</th><th>来源</th></tr></thead><tbody><tr><td>opportunity_001</td><td>视觉承诺缺少可验证的证据素材</td><td>高</td><td>视觉证明</td></tr><tr><td>opportunity_001</td><td>视觉承诺缺少可验证的证据素材</td><td>高</td><td>视觉证明</td></tr><tr><td>opportunity_002</td><td>视觉承诺信号未能绑定到候选机会卡证据链</td><td>高</td><td>视觉证明</td></tr><tr><td>opportunity_002</td><td>货架适配信号未能绑定到候选机会卡证据链</td><td>高</td><td>货架承接</td></tr><tr><td>opportunity_003</td><td>货架适配信号未能绑定到候选机会卡证据链</td><td>高</td><td>货架承接</td></tr><tr><td>opportunity_003</td><td>视觉承诺缺少可验证的证据素材</td><td>高</td><td>视觉证明</td></tr><tr><td>opportunity_003</td><td>视觉承诺缺少可验证的证据素材</td><td>高</td><td>视觉证明</td></tr><tr><td>opportunity_001</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_001</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_001</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_002</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_002</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_002</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_003</td><td>趋势信号未能绑定到候选机会卡证据链</td><td>中</td><td>趋势证据</td></tr><tr><td>opportunity_003</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_003</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr><tr><td>opportunity_003</td><td>需求证据覆盖不足（单平台/缺复购等），数据质量降级但不阻断</td><td>中</td><td>需求证据</td></tr></tbody></table></section><section><details class="technical-trace"><summary>gapImpactGraph</summary><table><thead><tr><th>Severity</th><th>Mode</th><th>GapId</th><th>Gap Type</th><th>Handoff</th><th>Status</th></tr></thead><tbody><tr><td>high</td><td>blocks</td><td><code>opportunity_001__visual_proof_missing__b096b385</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_content_side__video-storyboard</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_001__visual_proof_missing__bb2efc68</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_content_side__video-storyboard</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_001__visual_proof_missing__b096b385</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_shelf_side__main-image-spec</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_001__visual_proof_missing__bb2efc68</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_shelf_side__main-image-spec</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_001__visual_proof_missing__b096b385</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_shelf_side__video-storyboard</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_001__visual_proof_missing__bb2efc68</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_shelf_side__video-storyboard</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_002__visual_signal_unresolved__d7521017</code></td><td>visual_signal_unresolved</td><td><code>opportunity_002__opportunity_002_content_side__content-script</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_002__visual_signal_unresolved__d7521017</code></td><td>visual_signal_unresolved</td><td><code>opportunity_002__opportunity_002_content_side__video-storyboard</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_002__shelf_signal_unresolved__f568531a</code></td><td>shelf_signal_unresolved</td><td><code>opportunity_002__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_002__shelf_signal_unresolved__f568531a</code></td><td>shelf_signal_unresolved</td><td><code>opportunity_002__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_003__visual_proof_missing__b096b385</code></td><td>visual_proof_missing</td><td><code>opportunity_003__opportunity_003_content_side__video-storyboard</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_003__visual_proof_missing__bb2efc68</code></td><td>visual_proof_missing</td><td><code>opportunity_003__opportunity_003_content_side__video-storyboard</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_003__shelf_signal_unresolved__f568531a</code></td><td>shelf_signal_unresolved</td><td><code>opportunity_003__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>blocks</td><td><code>opportunity_003__shelf_signal_unresolved__f568531a</code></td><td>shelf_signal_unresolved</td><td><code>opportunity_003__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>high</td><td>degrades</td><td><code>opportunity_001__visual_proof_missing__b096b385</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_content_side__content-script</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>high</td><td>degrades</td><td><code>opportunity_001__visual_proof_missing__bb2efc68</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_content_side__content-script</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>high</td><td>degrades</td><td><code>opportunity_001__visual_proof_missing__b096b385</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_shelf_side__detail-page-builder</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>high</td><td>degrades</td><td><code>opportunity_001__visual_proof_missing__bb2efc68</code></td><td>visual_proof_missing</td><td><code>opportunity_001__opportunity_001_shelf_side__detail-page-builder</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>high</td><td>degrades</td><td><code>opportunity_002__visual_signal_unresolved__d7521017</code></td><td>visual_signal_unresolved</td><td><code>opportunity_002__opportunity_002_content_side__title-optimizer</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>high</td><td>degrades</td><td><code>opportunity_003__visual_proof_missing__b096b385</code></td><td>visual_proof_missing</td><td><code>opportunity_003__opportunity_003_content_side__content-script</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>high</td><td>degrades</td><td><code>opportunity_003__visual_proof_missing__bb2efc68</code></td><td>visual_proof_missing</td><td><code>opportunity_003__opportunity_003_content_side__content-script</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_001__demand_evidence_coverage_gap__acd557f4</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_001__opportunity_level__link-fission-planner</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_001__demand_evidence_coverage_gap__f03499f3</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_001__opportunity_level__link-fission-planner</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_001__demand_evidence_coverage_gap__61ef4acf</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_001__opportunity_level__link-fission-planner</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_001__demand_evidence_coverage_gap__acd557f4</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_001__opportunity_level__new-product-validation</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_001__demand_evidence_coverage_gap__f03499f3</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_001__opportunity_level__new-product-validation</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_001__demand_evidence_coverage_gap__61ef4acf</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_001__opportunity_level__new-product-validation</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_002__demand_evidence_coverage_gap__acd557f4</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_002__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_002__demand_evidence_coverage_gap__f03499f3</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_002__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_002__demand_evidence_coverage_gap__61ef4acf</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_002__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_002__demand_evidence_coverage_gap__acd557f4</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_002__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_002__demand_evidence_coverage_gap__f03499f3</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_002__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_002__demand_evidence_coverage_gap__61ef4acf</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_002__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__trend_signal_unresolved__4197fea8</code></td><td>trend_signal_unresolved</td><td><code>opportunity_003__opportunity_003_content_side__content-script</code></td><td><span class="status ready">可执行</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__trend_signal_unresolved__4197fea8</code></td><td>trend_signal_unresolved</td><td><code>opportunity_003__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__demand_evidence_coverage_gap__acd557f4</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_003__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__demand_evidence_coverage_gap__f03499f3</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_003__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__demand_evidence_coverage_gap__61ef4acf</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_003__opportunity_level__link-fission-planner</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__trend_signal_unresolved__4197fea8</code></td><td>trend_signal_unresolved</td><td><code>opportunity_003__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__demand_evidence_coverage_gap__acd557f4</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_003__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__demand_evidence_coverage_gap__f03499f3</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_003__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr><tr><td>medium</td><td>degrades</td><td><code>opportunity_003__demand_evidence_coverage_gap__61ef4acf</code></td><td>demand_evidence_coverage_gap</td><td><code>opportunity_003__opportunity_level__new-product-validation</code></td><td><span class="status blocked">需补证据</span></td></tr></tbody></table></details></section><section><h2>执行链质量判断</h2><div class="grid2"><div><h3>阻断</h3><ul class="issues"><li>opportunity_001__opportunity_001_content_side__video-storyboard blocked by high-severity gap visual_proof_missing</li><li>opportunity_001__opportunity_001_shelf_side__main-image-spec blocked by high-severity gap visual_proof_missing</li><li>opportunity_001__opportunity_001_shelf_side__video-storyboard blocked by high-severity gap visual_proof_missing</li><li>opportunity_002__opportunity_002_content_side__content-script blocked by high-severity gap visual_signal_unresolved</li><li>opportunity_002__opportunity_002_content_side__video-storyboard blocked by high-severity gap visual_signal_unresolved</li><li>opportunity_002__opportunity_level__link-fission-planner blocked by high-severity gap shelf_signal_unresolved</li><li>opportunity_002__opportunity_level__new-product-validation blocked by high-severity gap shelf_signal_unresolved</li><li>opportunity_003__opportunity_003_content_side__video-storyboard blocked by high-severity gap visual_proof_missing</li><li>opportunity_003__opportunity_level__link-fission-planner blocked by high-severity gap shelf_signal_unresolved</li><li>opportunity_003__opportunity_level__new-product-validation blocked by high-severity gap shelf_signal_unresolved</li></ul></div><div><h3>预警</h3><ul class="issues"><li>opportunity_001__opportunity_001_content_side__content-script affected by high-severity gap visual_proof_missing (mode=degrades, status=ready)</li><li>opportunity_001__opportunity_001_shelf_side__detail-page-builder affected by high-severity gap visual_proof_missing (mode=degrades, status=ready)</li><li>opportunity_002__opportunity_002_content_side__title-optimizer affected by high-severity gap visual_signal_unresolved (mode=degrades, status=ready)</li><li>opportunity_003__opportunity_003_content_side__content-script affected by high-severity gap visual_proof_missing (mode=degrades, status=ready)</li></ul></div></div></section></main></body></html>
+}</pre></td><td><pre>[]</pre></td></tr></tbody></table></details></section></main></body></html>

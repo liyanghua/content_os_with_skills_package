@@ -1,0 +1,84 @@
+{
+  "taskId": "TP-E2E-2k",
+  "runId": "run-20260612-2158",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2k",
+  "startedAt": "2026-06-12T21:58:00+08:00",
+  "completedAt": "2026-06-12T22:10:55+08:00",
+  "changedFiles": [
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+    "skills/core/shelf-market-intelligence/scripts/run_dataapi_keyword_collection.py",
+    "skills/core/shelf-market-intelligence/SKILL.md",
+    "skills/core/shelf-market-intelligence/skill_manifest.json",
+    "tests/test_dataapi_keyword_runner_contract.py",
+    "tests/test_shelf_collection_runner_contract.py"
+  ],
+  "inputArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/strategy/trigger_keyword_plan.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json",
+    "DataAPI/智能体数仓完整接口文档_整理版.md"
+  ],
+  "generatedArtifacts": [
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2158/artifacts_manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_dataapi_keyword_runner_contract.py -q",
+      "status": "failed_expected_red",
+      "summary": "1 failed; FileNotFoundError for missing run_dataapi_keyword_collection.py"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_dataapi_keyword_runner_contract.py tests/test_shelf_collection_runner_contract.py -q",
+      "status": "passed",
+      "summary": "11 passed"
+    },
+    {
+      "command": "python3 skills/adapters/validate_skill_manifests.py",
+      "status": "passed",
+      "summary": "ok: 43 manifests validated"
+    },
+    {
+      "command": "python3 skills/adapters/hermes_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    },
+    {
+      "command": "python3 skills/adapters/openclaw_loader.py --check",
+      "status": "passed",
+      "summary": "ok (check); drift=0"
+    }
+  ],
+  "metrics": {
+    "keywordRunnerImplemented": {"target": true, "actual": true, "status": "pass"},
+    "keywordToolCatalogCoverageRate": {"target": 0.8, "actual": 1.0, "status": "pass", "basis": "synthetic"},
+    "keywordRawFileCount": {"target": ">0_or_gap", "actual": 5, "status": "pass", "basis": "synthetic"},
+    "configuredKeywordMetricFetchCoverageRate": {"target": 0.8, "actual": 1.0, "status": "pass", "basis": "synthetic"},
+    "mustCollectKeywordMetricCoverageRate": {"target": 0.8, "actual": 1.0, "status": "pass", "basis": "synthetic"},
+    "keywordRankingTraceCoverageRate": {"target": 1.0, "actual": 1.0, "status": "pass", "basis": "synthetic"},
+    "keywordProxyBoundaryPass": {"target": true, "actual": true, "status": "pass"},
+    "rawSecretLeakageCount": {"target": 0, "actual": 0, "status": "pass", "basis": "synthetic"},
+    "sampleDataSubstitutionCount": {"target": 0, "actual": 0, "status": "pass"}
+  },
+  "gaps": [
+    "Live DataAPI keyword collection not executed in this run; real keyword metric coverage remains pending."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2k-live",
+    "TP-E2E-3a-keyword-lane-seed"
+  ],
+  "hashes": {
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md": "893b1fb6d41cc7f7e177f4163307c232f297251e1767b4f0abfa9170160c0459",
+    "skills/core/shelf-market-intelligence/scripts/run_dataapi_keyword_collection.py": "bfa59264d894314488268eb0c696a1d381030052b7b2f800a43f0798f9c3221d",
+    "skills/core/shelf-market-intelligence/SKILL.md": "c301c9120bfc726a4823a105b46e20bf7657cc3b68e89530b0c68fecdff58287",
+    "skills/core/shelf-market-intelligence/skill_manifest.json": "8742c3a6651c9a9a5d24f0a786757e381e5190f208551aecedfbfa0cf68fe3f9",
+    "tests/test_dataapi_keyword_runner_contract.py": "f3f0ddd669904b07e0771d15dddc0679caa73a1a2e5118f06aa4b0f5359569e9",
+    "tests/test_shelf_collection_runner_contract.py": "256b9f8ffae6d191c77032fd375cfa1ae7f14300863b117c0f5aba4a264bb4f2"
+  }
+}

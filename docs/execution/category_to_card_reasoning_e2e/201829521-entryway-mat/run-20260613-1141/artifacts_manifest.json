@@ -1,0 +1,49 @@
+{
+  "taskId": "TP-E2E-2m-a",
+  "runId": "run-20260613-1141",
+  "status": "planned",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2m-a",
+  "startedAt": "2026-06-13T11:41:00+08:00",
+  "completedAt": "2026-06-13T11:41:00+08:00",
+  "changedFiles": [
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260612-2237/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/artifacts_manifest.json"
+  ],
+  "inputArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/raw/*.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json",
+    "DataAPI/智能体数仓完整接口文档_整理版.md"
+  ],
+  "generatedArtifacts": [
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1141/artifacts_manifest.json"
+  ],
+  "commands": [],
+  "metrics": {
+    "nonDataEndpointUrlCalibrationCoverageRate": {"target": 1.0, "actual": null, "status": "not_run"},
+    "parameterErrorMisclassifiedCount": {"target": 0, "actual": null, "status": "not_run"},
+    "apiErrorMisclassifiedCount": {"target": 0, "actual": null, "status": "not_run"},
+    "ownGoodsMarketGoodsMixingCount": {"target": 0, "actual": null, "status": "not_run"},
+    "probeStatusTaxonomyCoverageRate": {"target": 1.0, "actual": null, "status": "not_run"},
+    "rawSecretLeakageCount": {"target": 0, "actual": null, "status": "not_run"}
+  },
+  "gaps": [
+    "Task split only; runner calibration not implemented in this run."
+  ],
+  "derivedTaskPackages": []
+}

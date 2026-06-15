@@ -1,0 +1,436 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "metric-matrix",
+  "createdAt": "2026-06-14T01:53:38.338338+00:00",
+  "inputRefs": {
+    "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+    "resolvedParameterPackRef": "strategy/resolved_parameter_pack.json"
+  },
+  "preflight": {
+    "status": "failed",
+    "issues": [
+      "own product metrics unavailable"
+    ],
+    "warnings": [
+      "缺少企业身份配置，真实竞品指标需要复核。"
+    ]
+  },
+  "sourceDiscovery": {
+    "collectionCardsRef": "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json",
+    "contentAvailable": true,
+    "shelfRawDir": "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw",
+    "marketAvailable": true,
+    "ownGoodsMetricsRef": "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json",
+    "ownMetricsAvailable": false
+  },
+  "contentEngagement": {
+    "summary": {
+      "contentCount": 14,
+      "likedCount": 645433,
+      "collectedCount": 195586,
+      "commentCount": 9416,
+      "shareCount": 124985,
+      "interactionCount": 975420
+    },
+    "metrics": [
+      {
+        "metricKey": "contentCount",
+        "displayLabel": "内容样本数",
+        "value": 14,
+        "formattedValue": "14",
+        "unit": "item",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "likedCount",
+        "displayLabel": "点赞总量",
+        "value": 645433,
+        "formattedValue": "64.5万",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "collectedCount",
+        "displayLabel": "收藏总量",
+        "value": 195586,
+        "formattedValue": "19.6万",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "commentCount",
+        "displayLabel": "评论总量",
+        "value": 9416,
+        "formattedValue": "9,416",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "shareCount",
+        "displayLabel": "分享总量",
+        "value": 124985,
+        "formattedValue": "12.5万",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "interactionCount",
+        "displayLabel": "互动总量",
+        "value": 975420,
+        "formattedValue": "97.5万",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      }
+    ],
+    "topContent": [
+      {
+        "contentId": "7637821564901970277",
+        "title": "假刘海我喜欢你！\n#发型分享 #柯颜假发",
+        "likedCount": 208131,
+        "collectedCount": 29038,
+        "commentCount": 1142,
+        "shareCount": 20484,
+        "interactionCount": 258795,
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ]
+      },
+      {
+        "contentId": "7579211336841138542",
+        "title": "你们要的漫画刘海片修理教程来咯",
+        "likedCount": 69798,
+        "collectedCount": 42653,
+        "commentCount": 1208,
+        "shareCount": 13938,
+        "interactionCount": 127597,
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ]
+      },
+      {
+        "contentId": "7623218097046048050",
+        "title": "告别扁塌头补发片才是第一步#拯救发际线#发根蓬松#高颅顶假发片#增加发量",
+        "likedCount": 56469,
+        "collectedCount": 31934,
+        "commentCount": 1400,
+        "shareCount": 31987,
+        "interactionCount": 121790,
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ]
+      },
+      {
+        "contentId": "7635832984013424485",
+        "title": "我再也不卖萌了根本没人买(T ^ T)  #洛丝娜假发 #假发分享  #假刘海#假发片",
+        "likedCount": 99011,
+        "collectedCount": 6829,
+        "commentCount": 1126,
+        "shareCount": 6082,
+        "interactionCount": 113048,
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ]
+      },
+      {
+        "contentId": "7508715871222598972",
+        "title": "现在眼见不一定为实了，脑袋瓜一掀整个呆住#魅丝秀假发#假发片头顶#全真发假发#假发片#刘海假发",
+        "likedCount": 48778,
+        "collectedCount": 20576,
+        "commentCount": 1322,
+        "shareCount": 21340,
+        "interactionCount": 92016,
+        "sourceRefs": [
+          "/Users/yichen/Desktop/OntologyBrain/content_os/content-os/collection/collection_visual_cards.json"
+        ]
+      }
+    ]
+  },
+  "marketCompetition": {
+    "ownMarketPerformance": {
+      "qualityStatus": "needs_review",
+      "topRevenueGoods": [],
+      "topGrowthGoods": []
+    },
+    "trueCompetitors": {
+      "qualityStatus": "needs_review",
+      "topRevenueGoods": [],
+      "topGrowthGoods": []
+    },
+    "priceBands": [
+      {
+        "priceBand": "0-60",
+        "salesRevenue": 8775721.65,
+        "goodsCount": 0,
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+        ]
+      },
+      {
+        "priceBand": "60-130",
+        "salesRevenue": 5986113.28,
+        "goodsCount": 0,
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+        ]
+      },
+      {
+        "priceBand": "130-245",
+        "salesRevenue": 4259970.17,
+        "goodsCount": 0,
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+        ]
+      },
+      {
+        "priceBand": "245-420",
+        "salesRevenue": 1723002.68,
+        "goodsCount": 0,
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+        ]
+      },
+      {
+        "priceBand": "420-650",
+        "salesRevenue": 874236.28,
+        "goodsCount": 0,
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+        ]
+      },
+      {
+        "priceBand": "650-+",
+        "salesRevenue": 786094.54,
+        "goodsCount": 0,
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/price_band_summary.json"
+        ]
+      }
+    ],
+    "ownershipResolution": {
+      "identitySource": "strategy/resolved_parameter_pack.json.enterpriseIdentity",
+      "ownershipUnknown": true,
+      "counts": {
+        "unknown": 983
+      },
+      "ownershipConflicts": [],
+      "warnings": [
+        "缺少企业身份配置，真实竞品指标需要复核。"
+      ]
+    }
+  },
+  "ownProductPerformance": {
+    "summary": {
+      "ownGoodsCount": 0,
+      "observationWindow": "",
+      "visitors": 0,
+      "searchVisitors": 0,
+      "goodsViewCount": 0,
+      "realAmount": 0,
+      "realBuyers": 0,
+      "realQty": 0,
+      "refundAmount": 0,
+      "conversionRate": 0.0,
+      "uvValue": 0.0
+    },
+    "metrics": [
+      {
+        "metricKey": "ownGoodsCount",
+        "displayLabel": "自有商品数",
+        "value": 0,
+        "formattedValue": "0",
+        "unit": "item",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "visitors",
+        "displayLabel": "访客数",
+        "value": 0,
+        "formattedValue": "0",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "searchVisitors",
+        "displayLabel": "搜索访客数",
+        "value": 0,
+        "formattedValue": "0",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "goodsViewCount",
+        "displayLabel": "商品浏览量",
+        "value": 0,
+        "formattedValue": "0",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "realAmount",
+        "displayLabel": "成交金额",
+        "value": 0,
+        "formattedValue": "¥0",
+        "unit": "currency",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "realBuyers",
+        "displayLabel": "成交买家数",
+        "value": 0,
+        "formattedValue": "0",
+        "unit": "count",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "conversionRate",
+        "displayLabel": "成交转化率",
+        "value": 0.0,
+        "formattedValue": "0.00%",
+        "unit": "percent",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "refundAmount",
+        "displayLabel": "退款金额",
+        "value": 0,
+        "formattedValue": "¥0",
+        "unit": "currency",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      },
+      {
+        "metricKey": "uvValue",
+        "displayLabel": "UV 价值",
+        "value": 0.0,
+        "formattedValue": "¥0",
+        "unit": "currency",
+        "period": "",
+        "trendDirection": "unknown",
+        "sourceRefs": [
+          "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/raw/own_goods_metrics_nd.json"
+        ],
+        "qualityStatus": "verified",
+        "limitations": []
+      }
+    ],
+    "topGoods": [],
+    "dailyTrend": {
+      "firstDate": "",
+      "lastDate": "",
+      "realAmountDirection": "unknown",
+      "visitorsDirection": "unknown"
+    },
+    "dataQuality": {
+      "rawRowCount": 0,
+      "validRowCount": 0,
+      "invalidRowCount": 0,
+      "warnings": []
+    }
+  },
+  "dataQuality": {
+    "warnings": [
+      "缺少企业身份配置，真实竞品指标需要复核。"
+    ],
+    "ownershipConflictCount": 0,
+    "invalidOwnMetricRowCount": 0
+  },
+  "qualityEval": {
+    "overallPass": false,
+    "score": 70,
+    "checks": {
+      "contentMetricsAvailable": true,
+      "marketMetricsAvailable": true,
+      "ownMetricsAvailable": false,
+      "ownershipConflictsExcluded": true
+    },
+    "issues": [
+      "own product metrics unavailable"
+    ],
+    "warnings": [
+      "缺少企业身份配置，真实竞品指标需要复核。"
+    ]
+  }
+}

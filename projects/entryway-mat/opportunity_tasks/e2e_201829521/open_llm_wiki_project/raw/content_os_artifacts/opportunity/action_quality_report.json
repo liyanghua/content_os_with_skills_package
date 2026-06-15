@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "0.1.0",
+  "taskId": "e2e_201829521",
+  "skillName": "action-evaluation",
+  "createdAt": "2026-06-15T01:34:57.260009+00:00",
+  "phase": "TP-P2-3-action-quality-report",
+  "inputRefs": {
+    "actionCandidateMatrixRef": "opportunity/action_candidate_matrix.json"
+  },
+  "summary": {
+    "actionCandidateCount": 3,
+    "visibleActionCardCount": 3,
+    "distinctOpportunityCount": 1,
+    "actionReadyOpportunityCount": 1,
+    "readinessFinalized": true
+  },
+  "metrics": {
+    "actionReadyOpportunityRate": 1.0,
+    "actionSpecificityRate": 0.3333,
+    "targetObjectSpecificityRate": 1.0,
+    "validationMetricCoverageRate": 1.0,
+    "missingDataExplicitRate": 0.0,
+    "reusedRationaleRate": 0.0,
+    "standaloneActionLeakageCount": 0,
+    "actionEvidenceOverlapRate": 0.6667
+  },
+  "metricBreakdown": {
+    "actionReadyOpportunityRate": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "actionSpecificityRate": {
+      "value": 0.3333,
+      "numerator": 1,
+      "denominator": 3
+    },
+    "targetObjectSpecificityRate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "validationMetricCoverageRate": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3
+    },
+    "missingDataExplicitRate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "reusedRationaleRate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 3
+    },
+    "standaloneActionLeakageCount": {
+      "value": 0,
+      "numerator": 0
+    },
+    "actionEvidenceOverlapRate": {
+      "value": 0.6667,
+      "numerator": 2,
+      "denominator": 3
+    }
+  },
+  "readinessDistribution": {
+    "action_ready": 3,
+    "proof_ready": 0,
+    "data_needed": 0,
+    "blocked": 0
+  },
+  "actions": [
+    {
+      "actionId": "lane_opportunity_purchase_entry::link_fission",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "link_fission",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::link_fission",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备"
+      ],
+      "actionSpecificityStatus": "action_specific",
+      "actionEvidenceOverlapRefs": [],
+      "actionRationaleHash": "dea3b57cdf7472434153a1c99aeb6e653fd8569b8346dabd2ec0179b2b640f01",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "SKU/货号/链接列表",
+        "标题变量、主图变量、价格变量",
+        "点击、加购、成交、退款指标"
+      ],
+      "analysisNeeded": [
+        "按词/价/图/人/场/性设计链接分组",
+        "对比链接点击、加购、成交和退款差异"
+      ],
+      "validationMetric": {
+        "intent": "链接点击率、加购率、成交率、退款率、咨询关键词",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "分流组未形成点击/加购差异，或高退款组出现时停止该裂变方向",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "title_optimizer",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::title_optimizer",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备",
+        "动作专属证据与机会依据存在重叠，需要补动作专属证明"
+      ],
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "actionEvidenceOverlapRefs": [
+        "ev_00103",
+        "ev_00104",
+        "ev_00105",
+        "ev_00106",
+        "ev_00107",
+        "ev_00108",
+        "ev_00109",
+        "ev_00110"
+      ],
+      "actionRationaleHash": "6c47d658b49982acedd54635c2d81fb898519a3e96d82acaf37f0b57ddad0fb8",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "自有商品标题、主图、价格、点击、加购、成交数据",
+        "竞品标题、搜索词和价格带参照"
+      ],
+      "analysisNeeded": [
+        "对比需求词与现有标题/首屏承接差异",
+        "按点击、加购、成交拆分标题表达效果"
+      ],
+      "validationMetric": {
+        "intent": "点击率、搜索进店率、加购率、咨询率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "同流量口径下点击/加购/咨询无改善，或退款/负向咨询上升时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    },
+    {
+      "actionId": "lane_opportunity_purchase_entry::content_script",
+      "opportunityId": "lane_opportunity_purchase_entry",
+      "opportunityIdentityKey": "categoryId:201829521|demandClusterId:purchase_entry|audienceLaneKey:home_entry_household|scenarioLaneKey:entryway_door_scene|hairProblemLaneKey:mud_scraping_issue|painJobFingerprint:用户看中入户地垫后_需要明确规格_尺寸_颜色和购买入口才能继续下单|craftOrStyleLaneKey:pvc_washable_material|competitionGapType:unknown|ownCoverageState:unknown",
+      "actionType": "content_script",
+      "sourceActionIntentRef": "lane_opportunity_purchase_entry::content_script",
+      "readiness": "action_ready",
+      "hiddenReason": "",
+      "readinessReasons": [
+        "目标对象、动作证据、验证指标和退出条件齐备",
+        "动作专属证据与机会依据存在重叠，需要补动作专属证明"
+      ],
+      "actionSpecificityStatus": "needs_action_specific_proof",
+      "actionEvidenceOverlapRefs": [
+        "ev_00103",
+        "ev_00104",
+        "ev_00105",
+        "ev_00106",
+        "ev_00107",
+        "ev_00108",
+        "ev_00109",
+        "ev_00110"
+      ],
+      "actionRationaleHash": "7bc7956a4f17b85441c07d965cb0e6908b5ca765d8cfdc9c2d446f0eca072010",
+      "targetObjectCount": 8,
+      "benchmarkObjectCount": 8,
+      "actionSpecificEvidenceCount": 20,
+      "opportunityEvidenceCount": 8,
+      "missingProofTasks": [],
+      "dataRequirements": [
+        "用户原话和评论场景",
+        "镜头素材",
+        "购买入口/CTA 证据",
+        "互动指标"
+      ],
+      "analysisNeeded": [
+        "提取用户原话、场景和镜头证明",
+        "区分内容互动与购买入口转化"
+      ],
+      "validationMetric": {
+        "intent": "完播率、互动率、评论购买询问、链接点击率",
+        "source": "verifiableActionCandidate.validationMetricIntent"
+      },
+      "exitCriteria": {
+        "intent": "内容互动或入口点击无改善，且评论未出现目标需求表达时停止放大",
+        "source": "verifiableActionCandidate.exitCriteriaIntent"
+      }
+    }
+  ],
+  "diagnostics": {
+    "overlapActions": [
+      {
+        "actionId": "lane_opportunity_purchase_entry::title_optimizer",
+        "actionType": "title_optimizer",
+        "overlapRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "recommendedFix": "补动作专属证据，避免用机会依据替代动作依据"
+      },
+      {
+        "actionId": "lane_opportunity_purchase_entry::content_script",
+        "actionType": "content_script",
+        "overlapRefs": [
+          "ev_00103",
+          "ev_00104",
+          "ev_00105",
+          "ev_00106",
+          "ev_00107",
+          "ev_00108",
+          "ev_00109",
+          "ev_00110"
+        ],
+        "recommendedFix": "补动作专属证据，避免用机会依据替代动作依据"
+      }
+    ],
+    "reusedRationaleGroups": [],
+    "standaloneActions": [],
+    "dataNeededActions": []
+  },
+  "quality": {
+    "overallPass": false,
+    "issues": [
+      "actionSpecificityRate below 0.70"
+    ],
+    "warnings": [
+      "Business brief consumption is deferred to TP-P2-5."
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "opportunity/action_candidate_matrix.json",
+        "sha256": "eb0fc08b1d63a8bc1c24b81edcea8c07f4c2232e8b432eb97dd1f5ccadba9070",
+        "generatedAt": "2026-06-15T01:34:57.259559+00:00",
+        "artifactType": "action_candidate_matrix"
+      }
+    ]
+  }
+}

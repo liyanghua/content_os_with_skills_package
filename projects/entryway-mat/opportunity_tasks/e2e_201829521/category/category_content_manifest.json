@@ -1,0 +1,38 @@
+{
+  "taskId": "e2e_201829521",
+  "skillName": "content-category-aggregation",
+  "createdAt": "2026-06-14T03:01:34.592742+00:00",
+  "categoryProfile": {
+    "categoryId": "201829521",
+    "categoryName": "入户地垫",
+    "contentQuery": "入户地垫 / 门口地垫 / 玄关地垫",
+    "contentKeywords": [
+      "入户地垫",
+      "门口地垫",
+      "玄关地垫"
+    ],
+    "shelfCategoryName": "入户地垫"
+  },
+  "sourceCollections": [
+    {
+      "collectionTaskId": "e2e_201829521",
+      "platform": "xhs",
+      "toolAdapter": "tikhub",
+      "query": "入户地垫 / 门口地垫 / 玄关地垫",
+      "keywords": [
+        "入户地垫",
+        "门口地垫",
+        "玄关地垫"
+      ],
+      "rawManifestPath": "collection/xhs_content_raw_manifest.json",
+      "contentCount": 51,
+      "commentCount": 36
+    }
+  ],
+  "aggregationRules": {
+    "matchType": "explicit_category_profile",
+    "doNotInferCategory": true,
+    "rawLoader": "tikhub_xhs_content_loader"
+  },
+  "warnings": []
+}

@@ -1,0 +1,80 @@
+{
+  "taskId": "TP-E2E-2m-b",
+  "runId": "run-20260613-1211",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#TP-E2E-2m-b",
+  "startedAt": "2026-06-13T12:11:00+08:00",
+  "completedAt": "2026-06-13T12:20:00+08:00",
+  "changedFiles": [
+    "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/artifacts_manifest.json"
+  ],
+  "inputArtifacts": [
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.json",
+    "content-os/.env"
+  ],
+  "generatedArtifacts": [
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/00_task_brief.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/01_execution_process.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/02_result_artifacts.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/03_evaluation_report.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/04_gap_to_target.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/05_next_steps.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/06_derived_task_packages.md",
+    "docs/execution/category_to_card_reasoning_e2e/201829521-entryway-mat/run-20260613-1211/artifacts_manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "jq '{createdAt, overallStatus, quality, keyExecutions: [.probeExecutions[] | select(.toolName | test(\"goods_list_by_user_ids|agent_dim_goods_shop_basic_all|mature_plan_agg_nd|goods_fact_item_summary_d|goods_task_cm|goods_task_cw|get_main_image_info|product_comment_content2|ads_ad_flow_plan_goods_promotion_7d\")) | {toolName,status,recordCount,warnings,endpoint,resolvedUrlFamily,requestQueryParams,requestBodyParams}]}' projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.json",
+      "status": "passed",
+      "summary": "Captured old probe baseline before overwrite."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/shelf-market-intelligence/scripts/probe_shelf_data_completeness.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --collection-plan projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/shelf_collection_plan_dataapi_v2.json --timeout-sec 45",
+      "status": "blocked_then_manual_success",
+      "summary": "Escalated network execution rejected by environment approval layer, then user ran the command manually and generated the latest probe artifact."
+    },
+    {
+      "command": "jq '{createdAt, overallStatus, quality, sampleInputs}' projects/entryway-mat/opportunity_tasks/e2e_201829521/shelf/probe/shelf_data_completeness_probe.json",
+      "status": "passed",
+      "summary": "Latest probe createdAt=2026-06-13T04:22:46.767813+00:00; overallStatus=partial."
+    }
+  ],
+  "metrics": {
+    "liveProbeCompleted": {"target": true, "actual": true, "status": "pass"},
+    "oldAvailableEndpointCount": {"target": null, "actual": 7, "status": "observed"},
+    "oldEmptyEndpointCount": {"target": null, "actual": 17, "status": "observed"},
+    "oldFailedEndpointCount": {"target": null, "actual": 9, "status": "observed"},
+    "oldSkippedMissingDependencyCount": {"target": null, "actual": 0, "status": "observed"},
+    "newAvailableEndpointCount": {"target": null, "actual": 7, "status": "observed"},
+    "newEmptyEndpointCount": {"target": null, "actual": 3, "status": "observed"},
+    "newParameterErrorEndpointCount": {"target": null, "actual": 4, "status": "observed"},
+    "newApiErrorEndpointCount": {"target": null, "actual": 1, "status": "observed"},
+    "newFailedEndpointCount": {"target": 0, "actual": 0, "status": "pass"},
+    "newSkippedMissingDependencyCount": {"target": null, "actual": 18, "status": "observed"},
+    "rawSecretLeakageCount": {"target": 0, "actual": 0, "status": "pass"},
+    "probeStatusTaxonomyCoverageRate": {"target": 1.0, "actual": 1.0, "status": "pass"},
+    "parameterErrorMisclassifiedCount": {"target": 0, "actual": 0, "status": "pass"},
+    "apiErrorMisclassifiedCount": {"target": 0, "actual": 0, "status": "pass"},
+    "ownGoodsSeedResolved": {"target": true, "actual": false, "status": "gap_recorded"},
+    "ownGoodsMarketGoodsMixingCount": {"target": 0, "actual": 0, "status": "pass"}
+  },
+  "gaps": [
+    "Own goods seed is not resolved; /data/goods/list/byUserIds still returns Required parameters:userIdList Does not exist.",
+    "18 endpoint probes are skipped_missing_dependency because ownGoodsIds are unavailable.",
+    "Three category/shop endpoints need business_date parameter calibration."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-2m-c",
+    "TP-E2E-2m-d",
+    "TP-E2E-2n"
+  ]
+}

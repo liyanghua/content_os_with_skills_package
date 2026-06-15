@@ -23,11 +23,20 @@
     {"alias": "reasoningCanvasGraph", "relativePath": "opportunity/reasoning_canvas_graph.json", "format": "json", "schemaRef": "shared/schemas.md#ReasoningCanvasGraph"},
     {"alias": "reasoningCanvasView", "relativePath": "opportunity/reasoning_canvas_view.json", "format": "json", "schemaRef": "shared/schemas.md#ReasoningCanvasView"},
     {"alias": "reasoningCanvasMd", "relativePath": "opportunity/reasoning_canvas_report.md", "format": "markdown"},
-    {"alias": "reasoningCanvasHtml", "relativePath": "opportunity/reasoning_canvas_report.html", "format": "html"}
+    {"alias": "reasoningCanvasHtml", "relativePath": "opportunity/reasoning_canvas_report.html", "format": "html"},
+    {"alias": "businessObjectCards", "relativePath": "reasoning/business_object_cards.json", "format": "json"},
+    {"alias": "reasoningCardGraph", "relativePath": "reasoning/reasoning_card_graph.json", "format": "json"},
+    {"alias": "cardSourceMapping", "relativePath": "reasoning/card_source_mapping.json", "format": "json"},
+    {"alias": "cardReasoningQualityReportJson", "relativePath": "reasoning/card_reasoning_quality_report.json", "format": "json"},
+    {"alias": "cardReasoningQualityReportMd", "relativePath": "reasoning/card_reasoning_quality_report.md", "format": "markdown"}
   ],
   "scripts": [
     {"name": "build", "entry": "scripts/build_reasoning_canvas.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
-    {"name": "validate", "entry": "scripts/validate_reasoning_canvas.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+    {"name": "validate", "entry": "scripts/validate_reasoning_canvas.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
+    {"name": "build-runtime-card-artifacts", "entry": "scripts/build_runtime_card_artifacts.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate-runtime-card-artifacts", "entry": "scripts/validate_runtime_card_artifacts.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
+    {"name": "export-open-llm-wiki-project", "entry": "scripts/export_open_llm_wiki_project.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validate-open-llm-wiki-export", "entry": "scripts/validate_open_llm_wiki_export.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
   ],
   "consumes": [
     {"contract": "ReasoningCardReport", "optional": false, "source": "opportunity-reasoning-report"},

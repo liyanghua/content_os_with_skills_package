@@ -1,0 +1,110 @@
+{
+  "taskId": "TP-E2E-3g",
+  "runId": "run-20260614-1534",
+  "status": "partial_pass",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#E2E-3",
+  "startedAt": "2026-06-14T15:34:00+08:00",
+  "completedAt": "2026-06-14T15:34:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-reasoning-report/scripts/validate_business_brief.py",
+    "skills/core/opportunity-reasoning-report/scripts/build_business_brief.py",
+    "tests/test_business_brief_contract.py",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.html",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief_readability_report.json",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief_readability_report.md",
+    "projects/entryway-mat/opportunity_tasks/e2e_201829521/eval/run_eval_report.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.json",
+      "sha256": "96976f0b86f58aa4d72f2afe86279ca009ff27cbe74de47a460590530eb1bc21"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.md",
+      "sha256": "6fd95022c19637551cebf9e28fe45f01a3fa44e915351e960a5935068859883e"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief.html",
+      "sha256": "af6d543ecd826ebf065970deb99bbfc3d6d6da9153e76927ad2832dfc77b861d"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/opportunity/business_brief_readability_report.json",
+      "sha256": "4f00fd883ac167402130b900256ccc0a1d2fe61bd9e05800e9db36d761dc51af"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/eval/run_eval_report.json",
+      "sha256": "557f0da0f71b93c87bb3f166fadb5c231a95961dc0b6fb77d8b0cefc0ddc82ea"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_business_brief_contract.py -k \"category_low_score_hidden or old_category_term_leakage\" -q",
+      "status": "passed"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/build_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_business_brief_contract.py -q",
+      "status": "passed"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/core/opportunity-reasoning-report/scripts/validate_business_brief.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "passed"
+    },
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python skills/shared/eval/scripts/build_run_eval_report.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521 --fixture-id entryway_mat_201829521",
+      "status": "passed_with_overallPass_false"
+    }
+  ],
+  "metrics": {
+    "businessBriefValidatorPass": {
+      "target": true,
+      "actual": true,
+      "status": "passed"
+    },
+    "oldCategoryTermLeakageCount": {
+      "target": 0,
+      "actual": 0,
+      "status": "passed"
+    },
+    "optimizerValidatedOpportunityCount": {
+      "target": 1,
+      "actual": 1,
+      "status": "passed"
+    },
+    "visibleFormalOpportunityCount": {
+      "target": ">=1 after scoring/rendering follow-up",
+      "actual": 0,
+      "status": "gap"
+    },
+    "currentVisibleOpportunityScore": {
+      "target": ">=70",
+      "actual": 36,
+      "status": "gap"
+    },
+    "actionSpecificityRate": {
+      "target": 0.7,
+      "actual": 0.3333,
+      "status": "gap"
+    },
+    "inputFreshnessPass": {
+      "target": true,
+      "actual": false,
+      "status": "gap"
+    }
+  },
+  "gaps": [
+    "Formal opportunity remains hidden because score=36 < minVisibleOpportunityScore=70.",
+    "Action specificity remains below target.",
+    "Run eval overallPass remains false due stale artifacts and L0 coverage."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-3h",
+    "TP-E2E-3i",
+    "TP-E2E-3j"
+  ]
+}

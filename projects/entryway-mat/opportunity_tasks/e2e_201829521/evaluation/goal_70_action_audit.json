@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "goal-70-action-audit/v1",
+  "createdAt": "2026-06-15T04:38:32.490093+00:00",
+  "artifactRoot": "projects/entryway-mat/opportunity_tasks/e2e_201829521",
+  "status": "passed",
+  "goal": {
+    "formalOpportunityCount": ">= 1",
+    "maxFormalOpportunityScore": "> 70",
+    "visibleActionCardCount": ">= 3",
+    "visibleActionCardsWithSpecificCauseAnalysis": ">= 3",
+    "oldCategoryTermLeakageCount": "0"
+  },
+  "metrics": {
+    "formalOpportunityCount": {
+      "actual": 2,
+      "target": ">= 1",
+      "status": "passed"
+    },
+    "maxFormalOpportunityScore": {
+      "actual": 100.0,
+      "target": "> 70",
+      "status": "passed"
+    },
+    "businessBriefVisibleOpportunityCount": {
+      "actual": 2,
+      "target": ">= 1",
+      "status": "passed"
+    },
+    "visibleActionCardCount": {
+      "actual": 3,
+      "target": ">= 3",
+      "status": "passed"
+    },
+    "visibleActionCardsWithSpecificCauseAnalysis": {
+      "actual": 3,
+      "target": ">= 3",
+      "status": "passed"
+    },
+    "actionSpecificityRate": {
+      "actual": 1.0,
+      "target": ">= 0.85",
+      "status": "passed"
+    },
+    "actionEvidenceOverlapRate": {
+      "actual": 0.0,
+      "target": "<= 0.10",
+      "status": "passed"
+    },
+    "targetObjectSpecificityRate": {
+      "actual": 1.0,
+      "target": "== 1.0",
+      "status": "passed"
+    },
+    "validationMetricCoverageRate": {
+      "actual": 1.0,
+      "target": "== 1.0",
+      "status": "passed"
+    },
+    "oldCategoryOpportunityLeakageCount": {
+      "actual": 0,
+      "target": "== 0",
+      "status": "passed"
+    },
+    "oldCategoryTermLeakageCount": {
+      "actual": 0,
+      "target": "== 0",
+      "status": "passed"
+    }
+  },
+  "gaps": [],
+  "diagnostics": {
+    "formalOpportunityIds": [
+      null,
+      null
+    ],
+    "oldCategoryTermHits": {},
+    "sourceFiles": {
+      "standardGate": "opportunity/opportunity_standard_gate.json",
+      "actionQuality": "opportunity/action_quality_report.json",
+      "businessBrief": "opportunity/business_brief.json",
+      "businessBriefHtml": "opportunity/business_brief.html"
+    }
+  }
+}

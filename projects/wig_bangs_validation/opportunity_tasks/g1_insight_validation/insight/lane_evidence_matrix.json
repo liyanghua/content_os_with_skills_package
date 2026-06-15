@@ -2,7 +2,7 @@
   "schemaVersion": "0.1.0",
   "taskId": "g1_insight_validation",
   "skillName": "opportunity-vector-optimizer",
-  "createdAt": "2026-06-09T08:33:53.716689+00:00",
+  "createdAt": "2026-06-11T01:24:55.866832+00:00",
   "inputRefs": {
     "evidencePackRef": "evidence/evidence_pack.json",
     "laneTaxonomyRef": "strategy/lane_taxonomy_resolved.json"
@@ -304823,6 +304823,977 @@
         }
       ],
       "textSample": "Keyword 轻薄 has aggregate shelf activity across price-band goods. 50023285 轻薄 57 742679.22 2026-04-01"
+    },
+    {
+      "evidenceId": "ev_03741",
+      "evidenceType": "socialPersonaEvidence",
+      "subType": "social_persona_segment",
+      "usableFor": [],
+      "laneTags": [
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "hair_volume_anxiety_users",
+          "label": "发量焦虑/防脱人群",
+          "matchedTerms": [
+            "发量焦虑",
+            "发量少",
+            "发际线",
+            "发缝",
+            "显发量"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "white_hair_cover_users",
+          "label": "遮白发人群",
+          "matchedTerms": [
+            "遮白发",
+            "白发",
+            "妈妈"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "young_style_tryout_users",
+          "label": "年轻风格尝鲜人群",
+          "matchedTerms": [
+            "换造型",
+            "风格尝鲜",
+            "空气刘海",
+            "八字刘海",
+            "旅行拍照",
+            "上镜"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "commute_efficiency_users",
+          "label": "通勤效率用户",
+          "matchedTerms": [
+            "通勤",
+            "职场",
+            "快速出门",
+            "早八"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "craftLanes",
+          "laneKey": "realistic_scalp_craft",
+          "label": "仿真头皮",
+          "matchedTerms": [
+            "头皮"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "natural_invisible_style",
+          "label": "自然无感",
+          "matchedTerms": [
+            "自然",
+            "妈生"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "high_scalp_style",
+          "label": "高颅顶",
+          "matchedTerms": [
+            "高颅顶",
+            "头包脸",
+            "蓬松",
+            "显发量"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "air_bangs_style",
+          "label": "空气刘海",
+          "matchedTerms": [
+            "空气刘海"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "curtain_bangs_style",
+          "label": "八字刘海",
+          "matchedTerms": [
+            "八字刘海",
+            "法式刘海",
+            "斜刘海"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "purchase_entry_scene",
+          "label": "抖音评论区购买入口",
+          "matchedTerms": [
+            "哪里买",
+            "链接",
+            "价格",
+            "色号",
+            "购买入口"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "commute_fast_out_scene",
+          "label": "通勤快速出门",
+          "matchedTerms": [
+            "通勤",
+            "快速出门",
+            "早八"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "workplace_scene",
+          "label": "职场",
+          "matchedTerms": [
+            "职场",
+            "上班",
+            "通勤"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "travel_photo_scene",
+          "label": "旅行拍照",
+          "matchedTerms": [
+            "旅行拍照"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "hair_parting_scalp_issue",
+          "label": "发缝/头顶问题",
+          "matchedTerms": [
+            "发缝",
+            "头顶",
+            "发际线",
+            "细软塌",
+            "高颅顶"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "white_hair_issue",
+          "label": "白发问题",
+          "matchedTerms": [
+            "白发",
+            "遮白发"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "hair_loss_volume_issue",
+          "label": "脱发/发量少",
+          "matchedTerms": [
+            "发量少",
+            "发量焦虑"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "soft_flat_hair_issue",
+          "label": "细软塌",
+          "matchedTerms": [
+            "细软塌",
+            "扁塌",
+            "塌发",
+            "蓬松"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        }
+      ],
+      "textSample": "XHS 作者历史笔记聚合可作为人群赛道背景，只用于理解人群特征。 audienceLaneSupport persona_xhs_category_relevant_users persona:audience XHS 品类相关用户画像 xhs 女95% / 男5% Age 30、Age 19、Age 20、Age 21、Age 26、Age 22 Hena"
+    },
+    {
+      "evidenceId": "ev_03742",
+      "evidenceType": "socialPersonaEvidence",
+      "subType": "social_persona_segment",
+      "usableFor": [],
+      "laneTags": [
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "hair_volume_anxiety_users",
+          "label": "发量焦虑/防脱人群",
+          "matchedTerms": [
+            "发量焦虑",
+            "发量少",
+            "发际线",
+            "发缝",
+            "显发量"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "white_hair_cover_users",
+          "label": "遮白发人群",
+          "matchedTerms": [
+            "遮白发",
+            "白发",
+            "妈妈"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "young_style_tryout_users",
+          "label": "年轻风格尝鲜人群",
+          "matchedTerms": [
+            "换造型",
+            "风格尝鲜",
+            "空气刘海",
+            "八字刘海",
+            "旅行拍照",
+            "上镜"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "commute_efficiency_users",
+          "label": "通勤效率用户",
+          "matchedTerms": [
+            "通勤",
+            "职场",
+            "快速出门",
+            "早八"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "craftLanes",
+          "laneKey": "realistic_scalp_craft",
+          "label": "仿真头皮",
+          "matchedTerms": [
+            "头皮"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "natural_invisible_style",
+          "label": "自然无感",
+          "matchedTerms": [
+            "自然",
+            "妈生"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "high_scalp_style",
+          "label": "高颅顶",
+          "matchedTerms": [
+            "高颅顶",
+            "头包脸",
+            "蓬松",
+            "显发量"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "air_bangs_style",
+          "label": "空气刘海",
+          "matchedTerms": [
+            "空气刘海"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "curtain_bangs_style",
+          "label": "八字刘海",
+          "matchedTerms": [
+            "八字刘海",
+            "法式刘海",
+            "斜刘海"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "purchase_entry_scene",
+          "label": "抖音评论区购买入口",
+          "matchedTerms": [
+            "哪里买",
+            "链接",
+            "价格",
+            "色号",
+            "购买入口"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "commute_fast_out_scene",
+          "label": "通勤快速出门",
+          "matchedTerms": [
+            "通勤",
+            "快速出门",
+            "早八"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "workplace_scene",
+          "label": "职场",
+          "matchedTerms": [
+            "职场",
+            "上班",
+            "通勤"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "travel_photo_scene",
+          "label": "旅行拍照",
+          "matchedTerms": [
+            "旅行拍照"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "hair_parting_scalp_issue",
+          "label": "发缝/头顶问题",
+          "matchedTerms": [
+            "发缝",
+            "头顶",
+            "发际线",
+            "细软塌",
+            "高颅顶"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "white_hair_issue",
+          "label": "白发问题",
+          "matchedTerms": [
+            "白发",
+            "遮白发"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "hair_loss_volume_issue",
+          "label": "脱发/发量少",
+          "matchedTerms": [
+            "发量少",
+            "发量焦虑"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "soft_flat_hair_issue",
+          "label": "细软塌",
+          "matchedTerms": [
+            "细软塌",
+            "扁塌",
+            "塌发",
+            "蓬松"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        }
+      ],
+      "textSample": "XHS 作者历史笔记聚合可作为场景偏好背景，只用于理解使用场景。 scenarioPreference persona_xhs_category_relevant_users persona:scenario XHS 品类相关用户画像 xhs 女95% / 男5% Age 30、Age 19、Age 20、Age 21、Age 26、Age 22 Henan"
+    },
+    {
+      "evidenceId": "ev_03743",
+      "evidenceType": "socialPersonaEvidence",
+      "subType": "social_persona_segment",
+      "usableFor": [],
+      "laneTags": [
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "hair_volume_anxiety_users",
+          "label": "发量焦虑/防脱人群",
+          "matchedTerms": [
+            "发量焦虑",
+            "发量少",
+            "发际线",
+            "发缝",
+            "显发量"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "white_hair_cover_users",
+          "label": "遮白发人群",
+          "matchedTerms": [
+            "遮白发",
+            "白发",
+            "妈妈"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "young_style_tryout_users",
+          "label": "年轻风格尝鲜人群",
+          "matchedTerms": [
+            "换造型",
+            "风格尝鲜",
+            "空气刘海",
+            "八字刘海",
+            "旅行拍照",
+            "上镜"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "commute_efficiency_users",
+          "label": "通勤效率用户",
+          "matchedTerms": [
+            "通勤",
+            "职场",
+            "快速出门",
+            "早八"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "craftLanes",
+          "laneKey": "realistic_scalp_craft",
+          "label": "仿真头皮",
+          "matchedTerms": [
+            "头皮"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "natural_invisible_style",
+          "label": "自然无感",
+          "matchedTerms": [
+            "自然",
+            "妈生"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "high_scalp_style",
+          "label": "高颅顶",
+          "matchedTerms": [
+            "高颅顶",
+            "头包脸",
+            "蓬松",
+            "显发量"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "air_bangs_style",
+          "label": "空气刘海",
+          "matchedTerms": [
+            "空气刘海"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "curtain_bangs_style",
+          "label": "八字刘海",
+          "matchedTerms": [
+            "八字刘海",
+            "法式刘海",
+            "斜刘海"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "purchase_entry_scene",
+          "label": "抖音评论区购买入口",
+          "matchedTerms": [
+            "哪里买",
+            "链接",
+            "价格",
+            "色号",
+            "购买入口"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "commute_fast_out_scene",
+          "label": "通勤快速出门",
+          "matchedTerms": [
+            "通勤",
+            "快速出门",
+            "早八"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "workplace_scene",
+          "label": "职场",
+          "matchedTerms": [
+            "职场",
+            "上班",
+            "通勤"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "travel_photo_scene",
+          "label": "旅行拍照",
+          "matchedTerms": [
+            "旅行拍照"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "hair_parting_scalp_issue",
+          "label": "发缝/头顶问题",
+          "matchedTerms": [
+            "发缝",
+            "头顶",
+            "发际线",
+            "细软塌",
+            "高颅顶"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "white_hair_issue",
+          "label": "白发问题",
+          "matchedTerms": [
+            "白发",
+            "遮白发"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "hair_loss_volume_issue",
+          "label": "脱发/发量少",
+          "matchedTerms": [
+            "发量少",
+            "发量焦虑"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "soft_flat_hair_issue",
+          "label": "细软塌",
+          "matchedTerms": [
+            "细软塌",
+            "扁塌",
+            "塌发",
+            "蓬松"
+          ],
+          "matchSource": "directTextMatch",
+          "signalRole": "supportingSignal"
+        }
+      ],
+      "textSample": "XHS 作者历史笔记聚合可作为内容表达偏好背景，只用于理解表达方式。 contentExpressionPreference persona_xhs_category_relevant_users persona:expression XHS 品类相关用户画像 xhs 女95% / 男5% Age 30、Age 19、Age 20、Age 21、Age 26"
+    }
+  ],
+  "personaEvidence": [
+    {
+      "personaId": "persona_xhs_category_relevant_users",
+      "evidenceId": "ev_03741",
+      "name": "XHS 品类相关用户画像",
+      "confidence": "high",
+      "sampleUserCount": 63,
+      "sampledHistoryNoteCount": 534,
+      "evidenceRoles": [
+        "audienceLaneSupport"
+      ],
+      "laneTags": [
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "hair_volume_anxiety_users",
+          "label": "发量焦虑/防脱人群",
+          "matchedTerms": [
+            "发量焦虑",
+            "显发量"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "white_hair_cover_users",
+          "label": "遮白发人群",
+          "matchedTerms": [
+            "遮白发",
+            "白发",
+            "妈妈"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "young_style_tryout_users",
+          "label": "年轻风格尝鲜人群",
+          "matchedTerms": [
+            "风格尝鲜"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "natural_invisible_style",
+          "label": "自然无感",
+          "matchedTerms": [
+            "自然"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "high_scalp_style",
+          "label": "高颅顶",
+          "matchedTerms": [
+            "高颅顶",
+            "蓬松",
+            "显发量"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "curtain_bangs_style",
+          "label": "八字刘海",
+          "matchedTerms": [
+            "斜刘海"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "commute_fast_out_scene",
+          "label": "通勤快速出门",
+          "matchedTerms": [
+            "通勤"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "workplace_scene",
+          "label": "职场",
+          "matchedTerms": [
+            "职场",
+            "上班",
+            "通勤"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "white_hair_issue",
+          "label": "白发问题",
+          "matchedTerms": [
+            "白发",
+            "遮白发"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "hairTypeLanes",
+          "laneKey": "hair_loss_volume_issue",
+          "label": "脱发/发量少",
+          "matchedTerms": [
+            "发量焦虑"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        }
+      ],
+      "textSample": "XHS 品类相关用户画像 发量焦虑 遮白发 年轻风格尝鲜 怕假发感 怕厚重 担心不自然 白发 自然 蓬松 高颅顶 细软塌 遮白发 上班 刘海片 斜刘海 头顶 显发量 妈妈 69cf70b1000000003302ada1 动感光啵 Henan 20 6a15643e0000000035031add 显发量的抽丝侧麻花 有了有了 2026-05-26T09:2"
+    },
+    {
+      "personaId": "persona_xhs_category_relevant_users",
+      "evidenceId": "ev_03742",
+      "name": "XHS 品类相关用户画像",
+      "confidence": "high",
+      "sampleUserCount": 63,
+      "sampledHistoryNoteCount": 534,
+      "evidenceRoles": [
+        "scenarioPreference"
+      ],
+      "laneTags": [
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "hair_volume_anxiety_users",
+          "label": "发量焦虑/防脱人群",
+          "matchedTerms": [
+            "显发量"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "white_hair_cover_users",
+          "label": "遮白发人群",
+          "matchedTerms": [
+            "遮白发",
+            "白发",
+            "妈妈"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "natural_invisible_style",
+          "label": "自然无感",
+          "matchedTerms": [
+            "自然"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "high_scalp_style",
+          "label": "高颅顶",
+          "matchedTerms": [
+            "高颅顶",
+            "蓬松",
+            "显发量"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "curtain_bangs_style",
+          "label": "八字刘海",
+          "matchedTerms": [
+            "斜刘海"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "purchase_entry_scene",
+          "label": "抖音评论区购买入口",
+          "matchedTerms": [
+            "购买入口"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "commute_fast_out_scene",
+          "label": "通勤快速出门",
+          "matchedTerms": [
+            "通勤",
+            "快速出门"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "workplace_scene",
+          "label": "职场",
+          "matchedTerms": [
+            "通勤"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "travel_photo_scene",
+          "label": "旅行拍照",
+          "matchedTerms": [
+            "旅行拍照"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        }
+      ],
+      "textSample": "XHS 品类相关用户画像 通勤快速出门 旅行拍照 购买入口询问 怕假发感 怕厚重 担心不自然 白发 自然 蓬松 高颅顶 细软塌 遮白发 上班 刘海片 斜刘海 头顶 显发量 妈妈 69cf70b1000000003302ada1 动感光啵 Henan 20 6a15643e0000000035031add 显发量的抽丝侧麻花 有了有了 2026-05-26T0"
+    },
+    {
+      "personaId": "persona_xhs_category_relevant_users",
+      "evidenceId": "ev_03743",
+      "name": "XHS 品类相关用户画像",
+      "confidence": "high",
+      "sampleUserCount": 63,
+      "sampledHistoryNoteCount": 534,
+      "evidenceRoles": [
+        "contentExpressionPreference"
+      ],
+      "laneTags": [
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "hair_volume_anxiety_users",
+          "label": "发量焦虑/防脱人群",
+          "matchedTerms": [
+            "显发量"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "audienceLanes",
+          "laneKey": "white_hair_cover_users",
+          "label": "遮白发人群",
+          "matchedTerms": [
+            "遮白发",
+            "白发",
+            "妈妈"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "natural_invisible_style",
+          "label": "自然无感",
+          "matchedTerms": [
+            "自然"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "high_scalp_style",
+          "label": "高颅顶",
+          "matchedTerms": [
+            "高颅顶",
+            "蓬松",
+            "显发量"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "styleLanes",
+          "laneKey": "curtain_bangs_style",
+          "label": "八字刘海",
+          "matchedTerms": [
+            "斜刘海"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "audienceLaneSupport"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "commute_fast_out_scene",
+          "label": "通勤快速出门",
+          "matchedTerms": [
+            "通勤"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        },
+        {
+          "laneType": "scenarioLanes",
+          "laneKey": "workplace_scene",
+          "label": "职场",
+          "matchedTerms": [
+            "职场",
+            "上班",
+            "通勤"
+          ],
+          "matchSource": "evidencePackPersona",
+          "signalRole": "scenarioPreference"
+        }
+      ],
+      "textSample": "XHS 品类相关用户画像 怕假发感 怕厚重 担心不自然 白发 自然 蓬松 高颅顶 细软塌 遮白发 上班 刘海片 斜刘海 头顶 显发量 妈妈 69cf70b1000000003302ada1 动感光啵 Henan 20 6a15643e0000000035031add 显发量的抽丝侧麻花 有了有了 2026-05-26T09:20:09+00:00 48 6a"
     }
   ],
   "laneStats": [
@@ -304830,17 +305801,18 @@
       "laneKey": "hair_parting_scalp_issue",
       "label": "发缝/头顶问题",
       "laneType": "hairTypeLanes",
-      "evidenceCount": 3366,
+      "evidenceCount": 3369,
       "evidenceTypes": {
         "commentEvidence": 11,
         "contentEvidence": 3,
         "shelfEvidence": 3165,
         "enterpriseEvidence": 186,
-        "engagementEvidence": 1
+        "engagementEvidence": 1,
+        "socialPersonaEvidence": 3
       },
       "signalRoles": {
         "verifiedSignal": 11,
-        "supportingSignal": 3,
+        "supportingSignal": 6,
         "shelfSignal": 3165,
         "ownSignal": 186,
         "proxySignal": 1
@@ -304849,7 +305821,7 @@
       "shelfEvidenceCount": 3165,
       "ownEvidenceCount": 186,
       "proxyEvidenceCount": 1,
-      "supportingEvidenceCount": 3,
+      "supportingEvidenceCount": 6,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00036",
@@ -304892,23 +305864,25 @@
         "ev_00294",
         "ev_00295",
         "ev_00296"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "realistic_scalp_craft",
       "label": "仿真头皮",
       "laneType": "craftLanes",
-      "evidenceCount": 3047,
+      "evidenceCount": 3050,
       "evidenceTypes": {
         "commentEvidence": 1,
         "contentEvidence": 2,
         "shelfEvidence": 2911,
         "enterpriseEvidence": 132,
-        "engagementEvidence": 1
+        "engagementEvidence": 1,
+        "socialPersonaEvidence": 3
       },
       "signalRoles": {
         "verifiedSignal": 1,
-        "supportingSignal": 2,
+        "supportingSignal": 5,
         "shelfSignal": 2911,
         "ownSignal": 132,
         "proxySignal": 1
@@ -304917,7 +305891,7 @@
       "shelfEvidenceCount": 2911,
       "ownEvidenceCount": 132,
       "proxyEvidenceCount": 1,
-      "supportingEvidenceCount": 2,
+      "supportingEvidenceCount": 5,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00082",
@@ -304960,32 +305934,35 @@
         "ev_00310",
         "ev_00311",
         "ev_00312"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "natural_invisible_style",
       "label": "自然无感",
       "laneType": "styleLanes",
-      "evidenceCount": 2579,
+      "evidenceCount": 2585,
       "evidenceTypes": {
         "commentEvidence": 11,
         "contentEvidence": 1,
         "shelfEvidence": 2477,
         "enterpriseEvidence": 89,
-        "engagementEvidence": 1
+        "engagementEvidence": 1,
+        "socialPersonaEvidence": 6
       },
       "signalRoles": {
         "verifiedSignal": 11,
-        "supportingSignal": 1,
+        "supportingSignal": 4,
         "shelfSignal": 2477,
         "ownSignal": 89,
-        "proxySignal": 1
+        "proxySignal": 1,
+        "audienceLaneSupport": 3
       },
       "userEvidenceCount": 11,
       "shelfEvidenceCount": 2477,
       "ownEvidenceCount": 89,
       "proxyEvidenceCount": 1,
-      "supportingEvidenceCount": 1,
+      "supportingEvidenceCount": 7,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00005",
@@ -305028,30 +306005,37 @@
         "ev_00306",
         "ev_00308",
         "ev_00310"
+      ],
+      "personaSupportRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
       ]
     },
     {
       "laneKey": "white_hair_cover_users",
       "label": "遮白发人群",
       "laneType": "audienceLanes",
-      "evidenceCount": 2567,
+      "evidenceCount": 2573,
       "evidenceTypes": {
         "contentEvidence": 1,
         "shelfEvidence": 2438,
         "enterpriseEvidence": 127,
-        "engagementEvidence": 1
+        "engagementEvidence": 1,
+        "socialPersonaEvidence": 6
       },
       "signalRoles": {
-        "supportingSignal": 1,
+        "supportingSignal": 4,
         "shelfSignal": 2438,
         "ownSignal": 127,
-        "proxySignal": 1
+        "proxySignal": 1,
+        "audienceLaneSupport": 3
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 2438,
       "ownEvidenceCount": 127,
       "proxyEvidenceCount": 1,
-      "supportingEvidenceCount": 1,
+      "supportingEvidenceCount": 7,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00161",
@@ -305094,28 +306078,35 @@
         "ev_00314",
         "ev_00315",
         "ev_00317"
+      ],
+      "personaSupportRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
       ]
     },
     {
       "laneKey": "high_scalp_style",
       "label": "高颅顶",
       "laneType": "styleLanes",
-      "evidenceCount": 2349,
+      "evidenceCount": 2355,
       "evidenceTypes": {
         "contentEvidence": 1,
         "shelfEvidence": 2179,
-        "enterpriseEvidence": 169
+        "enterpriseEvidence": 169,
+        "socialPersonaEvidence": 6
       },
       "signalRoles": {
-        "supportingSignal": 1,
+        "supportingSignal": 4,
         "shelfSignal": 2179,
-        "ownSignal": 169
+        "ownSignal": 169,
+        "audienceLaneSupport": 3
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 2179,
       "ownEvidenceCount": 169,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 1,
+      "supportingEvidenceCount": 7,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00111",
@@ -305158,28 +306149,36 @@
         "ev_00312",
         "ev_00313",
         "ev_00314"
+      ],
+      "personaSupportRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
       ]
     },
     {
       "laneKey": "white_hair_issue",
       "label": "白发问题",
       "laneType": "hairTypeLanes",
-      "evidenceCount": 2332,
+      "evidenceCount": 2336,
       "evidenceTypes": {
         "shelfEvidence": 2204,
         "enterpriseEvidence": 127,
-        "engagementEvidence": 1
+        "engagementEvidence": 1,
+        "socialPersonaEvidence": 4
       },
       "signalRoles": {
         "shelfSignal": 2204,
         "ownSignal": 127,
-        "proxySignal": 1
+        "proxySignal": 1,
+        "supportingSignal": 3,
+        "audienceLaneSupport": 1
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 2204,
       "ownEvidenceCount": 127,
       "proxyEvidenceCount": 1,
-      "supportingEvidenceCount": 0,
+      "supportingEvidenceCount": 4,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00271",
@@ -305222,20 +306221,24 @@
         "ev_00321",
         "ev_00325",
         "ev_00326"
+      ],
+      "personaSupportRefs": [
+        "ev_03741"
       ]
     },
     {
       "laneKey": "soft_flat_hair_issue",
       "label": "细软塌",
       "laneType": "hairTypeLanes",
-      "evidenceCount": 2111,
+      "evidenceCount": 2114,
       "evidenceTypes": {
         "contentEvidence": 2,
         "shelfEvidence": 1957,
-        "enterpriseEvidence": 152
+        "enterpriseEvidence": 152,
+        "socialPersonaEvidence": 3
       },
       "signalRoles": {
-        "supportingSignal": 2,
+        "supportingSignal": 5,
         "shelfSignal": 1957,
         "ownSignal": 152
       },
@@ -305243,7 +306246,7 @@
       "shelfEvidenceCount": 1957,
       "ownEvidenceCount": 152,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 2,
+      "supportingEvidenceCount": 5,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00111",
@@ -305286,7 +306289,8 @@
         "ev_00317",
         "ev_00318",
         "ev_00319"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "thin_invisible_edge_craft",
@@ -305352,30 +306356,33 @@
         "ev_00340",
         "ev_00341",
         "ev_00342"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "hair_volume_anxiety_users",
       "label": "发量焦虑/防脱人群",
       "laneType": "audienceLanes",
-      "evidenceCount": 1600,
+      "evidenceCount": 1606,
       "evidenceTypes": {
         "commentEvidence": 7,
         "contentEvidence": 1,
         "shelfEvidence": 1558,
-        "enterpriseEvidence": 34
+        "enterpriseEvidence": 34,
+        "socialPersonaEvidence": 6
       },
       "signalRoles": {
         "verifiedSignal": 7,
-        "supportingSignal": 1,
+        "supportingSignal": 4,
         "shelfSignal": 1558,
-        "ownSignal": 34
+        "ownSignal": 34,
+        "audienceLaneSupport": 3
       },
       "userEvidenceCount": 7,
       "shelfEvidenceCount": 1558,
       "ownEvidenceCount": 34,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 1,
+      "supportingEvidenceCount": 7,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00087",
@@ -305418,30 +306425,37 @@
         "ev_00331",
         "ev_00334",
         "ev_00335"
+      ],
+      "personaSupportRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
       ]
     },
     {
       "laneKey": "curtain_bangs_style",
       "label": "八字刘海",
       "laneType": "styleLanes",
-      "evidenceCount": 831,
+      "evidenceCount": 837,
       "evidenceTypes": {
         "commentEvidence": 4,
         "contentEvidence": 2,
         "shelfEvidence": 796,
-        "enterpriseEvidence": 29
+        "enterpriseEvidence": 29,
+        "socialPersonaEvidence": 6
       },
       "signalRoles": {
         "verifiedSignal": 4,
-        "supportingSignal": 2,
+        "supportingSignal": 5,
         "shelfSignal": 796,
-        "ownSignal": 29
+        "ownSignal": 29,
+        "audienceLaneSupport": 3
       },
       "userEvidenceCount": 4,
       "shelfEvidenceCount": 796,
       "ownEvidenceCount": 29,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 2,
+      "supportingEvidenceCount": 8,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00108",
@@ -305484,6 +306498,11 @@
         "ev_00378",
         "ev_00381",
         "ev_00385"
+      ],
+      "personaSupportRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
       ]
     },
     {
@@ -305546,28 +306565,32 @@
         "ev_00437",
         "ev_00442",
         "ev_00445"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "young_style_tryout_users",
       "label": "年轻风格尝鲜人群",
       "laneType": "audienceLanes",
-      "evidenceCount": 700,
+      "evidenceCount": 704,
       "evidenceTypes": {
         "commentEvidence": 2,
         "shelfEvidence": 679,
-        "enterpriseEvidence": 19
+        "enterpriseEvidence": 19,
+        "socialPersonaEvidence": 4
       },
       "signalRoles": {
         "verifiedSignal": 2,
         "shelfSignal": 679,
-        "ownSignal": 19
+        "ownSignal": 19,
+        "supportingSignal": 3,
+        "audienceLaneSupport": 1
       },
       "userEvidenceCount": 2,
       "shelfEvidenceCount": 679,
       "ownEvidenceCount": 19,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 0,
+      "supportingEvidenceCount": 4,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00108",
@@ -305610,26 +306633,30 @@
         "ev_00472",
         "ev_00483",
         "ev_00485"
+      ],
+      "personaSupportRefs": [
+        "ev_03741"
       ]
     },
     {
       "laneKey": "air_bangs_style",
       "label": "空气刘海",
       "laneType": "styleLanes",
-      "evidenceCount": 504,
+      "evidenceCount": 507,
       "evidenceTypes": {
         "contentEvidence": 1,
-        "shelfEvidence": 503
+        "shelfEvidence": 503,
+        "socialPersonaEvidence": 3
       },
       "signalRoles": {
-        "supportingSignal": 1,
+        "supportingSignal": 4,
         "shelfSignal": 503
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 503,
       "ownEvidenceCount": 0,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 1,
+      "supportingEvidenceCount": 4,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00001",
@@ -305672,24 +306699,28 @@
         "ev_00505",
         "ev_00517",
         "ev_00520"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "hair_loss_volume_issue",
       "label": "脱发/发量少",
       "laneType": "hairTypeLanes",
-      "evidenceCount": 456,
+      "evidenceCount": 460,
       "evidenceTypes": {
-        "shelfEvidence": 456
+        "shelfEvidence": 456,
+        "socialPersonaEvidence": 4
       },
       "signalRoles": {
-        "shelfSignal": 456
+        "shelfSignal": 456,
+        "supportingSignal": 3,
+        "audienceLaneSupport": 1
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 456,
       "ownEvidenceCount": 0,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 0,
+      "supportingEvidenceCount": 4,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00300",
@@ -305732,26 +306763,32 @@
         "ev_00492",
         "ev_00502",
         "ev_00522"
+      ],
+      "personaSupportRefs": [
+        "ev_03741"
       ]
     },
     {
       "laneKey": "purchase_entry_scene",
       "label": "抖音评论区购买入口",
       "laneType": "scenarioLanes",
-      "evidenceCount": 45,
+      "evidenceCount": 49,
       "evidenceTypes": {
         "commentEvidence": 32,
-        "shelfEvidence": 13
+        "shelfEvidence": 13,
+        "socialPersonaEvidence": 4
       },
       "signalRoles": {
         "verifiedSignal": 32,
-        "shelfSignal": 13
+        "shelfSignal": 13,
+        "supportingSignal": 3,
+        "scenarioPreference": 1
       },
       "userEvidenceCount": 32,
       "shelfEvidenceCount": 13,
       "ownEvidenceCount": 0,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 0,
+      "supportingEvidenceCount": 4,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00008",
@@ -305794,6 +306831,9 @@
         "ev_00996",
         "ev_01121",
         "ev_01373"
+      ],
+      "personaSupportRefs": [
+        "ev_03742"
       ]
     },
     {
@@ -305844,24 +306884,27 @@
         "ev_03669",
         "ev_03670",
         "ev_03671"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "commute_efficiency_users",
       "label": "通勤效率用户",
       "laneType": "audienceLanes",
-      "evidenceCount": 24,
+      "evidenceCount": 27,
       "evidenceTypes": {
-        "shelfEvidence": 24
+        "shelfEvidence": 24,
+        "socialPersonaEvidence": 3
       },
       "signalRoles": {
-        "shelfSignal": 24
+        "shelfSignal": 24,
+        "supportingSignal": 3
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 24,
       "ownEvidenceCount": 0,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 0,
+      "supportingEvidenceCount": 3,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00497",
@@ -305887,25 +306930,32 @@
         "ev_03313",
         "ev_03314",
         "ev_03394",
-        "ev_03396"
-      ]
+        "ev_03396",
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "workplace_scene",
       "label": "职场",
       "laneType": "scenarioLanes",
-      "evidenceCount": 16,
+      "evidenceCount": 22,
       "evidenceTypes": {
-        "shelfEvidence": 16
+        "shelfEvidence": 16,
+        "socialPersonaEvidence": 6
       },
       "signalRoles": {
-        "shelfSignal": 16
+        "shelfSignal": 16,
+        "supportingSignal": 3,
+        "scenarioPreference": 3
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 16,
       "ownEvidenceCount": 0,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 0,
+      "supportingEvidenceCount": 6,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_01505",
@@ -305923,25 +306973,36 @@
         "ev_03135",
         "ev_03275",
         "ev_03314",
-        "ev_03396"
+        "ev_03396",
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
+      ],
+      "personaSupportRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
       ]
     },
     {
       "laneKey": "commute_fast_out_scene",
       "label": "通勤快速出门",
       "laneType": "scenarioLanes",
-      "evidenceCount": 8,
+      "evidenceCount": 14,
       "evidenceTypes": {
-        "shelfEvidence": 8
+        "shelfEvidence": 8,
+        "socialPersonaEvidence": 6
       },
       "signalRoles": {
-        "shelfSignal": 8
+        "shelfSignal": 8,
+        "supportingSignal": 3,
+        "scenarioPreference": 3
       },
       "userEvidenceCount": 0,
       "shelfEvidenceCount": 8,
       "ownEvidenceCount": 0,
       "proxyEvidenceCount": 0,
-      "supportingEvidenceCount": 0,
+      "supportingEvidenceCount": 6,
       "proxyOnly": false,
       "supportingEvidenceRefs": [
         "ev_00497",
@@ -305951,7 +307012,42 @@
         "ev_03236",
         "ev_03305",
         "ev_03313",
-        "ev_03394"
+        "ev_03394",
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
+      ],
+      "personaSupportRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
+      ]
+    },
+    {
+      "laneKey": "travel_photo_scene",
+      "label": "旅行拍照",
+      "laneType": "scenarioLanes",
+      "evidenceCount": 4,
+      "evidenceTypes": {
+        "socialPersonaEvidence": 4
+      },
+      "signalRoles": {
+        "supportingSignal": 3,
+        "scenarioPreference": 1
+      },
+      "userEvidenceCount": 0,
+      "shelfEvidenceCount": 0,
+      "ownEvidenceCount": 0,
+      "proxyEvidenceCount": 0,
+      "supportingEvidenceCount": 4,
+      "proxyOnly": false,
+      "supportingEvidenceRefs": [
+        "ev_03741",
+        "ev_03742",
+        "ev_03743"
+      ],
+      "personaSupportRefs": [
+        "ev_03742"
       ]
     },
     {
@@ -305975,7 +307071,8 @@
         "ev_02412",
         "ev_02638",
         "ev_03309"
-      ]
+      ],
+      "personaSupportRefs": []
     },
     {
       "laneKey": "wedding_date_scene",
@@ -305997,18 +307094,64 @@
       "supportingEvidenceRefs": [
         "ev_01272",
         "ev_02207"
-      ]
+      ],
+      "personaSupportRefs": []
     }
   ],
   "quality": {
-    "evidenceCount": 3740,
-    "taggedEvidenceCount": 3523,
+    "evidenceCount": 3743,
+    "taggedEvidenceCount": 3526,
     "laneCoverageRate": 0.942,
-    "multiSourceLaneCount": 15,
+    "socialPersonaSegmentCount": 1,
+    "personaEvidenceBlockCount": 3,
+    "personaBackedAudienceLaneCount": 3,
+    "personaBackedScenarioLaneCount": 4,
+    "personaDataGapCount": 0,
+    "multiSourceLaneCount": 19,
     "proxyOnlyLaneCount": 0,
     "userEvidenceLaneCount": 8,
     "shelfEvidenceLaneCount": 21,
     "ownEvidenceLaneCount": 13,
     "proxyEvidenceLaneCount": 6
+  },
+  "lineage": {
+    "upstream": [
+      {
+        "path": "evidence/evidence_pack.json",
+        "sha256": "af481952a3b901d135f73ce57212e590bd31005f8944b0879465ea8625f7efe5",
+        "generatedAt": "2026-06-10T11:25:47.710310+00:00",
+        "artifactType": "evidence_pack"
+      },
+      {
+        "path": "insight/candidate_opportunity_cards.json",
+        "sha256": "4b8f25b4d730aaa9c0a55d6273b131cff2f374cfb213170da79bf1b91ea45c3a",
+        "generatedAt": "2026-06-08T05:28:41.851923+00:00",
+        "artifactType": "candidate_opportunity_cards"
+      },
+      {
+        "path": "strategy/category_profile.json",
+        "sha256": "dfb50f7ff3d4ee04eea16cbb44827dcba900a76f6d1285cf85847e5b51493a3f",
+        "generatedAt": "2026-06-09T02:43:17.367326+00:00",
+        "artifactType": "category_profile"
+      },
+      {
+        "path": "strategy/resolved_parameter_pack.json",
+        "sha256": "3a0fe04c3b6055dc34084fcf0a72d4303fc3c455685ad116adb6c3a3bfdf69b8",
+        "generatedAt": "2026-06-09T02:45:15.611007+00:00",
+        "artifactType": "resolved_parameter_pack"
+      },
+      {
+        "path": "insight/opportunity_evaluation_matrix.json",
+        "sha256": "2a14c563075452009ef56d8e11f121a6e5d66fbb2cbf4cca09cf85d8a95b840f",
+        "generatedAt": "2026-06-07T14:21:26.899810+00:00",
+        "artifactType": "opportunity_evaluation_matrix"
+      },
+      {
+        "path": "opportunity/score_gate_result.json",
+        "sha256": "c3304ea84d72d7f51e837619b0a6a49fd52ca5fdb3d7310d696a101a0f2284ee",
+        "generatedAt": "2026-06-10T08:38:08.791190+00:00",
+        "artifactType": "score_gate_result"
+      }
+    ]
   }
 }

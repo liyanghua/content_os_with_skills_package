@@ -24,6 +24,7 @@ It does not collect data, infer new facts with an LLM, or change source evidence
 
 ```text
 lane taxonomy
+insight findings
 lane evidence matrix
 lane opportunity candidates
 opportunity vector matrix
@@ -48,6 +49,8 @@ The target chain is:
 
 ```text
 EvidencePack
+→ NormalizedFactMatrix
+→ InsightFindings
 → LaneTaxonomyResolved
 → LaneEvidenceMatrix
 → LaneOpportunityCandidates
@@ -84,7 +87,7 @@ must be merged into `duplicateVariants`.
 
 ## Social Persona Signals
 
-Optional `insight/social_persona_segments.json` can strengthen audience and scenario lane calculation. It is generated from content-side user profile and posted-note collection, such as XHS `search_notes`, `get_user_info`, and `get_user_posted_notes`.
+Content-side user persona output can strengthen audience and scenario lane calculation only after it has been ingested into EvidencePack as `socialPersonaEvidence` aggregate blocks. The optimizer must consume persona support through `evidence/evidence_pack.json`, not by side-loading persona artifacts.
 
 Persona history is not verified demand evidence. It may support:
 
@@ -93,6 +96,170 @@ Persona history is not verified demand evidence. It may support:
 - content expression preferences, such as 教程、测评、真人前后对比、购买入口询问
 
 It must not support `demandStrength` directly. The optimizer should record sample size, account filtering, Top N/time-window selection, confidence, and persona data gaps so the business brief can distinguish “已有人群画像支持” from “待补人群画像”.
+
+## Emergent Lane Candidate Builder
+
+For new categories, the optimizer can produce review-only data-driven lane
+candidates before the stable taxonomy is updated. This is path B in the category
+onboarding flow:
+
+```text
+Evidence/Finding/Persona Context
+→ strategy/emergent_lane_candidates.json
+→ human review
+→ later merge/promotion task
+→ strategy/lane_taxonomy_resolved.json
+```
+
+The emergent lane builder consumes:
+
+```text
+evidence/evidence_pack.json
+insight/normalized_fact_matrix.json
+insight/insight_findings.json
+insight/social_persona_segments_clean.json
+insight/social_persona_relevance_report.json
+insight/audience_persona_groups.json
+strategy/category_profile.json
+strategy/trigger_keyword_plan.json
+strategy/lane_taxonomy_resolved.json
+```
+
+It outputs:
+
+```text
+strategy/emergent_lane_candidates.json
+strategy/emergent_lane_review_report.md
+strategy/lane_taxonomy_merge_suggestions.json
+strategy/lane_taxonomy_gap_report.md
+```
+
+Every candidate must use:
+
+```text
+sourceMode = data_driven_emergent_lane
+needsHumanReview = true
+reviewStatus = needs_human_review
+```
+
+Guardrails:
+
+- This builder does not modify `lane_taxonomy_resolved.json`.
+- It does not generate formal opportunities, score gates, action cards, or business brief content.
+- Persona-derived lanes are `context_only`; keyword-derived lanes are `proxy_only`.
+- `demandStrength` must not appear in the output.
+- Old category terms are blocking contamination and must be dropped or reported before promotion.
+
+Run:
+
+```bash
+python3 skills/core/opportunity-vector-optimizer/scripts/build_emergent_lane_candidates.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
+
+Validate:
+
+```bash
+python3 skills/core/opportunity-vector-optimizer/scripts/validate_emergent_lane_candidates.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
+
+## Scene Candidate Assembler
+
+After emergent lane atoms are generated, the optimizer can assemble review-only
+scene candidates using the six-dimensional definition from
+`docs/opportunity-reasoning-machine-v2.md`:
+
+```text
+场景 = 人群/角色
+     × 任务/触发时刻
+     × 使用情境
+     × 约束条件
+     × 期望结果
+     × 顾虑/证明标准
+```
+
+This layer consumes lane atoms, audience persona groups, and insight findings. It
+outputs complete or partial scene candidates, but it does not evaluate the
+five-factor opportunity standard.
+
+Outputs:
+
+```text
+strategy/scene_candidate_matrix.json
+strategy/scene_candidate_review_report.md
+```
+
+Guardrails:
+
+- A single lane label must not be treated as a complete scene.
+- Every scene dimension must either have a value with trace refs or an explicit missing reason.
+- Persona-derived dimensions remain context-only.
+- Keyword-derived dimensions remain proxy-only.
+- `opportunityGateStatus` must remain `not_evaluated_in_this_task`.
+- This step must not write opportunity score, score band, action readiness, or business brief content.
+
+Run:
+
+```bash
+python3 skills/core/opportunity-vector-optimizer/scripts/build_scene_candidate_matrix.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
+
+Validate:
+
+```bash
+python3 skills/core/opportunity-vector-optimizer/scripts/validate_scene_candidate_matrix.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
+
+## Opportunity Standard Gate
+
+After scene candidates are assembled, the optimizer can evaluate each scene
+against the Content OS opportunity definition from
+`docs/opportunity-reasoning-machine-v2.md`:
+
+```text
+机会 = 已验证需求
+     × 趋势/增长信号
+     × 当前供给承接缺口
+     × 我方可执行性
+     × 可验证动作
+```
+
+This layer is a gate, not a renderer. It can mark a scene as
+`opportunity_candidate`, `data_needed`, `scene_hypothesis`, or `blocked`, and it
+must explain which factor is missing.
+
+Outputs:
+
+```text
+opportunity/opportunity_standard_gate.json
+opportunity/opportunity_standard_gate_report.md
+```
+
+Guardrails:
+
+- A complete scene is not automatically an opportunity.
+- Persona, keyword, trend, shelf, or engagement proxy signals cannot verify demand alone.
+- `verifiedDemand` must be direct evidence; if it is only category-level, the entry is `data_needed`.
+- `trendGrowthSignal` may use proxy proof, but only for the “why now” factor.
+- `supplyCarryGap`, `ownFeasibility`, and `verifiableAction` must have traceable refs.
+- This step does not change score, action readiness, or business brief content.
+
+Run:
+
+```bash
+python3 skills/core/opportunity-vector-optimizer/scripts/build_opportunity_standard_gate.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
+
+Validate:
+
+```bash
+python3 skills/core/opportunity-vector-optimizer/scripts/validate_opportunity_standard_gate.py \
+  --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521
+```
 
 For the business-facing expression and quality-evaluation rules, see:
 

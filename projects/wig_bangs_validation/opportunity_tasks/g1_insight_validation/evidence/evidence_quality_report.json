@@ -1,7 +1,7 @@
 {
   "taskId": "category_50023285_douyin_liuhai_jiafa_20260530",
   "skillName": "evidence-pack",
-  "createdAt": "2026-06-08T11:54:02.819433+00:00",
+  "createdAt": "2026-06-10T11:25:47.485934+00:00",
   "categoryProfile": {
     "categoryId": "50023285",
     "categoryName": "刘海片"
@@ -10,8 +10,10 @@
     "contentCandidateCount": 270,
     "shelfCandidateCount": 3470,
     "rawSupplementCount": 0,
+    "personaSegmentCount": 1,
+    "personaEvidenceBlockCount": 3,
     "candidateCoverageGaps": [],
-    "evidenceBlockCount": 3740
+    "evidenceBlockCount": 3743
   },
   "coverage": "high",
   "traceability": "high",
@@ -20,7 +22,35 @@
     "contentEvidence": 14,
     "engagementEvidence": 19,
     "enterpriseEvidence": 186,
-    "shelfEvidence": 3279
+    "shelfEvidence": 3279,
+    "socialPersonaEvidence": 3
+  },
+  "semanticCoverage": {
+    "totalEvidenceCount": 3743,
+    "classifiedEvidenceCount": 3743,
+    "unclassifiedEvidenceCount": 0,
+    "unclassifiedEvidenceIds": [],
+    "fieldCoverageRate": 1.0,
+    "proxyOnlyFactCount": 3361,
+    "directDemandFactCount": 242,
+    "reverseFactCount": 140,
+    "missingJoinKeyCount": 0,
+    "bySignalRole": {
+      "audienceLaneSupport": 1,
+      "contentExpressionPreference": 15,
+      "ownCoverage": 46,
+      "reverseEvidence": 140,
+      "scenarioPreference": 1,
+      "shelfCoverage": 2624,
+      "trendProxy": 674,
+      "verifiedDemand": 242
+    },
+    "byProofPower": {
+      "context": 63,
+      "direct": 242,
+      "proxy": 3298,
+      "reverse": 140
+    }
   },
   "knownGaps": [
     {
@@ -32,5 +62,39 @@
       "message": "目标类目近 7 天关键词接口返回 0 条；如有上级/相邻类目 fallback，仅可作为搜索趋势代理。"
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "lineage": {
+    "upstream": [
+      {
+        "path": "/Users/yichen/Desktop/OntologyBrain/content_os/category/content_evidence_candidates.json",
+        "sha256": "c9862517ef4a864202d6e34f6ffc980449d8f0698eea46c937e0c57a4ee9175c",
+        "generatedAt": "2026-05-30T07:35:30.498598+00:00",
+        "artifactType": "content_evidence_candidates"
+      },
+      {
+        "path": "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/shelf_evidence_candidates.json",
+        "sha256": "4b2f31c20d843ccce774f698104311b581bac95603af46a863f40aac068c4676",
+        "generatedAt": "2026-06-08T11:48:38.137605+00:00",
+        "artifactType": "shelf_evidence_candidates"
+      },
+      {
+        "path": "/Users/yichen/Desktop/OntologyBrain/content_os/category/category_content_manifest.json",
+        "sha256": "0985e30490b17ad1221438b7faf3c98ec8c6434c5fd8cdd5a5a08a3e42b3a73c",
+        "generatedAt": "2026-05-30T07:35:30.493867+00:00",
+        "artifactType": "category_content_manifest"
+      },
+      {
+        "path": "/Users/yichen/Desktop/OntologyBrain/content_os/shelf/raw_shelf_manifest.json",
+        "sha256": "8905927142b2cee559d5ad1aaff8d275d17262e040a7684475fda6518eade987",
+        "generatedAt": "2026-06-08T10:47:52.902675+00:00",
+        "artifactType": "raw_shelf_manifest"
+      },
+      {
+        "path": "insight/social_persona_segments.json",
+        "sha256": "d1a8be6afb536968500c4c67a26a847ac4a043acb81b2b667532259e936dbcf9",
+        "generatedAt": "2026-06-10T08:36:59.575078+00:00",
+        "artifactType": "social_persona_segments"
+      }
+    ]
+  }
 }

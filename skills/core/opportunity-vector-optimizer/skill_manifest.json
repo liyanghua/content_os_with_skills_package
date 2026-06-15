@@ -13,19 +13,35 @@
   ],
   "outputs": [
     {"alias": "laneTaxonomy", "relativePath": "strategy/lane_taxonomy_resolved.json", "format": "json", "schemaRef": "shared/schemas.md#LaneTaxonomyResolved"},
+    {"alias": "insightFindings", "relativePath": "insight/insight_findings.json", "format": "json", "schemaRef": "shared/schemas.md#InsightFindings"},
     {"alias": "laneEvidenceMatrix", "relativePath": "insight/lane_evidence_matrix.json", "format": "json", "schemaRef": "shared/schemas.md#LaneEvidenceMatrix"},
     {"alias": "laneOpportunityCandidates", "relativePath": "insight/lane_opportunity_candidates.json", "format": "json", "schemaRef": "shared/schemas.md#LaneOpportunityCandidates"},
     {"alias": "opportunityVectorMatrix", "relativePath": "insight/opportunity_vector_matrix.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityVectorMatrix"},
     {"alias": "opportunityOptimizationResult", "relativePath": "insight/opportunity_optimization_result.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityOptimizationResult"},
     {"alias": "opportunityQualityReportJson", "relativePath": "evaluation/opportunity_quality_report.json", "format": "json", "schemaRef": "shared/schemas.md#OpportunityQualityReport"},
-    {"alias": "opportunityQualityReportHtml", "relativePath": "evaluation/opportunity_quality_report.html", "format": "html"}
+    {"alias": "opportunityQualityReportHtml", "relativePath": "evaluation/opportunity_quality_report.html", "format": "html"},
+    {"alias": "emergentLaneCandidates", "relativePath": "strategy/emergent_lane_candidates.json", "format": "json"},
+    {"alias": "emergentLaneReviewReport", "relativePath": "strategy/emergent_lane_review_report.md", "format": "md"},
+    {"alias": "laneTaxonomyMergeSuggestions", "relativePath": "strategy/lane_taxonomy_merge_suggestions.json", "format": "json"},
+    {"alias": "laneTaxonomyGapReport", "relativePath": "strategy/lane_taxonomy_gap_report.md", "format": "md"},
+    {"alias": "sceneCandidateMatrix", "relativePath": "strategy/scene_candidate_matrix.json", "format": "json"},
+    {"alias": "sceneCandidateReviewReport", "relativePath": "strategy/scene_candidate_review_report.md", "format": "md"},
+    {"alias": "opportunityStandardGate", "relativePath": "opportunity/opportunity_standard_gate.json", "format": "json"},
+    {"alias": "opportunityStandardGateReport", "relativePath": "opportunity/opportunity_standard_gate_report.md", "format": "md"}
   ],
   "scripts": [
     {"name": "build", "entry": "scripts/build_opportunity_vector_optimizer.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 60},
-    {"name": "validate", "entry": "scripts/validate_opportunity_vector_optimizer.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
+    {"name": "validate", "entry": "scripts/validate_opportunity_vector_optimizer.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
+    {"name": "buildEmergentLaneCandidates", "entry": "scripts/build_emergent_lane_candidates.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validateEmergentLaneCandidates", "entry": "scripts/validate_emergent_lane_candidates.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
+    {"name": "buildSceneCandidateMatrix", "entry": "scripts/build_scene_candidate_matrix.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validateSceneCandidateMatrix", "entry": "scripts/validate_scene_candidate_matrix.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10},
+    {"name": "buildOpportunityStandardGate", "entry": "scripts/build_opportunity_standard_gate.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 30},
+    {"name": "validateOpportunityStandardGate", "entry": "scripts/validate_opportunity_standard_gate.py", "args": ["--artifact-root", "{artifactRoot}"], "blocking": true, "timeoutSec": 10}
   ],
   "consumes": [
     {"contract": "EvidencePack", "optional": false, "source": "evidence-pack"},
+    {"contract": "NormalizedFactMatrix", "optional": true, "source": "evidence-pack"},
     {"contract": "CandidateOpportunityCards", "optional": false, "source": "insight-report"},
     {"contract": "OpportunityEvaluationMatrix", "optional": true, "source": "insight-report"},
     {"contract": "ScoreGateResult", "optional": true, "source": "opportunity-score-gate"},
@@ -33,6 +49,7 @@
   ],
   "produces": [
     {"contract": "LaneTaxonomyResolved", "multiplicity": "single"},
+    {"contract": "InsightFindings", "multiplicity": "single"},
     {"contract": "LaneEvidenceMatrix", "multiplicity": "single"},
     {"contract": "LaneOpportunityCandidates", "multiplicity": "single"},
     {"contract": "OpportunityVectorMatrix", "multiplicity": "single"},

@@ -1,0 +1,36 @@
+{
+  "fixtureId": "children_desk_mat",
+  "baselineDir": "skills/shared/eval/golden_baselines/children_desk_mat",
+  "currentReport": "projects/kids-desk-mat/opportunity_tasks/opp-20260528-001/eval/run_eval_report.json",
+  "passed": true,
+  "reverseCoverageConsistencyPass": true,
+  "regressions": [],
+  "improvements": [],
+  "unchanged": [
+    {
+      "metric": "opportunityCountDelta",
+      "baseline": 0.0,
+      "current": 0.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "threshold": null
+    },
+    {
+      "metric": "duplicateRateDelta",
+      "baseline": 0.0,
+      "current": 0.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "threshold": "<= +0.1"
+    },
+    {
+      "metric": "validatedRateDelta",
+      "baseline": 0.0,
+      "current": 0.0,
+      "delta": 0.0,
+      "status": "unchanged",
+      "threshold": ">= -0.1"
+    }
+  ],
+  "warnings": []
+}

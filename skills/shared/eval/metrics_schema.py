@@ -46,7 +46,19 @@ class OpportunityQualityMetrics:
     rejectedOpportunityCount: int = 0
     duplicateOpportunityRate: float = 0.0
     duplicateByLaneOverlapRate: float = 0.0
+    validDistinctOpportunityCount: int = 0
+    distinctOpportunityRate: float = 0.0
+    qualifiedOpportunityRate: float = 0.0
+    validatedOpportunityWithCandidateRate: float = 0.0
+    legacyCardDerivedCandidateRate: float = 0.0
+    laneSpaceDiscoveryCandidateCount: int = 0
+    distinctOpportunityIdentityCount: int = 0
+    reverseEvidenceCoverageRate: float = 0.0
     reverseEvidenceAttachedRate: float = 0.0
+    reverseEvidenceShouldHaveCount: int = 0
+    reverseEvidenceAttachedCount: int = 0
+    reverseEvidenceMissingCount: int = 0
+    reverseCoverageConsistencyPass: bool | None = None
     ownCoverageFalseOpportunityCount: int = 0
     proxyOnlyCandidateCount: int = 0
 
@@ -99,6 +111,22 @@ class BriefQualityMetrics:
 
 
 @dataclass
+class ActionExecutabilityMetrics:
+    available: bool = False
+    actionReadyOpportunityRate: float | None = None
+    actionSpecificityRate: float | None = None
+    targetObjectSpecificityRate: float | None = None
+    validationMetricCoverageRate: float | None = None
+    missingDataExplicitRate: float | None = None
+    reusedRationaleRate: float | None = None
+    standaloneActionLeakageCount: int | None = None
+    actionEvidenceOverlapRate: float | None = None
+    actionCandidateCount: int | None = None
+    visibleActionCardCount: int | None = None
+    readinessDistribution: dict[str, int] = field(default_factory=dict)
+
+
+@dataclass
 class L2BusinessQualityMetrics:
     opportunityQuality: OpportunityQualityMetrics = field(
         default_factory=OpportunityQualityMetrics
@@ -118,6 +146,9 @@ class L2BusinessQualityMetrics:
     briefQuality: BriefQualityMetrics = field(
         default_factory=BriefQualityMetrics
     )
+    actionExecutability: ActionExecutabilityMetrics = field(
+        default_factory=ActionExecutabilityMetrics
+    )
 
 
 @dataclass
@@ -135,6 +166,9 @@ class RunEvalReport:
     artifactRoot: str = ""
     createdAt: str = ""
     skillVersionsRef: dict[str, str] = field(default_factory=dict)
+    inputFreshnessPass: bool = True
+    staleArtifactCount: int = 0
+    staleArtifacts: list[str] = field(default_factory=list)
     L0: L0ProcessMetrics = field(default_factory=L0ProcessMetrics)
     L1: L1ContractMetrics = field(default_factory=L1ContractMetrics)
     L2: L2BusinessQualityMetrics = field(default_factory=L2BusinessQualityMetrics)
@@ -157,7 +191,8 @@ L1_THRESHOLDS = {
 
 L2_THRESHOLDS = {
     "duplicateOpportunityRate_max": 0.30,
-    "reverseEvidenceAttachedRate_min": 0.50,
+    "reverseEvidenceCoverageRate_min": 0.50,
+    "reverseEvidenceAttachedRate_min": 0.50,  # legacy alias
     "validatedOpportunityCount_min": 1,
     "ownCoverageFalseOpportunityCount_max": 0,
     "undifferentiatedVariantCount_warn": 2,  # warn only; migrate to hypothesisSpace when O2 lands

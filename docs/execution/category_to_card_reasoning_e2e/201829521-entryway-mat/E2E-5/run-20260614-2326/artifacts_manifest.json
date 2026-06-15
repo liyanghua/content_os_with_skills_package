@@ -1,0 +1,119 @@
+{
+  "taskId": "E2E-5",
+  "runId": "run-20260614-2326",
+  "status": "passed",
+  "roadmapRef": "docs/specs/category_to_card_reasoning_end_to_end_implementation_guide.md#E2E-5",
+  "startedAt": "2026-06-14T23:26:00+08:00",
+  "completedAt": "2026-06-14T23:26:00+08:00",
+  "changedFiles": [
+    "skills/core/opportunity-reasoning-canvas/scripts/export_open_llm_wiki_project.py",
+    "skills/core/opportunity-reasoning-canvas/scripts/validate_open_llm_wiki_export.py",
+    "tests/test_open_llm_wiki_export.py",
+    "skills/core/opportunity-reasoning-canvas/SKILL.md",
+    "skills/core/opportunity-reasoning-canvas/skill_manifest.json"
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/purpose.md",
+      "sha256": "f6409e933de182f8a015c10ba928ca16d9d9e25c902ab2240fdffc5a655e2dcf"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/schema.md",
+      "sha256": "16b9fa0b8d415892d6fb242c357cc953f93d8ac4db650ff1c5da72f58ab7aa29"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/SchemaProfile.yaml",
+      "sha256": "7a95204bb9a9dadf0d58af15cb4b3e74e45c632518b4272a02896b13a03e4682"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/ExpertGuidanceProfile.yaml",
+      "sha256": "c3bc23cd27e7a05fe9c379d84cae805dbdf8e7a218e626e6a6ace6132ee21d4d"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/EvaluationProfile.yaml",
+      "sha256": "bf5060f259477ad318bad9d06a6b74d5c1716baa882018a931a027d2c6e65b88"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/StrategyProfile.yaml",
+      "sha256": "4c6c62835c3dedc07d93130ba77480426473aba284c404bd292ea2a4f4624777"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/raw/content_os_artifacts/content_os_export_manifest.json",
+      "sha256": "aed0d59463e0a0ab677ddb017c3b7995124382a5fa5181dfc8b064dec99f152f"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/raw/content_os_artifacts/artifact_index.md",
+      "sha256": "3dbcab07d26f870cf13af6966538a5a057701e472c09c383d71619a60ffc52d0"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/wiki/index.md",
+      "sha256": "81643796781026b159e56220791704440ab5892010014f64807cef8c72c03283"
+    },
+    {
+      "path": "projects/entryway-mat/opportunity_tasks/e2e_201829521/open_llm_wiki_project/wiki/overview.md",
+      "sha256": "0317ab2bf6463f5a1d7fc5aa5aabffcb2d39da6f04e26ed3fc6230fe6df860a8"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 content-os/.venv/bin/python -m pytest tests/test_open_llm_wiki_export.py -q",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-canvas/scripts/export_open_llm_wiki_project.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    },
+    {
+      "cmd": "python3 skills/core/opportunity-reasoning-canvas/scripts/validate_open_llm_wiki_export.py --artifact-root projects/entryway-mat/opportunity_tasks/e2e_201829521",
+      "status": "pass"
+    }
+  ],
+  "metrics": {
+    "artifactExportCoverageRate": {
+      "target": 0.95,
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "sourceRefCoverageRate": {
+      "target": 0.95,
+      "actual": 1.0,
+      "status": "pass"
+    },
+    "profileGenerationPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "privacyRedactionPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    },
+    "contentOsSourceRefUriPass": {
+      "target": true,
+      "actual": true,
+      "status": "pass"
+    }
+  },
+  "businessSnapshot": {
+    "briefMode": "e2e_direct_p1_p2",
+    "validatedOpportunityCount": 0,
+    "candidateOpportunityCount": 10,
+    "actionCardCount": 3,
+    "formalOpportunityCount": 0,
+    "dataNeededOpportunityCount": 10,
+    "lowestVisibleScore": 36,
+    "rawTraceCoverageRate": 0.8113
+  },
+  "gaps": [
+    "strategy/Markdown artifacts lineageAvailable=false is non-blocking for export but should be improved before deeper wiki diagnostics.",
+    "E2E-4 rawTraceCoverageRate remains 0.8113.",
+    "Current business chain has 0 formal opportunities and 10 data-needed candidates."
+  ],
+  "derivedTaskPackages": [
+    "TP-E2E-5a",
+    "TP-E2E-4a",
+    "TP-E2E-3d",
+    "TP-E2E-3i"
+  ]
+}
